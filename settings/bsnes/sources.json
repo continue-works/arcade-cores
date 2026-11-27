@@ -1,0 +1,143 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "coreVersion": "115.0.0",
+  "reviewedAt": "2026-11-24",
+  "editorialPolicy": "Continue 自行整理与翻译的简短说明；不是上游官方中文原文。以锁定二进制声明确定 key/value/default，按源码核对功能，文档仅作说明参考。",
+  "sources": {
+    "bsnes-v115": {
+      "url": "https://github.com/bsnes-emu/bsnes/blob/8e80d2f8a43e34a82931e25143b279e5fbcfaedc/bsnes/target-libretro/libretro.cpp",
+      "revision": "8e80d2f8a43e34a82931e25143b279e5fbcfaedc",
+      "role": "锁定版本选项声明与运行配置映射"
+    },
+    "libretro-bsnes-docs": {
+      "url": "https://github.com/libretro/docs/blob/0f225fed4dc310c0fcd5cb89a7eb28bf8fec9e02/docs/library/bsnes.md#core-options",
+      "revision": "0f225fed4dc310c0fcd5cb89a7eb28bf8fec9e02",
+      "role": "功能作用和使用条件；当前文档候选值及 key 不直接用于生产"
+    }
+  },
+  "groups": {
+    "system": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "video": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "mode7": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "audio": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "performance": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ]
+  },
+  "options": {
+    "bsnes_entropy": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_hotfixes": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_sgb_bios": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_aspect_ratio": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_blur_emulation": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_ppu_fast": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_ppu_deinterlace": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_ppu_no_sprite_limit": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_ppu_no_vram_blocking": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_ppu_show_overscan": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_mode7_scale": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_mode7_perspective": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_mode7_supersample": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_mode7_mosaic": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_dsp_fast": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_dsp_cubic": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_dsp_echo_shadow": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_cpu_overclock": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_cpu_fastmath": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_sa1_overclock": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_sfx_overclock": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_coprocessor_delayed_sync": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_coprocessor_prefer_hle": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ],
+    "bsnes_run_ahead_frames": [
+      "bsnes-v115",
+      "libretro-bsnes-docs"
+    ]
+  },
+  "versionNotes": [
+    "当前官方文档包含本二进制没有的选项和不同候选值；没有将这些能力添加到包内。",
+    "v115 声明 bsnes_sa1_overclock / bsnes_sfx_overclock，但运行读取 bsnes_cpu_sa1_overclock / bsnes_cpu_sfx_overclock；文案已提示可能无法生效。本轮未修改 Core 二进制或新增 key 别名。",
+    "说明覆盖度单独验收，不用缺失翻译为 0 代替每项都有说明。"
+  ]
+}

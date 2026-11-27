@@ -1,5 +1,5 @@
 {
-  "release_repo": "continue-arcade/cores",
+  "release_repo": "continue-works/arcade-cores",
   "targets": [
     "macos-aarch64",
     "windows-x86_64",

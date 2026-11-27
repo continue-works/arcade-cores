@@ -1,0 +1,295 @@
+{
+  "groups": {
+    "cat_key_system": {
+      "title": "System",
+      "description": "Configure system options."
+    },
+    "cat_key_input": {
+      "title": "Input",
+      "description": "Configure input options."
+    },
+    "cat_key_audio": {
+      "title": "Audio",
+      "description": "Configure audio options."
+    },
+    "cat_key_video": {
+      "title": "Video",
+      "description": "Configure video options."
+    },
+    "cat_key_artwork": {
+      "title": "Artwork",
+      "description": "Configure artwork options."
+    },
+    "cat_key_vector": {
+      "title": "Vector",
+      "description": "Configure vector options."
+    }
+  },
+  "options": {
+    "mame2003-plus_skip_disclaimer": {
+      "title": "Skip Disclaimer",
+      "description": "Bypasses a copyright warning from being displayed when loading content.",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mame2003-plus_skip_warnings": {
+      "title": "Skip Warnings",
+      "description": "Bypasses a warning message from being displayed when loading content containing known issues.",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mame2003-plus_display_setup": {
+      "title": "Display MAME Menu",
+      "description": "Toggles the visibility of the internal MAME menu.",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mame2003-plus_mame_remapping": {
+      "title": "Legacy Remapping",
+      "description": "Restart core required. Enables MAME menu input remapping.",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_autosave_hiscore": {
+      "title": "Autosave Hiscore",
+      "description": "Recommended to use default which will save the hiscore when closing content. Recursively will save repeatedly the entire time during gameplay. Disabled will bypass the use of the hiscore.dat file entirely.",
+      "choices": {
+        "default": "default",
+        "recursively": "recursively",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_core_sys_subfolder": {
+      "title": "Locate System Files Within a Subfolder",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_core_save_subfolder": {
+      "title": "Locate Save Files Within a Subfolder",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_xy_device": {
+      "title": "X-Y Device",
+      "description": "Selects a specific x-y coordinates input device to read.",
+      "choices": {
+        "mouse": "mouse",
+        "pointer": "pointer",
+        "lightgun": "lightgun",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_input_interface": {
+      "title": "Input Interface",
+      "description": "Configures which input types are being read.",
+      "choices": {
+        "simultaneous": "simultaneous",
+        "retropad": "retropad",
+        "keyboard": "keyboard"
+      }
+    },
+    "mame2003-plus_input_toggle": {
+      "title": "Allow Input Button to Act as a Toggle Switch",
+      "description": "Disable to use actual hardware such as a fixed position high/low shifter.",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_digital_joy_centering": {
+      "title": "Center Joystick Axis for Digital Controls",
+      "description": "Emulates the center position of an analog joystick when using digital controls. Automatically returns the center position when no direction is being applied.",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_use_samples": {
+      "title": "Use Samples",
+      "description": "Restart core required. Allow audio sample files to be loaded when provided in the samples directory.",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_sample_rate": {
+      "title": "Sample Rate",
+      "description": "Number of audio samples taken per second. Higher rates provide better quality audio.",
+      "choices": {
+        "8000": "8000 Hz",
+        "11025": "11025 Hz",
+        "22050": "22050 Hz",
+        "30000": "30000 Hz",
+        "44100": "44100 Hz",
+        "48000": "48000 Hz"
+      }
+    },
+    "mame2003-plus_brightness": {
+      "title": "Brightness",
+      "description": "Modifies the brightness level being used.",
+      "choices": {
+        "0.2": "0.2",
+        "0.3": "0.3",
+        "0.4": "0.4",
+        "0.5": "0.5",
+        "0.6": "0.6",
+        "0.7": "0.7",
+        "0.8": "0.8",
+        "0.9": "0.9",
+        "1.0": "1.0",
+        "1.1": "1.1",
+        "1.2": "1.2",
+        "1.3": "1.3",
+        "1.4": "1.4",
+        "1.5": "1.5",
+        "1.6": "1.6",
+        "1.7": "1.7",
+        "1.8": "1.8",
+        "1.9": "1.9",
+        "2.0": "2.0"
+      }
+    },
+    "mame2003-plus_gamma": {
+      "title": "Gamma Correction",
+      "description": "Modifies the gamma level being used.",
+      "choices": {
+        "0.5": "0.5",
+        "0.6": "0.6",
+        "0.7": "0.7",
+        "0.8": "0.8",
+        "0.9": "0.9",
+        "1.0": "1.0",
+        "1.1": "1.1",
+        "1.2": "1.2",
+        "1.3": "1.3",
+        "1.4": "1.4",
+        "1.5": "1.5",
+        "1.6": "1.6",
+        "1.7": "1.7",
+        "1.8": "1.8",
+        "1.9": "1.9",
+        "2.0": "2.0"
+      }
+    },
+    "mame2003-plus_tate_mode": {
+      "title": "TATE Mode",
+      "description": "When enabled, the display will be rotated to the orientation used by actual hardware.",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mame2003-plus_frameskip": {
+      "title": "Frameskip",
+      "description": "Skips a number of frames from being displayed. Can be used to squeeze performance out of lower spec platforms.",
+      "choices": {
+        "disabled": "disabled",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "auto": "auto",
+        "auto_aggressive": "auto aggressive",
+        "auto_max": "auto max"
+      }
+    },
+    "mame2003-plus_display_artwork": {
+      "title": "Display Artwork",
+      "description": "Restart core required. Used to display custom artwork when available.",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mame2003-plus_art_resolution": {
+      "title": "Artwork Resolution Multiplier",
+      "description": "Restart core required. Multiplies the rendered resolution by the selected overscale value.",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8"
+      }
+    },
+    "mame2003-plus_art_overlay_opacity": {
+      "title": "Artwork Hardcoded Overlay Opacity",
+      "description": "Restart core required.",
+      "choices": {
+        "default": "default",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "50": "50",
+        "70": "70"
+      }
+    },
+    "mame2003-plus_neogeo_bios": {
+      "title": "Specify Neo Geo BIOS",
+      "description": "Restart core required. Select alternative bios files.",
+      "choices": {
+        "default": "default",
+        "euro": "euro",
+        "euro-s1": "euro-s1",
+        "us": "us",
+        "us-e": "us-e",
+        "asia": "asia",
+        "japan": "japan",
+        "japan-s2": "japan-s2",
+        "unibios40": "unibios40",
+        "unibios33": "unibios33",
+        "unibios20": "unibios20",
+        "unibios13": "unibios13",
+        "unibios11": "unibios11",
+        "unibios10": "unibios10",
+        "debug": "debug",
+        "asia-aes": "asia-aes"
+      }
+    }
+  }
+}

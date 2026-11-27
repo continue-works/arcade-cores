@@ -1,0 +1,1066 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统"
+    },
+    "video": {
+      "title": "画面"
+    },
+    "input": {
+      "title": "输入"
+    },
+    "performance": {
+      "title": "性能与时序"
+    },
+    "textures": {
+      "title": "纹理"
+    },
+    "network": {
+      "title": "网络"
+    }
+  },
+  "options": {
+    "ppsspp_cpu_core": {
+      "title": "CPU 模拟方式",
+      "choices": {
+        "JIT": "Dynarec (JIT)",
+        "IR JIT": "IR Interpreter",
+        "Interpreter": "解释器"
+      }
+    },
+    "ppsspp_fast_memory": {
+      "title": "快速内存",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "可能不稳定。"
+    },
+    "ppsspp_ignore_bad_memory_access": {
+      "title": "忽略无效内存访问",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_io_timing_method": {
+      "title": "I/O 时序方式",
+      "choices": {
+        "Fast": "快速",
+        "Host": "主机时序",
+        "Simulate UMD delays": "模拟 UMD 延迟"
+      }
+    },
+    "ppsspp_force_lag_sync": {
+      "title": "强制实际时钟同步",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "可能降低性能，但可减少延迟。"
+    },
+    "ppsspp_locked_cpu_speed": {
+      "title": "锁定 CPU 频率",
+      "choices": {
+        "disabled": "关闭",
+        "222MHz": "222MHz",
+        "266MHz": "266MHz",
+        "333MHz": "333MHz",
+        "366MHz": "366MHz",
+        "399MHz": "399MHz",
+        "432MHz": "432MHz",
+        "444MHz": "444MHz",
+        "466MHz": "466MHz",
+        "499MHz": "499MHz",
+        "532MHz": "532MHz",
+        "555MHz": "555MHz",
+        "566MHz": "566MHz",
+        "599MHz": "599MHz",
+        "632MHz": "632MHz",
+        "666MHz": "666MHz",
+        "777MHz": "777MHz",
+        "888MHz": "888MHz",
+        "999MHz": "999MHz"
+      }
+    },
+    "ppsspp_memstick_inserted": {
+      "title": "插入记忆棒",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "部分游戏需要模拟拔出和插入记忆棒。"
+    },
+    "ppsspp_cache_iso": {
+      "title": "将完整 ISO 缓存到内存",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_cheats": {
+      "title": "内置金手指支持",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_language": {
+      "title": "游戏语言",
+      "choices": {
+        "Automatic": "自动",
+        "English": "英语",
+        "Japanese": "日语",
+        "French": "法语",
+        "Spanish": "西班牙语",
+        "German": "德语",
+        "Italian": "意大利语",
+        "Dutch": "荷兰语",
+        "Portuguese": "葡萄牙语",
+        "Russian": "俄语",
+        "Korean": "韩语",
+        "Chinese Traditional": "繁体中文",
+        "Chinese Simplified": "简体中文"
+      },
+      "description": "自动模式使用前端的语言设置。"
+    },
+    "ppsspp_psp_model": {
+      "title": "PSP 机型",
+      "choices": {
+        "psp_1000": "PSP-1000",
+        "psp_2000_3000": "PSP-2000 / PSP-3000"
+      }
+    },
+    "ppsspp_backend": {
+      "title": "图形后端",
+      "choices": {
+        "auto": "自动",
+        "opengl": "OpenGL",
+        "vulkan": "Vulkan",
+        "none": "无"
+      },
+      "description": "自动模式使用前端图形驱动；需要重新启动核心。"
+    },
+    "ppsspp_software_rendering": {
+      "title": "软件渲染",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "速度较慢，但模拟更准确；需要重新启动核心。"
+    },
+    "ppsspp_internal_resolution": {
+      "title": "渲染分辨率",
+      "choices": {
+        "480x272": "1x (480x272)",
+        "960x544": "2x (960x544)",
+        "1440x816": "3x (1440x816)",
+        "1920x1088": "4x (1920x1088)",
+        "2400x1360": "5x (2400x1360)",
+        "2880x1632": "6x (2880x1632)",
+        "3360x1904": "7x (3360x1904)",
+        "3840x2176": "8x (3840x2176)",
+        "4320x2448": "9x (4320x2448)",
+        "4800x2720": "10x (4800x2720)"
+      },
+      "description": "使用 Vulkan 时需要重新启动核心。"
+    },
+    "ppsspp_mulitsample_level": {
+      "title": "MSAA 抗锯齿",
+      "choices": {
+        "Disabled": "关闭",
+        "x2": "x2",
+        "x4": "x4",
+        "x8": "x8"
+      },
+      "description": "仅 Vulkan 支持；需要重新启动核心。"
+    },
+    "ppsspp_cropto16x9": {
+      "title": "裁剪为 16:9",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "从顶部和底部各裁去一行，得到精确的 16:9；使用 Vulkan 时需要重新启动核心。"
+    },
+    "ppsspp_frameskip": {
+      "title": "跳帧",
+      "choices": {
+        "disabled": "关闭",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8"
+      }
+    },
+    "ppsspp_frameskiptype": {
+      "title": "跳帧方式",
+      "choices": {
+        "Number of frames": "按帧数",
+        "Percent of FPS": "按帧率百分比"
+      }
+    },
+    "ppsspp_auto_frameskip": {
+      "title": "自动跳帧",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_frame_duplication": {
+      "title": "重复帧补齐至 60 Hz",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "可让低帧率游戏的显示更平滑。"
+    },
+    "ppsspp_detect_vsync_swap_interval": {
+      "title": "检测帧率变化",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "将帧率变化通知前端。"
+    },
+    "ppsspp_inflight_frames": {
+      "title": "图形命令缓冲",
+      "choices": {
+        "No buffer": "不缓冲",
+        "Up to 1": "最多 1 帧",
+        "Up to 2": "最多 2 帧"
+      },
+      "description": "仅 OpenGL / Vulkan 支持；可能降低性能，但可减少延迟。需要重新启动核心。"
+    },
+    "ppsspp_button_preference": {
+      "title": "确认按键",
+      "choices": {
+        "Cross": "叉键（×）",
+        "Circle": "圆圈键（○）"
+      }
+    },
+    "ppsspp_analog_is_circular": {
+      "title": "摇杆圆形与方形范围补偿",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_analog_deadzone": {
+      "title": "摇杆死区",
+      "choices": {
+        "0.0": "0%",
+        "0.05": "5%",
+        "0.10": "10%",
+        "0.15": "15%",
+        "0.20": "20%",
+        "0.25": "25%",
+        "0.30": "30%",
+        "0.35": "35%",
+        "0.40": "40%",
+        "0.45": "45%",
+        "0.50": "50%"
+      },
+      "description": "在前端输入处理后额外施加的摇杆死区。"
+    },
+    "ppsspp_analog_sensitivity": {
+      "title": "摇杆灵敏度倍率",
+      "choices": {
+        "1.00": "1.00",
+        "1.01": "1.01",
+        "1.02": "1.02",
+        "1.03": "1.03",
+        "1.04": "1.04",
+        "1.05": "1.05",
+        "1.06": "1.06",
+        "1.07": "1.07",
+        "1.08": "1.08",
+        "1.09": "1.09",
+        "1.10": "1.10",
+        "1.11": "1.11",
+        "1.12": "1.12",
+        "1.13": "1.13",
+        "1.14": "1.14",
+        "1.15": "1.15",
+        "1.16": "1.16",
+        "1.17": "1.17",
+        "1.18": "1.18",
+        "1.19": "1.19",
+        "1.20": "1.20",
+        "1.21": "1.21",
+        "1.22": "1.22",
+        "1.23": "1.23",
+        "1.24": "1.24",
+        "1.25": "1.25",
+        "1.26": "1.26",
+        "1.27": "1.27",
+        "1.28": "1.28",
+        "1.29": "1.29",
+        "1.30": "1.30",
+        "1.31": "1.31",
+        "1.32": "1.32",
+        "1.33": "1.33",
+        "1.34": "1.34",
+        "1.35": "1.35",
+        "1.36": "1.36",
+        "1.37": "1.37",
+        "1.38": "1.38",
+        "1.39": "1.39",
+        "1.40": "1.40",
+        "1.41": "1.41",
+        "1.42": "1.42",
+        "1.43": "1.43",
+        "1.44": "1.44",
+        "1.45": "1.45",
+        "1.46": "1.46",
+        "1.47": "1.47",
+        "1.48": "1.48",
+        "1.49": "1.49",
+        "1.50": "1.50"
+      },
+      "description": "在前端输入处理后额外施加的摇杆灵敏度倍率。"
+    },
+    "ppsspp_skip_buffer_effects": {
+      "title": "跳过缓冲区特效",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "可提升速度，但部分游戏可能完全无法绘制画面。"
+    },
+    "ppsspp_disable_range_culling": {
+      "title": "禁用剔除",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_skip_gpu_readbacks": {
+      "title": "跳过 GPU 回读",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "部分游戏依赖 GPU 回读，开启后可能影响画面。"
+    },
+    "ppsspp_lazy_texture_caching": {
+      "title": "延迟纹理缓存",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "可提升速度，但少数游戏可能出现文字问题。"
+    },
+    "ppsspp_spline_quality": {
+      "title": "样条与贝塞尔曲线质量",
+      "choices": {
+        "Low": "低",
+        "Medium": "中",
+        "High": "高"
+      },
+      "description": "控制曲线的平滑程度，仅部分游戏使用。"
+    },
+    "ppsspp_lower_resolution_for_effects": {
+      "title": "降低特效分辨率",
+      "choices": {
+        "disabled": "关闭",
+        "Safe": "保守",
+        "Balanced": "均衡",
+        "Aggressive": "激进"
+      },
+      "description": "可减少画面瑕疵。"
+    },
+    "ppsspp_gpu_hardware_transform": {
+      "title": "硬件变换",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_software_skinning": {
+      "title": "软件蒙皮",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "在 CPU 上合并蒙皮模型绘制，多数游戏中更快。"
+    },
+    "ppsspp_hardware_tesselation": {
+      "title": "硬件曲面细分",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "使用硬件生成曲面。"
+    },
+    "ppsspp_texture_scaling_type": {
+      "title": "纹理放大算法",
+      "choices": {
+        "xbrz": "xBRZ",
+        "hybrid": "混合",
+        "bicubic": "双三次",
+        "hybrid_bicubic": "混合双三次"
+      }
+    },
+    "ppsspp_texture_scaling_level": {
+      "title": "纹理放大倍率",
+      "choices": {
+        "disabled": "关闭",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      },
+      "description": "CPU 开销较高；部分纹理放大可能延后处理，以避免卡顿。"
+    },
+    "ppsspp_texture_deposterize": {
+      "title": "纹理色带消除",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "修正放大纹理中的色带问题。"
+    },
+    "ppsspp_texture_shader": {
+      "title": "纹理着色器",
+      "choices": {
+        "disabled": "关闭",
+        "2xBRZ": "Tex2xBRZ",
+        "4xBRZ": "Tex4xBRZ",
+        "MMPX": "TexMMPX"
+      },
+      "description": "仅 Vulkan 支持；会覆盖纹理放大算法设置。"
+    },
+    "ppsspp_texture_anisotropic_filtering": {
+      "title": "各向异性过滤",
+      "choices": {
+        "disabled": "关闭",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "16x": "16x"
+      }
+    },
+    "ppsspp_texture_filtering": {
+      "title": "纹理过滤",
+      "choices": {
+        "Auto": "自动",
+        "Nearest": "最近邻",
+        "Linear": "线性",
+        "Auto max quality": "自动（最高质量）"
+      }
+    },
+    "ppsspp_smart_2d_texture_filtering": {
+      "title": "智能 2D 纹理过滤",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "在部分 2D 游戏中切换到最近邻过滤，避免不必要的纹理过滤造成画面瑕疵。"
+    },
+    "ppsspp_texture_replacement": {
+      "title": "纹理替换",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_enable_wlan": {
+      "title": "网络 / WLAN（测试功能）",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_wlan_channel": {
+      "title": "WLAN 信道",
+      "choices": {
+        "Auto": "自动",
+        "1": "1",
+        "6": "6",
+        "11": "11"
+      }
+    },
+    "ppsspp_enable_builtin_pro_ad_hoc_server": {
+      "title": "内置 PRO Ad Hoc 服务器",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_change_pro_ad_hoc_server_address": {
+      "title": "PRO Ad Hoc 服务器地址",
+      "choices": {
+        "socom.cc": "socom.cc",
+        "psp.gameplayer.club": "psp.gameplayer.club",
+        "myneighborsushicat.com": "myneighborsushicat.com",
+        "localhost": "本机（localhost）",
+        "IP address": "指定 IP 地址"
+      }
+    },
+    "ppsspp_enable_upnp": {
+      "title": "启用 UPnP",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_upnp_use_original_port": {
+      "title": "UPnP 使用原始端口",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_port_offset": {
+      "title": "端口偏移",
+      "choices": {
+        "0": "0",
+        "1000": "1000",
+        "2000": "2000",
+        "3000": "3000",
+        "4000": "4000",
+        "5000": "5000",
+        "6000": "6000",
+        "7000": "7000",
+        "8000": "8000",
+        "9000": "9000",
+        "10000": "10000",
+        "11000": "11000",
+        "12000": "12000",
+        "13000": "13000",
+        "14000": "14000",
+        "15000": "15000",
+        "16000": "16000",
+        "17000": "17000",
+        "18000": "18000",
+        "19000": "19000",
+        "20000": "20000",
+        "31000": "31000",
+        "32000": "32000",
+        "33000": "33000",
+        "34000": "34000",
+        "35000": "35000",
+        "36000": "36000",
+        "37000": "37000",
+        "38000": "38000",
+        "39000": "39000",
+        "40000": "40000",
+        "41000": "41000",
+        "42000": "42000",
+        "43000": "43000",
+        "44000": "44000",
+        "45000": "45000",
+        "46000": "46000",
+        "47000": "47000",
+        "48000": "48000",
+        "49000": "49000",
+        "50000": "50000",
+        "51000": "51000",
+        "52000": "52000",
+        "53000": "53000",
+        "54000": "54000",
+        "55000": "55000",
+        "56000": "56000",
+        "57000": "57000",
+        "58000": "58000",
+        "59000": "59000",
+        "60000": "60000",
+        "61000": "61000",
+        "62000": "62000",
+        "63000": "63000",
+        "64000": "64000",
+        "65000": "65000"
+      }
+    },
+    "ppsspp_minimum_timeout": {
+      "title": "最短超时（毫秒）",
+      "choices": {
+        "0": "0",
+        "100": "100",
+        "200": "200",
+        "300": "300",
+        "400": "400",
+        "500": "500",
+        "600": "600",
+        "700": "700",
+        "800": "800",
+        "900": "900",
+        "1000": "1000",
+        "1100": "1100",
+        "1200": "1200",
+        "1300": "1300",
+        "1400": "1400",
+        "1500": "1500",
+        "1600": "1600",
+        "1700": "1700",
+        "1800": "1800",
+        "1900": "1900",
+        "2000": "2000",
+        "3100": "3100",
+        "3200": "3200",
+        "3300": "3300",
+        "3400": "3400",
+        "3500": "3500",
+        "3600": "3600",
+        "3700": "3700",
+        "3800": "3800",
+        "3900": "3900",
+        "4000": "4000",
+        "4100": "4100",
+        "4200": "4200",
+        "4300": "4300",
+        "4400": "4400",
+        "4500": "4500",
+        "4600": "4600",
+        "4700": "4700",
+        "4800": "4800",
+        "4900": "4900",
+        "5000": "5000"
+      }
+    },
+    "ppsspp_forced_first_connect": {
+      "title": "强制首次连接",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "ppsspp_change_mac_address01": {
+      "title": "MAC 地址第 1 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address02": {
+      "title": "MAC 地址第 2 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address03": {
+      "title": "MAC 地址第 3 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address04": {
+      "title": "MAC 地址第 4 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address05": {
+      "title": "MAC 地址第 5 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address06": {
+      "title": "MAC 地址第 6 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address07": {
+      "title": "MAC 地址第 7 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address08": {
+      "title": "MAC 地址第 8 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address09": {
+      "title": "MAC 地址第 9 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address10": {
+      "title": "MAC 地址第 10 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address11": {
+      "title": "MAC 地址第 11 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address12": {
+      "title": "MAC 地址第 12 位（十六进制）",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address01": {
+      "title": "PRO Ad Hoc 服务器 IP 第 1 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address02": {
+      "title": "PRO Ad Hoc 服务器 IP 第 2 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address03": {
+      "title": "PRO Ad Hoc 服务器 IP 第 3 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address04": {
+      "title": "PRO Ad Hoc 服务器 IP 第 4 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address05": {
+      "title": "PRO Ad Hoc 服务器 IP 第 5 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address06": {
+      "title": "PRO Ad Hoc 服务器 IP 第 6 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address07": {
+      "title": "PRO Ad Hoc 服务器 IP 第 7 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address08": {
+      "title": "PRO Ad Hoc 服务器 IP 第 8 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address09": {
+      "title": "PRO Ad Hoc 服务器 IP 第 9 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address10": {
+      "title": "PRO Ad Hoc 服务器 IP 第 10 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address11": {
+      "title": "PRO Ad Hoc 服务器 IP 第 11 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address12": {
+      "title": "PRO Ad Hoc 服务器 IP 第 12 位",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    }
+  }
+}

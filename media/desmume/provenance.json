@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "desmume",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/desmume",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "cfdaea60eb88f4f29915131da849b21ff401b219a9cabea61a2e3eb4b963cf07",
+  "icon_sha256": "e25c7f56675cf4a1d14b0e348e317dd024eb28e2aaa5b354312b7faeaf0d8e49",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

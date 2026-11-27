@@ -5,3 +5,5 @@ dist/
 input-lock.json
 candidate.json
 .env
+
+.DS_Store

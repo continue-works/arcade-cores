@@ -1,0 +1,1066 @@
+{
+  "groups": {
+    "system": {
+      "title": "System"
+    },
+    "video": {
+      "title": "Video"
+    },
+    "input": {
+      "title": "Input"
+    },
+    "performance": {
+      "title": "Performance and timing"
+    },
+    "textures": {
+      "title": "Textures"
+    },
+    "network": {
+      "title": "Network"
+    }
+  },
+  "options": {
+    "ppsspp_cpu_core": {
+      "title": "CPU Core",
+      "choices": {
+        "JIT": "Dynarec (JIT)",
+        "IR JIT": "IR Interpreter",
+        "Interpreter": "Interpreter"
+      }
+    },
+    "ppsspp_fast_memory": {
+      "title": "Fast Memory",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Unstable."
+    },
+    "ppsspp_ignore_bad_memory_access": {
+      "title": "Ignore Bad Memory Accesses",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_io_timing_method": {
+      "title": "I/O Timing Method",
+      "choices": {
+        "Fast": "Fast",
+        "Host": "Host",
+        "Simulate UMD delays": "Simulate UMD delays"
+      }
+    },
+    "ppsspp_force_lag_sync": {
+      "title": "Force Real Clock Sync",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Slower, less lag."
+    },
+    "ppsspp_locked_cpu_speed": {
+      "title": "Locked CPU Speed",
+      "choices": {
+        "disabled": "disabled",
+        "222MHz": "222MHz",
+        "266MHz": "266MHz",
+        "333MHz": "333MHz",
+        "366MHz": "366MHz",
+        "399MHz": "399MHz",
+        "432MHz": "432MHz",
+        "444MHz": "444MHz",
+        "466MHz": "466MHz",
+        "499MHz": "499MHz",
+        "532MHz": "532MHz",
+        "555MHz": "555MHz",
+        "566MHz": "566MHz",
+        "599MHz": "599MHz",
+        "632MHz": "632MHz",
+        "666MHz": "666MHz",
+        "777MHz": "777MHz",
+        "888MHz": "888MHz",
+        "999MHz": "999MHz"
+      }
+    },
+    "ppsspp_memstick_inserted": {
+      "title": "Memory Stick Inserted",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Some games require ejecting/inserting the Memory Stick."
+    },
+    "ppsspp_cache_iso": {
+      "title": "Cache Full ISO in RAM",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_cheats": {
+      "title": "Internal Cheats Support",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_language": {
+      "title": "Game Language",
+      "choices": {
+        "Automatic": "Automatic",
+        "English": "English",
+        "Japanese": "Japanese",
+        "French": "French",
+        "Spanish": "Spanish",
+        "German": "German",
+        "Italian": "Italian",
+        "Dutch": "Dutch",
+        "Portuguese": "Portuguese",
+        "Russian": "Russian",
+        "Korean": "Korean",
+        "Chinese Traditional": "Chinese Traditional",
+        "Chinese Simplified": "Chinese Simplified"
+      },
+      "description": "'Automatic' will use the frontend language."
+    },
+    "ppsspp_psp_model": {
+      "title": "PSP Model",
+      "choices": {
+        "psp_1000": "PSP-1000",
+        "psp_2000_3000": "PSP-2000/3000"
+      }
+    },
+    "ppsspp_backend": {
+      "title": "Backend",
+      "choices": {
+        "auto": "Automatic",
+        "opengl": "OpenGL",
+        "vulkan": "Vulkan",
+        "none": "None"
+      },
+      "description": "'Automatic' will use the frontend video driver. Core restart required."
+    },
+    "ppsspp_software_rendering": {
+      "title": "Software Rendering",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Slow, accurate. Core restart required."
+    },
+    "ppsspp_internal_resolution": {
+      "title": "Rendering Resolution",
+      "choices": {
+        "480x272": "1x (480x272)",
+        "960x544": "2x (960x544)",
+        "1440x816": "3x (1440x816)",
+        "1920x1088": "4x (1920x1088)",
+        "2400x1360": "5x (2400x1360)",
+        "2880x1632": "6x (2880x1632)",
+        "3360x1904": "7x (3360x1904)",
+        "3840x2176": "8x (3840x2176)",
+        "4320x2448": "9x (4320x2448)",
+        "4800x2720": "10x (4800x2720)"
+      },
+      "description": "Core restart required with Vulkan."
+    },
+    "ppsspp_mulitsample_level": {
+      "title": "MSAA Antialiasing",
+      "choices": {
+        "Disabled": "Disabled",
+        "x2": "x2",
+        "x4": "x4",
+        "x8": "x8"
+      },
+      "description": "Vulkan only. Core restart required."
+    },
+    "ppsspp_cropto16x9": {
+      "title": "Crop to 16x9",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Remove one line from top and bottom to get exact 16:9. Core restart required with Vulkan."
+    },
+    "ppsspp_frameskip": {
+      "title": "Frameskip",
+      "choices": {
+        "disabled": "disabled",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8"
+      }
+    },
+    "ppsspp_frameskiptype": {
+      "title": "Frameskip Type",
+      "choices": {
+        "Number of frames": "Number of frames",
+        "Percent of FPS": "Percent of FPS"
+      }
+    },
+    "ppsspp_auto_frameskip": {
+      "title": "Auto Frameskip",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_frame_duplication": {
+      "title": "Render Duplicate Frames to 60 Hz",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Can make framerate smoother in games that run at lower framerates."
+    },
+    "ppsspp_detect_vsync_swap_interval": {
+      "title": "Detect Frame Rate Changes",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Notify frontend."
+    },
+    "ppsspp_inflight_frames": {
+      "title": "Buffer Graphics Commands",
+      "choices": {
+        "No buffer": "No buffer",
+        "Up to 1": "Up to 1",
+        "Up to 2": "Up to 2"
+      },
+      "description": "GL/Vulkan only, slower, less lag, restart."
+    },
+    "ppsspp_button_preference": {
+      "title": "Confirmation Button",
+      "choices": {
+        "Cross": "Cross",
+        "Circle": "Circle"
+      }
+    },
+    "ppsspp_analog_is_circular": {
+      "title": "Analog Circle vs Square Gate Compensation",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_analog_deadzone": {
+      "title": "Analog Deadzone",
+      "choices": {
+        "0.0": "0%",
+        "0.05": "5%",
+        "0.10": "10%",
+        "0.15": "15%",
+        "0.20": "20%",
+        "0.25": "25%",
+        "0.30": "30%",
+        "0.35": "35%",
+        "0.40": "40%",
+        "0.45": "45%",
+        "0.50": "50%"
+      },
+      "description": "Additional deadzone to apply after frontend input."
+    },
+    "ppsspp_analog_sensitivity": {
+      "title": "Analog Axis Scale",
+      "choices": {
+        "1.00": "1.00",
+        "1.01": "1.01",
+        "1.02": "1.02",
+        "1.03": "1.03",
+        "1.04": "1.04",
+        "1.05": "1.05",
+        "1.06": "1.06",
+        "1.07": "1.07",
+        "1.08": "1.08",
+        "1.09": "1.09",
+        "1.10": "1.10",
+        "1.11": "1.11",
+        "1.12": "1.12",
+        "1.13": "1.13",
+        "1.14": "1.14",
+        "1.15": "1.15",
+        "1.16": "1.16",
+        "1.17": "1.17",
+        "1.18": "1.18",
+        "1.19": "1.19",
+        "1.20": "1.20",
+        "1.21": "1.21",
+        "1.22": "1.22",
+        "1.23": "1.23",
+        "1.24": "1.24",
+        "1.25": "1.25",
+        "1.26": "1.26",
+        "1.27": "1.27",
+        "1.28": "1.28",
+        "1.29": "1.29",
+        "1.30": "1.30",
+        "1.31": "1.31",
+        "1.32": "1.32",
+        "1.33": "1.33",
+        "1.34": "1.34",
+        "1.35": "1.35",
+        "1.36": "1.36",
+        "1.37": "1.37",
+        "1.38": "1.38",
+        "1.39": "1.39",
+        "1.40": "1.40",
+        "1.41": "1.41",
+        "1.42": "1.42",
+        "1.43": "1.43",
+        "1.44": "1.44",
+        "1.45": "1.45",
+        "1.46": "1.46",
+        "1.47": "1.47",
+        "1.48": "1.48",
+        "1.49": "1.49",
+        "1.50": "1.50"
+      },
+      "description": "Additional sensitivity factor to apply after frontend input."
+    },
+    "ppsspp_skip_buffer_effects": {
+      "title": "Skip Buffer Effects",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Faster, but nothing may draw in some games."
+    },
+    "ppsspp_disable_range_culling": {
+      "title": "Disable Culling",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_skip_gpu_readbacks": {
+      "title": "Skip GPU Readbacks",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Some games require GPU readbacks, so be careful."
+    },
+    "ppsspp_lazy_texture_caching": {
+      "title": "Lazy Texture Caching (Speedup)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Faster, but can cause text problems in a few games."
+    },
+    "ppsspp_spline_quality": {
+      "title": "Spline/Bezier Curves Quality",
+      "choices": {
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High"
+      },
+      "description": "Only used by some games, controls smoothness of curves."
+    },
+    "ppsspp_lower_resolution_for_effects": {
+      "title": "Lower Resolution for Effects",
+      "choices": {
+        "disabled": "disabled",
+        "Safe": "Safe",
+        "Balanced": "Balanced",
+        "Aggressive": "Aggressive"
+      },
+      "description": "Reduces artifacts."
+    },
+    "ppsspp_gpu_hardware_transform": {
+      "title": "Hardware Transform",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_software_skinning": {
+      "title": "Software Skinning",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Combine skinned model draws on the CPU, faster in most games."
+    },
+    "ppsspp_hardware_tesselation": {
+      "title": "Hardware Tesselation",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Uses hardware to make curves."
+    },
+    "ppsspp_texture_scaling_type": {
+      "title": "Texture Upscale Type",
+      "choices": {
+        "xbrz": "xBRZ",
+        "hybrid": "Hybrid",
+        "bicubic": "Bicubic",
+        "hybrid_bicubic": "Hybrid + Bicubic"
+      }
+    },
+    "ppsspp_texture_scaling_level": {
+      "title": "Texture Upscaling Level",
+      "choices": {
+        "disabled": "disabled",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      },
+      "description": "CPU heavy, some scaling may be delayed to avoid stutter."
+    },
+    "ppsspp_texture_deposterize": {
+      "title": "Texture Deposterize",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Fixes visual banding glitches in upscaled textures."
+    },
+    "ppsspp_texture_shader": {
+      "title": "Texture Shader",
+      "choices": {
+        "disabled": "disabled",
+        "2xBRZ": "Tex2xBRZ",
+        "4xBRZ": "Tex4xBRZ",
+        "MMPX": "TexMMPX"
+      },
+      "description": "Vulkan only, overrides 'Texture Scaling Type'."
+    },
+    "ppsspp_texture_anisotropic_filtering": {
+      "title": "Anisotropic Filtering",
+      "choices": {
+        "disabled": "disabled",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "16x": "16x"
+      }
+    },
+    "ppsspp_texture_filtering": {
+      "title": "Texture Filtering",
+      "choices": {
+        "Auto": "Auto",
+        "Nearest": "Nearest",
+        "Linear": "Linear",
+        "Auto max quality": "Auto max quality"
+      }
+    },
+    "ppsspp_smart_2d_texture_filtering": {
+      "title": "Smart 2D Texture Filtering",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Gets rid of some visual artifacts caused by unnecessary texture filtering in some 2D games, by switching to nearest filtering."
+    },
+    "ppsspp_texture_replacement": {
+      "title": "Texture Replacement",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_enable_wlan": {
+      "title": "Enable Networking/WLAN (Beta, may break games)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_wlan_channel": {
+      "title": "WLAN Channel",
+      "choices": {
+        "Auto": "Auto",
+        "1": "1",
+        "6": "6",
+        "11": "11"
+      }
+    },
+    "ppsspp_enable_builtin_pro_ad_hoc_server": {
+      "title": "Enable Built-in PRO Ad Hoc Server",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_change_pro_ad_hoc_server_address": {
+      "title": "Change PRO Ad Hoc Server IP Address ('localhost' = multiple instances)",
+      "choices": {
+        "socom.cc": "socom.cc",
+        "psp.gameplayer.club": "psp.gameplayer.club",
+        "myneighborsushicat.com": "myneighborsushicat.com",
+        "localhost": "localhost",
+        "IP address": "IP address"
+      }
+    },
+    "ppsspp_enable_upnp": {
+      "title": "Enable UPnP (Need a few seconds to detect)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_upnp_use_original_port": {
+      "title": "UPnP Use Original Port ('ON' = PSP compatibility)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_port_offset": {
+      "title": "Port Offset ('0' = PSP compatibility)",
+      "choices": {
+        "0": "0",
+        "1000": "1000",
+        "2000": "2000",
+        "3000": "3000",
+        "4000": "4000",
+        "5000": "5000",
+        "6000": "6000",
+        "7000": "7000",
+        "8000": "8000",
+        "9000": "9000",
+        "10000": "10000",
+        "11000": "11000",
+        "12000": "12000",
+        "13000": "13000",
+        "14000": "14000",
+        "15000": "15000",
+        "16000": "16000",
+        "17000": "17000",
+        "18000": "18000",
+        "19000": "19000",
+        "20000": "20000",
+        "31000": "31000",
+        "32000": "32000",
+        "33000": "33000",
+        "34000": "34000",
+        "35000": "35000",
+        "36000": "36000",
+        "37000": "37000",
+        "38000": "38000",
+        "39000": "39000",
+        "40000": "40000",
+        "41000": "41000",
+        "42000": "42000",
+        "43000": "43000",
+        "44000": "44000",
+        "45000": "45000",
+        "46000": "46000",
+        "47000": "47000",
+        "48000": "48000",
+        "49000": "49000",
+        "50000": "50000",
+        "51000": "51000",
+        "52000": "52000",
+        "53000": "53000",
+        "54000": "54000",
+        "55000": "55000",
+        "56000": "56000",
+        "57000": "57000",
+        "58000": "58000",
+        "59000": "59000",
+        "60000": "60000",
+        "61000": "61000",
+        "62000": "62000",
+        "63000": "63000",
+        "64000": "64000",
+        "65000": "65000"
+      }
+    },
+    "ppsspp_minimum_timeout": {
+      "title": "Minimum Timeout (Override in ms, '0' = default)",
+      "choices": {
+        "0": "0",
+        "100": "100",
+        "200": "200",
+        "300": "300",
+        "400": "400",
+        "500": "500",
+        "600": "600",
+        "700": "700",
+        "800": "800",
+        "900": "900",
+        "1000": "1000",
+        "1100": "1100",
+        "1200": "1200",
+        "1300": "1300",
+        "1400": "1400",
+        "1500": "1500",
+        "1600": "1600",
+        "1700": "1700",
+        "1800": "1800",
+        "1900": "1900",
+        "2000": "2000",
+        "3100": "3100",
+        "3200": "3200",
+        "3300": "3300",
+        "3400": "3400",
+        "3500": "3500",
+        "3600": "3600",
+        "3700": "3700",
+        "3800": "3800",
+        "3900": "3900",
+        "4000": "4000",
+        "4100": "4100",
+        "4200": "4200",
+        "4300": "4300",
+        "4400": "4400",
+        "4500": "4500",
+        "4600": "4600",
+        "4700": "4700",
+        "4800": "4800",
+        "4900": "4900",
+        "5000": "5000"
+      }
+    },
+    "ppsspp_forced_first_connect": {
+      "title": "Forced First Connect (Faster connect)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "ppsspp_change_mac_address01": {
+      "title": "MAC Address Pt  1: x-:--:--:--:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address02": {
+      "title": "MAC Address Pt  2: -x:--:--:--:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address03": {
+      "title": "MAC Address Pt  3: --:x-:--:--:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address04": {
+      "title": "MAC Address Pt  4: --:-x:--:--:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address05": {
+      "title": "MAC Address Pt  5: --:--:x-:--:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address06": {
+      "title": "MAC Address Pt  6: --:--:-x:--:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address07": {
+      "title": "MAC Address Pt  7: --:--:--:x-:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address08": {
+      "title": "MAC Address Pt  8: --:--:--:-x:--:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address09": {
+      "title": "MAC Address Pt  9: --:--:--:--:x-:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address10": {
+      "title": "MAC Address Pt 10: --:--:--:--:-x:--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address11": {
+      "title": "MAC Address Pt 11: --:--:--:--:--:x-",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_change_mac_address12": {
+      "title": "MAC Address Pt 12: --:--:--:--:--:-x",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d",
+        "e": "e",
+        "f": "f"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address01": {
+      "title": "PRO Ad Hoc Server IP Address Pt  1: x--.---.---.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address02": {
+      "title": "PRO Ad Hoc Server IP Address Pt  2: -x-.---.---.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address03": {
+      "title": "PRO Ad Hoc Server IP Address Pt  3: --x.---.---.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address04": {
+      "title": "PRO Ad Hoc Server IP Address Pt  4: ---.x--.---.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address05": {
+      "title": "PRO Ad Hoc Server IP Address Pt  5: ---.-x-.---.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address06": {
+      "title": "PRO Ad Hoc Server IP Address Pt  6: ---.--x.---.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address07": {
+      "title": "PRO Ad Hoc Server IP Address Pt  7: ---.---.x--.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address08": {
+      "title": "PRO Ad Hoc Server IP Address Pt  8: ---.---.-x-.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address09": {
+      "title": "PRO Ad Hoc Server IP Address Pt  9: ---.---.--x.---",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address10": {
+      "title": "PRO Ad Hoc Server IP Address Pt 10: ---.---.---.x--",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address11": {
+      "title": "PRO Ad Hoc Server IP Address Pt 11: ---.---.---.-x-",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "ppsspp_pro_ad_hoc_server_address12": {
+      "title": "PRO Ad Hoc Server IP Address Pt 12: ---.---.---.--x",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    }
+  }
+}

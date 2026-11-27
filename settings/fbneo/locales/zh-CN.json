@@ -1,0 +1,64 @@
+{
+  "groups": {
+    "video": {},
+    "audio": {},
+    "input": {},
+    "neogeo": {},
+    "frameskip": {},
+    "dipswitch": {},
+    "cheat": {},
+    "ips": {},
+    "romdata": {},
+    "pgm2_memory_card": {}
+  },
+  "options": {
+    "fbneo-allow-patched-romsets": {
+      "choices": {}
+    },
+    "fbneo-cpu-speed-adjust": {
+      "choices": {}
+    },
+    "fbneo-hiscores": {
+      "choices": {}
+    },
+    "fbneo-samplerate": {
+      "choices": {}
+    },
+    "fbneo-sample-interpolation": {
+      "choices": {}
+    },
+    "fbneo-fm-interpolation": {
+      "choices": {}
+    },
+    "fbneo-lowpass-filter": {
+      "choices": {}
+    },
+    "fbneo-analog-speed": {
+      "choices": {}
+    },
+    "fbneo-socd": {
+      "choices": {}
+    },
+    "fbneo-lightgun-crosshair-emulation": {
+      "choices": {}
+    },
+    "fbneo-rumble": {
+      "choices": {}
+    },
+    "fbneo-force-60hz": {
+      "choices": {}
+    },
+    "fbneo-resolution": {
+      "choices": {}
+    },
+    "fbneo-allow-depth-32": {
+      "choices": {}
+    },
+    "fbneo-vertical-mode": {
+      "choices": {}
+    },
+    "fbneo-fixed-frameskip": {
+      "choices": {}
+    }
+  }
+}

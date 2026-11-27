@@ -1,6 +1,6 @@
 {
   "upstream_repo": "mgba-emu/mgba",
-  "release_repo": "continue-arcade/cores",
+  "release_repo": "continue-works/arcade-cores",
   "bootstrap": {
     "tag": "0.10.5",
     "sha": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",

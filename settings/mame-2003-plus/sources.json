@@ -1,0 +1,6 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "source": "https://github.com/libretro/mame2003-plus-libretro",
+  "policy": "声明与翻译来自本机冻结二进制的实际内容探测；原始 key/value/default 保持不变，尚未完成自有中文审校。",
+  "probeContentSha256": "09a0f53104aa65f75077ae016e6d2b7f6aba602c9d39efafa9d1943164dd1816"
+}

@@ -1,0 +1,220 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "performance",
+    "input"
+  ],
+  "options": {
+    "snes9x_region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "snes9x_aspect": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "snes9x_overscan": {
+      "group": "video"
+    },
+    "snes9x_mode7_hires": {
+      "group": "video"
+    },
+    "snes9x_mode7_hires_bilinear": {
+      "group": "video"
+    },
+    "snes9x_hires_blend": {
+      "group": "video"
+    },
+    "snes9x_blargg": {
+      "group": "video"
+    },
+    "snes9x_audio_interpolation": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "snes9x_up_down_allowed": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_overclock_superfx": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "snes9x_superfx_timing": {
+      "group": "performance"
+    },
+    "snes9x_overclock_cycles": {
+      "group": "performance"
+    },
+    "snes9x_reduce_sprite_flicker": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_randomize_memory": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_block_invalid_vram_access": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_echo_buffer_hack": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_lightgun_mode": {
+      "group": "input"
+    },
+    "snes9x_superscope_reverse_buttons": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_superscope_crosshair": {
+      "group": "input"
+    },
+    "snes9x_superscope_color": {
+      "group": "input"
+    },
+    "snes9x_justifier1_crosshair": {
+      "group": "input"
+    },
+    "snes9x_justifier1_color": {
+      "group": "input"
+    },
+    "snes9x_justifier2_crosshair": {
+      "group": "input"
+    },
+    "snes9x_justifier2_color": {
+      "group": "input"
+    },
+    "snes9x_rifle_crosshair": {
+      "group": "input"
+    },
+    "snes9x_rifle_color": {
+      "group": "input"
+    },
+    "snes9x_msu1_enhanced_audio": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_layer_1": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_layer_2": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_layer_3": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_layer_4": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_layer_5": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_gfx_transp": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "snes9x_sndchan_volume_1": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_2": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_3": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_4": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_5": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_6": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_7": {
+      "group": "audio"
+    },
+    "snes9x_sndchan_volume_8": {
+      "group": "audio"
+    }
+  },
+  "excludedOptions": {
+    "snes9x_show_lightgun_settings": "仅控制上游菜单可见性；Continue 已按分组直接展示光枪设置。",
+    "snes9x_show_advanced_av_settings": "仅控制上游菜单可见性；Continue 已按分组直接展示音视频参数。"
+  }
+}

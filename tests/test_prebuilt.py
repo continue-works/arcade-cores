@@ -13,6 +13,9 @@ if SCRIPT.exists():
  spec=importlib.util.spec_from_file_location('prebuilt',SCRIPT);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 class HybridTests(unittest.TestCase):
+ def test_non_numeric_upstream_version_is_marked_unknown_snapshot(self):
+  self.assertEqual(module.resource_version('git 95b4d79'),'0.0.0-snapshot.95b4d79')
+
  def setUp(self): self.assertIsNotNone(module,'尚未实现预编译供应路径')
  def test_update_uses_version_or_revision_instead_of_zip_or_payload_rebuild(self):
   old={'version':'1.20.4','revision':'abcdef1234','payload_sha256':'a'}

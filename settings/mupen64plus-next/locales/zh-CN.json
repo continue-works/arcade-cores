@@ -1,0 +1,1144 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统与兼容性",
+      "description": "调整主机机型、固件和兼容行为；通常保持默认，遇到特定游戏需求时再修改。"
+    },
+    "video": {
+      "title": "画面",
+      "description": "调整渲染、清晰度、颜色和画面布局；提高画质可能增加性能开销。"
+    },
+    "performance": {
+      "title": "性能与时序",
+      "description": "调整处理器执行、跳帧和时序；建议每次只改一项，并检查游戏是否正常。"
+    },
+    "input": {
+      "title": "输入",
+      "description": "调整手柄、指针和按键行为，按游戏需求和实际设备选择。"
+    },
+    "gliden64": {
+      "title": "GLideN64 渲染",
+      "description": "用图形硬件绘制 N64 画面，并调整纹理和缓冲特效；只有选用 GLideN64 且宿主支持对应接口时生效。"
+    },
+    "parallel-rdp": {
+      "title": "ParaLLEl-RDP 渲染",
+      "description": "调整低层图形模拟与 VI 显示处理，需要兼容的图形接口；提高内部倍率更清晰，原机式过滤则会改变边缘与颗粒感。"
+    },
+    "angrylion": {
+      "title": "Angrylion 软件渲染",
+      "description": "用 CPU 绘制接近原机的画面，通常更重视准确性；过滤和线程设置用于平衡原始观感与运行速度。"
+    }
+  },
+  "options": {
+    "mupen64plus-rdp-plugin": {
+      "choices": {
+        "angrylion": "Angrylion",
+        "parallel": "ParaLLEl-RDP",
+        "gliden64": "GLideN64"
+      },
+      "title": "图形处理插件",
+      "description": "选择绘制 N64 画面的插件。Angrylion 偏重准确性且较耗 CPU；GLideN64 偏重性能；可用性取决于本二进制与宿主支持。"
+    },
+    "mupen64plus-43screensize": {
+      "choices": {
+        "320x240": "320x240",
+        "640x480": "640x480",
+        "960x720": "960x720",
+        "1280x960": "1280x960",
+        "1440x1080": "1440x1080",
+        "1600x1200": "1600x1200",
+        "1920x1440": "1920x1440",
+        "2240x1680": "2240x1680",
+        "2560x1920": "2560x1920",
+        "2880x2160": "2880x2160",
+        "3200x2400": "3200x2400",
+        "3520x2640": "3520x2640",
+        "3840x2880": "3840x2880"
+      },
+      "title": "4:3 输出分辨率",
+      "description": "GLideN64 的标准比例绘制尺寸。提高尺寸可改善清晰度，也会增加图形性能开销。"
+    },
+    "mupen64plus-169screensize": {
+      "choices": {
+        "640x360": "640x360 (16:9)",
+        "960x540": "960x540 (16:9)",
+        "1280x720": "1280x720 (16:9)",
+        "1706x720": "1706x720 (64:27)",
+        "1366x768": "1366x768 (16:9)",
+        "1920x810": "1920x810 (64:27)",
+        "1920x1080": "1920x1080 (16:9)",
+        "2560x1080": "2560x1080 (64:27)",
+        "2560x1440": "2560x1440 (16:9)",
+        "3414x1440": "3414x1440 (64:27)",
+        "3840x2160": "3840x2160 (16:9)",
+        "4096x2160": "4096x2160 (17:9)",
+        "5120x1440": "5120x1440 (32:9)",
+        "5120x2160": "5120x2160 (64:27)",
+        "7680x3240": "7680x3240 (64:27)",
+        "7680x4320": "7680x4320 (16:9)",
+        "7680x2160": "7680x2160 (32:9)",
+        "10240x4320": "10240x4320 (64:27)"
+      },
+      "title": "宽屏输出分辨率",
+      "description": "GLideN64 的宽屏绘制尺寸。只影响相应宽屏模式，不保证游戏本身支持宽屏。"
+    },
+    "mupen64plus-aspect": {
+      "choices": {
+        "4:3": "原始比例（4:3）",
+        "16:9": "宽屏（拉伸）",
+        "16:9 adjusted": "宽屏（视野修正）"
+      },
+      "title": "画面宽高比",
+      "description": "选择 GLideN64 的显示比例。带修正的宽屏模式会尝试改变游戏视野，部分游戏可能显示异常。"
+    },
+    "mupen64plus-EnableNativeResFactor": {
+      "choices": {
+        "0": "关闭",
+        "1": "1 倍",
+        "2": "2 倍",
+        "3": "3 倍",
+        "4": "4 倍",
+        "5": "5 倍",
+        "6": "6 倍",
+        "7": "7 倍",
+        "8": "8 倍"
+      },
+      "title": "原始分辨率倍率",
+      "description": "让 GLideN64 按原始分辨率的倍数绘制，倍率越高越清晰，也越耗性能。"
+    },
+    "mupen64plus-ThreadedRenderer": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "独立线程渲染",
+      "description": "GLideN64 使用另一条线程绘制，可能提高性能，但会增加输入到画面的延迟。"
+    },
+    "mupen64plus-BilinearMode": {
+      "choices": {
+        "3point": "三点过滤",
+        "standard": "标准"
+      },
+      "title": "纹理双线性过滤方式",
+      "description": "选择 GLideN64 的纹理采样方式。三点过滤接近 N64 原机，普通双线性过滤呈现方式略有不同。"
+    },
+    "mupen64plus-HybridFilter": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "混合整数缩放过滤",
+      "description": "GLideN64 在整数缩放基础上混合过滤，改善放大效果；低端 GPU 可能明显变慢。"
+    },
+    "mupen64plus-DitheringPattern": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "颜色抖动纹理",
+      "description": "GLideN64 给输出叠加细小抖动纹理，模拟原机用颗粒减少色带的效果。"
+    },
+    "mupen64plus-DitheringQuantization": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "抖动颜色量化",
+      "description": "GLideN64 在减少颜色精度时加入抖动，改变渐变与颗粒的观感；通常保留默认。"
+    },
+    "mupen64plus-RDRAMImageDitheringMode": {
+      "choices": {
+        "False": "关闭",
+        "Bayer": "Bayer 有序抖动",
+        "MagicSquare": "魔方阵抖动",
+        "BlueNoise": "蓝噪声"
+      },
+      "title": "内存图像抖动方式",
+      "description": "决定 GLideN64 如何处理主内存中的图像抖动，可能影响缓冲效果与颜色；通常保留默认。"
+    },
+    "mupen64plus-MultiSampling": {
+      "choices": {
+        "0": "0",
+        "2": "2",
+        "4": "4",
+        "8": "8",
+        "16": "16"
+      },
+      "title": "多重采样抗锯齿",
+      "description": "GLideN64 平滑多边形边缘；0 表示关闭，级别越高越耗图形性能。"
+    },
+    "mupen64plus-FXAA": {
+      "choices": {
+        "0": "0",
+        "1": "1"
+      },
+      "title": "快速近似抗锯齿",
+      "description": "GLideN64 用后处理减轻锯齿，开销通常较低，但纹理也会略微变模糊。"
+    },
+    "mupen64plus-EnableLODEmulation": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "模拟纹理细节层级",
+      "description": "GLideN64 逐像素计算远近纹理层级并混合，使远处纹理更接近原机；关闭可能改变纹理观感。"
+    },
+    "mupen64plus-EnableFBEmulation": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "模拟帧缓冲与深度缓冲",
+      "description": "GLideN64 正确处理依赖缓冲的特效。关闭可能减少部分游戏的延迟，但也可能破坏动态模糊、转场等效果。"
+    },
+    "mupen64plus-EnableCopyAuxToRDRAM": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "辅助缓冲复制到主内存",
+      "description": "GLideN64 把辅助缓冲写回主内存，可修复《纸片马力欧》开场等部分画面错误；可能增加开销。"
+    },
+    "mupen64plus-EnableCopyColorToRDRAM": {
+      "choices": {
+        "Off": "关闭",
+        "Sync": "同步",
+        "Async": "双缓冲",
+        "TripleBuffer": "三缓冲"
+      },
+      "title": "颜色缓冲复制到主内存",
+      "description": "GLideN64 向主内存写回颜色画面。关闭可提高性能，但会损失依赖回读的特效或兼容性。"
+    },
+    "mupen64plus-EnableCopyColorFromRDRAM": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "从主内存读取颜色缓冲",
+      "description": "允许 GLideN64 读取游戏写到主内存的画面数据，部分图像或特效需要此功能。"
+    },
+    "mupen64plus-EnableCopyDepthToRDRAM": {
+      "choices": {
+        "Off": "关闭",
+        "Software": "软件渲染",
+        "FromMem": "从内存读取"
+      },
+      "title": "深度缓冲复制到主内存",
+      "description": "GLideN64 把深度结果写回主内存。关闭可能更快，但会破坏需要深度回读的效果。"
+    },
+    "mupen64plus-BackgroundMode": {
+      "choices": {
+        "Stripped": "分条绘制（精确）",
+        "OnePiece": "整块绘制（快速）"
+      },
+      "title": "背景绘制方式",
+      "description": "GLideN64 的高层模拟背景可整块快速绘制，或分条更精确绘制；背景出现拼接或错位时可尝试精确方式。"
+    },
+    "mupen64plus-EnableHWLighting": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "硬件逐像素光照",
+      "description": "GLideN64 用逐像素光照替代普通顶点光照，视觉结果略有不同；喜欢原始效果时可关闭。"
+    },
+    "mupen64plus-CorrectTexrectCoords": {
+      "choices": {
+        "Off": "关闭",
+        "Auto": "自动",
+        "Force": "强制"
+      },
+      "title": "连续纹理矩形坐标",
+      "description": "GLideN64 调整相邻纹理块的坐标，减少拼接处的黑线；用于修正部分 2D 图像接缝。"
+    },
+    "mupen64plus-EnableInaccurateTextureCoordinates": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "简化纹理坐标计算",
+      "description": "GLideN64 以部分准确性换取速度，也可能提高纹理包兼容性；有图像错误时尝试关闭。"
+    },
+    "mupen64plus-EnableTexCoordBounds": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "限制纹理坐标边界",
+      "description": "GLideN64 按原始分辨率限制采样范围，避免读到纹理外的杂色；也可能让边缘更生硬。"
+    },
+    "mupen64plus-EnableNativeResTexrects": {
+      "choices": {
+        "Disabled": "关闭",
+        "Unoptimized": "未优化",
+        "Optimized": "已优化"
+      },
+      "title": "2D 纹理按原始分辨率绘制",
+      "description": "GLideN64 保持 2D 纹理块原始尺寸，可修正部分拼接错位，例如《马力欧卡丁车》的选人头像。"
+    },
+    "mupen64plus-EnableLegacyBlending": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "简化颜色混合",
+      "description": "GLideN64 不用着色器精确模拟 N64 混合，慢 GPU 上可能更快，但会引起透明或颜色错误。"
+    },
+    "mupen64plus-EnableFragmentDepthWrite": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "着色器写入像素深度",
+      "description": "允许 GLideN64 写入片段深度，通常应开启。部分移动 GPU 不支持，遇到兼容问题时才考虑关闭。"
+    },
+    "mupen64plus-EnableN64DepthCompare": {
+      "choices": {
+        "False": "关闭",
+        "True": "快速",
+        "Compatible": "兼容"
+      },
+      "title": "N64 深度比较",
+      "description": "GLideN64 使用 N64 的深度比较方式代替标准图形接口行为。此功能具有实验性，快速模式更容易出现画面错误。"
+    },
+    "mupen64plus-EnableShadersStorage": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "缓存编译后的着色器",
+      "description": "GLideN64 在磁盘保存着色器结果，减少后续启动或再次遇到相同效果时的编译等待。"
+    },
+    "mupen64plus-EnableTextureCache": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "磁盘纹理缓存",
+      "description": "GLideN64 在磁盘保存纹理缓存，减少重复处理；会占用额外存储空间。"
+    },
+    "mupen64plus-EnableOverscan": {
+      "choices": {
+        "Disabled": "关闭",
+        "Enabled": "开启"
+      },
+      "title": "裁掉过扫描边框",
+      "description": "GLideN64 裁掉原机电视通常隐藏的边缘黑框或杂色，具体裁剪量由四边偏移设置控制。"
+    },
+    "mupen64plus-OverscanTop": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "顶部裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从顶部去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "mupen64plus-OverscanLeft": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "左侧裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从左侧去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "mupen64plus-OverscanRight": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "右侧裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从右侧去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "mupen64plus-OverscanBottom": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "底部裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从底部去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "mupen64plus-MaxHiResTxVramLimit": {
+      "choices": {
+        "0": "0",
+        "500": "500",
+        "1000": "1000",
+        "1500": "1500",
+        "2000": "2000",
+        "2500": "2500",
+        "3000": "3000",
+        "3500": "3500",
+        "4000": "4000"
+      },
+      "title": "高清纹理显存上限",
+      "description": "限制 GLideN64 高清纹理占用的显存，单位 MB，0 表示不限制。显存紧张时降低可减少内存压力。"
+    },
+    "mupen64plus-MaxTxCacheSize": {
+      "choices": {
+        "1500": "1500",
+        "4000": "4000",
+        "8000": "8000"
+      },
+      "title": "纹理缓存条目上限",
+      "description": "限制 GLideN64 缓存的纹理数量。出现黑色纹理并随后崩溃时，可尝试降低。"
+    },
+    "mupen64plus-txFilterMode": {
+      "choices": {
+        "None": "无",
+        "Smooth filtering 1": "平滑过滤 1",
+        "Smooth filtering 2": "平滑过滤 2",
+        "Smooth filtering 3": "平滑过滤 3",
+        "Smooth filtering 4": "平滑过滤 4",
+        "Sharp filtering 1": "锐利过滤 1",
+        "Sharp filtering 2": "锐利过滤 2"
+      },
+      "title": "纹理平滑过滤",
+      "description": "选择 GLideN64 处理纹理的过滤算法，改变纹理边缘与细节的观感；不需要处理时关闭。"
+    },
+    "mupen64plus-txEnhancementMode": {
+      "choices": {
+        "None": "无",
+        "X2": "X2",
+        "As Is": "保持原样",
+        "X2SAI": "X2SAI",
+        "HQ2X": "HQ2X",
+        "HQ2XS": "HQ2XS",
+        "LQ2X": "LQ2X",
+        "LQ2XS": "LQ2XS",
+        "HQ4X": "HQ4X",
+        "2xBRZ": "2xBRZ",
+        "3xBRZ": "3xBRZ",
+        "4xBRZ": "4xBRZ",
+        "5xBRZ": "5xBRZ",
+        "6xBRZ": "6xBRZ"
+      },
+      "title": "纹理增强算法",
+      "description": "选择 GLideN64 的纹理放大或增强方法。保持原样只做缓存，不额外增强。"
+    },
+    "mupen64plus-txFilterIgnoreBG": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "背景纹理不应用过滤",
+      "description": "GLideN64 保留背景纹理的原始效果，避免过滤让背景文字或像素细节变模糊。"
+    },
+    "mupen64plus-txHiresEnable": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "使用高清纹理包",
+      "description": "GLideN64 加载已提供的高清替换纹理。需要匹配的纹理资源，此开关本身不会下载纹理包。"
+    },
+    "mupen64plus-txCacheCompression": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "压缩高清纹理缓存",
+      "description": "GLideN64 压缩生成的纹理缓存以节省空间，代价是缓存读写时需要额外处理。"
+    },
+    "mupen64plus-txHiresFullAlphaChannel": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "高清纹理完整透明通道",
+      "description": "GLideN64 保留完整透明度精度，通常应开启；旧式 RICE 纹理包可能需要关闭。"
+    },
+    "mupen64plus-EnableEnhancedTextureStorage": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "增强纹理延迟加载",
+      "description": "GLideN64 配合纹理缓存按需载入，在内存占用与加载速度之间取舍；效果取决于纹理资源。"
+    },
+    "mupen64plus-EnableHiResAltCRC": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "高清纹理备用校验方式",
+      "description": "GLideN64 用另一种方式计算调色板纹理校验值。仅当纹理包要求或纹理匹配异常时调整。"
+    },
+    "mupen64plus-EnableEnhancedHighResStorage": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "高清纹理延迟加载",
+      "description": "GLideN64 按需加载高清纹理，在内存占用与加载速度之间取舍；需要先提供高清纹理包。"
+    },
+    "mupen64plus-GLideN64IniBehaviour": {
+      "choices": {
+        "disabled": "禁用游戏配置",
+        "late": "游戏配置优先",
+        "early": "手动选项优先"
+      },
+      "title": "游戏兼容配置应用方式",
+      "description": "决定 GLideN64 如何采用游戏专属配置。通常保留默认；关闭必要修正后需手动设置，否则可能破坏游戏显示。"
+    },
+    "mupen64plus-parallel-rdp-synchronous": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：同步图形处理",
+      "description": "让 CPU 访问帧缓冲时得到更精确的结果，可提高准确性，也可能增加等待与性能开销。"
+    },
+    "mupen64plus-parallel-rdp-overscan": {
+      "choices": {
+        "0": "0",
+        "2": "2",
+        "4": "4",
+        "6": "6",
+        "8": "8",
+        "10": "10",
+        "12": "12",
+        "14": "14",
+        "16": "16",
+        "18": "18",
+        "20": "20",
+        "22": "22",
+        "24": "24",
+        "26": "26",
+        "28": "28",
+        "30": "30",
+        "32": "32",
+        "34": "34",
+        "36": "36",
+        "38": "38",
+        "40": "40",
+        "42": "42",
+        "44": "44",
+        "46": "46",
+        "48": "48",
+        "50": "50",
+        "52": "52",
+        "54": "54",
+        "56": "56",
+        "58": "58",
+        "60": "60",
+        "62": "62",
+        "64": "64"
+      },
+      "title": "ParaLLEl：边缘裁剪",
+      "description": "裁掉画面周围的过扫描区域，隐藏电视通常不显示的边框或杂色；也会减少可见范围。"
+    },
+    "mupen64plus-parallel-rdp-divot-filter": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：清除孤立黑点",
+      "description": "启用原机 VI 的孤立像素修复过滤，减少画面中的杂散黑点。"
+    },
+    "mupen64plus-parallel-rdp-gamma-dither": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：伽马抖动",
+      "description": "启用 VI 输出阶段的伽马抖动，改变亮度渐变与颗粒，接近原机的输出处理。"
+    },
+    "mupen64plus-parallel-rdp-vi-aa": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：输出抗锯齿",
+      "description": "启用 VI 抗锯齿采样，平滑多边形边缘；关闭会保留更锐利、也更明显的锯齿。"
+    },
+    "mupen64plus-parallel-rdp-vi-bilinear": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：输出双线性缩放",
+      "description": "启用 VI 显示阶段的双线性缩放，使画面更平滑；关闭更锐利，但像素边缘更明显。"
+    },
+    "mupen64plus-parallel-rdp-dither-filter": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：颜色去抖动",
+      "description": "启用 VI 的去抖动过滤，减轻颗粒并恢复更多颜色层次。"
+    },
+    "mupen64plus-parallel-rdp-upscaling": {
+      "choices": {
+        "1x": "1 倍",
+        "2x": "2 倍",
+        "4x": "4 倍",
+        "8x": "8 倍"
+      },
+      "title": "ParaLLEl：内部渲染倍率（重启生效）",
+      "description": "提高内部绘制分辨率以获得更清晰的 3D 画面；增加 GPU 开销，更改后重启。"
+    },
+    "mupen64plus-parallel-rdp-super-sampled-read-back": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "ParaLLEl：帧缓冲特效超采样（重启生效）",
+      "description": "以更高精度处理帧缓冲特效，可能改善观感，也可能引入杂色或特效错误。"
+    },
+    "mupen64plus-parallel-rdp-super-sampled-read-back-dither": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：超采样特效抖动（重启生效）",
+      "description": "为超采样帧缓冲特效加入颜色抖动；仅配合相应特效超采样使用。"
+    },
+    "mupen64plus-parallel-rdp-downscaling": {
+      "choices": {
+        "1/2": "1/2",
+        "1/4": "1/4",
+        "1/8": "1/8",
+        "disable": "关闭"
+      },
+      "title": "ParaLLEl：输出降采样倍率",
+      "description": "在 VI 输出后缩小高分辨率图像，形成类似超采样抗锯齿的效果；会增加绘制负担。"
+    },
+    "mupen64plus-parallel-rdp-native-texture-lod": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "ParaLLEl：原始纹理层级",
+      "description": "放大渲染时仍按原机分辨率选择纹理层级，避免远近纹理细节与原始效果不同。"
+    },
+    "mupen64plus-parallel-rdp-native-tex-rect": {
+      "choices": {
+        "True": "开启",
+        "False": "关闭"
+      },
+      "title": "ParaLLEl：原始分辨率纹理矩形",
+      "description": "让 TEX_RECT 图元按原始分辨率绘制，通常能避免 2D 纹理接缝。"
+    },
+    "mupen64plus-parallel-rdp-deinterlace-method": {
+      "choices": {
+        "Bob": "逐场倍线",
+        "Weave": "双场交织"
+      },
+      "title": "ParaLLEl：去隔行方式",
+      "description": "选择隔行画面的合成方式。交织仅适合 1 倍缩放并配合特定 CRT 着色器，普通屏幕通常使用其他方式。"
+    },
+    "mupen64plus-angrylion-vioverlay": {
+      "choices": {
+        "Filtered": "已过滤",
+        "AA+Blur": "抗锯齿与模糊",
+        "AA+Dedither": "抗锯齿与去抖动",
+        "AA only": "仅抗锯齿",
+        "Unfiltered": "未过滤",
+        "Depth": "深度",
+        "Coverage": "覆盖率"
+      },
+      "title": "Angrylion：输出过滤",
+      "description": "选择 VI 显示过滤。过滤模式接近原机输出，未过滤更锐利，也会更明显地显示像素与锯齿。"
+    },
+    "mupen64plus-angrylion-sync": {
+      "choices": {
+        "Low": "低",
+        "Medium": "中",
+        "High": "高"
+      },
+      "title": "Angrylion：线程同步精度",
+      "description": "更严格的线程同步更准确，但可能降低速度；优先保留默认，按游戏问题调整。"
+    },
+    "mupen64plus-angrylion-multithread": {
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "75": "75",
+        "all threads": "所有线程"
+      },
+      "title": "Angrylion：工作线程数",
+      "description": "通常选择所有线程以利用 CPU 核心；1 线程接近原始 Angrylion 行为，可能修复少数多线程问题。"
+    },
+    "mupen64plus-angrylion-overscan": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Angrylion：隐藏过扫描边框",
+      "description": "隐藏电视通常裁掉的边缘，减少黑框或杂色；也会裁掉部分可见范围。"
+    },
+    "mupen64plus-cpucore": {
+      "choices": {
+        "pure_interpreter": "纯解释器",
+        "cached_interpreter": "缓存解释器"
+      },
+      "title": "CPU 执行方式",
+      "description": "选择 R4300 CPU 模拟后端。解释器通常更兼容但较慢，动态重编译通常更快；可用方式取决于本二进制。"
+    },
+    "mupen64plus-rsp-plugin": {
+      "choices": {
+        "cxd4": "CXD4",
+        "parallel": "ParaLLEl",
+        "hle": "高层模拟（HLE）"
+      },
+      "title": "信号处理插件",
+      "description": "RSP 负责部分图形和声音任务。HLE 通常最快；ParaLLEl 偏重高效低层模拟，CXD4 可作低层兼容选择，需与图形插件匹配。"
+    },
+    "mupen64plus-FrameDuping": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "重复已有画面",
+      "description": "在必要时沿用上一帧，改善低性能设备上的显示平稳度；与主动跳过模拟帧不同。"
+    },
+    "mupen64plus-Framerate": {
+      "choices": {
+        "Original": "原始",
+        "Fullspeed": "全速"
+      },
+      "title": "游戏速度策略",
+      "description": "原始模式保留原机限制；全速会强制修改计数与帧缓冲设置，可能提高速度，也会破坏部分游戏。"
+    },
+    "mupen64plus-virefresh": {
+      "choices": {
+        "Auto": "自动",
+        "1500": "1500",
+        "2200": "2200"
+      },
+      "title": "VI 刷新时钟",
+      "description": "自动不改变游戏原有行为；其他值会覆盖扫描线计数，改变速度或时序，可能导致兼容问题。"
+    },
+    "mupen64plus-ForceDisableExtraMem": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "禁用内存扩展卡",
+      "description": "隐藏 Expansion Pak，可能降低部分开销，但会让必须使用扩展内存的游戏无法运行。通常保持关闭。"
+    },
+    "mupen64plus-IgnoreTLBExceptions": {
+      "choices": {
+        "False": "不忽略",
+        "OnlyNotEnabled": "未使用 TLB 时忽略异常",
+        "AlwaysIgnoreTLB": "始终忽略 TLB 异常"
+      },
+      "title": "忽略 TLB 内存异常",
+      "description": "特殊兼容修正，可能帮助少数损坏或修改版 ROM；也会降低模拟准确性，正常游戏通常关闭。"
+    },
+    "mupen64plus-CountPerOp": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5"
+      },
+      "title": "每条指令计数",
+      "description": "控制 CPU 指令与模拟计时的关系。0 使用游戏数据库或默认值；更改可能破坏游戏速度和时序，通常保持自动。"
+    },
+    "mupen64plus-CountPerOpDenomPot": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11"
+      },
+      "title": "指令计数除数",
+      "description": "进一步降低每条指令的计数以形成超频效果；可能改变速度、打破游戏时序，通常保留默认。"
+    },
+    "mupen64plus-astick-deadzone": {
+      "choices": {
+        "0": "0",
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30"
+      },
+      "title": "摇杆死区",
+      "description": "忽略摇杆中心的小幅输入以减少漂移；越大越稳定，也越难做细小动作。"
+    },
+    "mupen64plus-astick-sensitivity": {
+      "choices": {
+        "50": "50",
+        "55": "55",
+        "60": "60",
+        "65": "65",
+        "70": "70",
+        "75": "75",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100",
+        "105": "105",
+        "110": "110",
+        "115": "115",
+        "120": "120",
+        "125": "125",
+        "130": "130",
+        "135": "135",
+        "140": "140",
+        "145": "145",
+        "150": "150"
+      },
+      "title": "摇杆灵敏度",
+      "description": "调整推杆到最大输入所需的幅度。提高数值可更早达到满幅，过高可能让操控过于敏感。"
+    },
+    "mupen64plus-r-cbutton": {
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "title": "C 右键映射",
+      "description": "选择哪个宿主按键对应 N64 的 C 右键；实际输入还需宿主提供相应按键。"
+    },
+    "mupen64plus-l-cbutton": {
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "title": "C 左键映射",
+      "description": "选择哪个宿主按键对应 N64 的 C 左键；实际输入还需宿主提供相应按键。"
+    },
+    "mupen64plus-d-cbutton": {
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "title": "C 下键映射",
+      "description": "选择哪个宿主按键对应 N64 的 C 下键；实际输入还需宿主提供相应按键。"
+    },
+    "mupen64plus-u-cbutton": {
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "title": "C 上键映射",
+      "description": "选择哪个宿主按键对应 N64 的 C 上键；实际输入还需宿主提供相应按键。"
+    },
+    "mupen64plus-alt-map": {
+      "choices": {
+        "False": "否",
+        "True": "是"
+      },
+      "title": "独立 C 键控制方式",
+      "description": "使用另一套独立 C 键映射，适合部分第三方手柄；选错可能改变熟悉的按键布局。"
+    },
+    "mupen64plus-pak1": {
+      "choices": {
+        "none": "无",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "transfer": "传输包"
+      },
+      "title": "玩家 1 扩展配件",
+      "description": "选择手柄 1 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "mupen64plus-pak2": {
+      "choices": {
+        "none": "无",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "transfer": "传输包"
+      },
+      "title": "玩家 2 扩展配件",
+      "description": "选择手柄 2 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "mupen64plus-pak3": {
+      "choices": {
+        "none": "无",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "transfer": "传输包"
+      },
+      "title": "玩家 3 扩展配件",
+      "description": "选择手柄 3 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "mupen64plus-pak4": {
+      "choices": {
+        "none": "无",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "transfer": "传输包"
+      },
+      "title": "玩家 4 扩展配件",
+      "description": "选择手柄 4 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    }
+  }
+}

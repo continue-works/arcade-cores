@@ -1,0 +1,20 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "r26 0f544ce",
+  "binarySha256": "a3a5bf3e697d88f67e5701baef2c6994257e827cb2a9e3d5ff0a154f57da8982",
+  "referenceCommit": "0f544ce1d18ac7dd114cb8f5507f01a29d3cd58c",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/pcsx_rearmed_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/pcsx_rearmed/tree/0f544ce1d18ac7dd114cb8f5507f01a29d3cd58c"
+  },
+  "editorialPolicy": "选项身份、默认值和候选原始值来自冻结二进制；Continue 对照实际英文声明整理中文说明与分组，不冒充上游官方中文。文案明确条件和主要取舍，宿主尚未接入的外设或图形能力不作可用承诺。参考源码不冒充精确编译源码。",
+  "localizationReview": {
+    "pendingFields": [],
+    "status": "complete",
+    "reviewedScope": "中文选项标题、选项说明、所有候选标签及实际输出分组；数值、算法名与型号保留通用写法。"
+  },
+  "firmwareDistribution": {
+    "coreCart": "不包含另行提供的原机 BIOS、固件或 NAND；内置开源替代实现仍属于 Core 自身。",
+    "futureCommunityPack": "后续独立制作，另行记录来源、授权、文件摘要和适用机型；本轮未制作或分发。"
+  }
+}

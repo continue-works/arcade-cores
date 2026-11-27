@@ -1,0 +1,1585 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [],
+  "settings": [
+    {
+      "id": "bsnes_aspect_ratio",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio"
+      },
+      "description": {},
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "8:7",
+          "label": {
+            "en": "8:7"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "4:3"
+          }
+        },
+        {
+          "value": "NTSC",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "PAL",
+          "label": {
+            "en": "PAL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_blur_emulation",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Blur emulation"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_entropy",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Entropy (randomization)"
+      },
+      "description": {},
+      "default": "Low",
+      "choices": [
+        {
+          "value": "Low",
+          "label": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "High",
+          "label": {
+            "en": "High"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_hotfixes",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Hotfixes"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_cpu_overclock",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU Overclocking"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "210",
+          "label": {
+            "en": "210"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "260",
+          "label": {
+            "en": "260"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270"
+          }
+        },
+        {
+          "value": "280",
+          "label": {
+            "en": "280"
+          }
+        },
+        {
+          "value": "290",
+          "label": {
+            "en": "290"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300"
+          }
+        },
+        {
+          "value": "310",
+          "label": {
+            "en": "310"
+          }
+        },
+        {
+          "value": "320",
+          "label": {
+            "en": "320"
+          }
+        },
+        {
+          "value": "330",
+          "label": {
+            "en": "330"
+          }
+        },
+        {
+          "value": "340",
+          "label": {
+            "en": "340"
+          }
+        },
+        {
+          "value": "350",
+          "label": {
+            "en": "350"
+          }
+        },
+        {
+          "value": "360",
+          "label": {
+            "en": "360"
+          }
+        },
+        {
+          "value": "370",
+          "label": {
+            "en": "370"
+          }
+        },
+        {
+          "value": "380",
+          "label": {
+            "en": "380"
+          }
+        },
+        {
+          "value": "390",
+          "label": {
+            "en": "390"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_cpu_fastmath",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU Fast Math"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_sa1_overclock",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "SA1 Coprocessor Overclocking"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "210",
+          "label": {
+            "en": "210"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "260",
+          "label": {
+            "en": "260"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270"
+          }
+        },
+        {
+          "value": "280",
+          "label": {
+            "en": "280"
+          }
+        },
+        {
+          "value": "290",
+          "label": {
+            "en": "290"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300"
+          }
+        },
+        {
+          "value": "310",
+          "label": {
+            "en": "310"
+          }
+        },
+        {
+          "value": "320",
+          "label": {
+            "en": "320"
+          }
+        },
+        {
+          "value": "330",
+          "label": {
+            "en": "330"
+          }
+        },
+        {
+          "value": "340",
+          "label": {
+            "en": "340"
+          }
+        },
+        {
+          "value": "350",
+          "label": {
+            "en": "350"
+          }
+        },
+        {
+          "value": "360",
+          "label": {
+            "en": "360"
+          }
+        },
+        {
+          "value": "370",
+          "label": {
+            "en": "370"
+          }
+        },
+        {
+          "value": "380",
+          "label": {
+            "en": "380"
+          }
+        },
+        {
+          "value": "390",
+          "label": {
+            "en": "390"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_sfx_overclock",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "SuperFX Coprocessor Overclocking"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "210",
+          "label": {
+            "en": "210"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "260",
+          "label": {
+            "en": "260"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270"
+          }
+        },
+        {
+          "value": "280",
+          "label": {
+            "en": "280"
+          }
+        },
+        {
+          "value": "290",
+          "label": {
+            "en": "290"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300"
+          }
+        },
+        {
+          "value": "310",
+          "label": {
+            "en": "310"
+          }
+        },
+        {
+          "value": "320",
+          "label": {
+            "en": "320"
+          }
+        },
+        {
+          "value": "330",
+          "label": {
+            "en": "330"
+          }
+        },
+        {
+          "value": "340",
+          "label": {
+            "en": "340"
+          }
+        },
+        {
+          "value": "350",
+          "label": {
+            "en": "350"
+          }
+        },
+        {
+          "value": "360",
+          "label": {
+            "en": "360"
+          }
+        },
+        {
+          "value": "370",
+          "label": {
+            "en": "370"
+          }
+        },
+        {
+          "value": "380",
+          "label": {
+            "en": "380"
+          }
+        },
+        {
+          "value": "390",
+          "label": {
+            "en": "390"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400"
+          }
+        },
+        {
+          "value": "410",
+          "label": {
+            "en": "410"
+          }
+        },
+        {
+          "value": "420",
+          "label": {
+            "en": "420"
+          }
+        },
+        {
+          "value": "430",
+          "label": {
+            "en": "430"
+          }
+        },
+        {
+          "value": "440",
+          "label": {
+            "en": "440"
+          }
+        },
+        {
+          "value": "450",
+          "label": {
+            "en": "450"
+          }
+        },
+        {
+          "value": "460",
+          "label": {
+            "en": "460"
+          }
+        },
+        {
+          "value": "470",
+          "label": {
+            "en": "470"
+          }
+        },
+        {
+          "value": "480",
+          "label": {
+            "en": "480"
+          }
+        },
+        {
+          "value": "490",
+          "label": {
+            "en": "490"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500"
+          }
+        },
+        {
+          "value": "510",
+          "label": {
+            "en": "510"
+          }
+        },
+        {
+          "value": "520",
+          "label": {
+            "en": "520"
+          }
+        },
+        {
+          "value": "530",
+          "label": {
+            "en": "530"
+          }
+        },
+        {
+          "value": "540",
+          "label": {
+            "en": "540"
+          }
+        },
+        {
+          "value": "550",
+          "label": {
+            "en": "550"
+          }
+        },
+        {
+          "value": "560",
+          "label": {
+            "en": "560"
+          }
+        },
+        {
+          "value": "570",
+          "label": {
+            "en": "570"
+          }
+        },
+        {
+          "value": "580",
+          "label": {
+            "en": "580"
+          }
+        },
+        {
+          "value": "590",
+          "label": {
+            "en": "590"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "600"
+          }
+        },
+        {
+          "value": "610",
+          "label": {
+            "en": "610"
+          }
+        },
+        {
+          "value": "620",
+          "label": {
+            "en": "620"
+          }
+        },
+        {
+          "value": "630",
+          "label": {
+            "en": "630"
+          }
+        },
+        {
+          "value": "640",
+          "label": {
+            "en": "640"
+          }
+        },
+        {
+          "value": "650",
+          "label": {
+            "en": "650"
+          }
+        },
+        {
+          "value": "660",
+          "label": {
+            "en": "660"
+          }
+        },
+        {
+          "value": "670",
+          "label": {
+            "en": "670"
+          }
+        },
+        {
+          "value": "680",
+          "label": {
+            "en": "680"
+          }
+        },
+        {
+          "value": "690",
+          "label": {
+            "en": "690"
+          }
+        },
+        {
+          "value": "700",
+          "label": {
+            "en": "700"
+          }
+        },
+        {
+          "value": "710",
+          "label": {
+            "en": "710"
+          }
+        },
+        {
+          "value": "720",
+          "label": {
+            "en": "720"
+          }
+        },
+        {
+          "value": "730",
+          "label": {
+            "en": "730"
+          }
+        },
+        {
+          "value": "740",
+          "label": {
+            "en": "740"
+          }
+        },
+        {
+          "value": "750",
+          "label": {
+            "en": "750"
+          }
+        },
+        {
+          "value": "760",
+          "label": {
+            "en": "760"
+          }
+        },
+        {
+          "value": "770",
+          "label": {
+            "en": "770"
+          }
+        },
+        {
+          "value": "780",
+          "label": {
+            "en": "780"
+          }
+        },
+        {
+          "value": "790",
+          "label": {
+            "en": "790"
+          }
+        },
+        {
+          "value": "800",
+          "label": {
+            "en": "800"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_ppu_fast",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "PPU Fast mode"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_ppu_deinterlace",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "PPU Deinterlace"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_ppu_no_sprite_limit",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "PPU No sprite limit"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_ppu_no_vram_blocking",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "PPU No VRAM blocking"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_ppu_show_overscan",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Overscan"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_mode7_scale",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "HD Mode 7 Scale"
+      },
+      "description": {},
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3x",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5x",
+          "label": {
+            "en": "5x"
+          }
+        },
+        {
+          "value": "6x",
+          "label": {
+            "en": "6x"
+          }
+        },
+        {
+          "value": "7x",
+          "label": {
+            "en": "7x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_mode7_perspective",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "HD Mode 7 Perspective correction"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_mode7_supersample",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "HD Mode 7 Supersampling"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_mode7_mosaic",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "HD Mode 7 HD->SD Mosaic"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_dsp_fast",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "DSP Fast mode"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_dsp_cubic",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "DSP Cubic interpolation"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_dsp_echo_shadow",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "DSP Echo shadow RAM"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_coprocessor_delayed_sync",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Coprocessor Delayed Sync"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_coprocessor_prefer_hle",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Coprocessor Prefer HLE"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_sgb_bios",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Preferred Super GameBoy BIOS (restart)"
+      },
+      "description": {},
+      "default": "SGB1.sfc",
+      "choices": [
+        {
+          "value": "SGB1.sfc",
+          "label": {
+            "en": "SGB1.sfc"
+          }
+        },
+        {
+          "value": "SGB2.sfc",
+          "label": {
+            "en": "SGB2.sfc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsnes_run_ahead_frames",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Amount of frames for run-ahead"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        }
+      ]
+    }
+  ]
+}

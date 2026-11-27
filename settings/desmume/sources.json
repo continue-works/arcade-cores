@@ -1,0 +1,48 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "git 95b4d79",
+  "binarySha256": "33845ef6ffc0ca2fc5203e58a1f1dc608ba90e8e9b140de109d52b14ccec3c17",
+  "referenceCommit": "95b4d798731caa809125b6c3c11d17cc332ff6ef",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/desmume_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/desmume/tree/95b4d798731caa809125b6c3c11d17cc332ff6ef"
+  },
+  "editorialPolicy": "原始声明来自冻结二进制。优先保留实际导出的上游中文；自有分组及基础标题已整理。未审校的中文不填假值，沿用英文并在生成报告列出。参考源码不冒充二进制精确源码。 常用机型、时序、音视频和输入说明已按冻结原始说明人工整理中文；未完成的高级译项仍保留英文。",
+  "localizationReview": {
+    "pendingFields": [
+      "desmume_cpu_mode.choices.interpreter",
+      "desmume_internal_resolution.choices.256x192",
+      "desmume_internal_resolution.choices.512x384",
+      "desmume_internal_resolution.choices.768x576",
+      "desmume_internal_resolution.choices.1024x768",
+      "desmume_internal_resolution.choices.1280x960",
+      "desmume_internal_resolution.choices.1536x1152",
+      "desmume_internal_resolution.choices.1792x1344",
+      "desmume_internal_resolution.choices.2048x1536",
+      "desmume_internal_resolution.choices.2304x1728",
+      "desmume_internal_resolution.choices.2560x1920",
+      "desmume_screens_layout.choices.top/bottom",
+      "desmume_screens_layout.choices.bottom/top",
+      "desmume_screens_layout.choices.left/right",
+      "desmume_screens_layout.choices.right/left",
+      "desmume_screens_layout.choices.top only",
+      "desmume_screens_layout.choices.bottom only",
+      "desmume_screens_layout.choices.hybrid/top",
+      "desmume_screens_layout.choices.hybrid/bottom",
+      "desmume_pointer_device_l.choices.emulated",
+      "desmume_pointer_device_l.choices.absolute",
+      "desmume_pointer_device_l.choices.pressed",
+      "desmume_pointer_device_r.choices.emulated",
+      "desmume_pointer_device_r.choices.absolute",
+      "desmume_pointer_device_r.choices.pressed",
+      "desmume_pointer_colour.choices.white",
+      "desmume_pointer_colour.choices.black",
+      "desmume_pointer_colour.choices.red",
+      "desmume_pointer_colour.choices.blue",
+      "desmume_pointer_colour.choices.yellow",
+      "desmume_mic_mode.choices.pattern",
+      "desmume_mic_mode.choices.random"
+    ],
+    "status": "partial"
+  }
+}

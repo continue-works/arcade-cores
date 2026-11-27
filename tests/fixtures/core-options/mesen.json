@@ -1,0 +1,763 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [],
+  "settings": [
+    {
+      "id": "mesen_ntsc_filter",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "NTSC filter"
+      },
+      "description": {},
+      "default": "Disabled",
+      "choices": [
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "Composite (Blargg)",
+          "label": {
+            "en": "Composite (Blargg)"
+          }
+        },
+        {
+          "value": "S-Video (Blargg)",
+          "label": {
+            "en": "S-Video (Blargg)"
+          }
+        },
+        {
+          "value": "RGB (Blargg)",
+          "label": {
+            "en": "RGB (Blargg)"
+          }
+        },
+        {
+          "value": "Monochrome (Blargg)",
+          "label": {
+            "en": "Monochrome (Blargg)"
+          }
+        },
+        {
+          "value": "Bisqwit 2x",
+          "label": {
+            "en": "Bisqwit 2x"
+          }
+        },
+        {
+          "value": "Bisqwit 4x",
+          "label": {
+            "en": "Bisqwit 4x"
+          }
+        },
+        {
+          "value": "Bisqwit 8x",
+          "label": {
+            "en": "Bisqwit 8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_palette",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Palette"
+      },
+      "description": {},
+      "default": "Default",
+      "choices": [
+        {
+          "value": "Default",
+          "label": {
+            "en": "Default"
+          }
+        },
+        {
+          "value": "Composite Direct (by FirebrandX)",
+          "label": {
+            "en": "Composite Direct (by FirebrandX)"
+          }
+        },
+        {
+          "value": "Nes Classic",
+          "label": {
+            "en": "Nes Classic"
+          }
+        },
+        {
+          "value": "Nestopia (RGB)",
+          "label": {
+            "en": "Nestopia (RGB)"
+          }
+        },
+        {
+          "value": "Original Hardware (by FirebrandX)",
+          "label": {
+            "en": "Original Hardware (by FirebrandX)"
+          }
+        },
+        {
+          "value": "PVM Style (by FirebrandX)",
+          "label": {
+            "en": "PVM Style (by FirebrandX)"
+          }
+        },
+        {
+          "value": "Sony CXA2025AS",
+          "label": {
+            "en": "Sony CXA2025AS"
+          }
+        },
+        {
+          "value": "Unsaturated v6 (by FirebrandX)",
+          "label": {
+            "en": "Unsaturated v6 (by FirebrandX)"
+          }
+        },
+        {
+          "value": "YUV v3 (by FirebrandX)",
+          "label": {
+            "en": "YUV v3 (by FirebrandX)"
+          }
+        },
+        {
+          "value": "Wavebeam (by nakedarthur)",
+          "label": {
+            "en": "Wavebeam (by nakedarthur)"
+          }
+        },
+        {
+          "value": "Custom",
+          "label": {
+            "en": "Custom"
+          }
+        },
+        {
+          "value": "Raw",
+          "label": {
+            "en": "Raw"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_overclock",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Overclock"
+      },
+      "description": {},
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "Low",
+          "label": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "High",
+          "label": {
+            "en": "High"
+          }
+        },
+        {
+          "value": "Very High",
+          "label": {
+            "en": "Very High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_overclock_type",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Overclock Type"
+      },
+      "description": {},
+      "default": "Before NMI (Recommended)",
+      "choices": [
+        {
+          "value": "Before NMI (Recommended)",
+          "label": {
+            "en": "Before NMI (Recommended)"
+          }
+        },
+        {
+          "value": "After NMI",
+          "label": {
+            "en": "After NMI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_region",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Region"
+      },
+      "description": {},
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "NTSC",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "PAL",
+          "label": {
+            "en": "PAL"
+          }
+        },
+        {
+          "value": "Dendy",
+          "label": {
+            "en": "Dendy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_overscan_vertical",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Vertical Overscan"
+      },
+      "description": {},
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "8px",
+          "label": {
+            "en": "8px"
+          }
+        },
+        {
+          "value": "16px",
+          "label": {
+            "en": "16px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_overscan_horizontal",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Horizontal Overscan"
+      },
+      "description": {},
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "8px",
+          "label": {
+            "en": "8px"
+          }
+        },
+        {
+          "value": "16px",
+          "label": {
+            "en": "16px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_aspect_ratio",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio"
+      },
+      "description": {},
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "No Stretching",
+          "label": {
+            "en": "No Stretching"
+          }
+        },
+        {
+          "value": "NTSC",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "PAL",
+          "label": {
+            "en": "PAL"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "4:3"
+          }
+        },
+        {
+          "value": "16:9",
+          "label": {
+            "en": "16:9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_controllerturbospeed",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Controller Turbo Speed"
+      },
+      "description": {},
+      "default": "Fast",
+      "choices": [
+        {
+          "value": "Fast",
+          "label": {
+            "en": "Fast"
+          }
+        },
+        {
+          "value": "Very Fast",
+          "label": {
+            "en": "Very Fast"
+          }
+        },
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "Slow",
+          "label": {
+            "en": "Slow"
+          }
+        },
+        {
+          "value": "Normal",
+          "label": {
+            "en": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_shift_buttons_clockwise",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Shift A/B/X/Y clockwise"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_hdpacks",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Enable HD Packs"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_nospritelimit",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Remove sprite limit"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_fake_stereo",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Enable fake stereo effect"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_mute_triangle_ultrasonic",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Reduce popping on Triangle channel"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_reduce_dmc_popping",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Reduce popping on DMC channel"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_swap_duty_cycle",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Swap Square channel duty cycles"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_disable_noise_mode_flag",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Disable Noise channel mode flag"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_screenrotation",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Screen Rotation"
+      },
+      "description": {},
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "90 degrees",
+          "label": {
+            "en": "90 degrees"
+          }
+        },
+        {
+          "value": "180 degrees",
+          "label": {
+            "en": "180 degrees"
+          }
+        },
+        {
+          "value": "270 degrees",
+          "label": {
+            "en": "270 degrees"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_ramstate",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Default power-on state for RAM"
+      },
+      "description": {},
+      "default": "All 0s (Default)",
+      "choices": [
+        {
+          "value": "All 0s (Default)",
+          "label": {
+            "en": "All 0s (Default)"
+          }
+        },
+        {
+          "value": "All 1s",
+          "label": {
+            "en": "All 1s"
+          }
+        },
+        {
+          "value": "Random Values",
+          "label": {
+            "en": "Random Values"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_fdsautoinsertdisk",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "FDS: Automatically insert disks"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_fdsfastforwardload",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "FDS: Fast forward while loading"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesen_audio_sample_rate",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Sound Output Sample Rate"
+      },
+      "description": {},
+      "default": "96000",
+      "choices": [
+        {
+          "value": "96000",
+          "label": {
+            "en": "96000"
+          }
+        },
+        {
+          "value": "192000",
+          "label": {
+            "en": "192000"
+          }
+        },
+        {
+          "value": "384000",
+          "label": {
+            "en": "384000"
+          }
+        },
+        {
+          "value": "11025",
+          "label": {
+            "en": "11025"
+          }
+        },
+        {
+          "value": "22050",
+          "label": {
+            "en": "22050"
+          }
+        },
+        {
+          "value": "44100",
+          "label": {
+            "en": "44100"
+          }
+        },
+        {
+          "value": "48000",
+          "label": {
+            "en": "48000"
+          }
+        }
+      ]
+    }
+  ]
+}

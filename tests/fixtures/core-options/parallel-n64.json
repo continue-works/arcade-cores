@@ -1,0 +1,6803 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Configure system options."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Configure video options."
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio"
+      },
+      "description": {
+        "en": "Configure audio options."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Configure input & Controller Pak options."
+      }
+    },
+    {
+      "id": "vr",
+      "title": {
+        "en": "VR"
+      },
+      "description": {
+        "en": "Configure stereoscopic 3D and VR headset options (GLideN64)."
+      }
+    },
+    {
+      "id": "aleck64",
+      "title": {
+        "en": "Aleck64"
+      },
+      "description": {
+        "en": "Aleck64 arcade dipswitches (only used by Aleck64 MAME romsets)."
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks"
+      },
+      "description": {
+        "en": "Configure emulation hack options."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "parallel-n64-gfxplugin",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "RDP Plugin"
+      },
+      "description": {
+        "en": "Reality Display Processor plugin."
+      },
+      "default": "gliden64",
+      "choices": [
+        {
+          "value": "angrylion",
+          "label": {
+            "en": "Angrylion"
+          }
+        },
+        {
+          "value": "gliden64",
+          "label": {
+            "en": "GLideN64"
+          }
+        },
+        {
+          "value": "glide64",
+          "label": {
+            "en": "Glide64"
+          }
+        },
+        {
+          "value": "gln64",
+          "label": {
+            "en": "glN64"
+          }
+        },
+        {
+          "value": "rice",
+          "label": {
+            "en": "Rice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-rspplugin",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "RSP Plugin"
+      },
+      "description": {
+        "en": "Reality Signal Processor plugin."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "cxd4",
+          "label": {
+            "en": "Cxd4"
+          }
+        },
+        {
+          "value": "hle",
+          "label": {
+            "en": "HLE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-cpucore",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CPU Core"
+      },
+      "description": {
+        "en": "CPU emulation mode."
+      },
+      "default": "dynamic_recompiler",
+      "choices": [
+        {
+          "value": "cached_interpreter",
+          "label": {
+            "en": "Cached Interpreter"
+          }
+        },
+        {
+          "value": "pure_interpreter",
+          "label": {
+            "en": "Pure Interpreter"
+          }
+        },
+        {
+          "value": "dynamic_recompiler",
+          "label": {
+            "en": "Dynamic Recompiler (Ari64)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-disable_expmem",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Enable Expansion Pak RAM"
+      },
+      "description": {
+        "en": "Give the console 8MB of RAM instead of 4MB, as the Expansion Pak does. Games that require the Pak (Donkey Kong 64, Majora's Mask) will not boot with this disabled. Applied when content starts."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-64dd-hardware",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "64DD Hardware"
+      },
+      "description": {
+        "en": "Treat content without a recognised cartridge or disk header as a 64DD disk. Development disks and MAME/SDK dumps carry no header marker; regular cartridges and retail D64 images are identified by their header and unaffected by this setting."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-boot-device",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Boot Device"
+      },
+      "description": {
+        "en": "Boot device used for 64DD mode."
+      },
+      "default": "Default",
+      "choices": [
+        {
+          "value": "Default",
+          "label": {
+            "en": "Default"
+          }
+        },
+        {
+          "value": "64DD IPL",
+          "label": {
+            "en": "64DD IPL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-sdcard",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Flashcart SD Drive"
+      },
+      "description": {
+        "en": "Emulate a flashcart."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "SummerCart64",
+          "label": {
+            "en": "SummerCart64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-virefresh",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "VI Refresh"
+      },
+      "description": {
+        "en": "Video Interface clock speed."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "1500",
+          "label": {
+            "en": "1500"
+          }
+        },
+        {
+          "value": "2200",
+          "label": {
+            "en": "2200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-allow-large-roms",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Allow Large ROMs"
+      },
+      "description": {
+        "en": "Enable support for ROMs that are larger than 64 MiB."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-OverrideSaveType",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Save Type For Unknown ROMs"
+      },
+      "description": {
+        "en": "Force save type when not sure."
+      },
+      "default": "NONE",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "IGNORE",
+          "label": {
+            "en": "Do not force"
+          }
+        },
+        {
+          "value": "EEPROM_4KB",
+          "label": {
+            "en": "EEPROM (4kB)"
+          }
+        },
+        {
+          "value": "EEPROM_16KB",
+          "label": {
+            "en": "EEPROM (16kB)"
+          }
+        },
+        {
+          "value": "SRAM",
+          "label": {
+            "en": "SRAM"
+          }
+        },
+        {
+          "value": "FLASH_RAM",
+          "label": {
+            "en": "FlashRAM"
+          }
+        },
+        {
+          "value": "CONTROLLER_PACK",
+          "label": {
+            "en": "MemPak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-rtc-savestate",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Rollback N64 System Clock on Savestate Load"
+      },
+      "description": {
+        "en": "Use state saved timestamp for system clock after loading a state."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-allow-unaligned-dma",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Unaligned DMA Behaviour"
+      },
+      "description": {
+        "en": "'Allow Unaligned' causes minor issues on Taz Express; 'Force Alignment' is accurate to N64, but breaks some romhacks."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "Force Alignment"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "Allow Unaligned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-dma-timing",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "PI/SI DMA Timing"
+      },
+      "description": {
+        "en": "'Bus Registers' times cartridge and controller DMAs from the PI domain timing registers and the joybus command list, as the hardware does. 'Fixed' keeps the per-device durations."
+      },
+      "default": "fixed",
+      "choices": [
+        {
+          "value": "fixed",
+          "label": {
+            "en": "Fixed"
+          }
+        },
+        {
+          "value": "registers",
+          "label": {
+            "en": "Bus Registers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-goldeneye-tlb-hack",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "GoldenEye TLB Mapping Hack (Restart)"
+      },
+      "description": {
+        "en": "Map GoldenEye's demand-paged 0x7F000000 code segment directly onto the ROM, bypassing the game's own TLB pager (ari64 dynarec only). Historically required for GoldenEye to run at all; on desktop-class hosts the accurate path now measures just as fast. Disable for hardware-faithful TLB behaviour or for modified ROMs that relocate the game segment, which the mapping would corrupt."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-upscaling",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Upscaling Factor"
+      },
+      "description": {
+        "en": "Render at a multiple of the console's resolution. ParaLLEl-RDP honours every factor; Angrylion renders at up to 4x and treats 8x as 4x."
+      },
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-parallel-rdp-native-texture-lod",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Use Native Texture LOD When Upscaling"
+      },
+      "description": {
+        "en": "Pick texture mip levels as the console would, from a console pixel's footprint rather than an upscaled pixel's. Without it an upscaled render selects sharper levels, and games that use the level as a switch show the wrong image (the painting at the end of the castle corridor in Super Mario 64)."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-screensize",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Resolution"
+      },
+      "description": {
+        "en": "Render resolution for gl renderers. Restart required."
+      },
+      "default": "640x480",
+      "choices": [
+        {
+          "value": "320x240",
+          "label": {
+            "en": "320x240"
+          }
+        },
+        {
+          "value": "640x480",
+          "label": {
+            "en": "640x480"
+          }
+        },
+        {
+          "value": "960x720",
+          "label": {
+            "en": "960x720"
+          }
+        },
+        {
+          "value": "1280x960",
+          "label": {
+            "en": "1280x960"
+          }
+        },
+        {
+          "value": "1440x1080",
+          "label": {
+            "en": "1440x1080"
+          }
+        },
+        {
+          "value": "1600x1200",
+          "label": {
+            "en": "1600x1200"
+          }
+        },
+        {
+          "value": "1920x1440",
+          "label": {
+            "en": "1920x1440"
+          }
+        },
+        {
+          "value": "2240x1680",
+          "label": {
+            "en": "2240x1680"
+          }
+        },
+        {
+          "value": "2880x2160",
+          "label": {
+            "en": "2880x2160"
+          }
+        },
+        {
+          "value": "5760x4320",
+          "label": {
+            "en": "5760x4320"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aspectratiohint",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio Hint"
+      },
+      "description": {
+        "en": "Force display aspect ratio."
+      },
+      "default": "normal",
+      "choices": [
+        {
+          "value": "normal",
+          "label": {
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "widescreen",
+          "label": {
+            "en": "Widescreen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-angrylion-vioverlay",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Angrylion: VI Overlay"
+      },
+      "description": {
+        "en": "Accuracy and performance related post-processings."
+      },
+      "default": "Filtered",
+      "choices": [
+        {
+          "value": "Filtered",
+          "label": {
+            "en": "Filtered"
+          }
+        },
+        {
+          "value": "AA+Blur",
+          "label": {
+            "en": "AA+Blur"
+          }
+        },
+        {
+          "value": "AA+Dedither",
+          "label": {
+            "en": "AA+Dedither"
+          }
+        },
+        {
+          "value": "AA only",
+          "label": {
+            "en": "AA only"
+          }
+        },
+        {
+          "value": "Unfiltered",
+          "label": {
+            "en": "Unfiltered"
+          }
+        },
+        {
+          "value": "Depth",
+          "label": {
+            "en": "Depth"
+          }
+        },
+        {
+          "value": "Coverage",
+          "label": {
+            "en": "Coverage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-angrylion-deinterlace",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Angrylion: Deinterlacing"
+      },
+      "description": {
+        "en": "How interlaced (480i) content is displayed. 'Weave' merges both fields (sharp but combs on motion), 'Bob' line-doubles the current field (no combing, slight shimmer). Affects 480i games like Kuru Kuru Fever or Hanabi de Doon and hi-res title screens."
+      },
+      "default": "weave",
+      "choices": [
+        {
+          "value": "weave",
+          "label": {
+            "en": "Weave"
+          }
+        },
+        {
+          "value": "bob",
+          "label": {
+            "en": "Bob"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-dithering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Angrylion: Dithering"
+      },
+      "description": {
+        "en": "Make Mach bands less apparent with 16-bit pixels."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-angrylion-sync",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Angrylion: Thread Sync Level"
+      },
+      "description": {
+        "en": "Sacrifice accuracy for performance."
+      },
+      "default": "Low",
+      "choices": [
+        {
+          "value": "Low",
+          "label": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "High",
+          "label": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-angrylion-multithread",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Angrylion: Multithreading"
+      },
+      "description": {
+        "en": "'OFF' renders synchronously on the emulator thread: no worker pool, no command buffering, no thread synchronization. Numeric values use the threaded renderer with that many worker threads ('1' keeps the threaded pipeline with a single worker). 'All threads' uses the host's physical cores, at most 8. Every worker replays the whole command stream, so past 8 the duplicated work outweighs what more workers take off the spans, and a second thread on the same core only adds contention."
+      },
+      "default": "all threads",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "all threads",
+          "label": {
+            "en": "All threads"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-angrylion-overscan",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Angrylion: Crop Overscan"
+      },
+      "description": {
+        "en": "Crop overscan border pixels."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gfxplugin-accuracy",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Glide64: GFX Accuracy"
+      },
+      "description": {},
+      "default": "veryhigh",
+      "choices": [
+        {
+          "value": "low",
+          "label": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "en": "Very High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Glide64: Texture Filtering"
+      },
+      "description": {},
+      "default": "automatic",
+      "choices": [
+        {
+          "value": "automatic",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "N64 3-point",
+          "label": {
+            "en": "N64 3-point"
+          }
+        },
+        {
+          "value": "bilinear",
+          "label": {
+            "en": "Bilinear"
+          }
+        },
+        {
+          "value": "nearest",
+          "label": {
+            "en": "Nearest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-polyoffset-factor",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Glide64: Polygon Offset Factor"
+      },
+      "description": {},
+      "default": "-3.0",
+      "choices": [
+        {
+          "value": "-5.0",
+          "label": {
+            "en": "-5.0"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5"
+          }
+        },
+        {
+          "value": "-4.0",
+          "label": {
+            "en": "-4.0"
+          }
+        },
+        {
+          "value": "-3.5",
+          "label": {
+            "en": "-3.5"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3.0"
+          }
+        },
+        {
+          "value": "-2.5",
+          "label": {
+            "en": "-2.5"
+          }
+        },
+        {
+          "value": "-2.0",
+          "label": {
+            "en": "-2.0"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5"
+          }
+        },
+        {
+          "value": "-1.0",
+          "label": {
+            "en": "-1.0"
+          }
+        },
+        {
+          "value": "-0.5",
+          "label": {
+            "en": "-0.5"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0.0"
+          }
+        },
+        {
+          "value": "0.5",
+          "label": {
+            "en": "0.5"
+          }
+        },
+        {
+          "value": "1.0",
+          "label": {
+            "en": "1.0"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "1.5"
+          }
+        },
+        {
+          "value": "2.0",
+          "label": {
+            "en": "2.0"
+          }
+        },
+        {
+          "value": "2.5",
+          "label": {
+            "en": "2.5"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "3.0"
+          }
+        },
+        {
+          "value": "3.5",
+          "label": {
+            "en": "3.5"
+          }
+        },
+        {
+          "value": "4.0",
+          "label": {
+            "en": "4.0"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "4.5"
+          }
+        },
+        {
+          "value": "5.0",
+          "label": {
+            "en": "5.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-polyoffset-units",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Glide64: Polygon Offset Units"
+      },
+      "description": {},
+      "default": "-3.0",
+      "choices": [
+        {
+          "value": "-5.0",
+          "label": {
+            "en": "-5.0"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5"
+          }
+        },
+        {
+          "value": "-4.0",
+          "label": {
+            "en": "-4.0"
+          }
+        },
+        {
+          "value": "-3.5",
+          "label": {
+            "en": "-3.5"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3.0"
+          }
+        },
+        {
+          "value": "-2.5",
+          "label": {
+            "en": "-2.5"
+          }
+        },
+        {
+          "value": "-2.0",
+          "label": {
+            "en": "-2.0"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5"
+          }
+        },
+        {
+          "value": "-1.0",
+          "label": {
+            "en": "-1.0"
+          }
+        },
+        {
+          "value": "-0.5",
+          "label": {
+            "en": "-0.5"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0.0"
+          }
+        },
+        {
+          "value": "0.5",
+          "label": {
+            "en": "0.5"
+          }
+        },
+        {
+          "value": "1.0",
+          "label": {
+            "en": "1.0"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "1.5"
+          }
+        },
+        {
+          "value": "2.0",
+          "label": {
+            "en": "2.0"
+          }
+        },
+        {
+          "value": "2.5",
+          "label": {
+            "en": "2.5"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "3.0"
+          }
+        },
+        {
+          "value": "3.5",
+          "label": {
+            "en": "3.5"
+          }
+        },
+        {
+          "value": "4.0",
+          "label": {
+            "en": "4.0"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "4.5"
+          }
+        },
+        {
+          "value": "5.0",
+          "label": {
+            "en": "5.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-viewport-hack",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Widescreen Hack"
+      },
+      "description": {
+        "en": "Hack that adjusts the viewport to allow unstretched 16:9"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "steamdeck",
+          "label": {
+            "en": "Steam Deck (16:10)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableNativeResFactor",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Native Resolution Factor"
+      },
+      "description": {
+        "en": "Render at N times the native resolution."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5x"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6x"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7x"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-BilinearMode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Bilinear Filtering Mode"
+      },
+      "description": {
+        "en": "Select a Bilinear filtering method, 3point is the original system specific way."
+      },
+      "default": "standard",
+      "choices": [
+        {
+          "value": "standard",
+          "label": {
+            "en": "Standard"
+          }
+        },
+        {
+          "value": "3point",
+          "label": {
+            "en": "3-point"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-MultiSampling",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: MSAA Level"
+      },
+      "description": {
+        "en": "Anti-Aliasing level."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-FXAA",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: FXAA"
+      },
+      "description": {
+        "en": "Fast Approximate Anti-Aliasing shader, moderately blur textures."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableLODEmulation",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: LOD Emulation"
+      },
+      "description": {
+        "en": "Calculate per-pixel level of details to select texture mip levels and blend them with each other using LOD fraction."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableFBEmulation",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Framebuffer Emulation"
+      },
+      "description": {
+        "en": "Frame/depth buffer emulation. Disabling it can shorten input lag for particular games, but also break some special effects."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableCopyAuxToRDRAM",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Copy Auxiliary Buffers to RDRAM"
+      },
+      "description": {
+        "en": "Copy auxiliary buffers to RDRAM. Fixes some game artifacts like Paper Mario intro."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableCopyColorToRDRAM",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Color Buffer to RDRAM"
+      },
+      "description": {
+        "en": "Color buffer copy to RDRAM. 'OFF' trades compatibility for performance."
+      },
+      "default": "Async",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Sync",
+          "label": {
+            "en": "Sync"
+          }
+        },
+        {
+          "value": "Async",
+          "label": {
+            "en": "DoubleBuffer"
+          }
+        },
+        {
+          "value": "TripleBuffer",
+          "label": {
+            "en": "TripleBuffer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableCopyColorFromRDRAM",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Color Buffer From RDRAM"
+      },
+      "description": {
+        "en": "Always copy the color buffer from RDRAM. GLideN64 already does this by itself whenever it detects that the CPU painted the frame the VI is about to show, so this setting only adds a second, unconditional trigger for the titles that detection misses (Donkey Kong 64 anti-aliased shadows, some Indiana Jones effects). Needs Framebuffer Emulation on. Default off for the performance cost."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableCopyDepthToRDRAM",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Depth Buffer to RDRAM"
+      },
+      "description": {
+        "en": "Depth buffer copy to RDRAM (Off will trade compatibility for Performance)."
+      },
+      "default": "Software",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Software",
+          "label": {
+            "en": "Software"
+          }
+        },
+        {
+          "value": "FromMem",
+          "label": {
+            "en": "FromMem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-GLideN64IniBehaviour",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Per-game Settings"
+      },
+      "description": {
+        "en": "When to apply GLideN64's built-in per-game settings. 'Late' lets them override your choices below, 'Early' lets your choices win, 'OFF' ignores them entirely."
+      },
+      "default": "late",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "late",
+          "label": {
+            "en": "Late"
+          }
+        },
+        {
+          "value": "early",
+          "label": {
+            "en": "Early"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-BackgroundMode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Background Mode"
+      },
+      "description": {
+        "en": "Render backgrounds mode (HLE only). One piece (fast), Stripped (precise)."
+      },
+      "default": "OnePiece",
+      "choices": [
+        {
+          "value": "Stripped",
+          "label": {
+            "en": "Stripped"
+          }
+        },
+        {
+          "value": "OnePiece",
+          "label": {
+            "en": "OnePiece"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableHWLighting",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Hardware Per-pixel Lighting"
+      },
+      "description": {
+        "en": "Standard per-vertex lighting when disabled. Slightly different rendering."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-CorrectTexrectCoords",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Continuous Texrect Coords"
+      },
+      "description": {
+        "en": "Make texrect coordinates continuous to avoid black lines between them."
+      },
+      "default": "Off",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Force",
+          "label": {
+            "en": "Force"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableInaccurateTextureCoordinates",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Enable Inaccurate Texture Coordinates"
+      },
+      "description": {
+        "en": "Enables inaccurate texture coordinate calculations. This can improve performance and texture pack compatibity at the cost of accuracy."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableNativeResTexrects",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Native Resolution 2D Texrects"
+      },
+      "description": {
+        "en": "Render 2D texrects in native resolution to fix misalignment between parts of 2D image (example: Mario Kart driver selection portraits)."
+      },
+      "default": "Disabled",
+      "choices": [
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Unoptimized",
+          "label": {
+            "en": "Unoptimized"
+          }
+        },
+        {
+          "value": "Optimized",
+          "label": {
+            "en": "Optimized"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableLegacyBlending",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Less Accurate Blending Mode"
+      },
+      "description": {
+        "en": "Do not use shaders to emulate N64 blending modes. Works faster on slow GPU. Can cause glitches."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableFragmentDepthWrite",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: GPU Shader Depth Write"
+      },
+      "description": {
+        "en": "Enable writing of fragment depth. Some mobile GPUs do not support it, thus it's optional. Leave enabled."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-API",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Graphics API (Restart)"
+      },
+      "description": {
+        "en": "Automatic follows the frontend's video driver."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "value": "opengl",
+          "label": {
+            "en": "OpenGL"
+          }
+        },
+        {
+          "value": "vulkan",
+          "label": {
+            "en": "Vulkan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-glide64-API",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Glide64: Graphics API (Restart)"
+      },
+      "description": {
+        "en": "Vulkan draws Glide64 through GLideN64's Vulkan renderer. Automatic follows the frontend's video driver."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "opengl",
+          "label": {
+            "en": "OpenGL"
+          }
+        },
+        {
+          "value": "vulkan",
+          "label": {
+            "en": "Vulkan"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-glide64-shared-shader",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Glide64: OpenGL Shared Shader (Restart)"
+      },
+      "description": {
+        "en": "On OpenGL, one shader for every colour combiner is built when the game loads and draws each new combiner until its own shader is ready: compiled in the background where the driver can, else at the next load. Avoids stutter when a game first uses a combiner. Disabled compiles each combiner's own shader when it is first met, as before."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableN64DepthCompare",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: N64 Depth Compare"
+      },
+      "description": {
+        "en": "Enable N64 depth compare instead of OpenGL standard one. Experimental, Fast mode will have more glitches."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "Fast"
+          }
+        },
+        {
+          "value": "Compatible",
+          "label": {
+            "en": "Compatible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableShadersStorage",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Cache GPU Shaders"
+      },
+      "description": {
+        "en": "Use persistent storage for compiled shaders."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableTextureCache",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Cache Textures"
+      },
+      "description": {
+        "en": "Save texture cache to hard disk."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableOverscan",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Overscan"
+      },
+      "description": {
+        "en": "Crop black borders from the overscan region around the screen."
+      },
+      "default": "Disabled",
+      "choices": [
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-OverscanTop",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Overscan Offset (Top)"
+      },
+      "description": {
+        "en": "Overscan top offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-OverscanLeft",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Overscan Offset (Left)"
+      },
+      "description": {
+        "en": "Overscan left offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-OverscanRight",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Overscan Offset (Right)"
+      },
+      "description": {
+        "en": "Overscan right offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-OverscanBottom",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Overscan Offset (Bottom)"
+      },
+      "description": {
+        "en": "Overscan bottom offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-txFilterMode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Texture Filter"
+      },
+      "description": {
+        "en": "Select Texture Filtering mode."
+      },
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Smooth filtering 1",
+          "label": {
+            "en": "Smooth filtering 1"
+          }
+        },
+        {
+          "value": "Smooth filtering 2",
+          "label": {
+            "en": "Smooth filtering 2"
+          }
+        },
+        {
+          "value": "Smooth filtering 3",
+          "label": {
+            "en": "Smooth filtering 3"
+          }
+        },
+        {
+          "value": "Smooth filtering 4",
+          "label": {
+            "en": "Smooth filtering 4"
+          }
+        },
+        {
+          "value": "Sharp filtering 1",
+          "label": {
+            "en": "Sharp filtering 1"
+          }
+        },
+        {
+          "value": "Sharp filtering 2",
+          "label": {
+            "en": "Sharp filtering 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-txEnhancementMode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Texture Enhancement"
+      },
+      "description": {
+        "en": "Various texture filters."
+      },
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "As Is",
+          "label": {
+            "en": "Cached"
+          }
+        },
+        {
+          "value": "X2",
+          "label": {
+            "en": "X2"
+          }
+        },
+        {
+          "value": "X2SAI",
+          "label": {
+            "en": "X2SAI"
+          }
+        },
+        {
+          "value": "HQ2X",
+          "label": {
+            "en": "HQ2X"
+          }
+        },
+        {
+          "value": "HQ2XS",
+          "label": {
+            "en": "HQ2XS"
+          }
+        },
+        {
+          "value": "LQ2X",
+          "label": {
+            "en": "LQ2X"
+          }
+        },
+        {
+          "value": "LQ2XS",
+          "label": {
+            "en": "LQ2XS"
+          }
+        },
+        {
+          "value": "HQ4X",
+          "label": {
+            "en": "HQ4X"
+          }
+        },
+        {
+          "value": "2xBRZ",
+          "label": {
+            "en": "2xBRZ"
+          }
+        },
+        {
+          "value": "3xBRZ",
+          "label": {
+            "en": "3xBRZ"
+          }
+        },
+        {
+          "value": "4xBRZ",
+          "label": {
+            "en": "4xBRZ"
+          }
+        },
+        {
+          "value": "5xBRZ",
+          "label": {
+            "en": "5xBRZ"
+          }
+        },
+        {
+          "value": "6xBRZ",
+          "label": {
+            "en": "6xBRZ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-txFilterIgnoreBG",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Don't Filter Background Textures"
+      },
+      "description": {
+        "en": "Ignore filtering for background textures."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-txHiresEnable",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Use High-Res Textures"
+      },
+      "description": {
+        "en": "Enable high-res texture packs if available."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-txCacheCompression",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Use High-Res Texture Cache Compression"
+      },
+      "description": {
+        "en": "Compress created texture caches."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-txHiresFullAlphaChannel",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Use High-Res Full Alpha Channel"
+      },
+      "description": {
+        "en": "This should be enabled unless it's an old RICE texture pack."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-EnableHiResAltCRC",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Use Alternative Method for High-Res Checksums"
+      },
+      "description": {
+        "en": "Use an alternative method for High-Res paletted textures CRC calculations."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-IniBehaviour",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: INI Behaviour"
+      },
+      "description": {
+        "en": "Specifies INI Settings behaviour. This should really only contain essential options. Changing this can and will break ROM's, if the correct options aren't set manually. Some options may only be set via INI (fbInfoDisabled)."
+      },
+      "default": "late",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disable INI"
+          }
+        },
+        {
+          "value": "late",
+          "label": {
+            "en": "Prioritize INI over Core Options"
+          }
+        },
+        {
+          "value": "early",
+          "label": {
+            "en": "Prioritize Core Options over INI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-LegacySm64ToolsHacks",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Patch SM64 Hacks Made With SM64 Editor"
+      },
+      "description": {
+        "en": "Make plugin behave like Jabo in certain case to fix compatibility with legacy SM64 hacks. It adds undocumented behavior that may interfere with real N64 games (unlikely)."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-gliden64-RemoveFBBlackBars",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GLideN64: Fix VI Resolution"
+      },
+      "description": {
+        "en": "Remove the black bars added by VI emulation of the FrameBuffer."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-send_allist_to_hle_rsp",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Processing"
+      },
+      "description": {
+        "en": "Which RSP runs the audio microcode, independently of the one running graphics. 'Same as RSP Plugin' follows the RSP Plugin setting. 'Fast (HLE)' emulates audio lists at a high level instead of cycle-by-cycle, which is faster but glitches in some games. 'Accurate (LLE)' keeps audio cycle-accurate even when graphics run on the HLE RSP, which is the pairing to use if you want HLE speed for graphics without HLE audio glitches."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Same as RSP Plugin"
+          }
+        },
+        {
+          "value": "hle",
+          "label": {
+            "en": "Fast (HLE)"
+          }
+        },
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate (LLE)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-enhanced-hle-audio",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Enhanced RSP HLE Audio"
+      },
+      "description": {
+        "en": "Replace the audio microcode's four-tap voice interpolator with a windowed-sinc resampler. The microcode's kernel cannot band-limit a sample that is played back faster than it was recorded, so its image folds back into the audible range - the grain and grit on high-pitched sounds. This removes most of that and is slightly less muffled besides. Only affects the HLE RSP audio path. Deliberately not bit-accurate to the hardware, so leave it off if you want the exact output the console produced."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-enhanced-hle-audio-quality",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Enhanced RSP HLE Audio Quality"
+      },
+      "description": {
+        "en": "How many taps the enhanced resampler uses. More taps reject more of the folded-back image and cost a little more CPU and memory: 16 taps is already a large improvement over the microcode's four, 32 and 64 taps tighten the filter further. Has no effect unless Enhanced RSP HLE Audio is enabled."
+      },
+      "default": "32",
+      "choices": [
+        {
+          "value": "16",
+          "label": {
+            "en": "16 taps"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32 taps"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64 taps"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-pak1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 1 Pak"
+      },
+      "description": {
+        "en": "Controller Pak for port 1."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "Memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "Rumble"
+          }
+        },
+        {
+          "value": "biosensor",
+          "label": {
+            "en": "Biosensor"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "Transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-pak2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 2 Pak"
+      },
+      "description": {
+        "en": "Controller Pak for port 2."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "Memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "Rumble"
+          }
+        },
+        {
+          "value": "biosensor",
+          "label": {
+            "en": "Biosensor"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "Transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-pak3",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 3 Pak"
+      },
+      "description": {
+        "en": "Controller Pak for port 3."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "Memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "Rumble"
+          }
+        },
+        {
+          "value": "biosensor",
+          "label": {
+            "en": "Biosensor"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "Transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-pak4",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 4 Pak"
+      },
+      "description": {
+        "en": "Controller Pak for port 4."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "Memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "Rumble"
+          }
+        },
+        {
+          "value": "biosensor",
+          "label": {
+            "en": "Biosensor"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "Transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-alt-map",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Independent C-button Controls"
+      },
+      "description": {
+        "en": "Make C-buttons as separate buttons instead of behind R2 toggle. Restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-astick-deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Deadzone"
+      },
+      "description": {
+        "en": "How far the analog stick must be pushed for the input to register."
+      },
+      "default": "15",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-astick-sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Sensitivity"
+      },
+      "description": {
+        "en": "How far the analog stick can be pushed."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "105",
+          "label": {
+            "en": "105%"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "115",
+          "label": {
+            "en": "115%"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "125",
+          "label": {
+            "en": "125%"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "135",
+          "label": {
+            "en": "135%"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "145",
+          "label": {
+            "en": "145%"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-astick-snap-angle-active",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Snap Controller Angle"
+      },
+      "description": {
+        "en": "Snap analog stick angle to multiples of 45 degrees, to better support circular design controllers that should behave like classic N64 controllers."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-astick-snap-max-angle",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Snap Maximum Angle"
+      },
+      "description": {
+        "en": "Maximum deviation from a 45-degree multiple at which snapping is applied (e.g. value of 5 means 85 to 95 degrees are snapped to 90)."
+      },
+      "default": "15",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-astick-snap-min-displacement-percent",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Snap Minimum Displacement"
+      },
+      "description": {
+        "en": "Percentage of stick displacement from the center required before snapping activates (0 means always)."
+      },
+      "default": "70",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-mode",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse to Analog Stick"
+      },
+      "description": {
+        "en": "Use mouse input to control the N64 analog stick with player 1. The mouse takes over whenever the real stick is neutral. Useful for FPS games."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-sensitivity-x",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Sensitivity X (percent)"
+      },
+      "description": {
+        "en": "Horizontal mouse sensitivity. Negative values invert the axis. Set to 0 to disable horizontal movement."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "-500",
+          "label": {
+            "en": "-500"
+          }
+        },
+        {
+          "value": "-400",
+          "label": {
+            "en": "-400"
+          }
+        },
+        {
+          "value": "-300",
+          "label": {
+            "en": "-300"
+          }
+        },
+        {
+          "value": "-250",
+          "label": {
+            "en": "-250"
+          }
+        },
+        {
+          "value": "-200",
+          "label": {
+            "en": "-200"
+          }
+        },
+        {
+          "value": "-175",
+          "label": {
+            "en": "-175"
+          }
+        },
+        {
+          "value": "-150",
+          "label": {
+            "en": "-150"
+          }
+        },
+        {
+          "value": "-125",
+          "label": {
+            "en": "-125"
+          }
+        },
+        {
+          "value": "-100",
+          "label": {
+            "en": "-100"
+          }
+        },
+        {
+          "value": "-75",
+          "label": {
+            "en": "-75"
+          }
+        },
+        {
+          "value": "-50",
+          "label": {
+            "en": "-50"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "125",
+          "label": {
+            "en": "125"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "175",
+          "label": {
+            "en": "175"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-sensitivity-y",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Sensitivity Y (percent)"
+      },
+      "description": {
+        "en": "Vertical mouse sensitivity. Negative values invert the axis; the default is negative because positive mouse Y points down. Set to 0 for Doom-like horizontal-only control."
+      },
+      "default": "-100",
+      "choices": [
+        {
+          "value": "-500",
+          "label": {
+            "en": "-500"
+          }
+        },
+        {
+          "value": "-400",
+          "label": {
+            "en": "-400"
+          }
+        },
+        {
+          "value": "-300",
+          "label": {
+            "en": "-300"
+          }
+        },
+        {
+          "value": "-250",
+          "label": {
+            "en": "-250"
+          }
+        },
+        {
+          "value": "-200",
+          "label": {
+            "en": "-200"
+          }
+        },
+        {
+          "value": "-175",
+          "label": {
+            "en": "-175"
+          }
+        },
+        {
+          "value": "-150",
+          "label": {
+            "en": "-150"
+          }
+        },
+        {
+          "value": "-125",
+          "label": {
+            "en": "-125"
+          }
+        },
+        {
+          "value": "-100",
+          "label": {
+            "en": "-100"
+          }
+        },
+        {
+          "value": "-75",
+          "label": {
+            "en": "-75"
+          }
+        },
+        {
+          "value": "-50",
+          "label": {
+            "en": "-50"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "125",
+          "label": {
+            "en": "125"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "175",
+          "label": {
+            "en": "175"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-boost",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Small Movement Boost"
+      },
+      "description": {
+        "en": "Amplifies small mouse movements to make fine aiming practical. Higher = more boost; at 10 the stick follows the square root of the motion."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-left",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Left Button"
+      },
+      "description": {
+        "en": "Map mouse left button to an N64 button."
+      },
+      "default": "Z",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-right",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Right Button"
+      },
+      "description": {
+        "en": "Map mouse right button to an N64 button."
+      },
+      "default": "A",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-middle",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Middle Button"
+      },
+      "description": {
+        "en": "Map mouse middle button to an N64 button."
+      },
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-wheel-up",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Wheel Up"
+      },
+      "description": {
+        "en": "Map mouse wheel up to an N64 button."
+      },
+      "default": "L",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-mouse-wheel-down",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Wheel Down"
+      },
+      "description": {
+        "en": "Map mouse wheel down to an N64 button."
+      },
+      "default": "R",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-mode",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Mode"
+      },
+      "description": {
+        "en": "'Stereoscopic' renders each eye separately for real depth. 'Immersive' needs a VR headset: the game fills the view and turning your head turns the game's camera; scenes that can't fill the view fall back to the screen. Both double the rendering work, turn on frame buffer emulation and need a frontend that supports video views. Resolution and aspect ratio apply per eye. Restart required."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "stereoscopic",
+          "label": {
+            "en": "Stereoscopic"
+          }
+        },
+        {
+          "value": "immersive",
+          "label": {
+            "en": "Immersive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-separation",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Eye Separation"
+      },
+      "description": {
+        "en": "Strength of the 3D effect: the parallax of distant objects, in thousandths of the screen width. Lower is more comfortable."
+      },
+      "default": "30",
+      "choices": [
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-depth-boost",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Depth Boost"
+      },
+      "description": {
+        "en": "Spreads deep scenes, such as race tracks, that would otherwise look flat near the horizon."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-immersive-world-scale",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Immersive World Size"
+      },
+      "description": {
+        "en": "Immersive mode only. Shows the scene at a smaller angle, as if the game's camera had a narrower view. Head turns still match. Below 100% the picture no longer fills the view."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-immersive-hud-scale",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Immersive HUD Size"
+      },
+      "description": {
+        "en": "Immersive mode only. How wide the HUD and overlays are spread. At 100% they cover as much of the view as the game's own camera, which can push them into the corners."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-immersive-distance",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Immersive Camera Distance"
+      },
+      "description": {
+        "en": "Immersive mode only. Moves the camera back along its own axis, in percent of the nearest depth of the scene."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "125",
+          "label": {
+            "en": "125%"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "175",
+          "label": {
+            "en": "175%"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200%"
+          }
+        },
+        {
+          "value": "225",
+          "label": {
+            "en": "225%"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250%"
+          }
+        },
+        {
+          "value": "275",
+          "label": {
+            "en": "275%"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-controller",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Aim"
+      },
+      "description": {
+        "en": "Aim with a VR motion controller like a laser pointer. This drives the N64 analog stick. Needs a headset session."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "left",
+          "label": {
+            "en": "Left Controller"
+          }
+        },
+        {
+          "value": "right",
+          "label": {
+            "en": "Right Controller"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-output",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Output"
+      },
+      "description": {
+        "en": "The laser pointer drives the analog stick, or four configurable buttons. Only used while VR Laser Pointer Aim is set to a controller."
+      },
+      "default": "stick",
+      "choices": [
+        {
+          "value": "stick",
+          "label": {
+            "en": "Analog Stick (Pad 1)"
+          }
+        },
+        {
+          "value": "buttons",
+          "label": {
+            "en": "Four Buttons (Pad 1)"
+          }
+        },
+        {
+          "value": "stick-p2",
+          "label": {
+            "en": "Analog Stick (Pad 2)"
+          }
+        },
+        {
+          "value": "buttons-p2",
+          "label": {
+            "en": "Four Buttons (Pad 2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-invert-y",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Invert Y (Thumbstick mode only)"
+      },
+      "description": {
+        "en": "Invert the vertical axis of laser pointer aim. Only used while VR Laser Pointer Aim is set to a controller."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-button-threshold",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Button Threshold (Four Buttons mode only)"
+      },
+      "description": {
+        "en": "Four Buttons output only. How far from the centre the pointer must be to press a direction, in percent of its range. Releases a little closer to the centre than it presses."
+      },
+      "default": "50",
+      "choices": [
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-button-up",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Up Button"
+      },
+      "description": {
+        "en": "Four Buttons output only. Button pressed while the pointer is above the threshold."
+      },
+      "default": "C-Up",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        },
+        {
+          "value": "D-Pad Up",
+          "label": {
+            "en": "D-Pad Up"
+          }
+        },
+        {
+          "value": "D-Pad Down",
+          "label": {
+            "en": "D-Pad Down"
+          }
+        },
+        {
+          "value": "D-Pad Left",
+          "label": {
+            "en": "D-Pad Left"
+          }
+        },
+        {
+          "value": "D-Pad Right",
+          "label": {
+            "en": "D-Pad Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-button-down",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Down Button"
+      },
+      "description": {
+        "en": "Four Buttons output only. Button pressed while the pointer is below the threshold."
+      },
+      "default": "C-Down",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        },
+        {
+          "value": "D-Pad Up",
+          "label": {
+            "en": "D-Pad Up"
+          }
+        },
+        {
+          "value": "D-Pad Down",
+          "label": {
+            "en": "D-Pad Down"
+          }
+        },
+        {
+          "value": "D-Pad Left",
+          "label": {
+            "en": "D-Pad Left"
+          }
+        },
+        {
+          "value": "D-Pad Right",
+          "label": {
+            "en": "D-Pad Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-button-left",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Left Button"
+      },
+      "description": {
+        "en": "Four Buttons output only. Button pressed while the pointer is left of the threshold."
+      },
+      "default": "C-Left",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        },
+        {
+          "value": "D-Pad Up",
+          "label": {
+            "en": "D-Pad Up"
+          }
+        },
+        {
+          "value": "D-Pad Down",
+          "label": {
+            "en": "D-Pad Down"
+          }
+        },
+        {
+          "value": "D-Pad Left",
+          "label": {
+            "en": "D-Pad Left"
+          }
+        },
+        {
+          "value": "D-Pad Right",
+          "label": {
+            "en": "D-Pad Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-vr-aim-button-right",
+      "group": "vr",
+      "type": "choice",
+      "title": {
+        "en": "VR Laser Pointer Right Button"
+      },
+      "description": {
+        "en": "Four Buttons output only. Button pressed while the pointer is right of the threshold."
+      },
+      "default": "C-Right",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A Button"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B Button"
+          }
+        },
+        {
+          "value": "Z",
+          "label": {
+            "en": "Z Trigger"
+          }
+        },
+        {
+          "value": "L",
+          "label": {
+            "en": "L Trigger"
+          }
+        },
+        {
+          "value": "R",
+          "label": {
+            "en": "R Trigger"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "C-Up",
+          "label": {
+            "en": "C-Up"
+          }
+        },
+        {
+          "value": "C-Down",
+          "label": {
+            "en": "C-Down"
+          }
+        },
+        {
+          "value": "C-Left",
+          "label": {
+            "en": "C-Left"
+          }
+        },
+        {
+          "value": "C-Right",
+          "label": {
+            "en": "C-Right"
+          }
+        },
+        {
+          "value": "D-Pad Up",
+          "label": {
+            "en": "D-Pad Up"
+          }
+        },
+        {
+          "value": "D-Pad Down",
+          "label": {
+            "en": "D-Pad Down"
+          }
+        },
+        {
+          "value": "D-Pad Left",
+          "label": {
+            "en": "D-Pad Left"
+          }
+        },
+        {
+          "value": "D-Pad Right",
+          "label": {
+            "en": "D-Pad Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-testmode",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Test Mode"
+      },
+      "description": {
+        "en": "Boot the arcade board's test menu instead of the game."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-coinage",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Coinage"
+      },
+      "description": {
+        "en": "Coins needed per credit (Star Soldier, Vivid Dolls, Hi Pai Paradise 1/2)."
+      },
+      "default": "1 Coin 1 Credit",
+      "choices": [
+        {
+          "value": "1 Coin 1 Credit",
+          "label": {
+            "en": "1 Coin 1 Credit"
+          }
+        },
+        {
+          "value": "1 Coin 2 Credits",
+          "label": {
+            "en": "1 Coin 2 Credits"
+          }
+        },
+        {
+          "value": "1 Coin 3 Credits",
+          "label": {
+            "en": "1 Coin 3 Credits"
+          }
+        },
+        {
+          "value": "1 Coin 4 Credits",
+          "label": {
+            "en": "1 Coin 4 Credits"
+          }
+        },
+        {
+          "value": "2 Coins 1 Credit",
+          "label": {
+            "en": "2 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "3 Coins 1 Credit",
+          "label": {
+            "en": "3 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "4 Coins 1 Credit",
+          "label": {
+            "en": "4 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "5 Coins 1 Credit",
+          "label": {
+            "en": "5 Coins 1 Credit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-difficulty",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Difficulty"
+      },
+      "description": {
+        "en": "Game difficulty (Star Soldier, Vivid Dolls, Hi Pai Paradise 1/2)."
+      },
+      "default": "Normal",
+      "choices": [
+        {
+          "value": "Normal",
+          "label": {
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "Easy",
+          "label": {
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "Hard",
+          "label": {
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "Hardest",
+          "label": {
+            "en": "Hardest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-demosound",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Demo Sounds"
+      },
+      "description": {
+        "en": "Play sound in attract mode (Star Soldier, Hi Pai Paradise 1/2)."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-language",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Language (Star Soldier)"
+      },
+      "description": {
+        "en": "In-game language for Star Soldier: Vanishing Earth."
+      },
+      "default": "English",
+      "choices": [
+        {
+          "value": "English",
+          "label": {
+            "en": "English"
+          }
+        },
+        {
+          "value": "Japanese",
+          "label": {
+            "en": "Japanese"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-players",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Players (Star Soldier)"
+      },
+      "description": {
+        "en": "Number of players supported by the cabinet."
+      },
+      "default": "3",
+      "choices": [
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-joystick",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Joystick Type (Star Soldier)"
+      },
+      "description": {
+        "en": "Cabinet joystick type."
+      },
+      "default": "2D",
+      "choices": [
+        {
+          "value": "2D",
+          "label": {
+            "en": "2D"
+          }
+        },
+        {
+          "value": "3D",
+          "label": {
+            "en": "3D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-autolevel",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Auto Level (Star Soldier)"
+      },
+      "description": {
+        "en": "Auto level speed."
+      },
+      "default": "Normal",
+      "choices": [
+        {
+          "value": "Normal",
+          "label": {
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "Slow",
+          "label": {
+            "en": "Slow"
+          }
+        },
+        {
+          "value": "Fast1",
+          "label": {
+            "en": "Fast1"
+          }
+        },
+        {
+          "value": "Fast2",
+          "label": {
+            "en": "Fast2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-rapid",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Rapid Fire (Star Soldier)"
+      },
+      "description": {
+        "en": "Enable rapid fire."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-extend",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Extend (Star Soldier)"
+      },
+      "description": {
+        "en": "Score for an extra life."
+      },
+      "default": "30,000,000",
+      "choices": [
+        {
+          "value": "30,000,000",
+          "label": {
+            "en": "30,000,000"
+          }
+        },
+        {
+          "value": "50,000,000",
+          "label": {
+            "en": "50,000,000"
+          }
+        },
+        {
+          "value": "70,000,000",
+          "label": {
+            "en": "70,000,000"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-lives",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Lives (Vivid Dolls)"
+      },
+      "description": {
+        "en": "Number of lives."
+      },
+      "default": "4",
+      "choices": [
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-freeplay",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Free Play (Hi Pai Paradise)"
+      },
+      "description": {
+        "en": "Play without credits."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-continue",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Allow Continue (Hi Pai Paradise)"
+      },
+      "description": {
+        "en": "Allow continuing after a loss."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-n64-aleck64-kuitan",
+      "group": "aleck64",
+      "type": "choice",
+      "title": {
+        "en": "Aleck64: Kuitan (Hi Pai Paradise)"
+      },
+      "description": {
+        "en": "Mahjong kuitan rule."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    }
+  ]
+}

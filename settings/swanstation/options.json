@@ -1,0 +1,631 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "pgxp",
+    "audio",
+    "performance",
+    "input"
+  ],
+  "options": {
+    "swanstation_Console_Region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "swanstation_BIOS_PathNTSCJ": {
+      "group": "system"
+    },
+    "swanstation_BIOS_PathNTSCU": {
+      "group": "system"
+    },
+    "swanstation_BIOS_PathPAL": {
+      "group": "system"
+    },
+    "swanstation_BIOS_PatchFastBoot": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CDROM_RegionCheck": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CDROM_ReadThread": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false",
+        "featured": true
+      }
+    },
+    "swanstation_CDROM_LoadImagePatches": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CDROM_LoadImageToRAM": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CDROM_PreCacheCHD": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CDROM_MuteCDAudio": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false",
+        "featured": true
+      }
+    },
+    "swanstation_CDROM_ReadSpeedup": {
+      "group": "system"
+    },
+    "swanstation_CDROM_SeekSpeedup": {
+      "group": "system"
+    },
+    "swanstation_CPU_ExecutionMode": {
+      "group": "performance"
+    },
+    "swanstation_GPU_Renderer": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "swanstation_GPU_ResolutionScale": {
+      "group": "video"
+    },
+    "swanstation_GPU_UseThread": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_UseSoftwareRendererForReadbacks": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_MSAA": {
+      "group": "system"
+    },
+    "swanstation_GPU_TrueColor": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_ScaledDithering": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_DisableInterlacing": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_ForceNTSCTimings": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Display_Force4_3For24Bit": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_ChromaSmoothing24Bit": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_TextureFilter": {
+      "group": "video"
+    },
+    "swanstation_GPU_WidescreenHack": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPEnable": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPCulling": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPTextureCorrection": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPColorCorrection": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPDepthBuffer": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPVertexCache": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPCPU": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPPreserveProjFP": {
+      "group": "pgxp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_GPU_PGXPTolerance": {
+      "group": "pgxp"
+    },
+    "swanstation_GPU_PGXPDepthClearThreshold": {
+      "group": "pgxp"
+    },
+    "swanstation_Display_AspectRatio": {
+      "group": "video"
+    },
+    "swanstation_Display_CustomAspectRatioNumerator": {
+      "group": "video"
+    },
+    "swanstation_Display_CustomAspectRatioDenominator": {
+      "group": "video"
+    },
+    "swanstation_Display_CropMode": {
+      "group": "system"
+    },
+    "swanstation_GPU_DownsampleMode": {
+      "group": "system"
+    },
+    "swanstation_GPU_ShaderPrecompile": {
+      "group": "system"
+    },
+    "swanstation_Display_ShowOSDMessages": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Display_ActiveStartOffset": {
+      "group": "system"
+    },
+    "swanstation_Display_ActiveEndOffset": {
+      "group": "system"
+    },
+    "swanstation_Display_LineStartOffset": {
+      "group": "system"
+    },
+    "swanstation_Display_LineEndOffset": {
+      "group": "system"
+    },
+    "swanstation_MemoryCards_Card1Type": {
+      "group": "system"
+    },
+    "swanstation_MemoryCards_Card2Type": {
+      "group": "system"
+    },
+    "swanstation_MemoryCards_UsePlaylistTitle": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_ControllerPorts_MultitapMode": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "swanstation_Controller_AnalogCombo": {
+      "group": "input"
+    },
+    "swanstation_Controller_EnableRumble": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller_ShowCrosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller1_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller1_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller1_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller1_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller1_XScale": {
+      "group": "input"
+    },
+    "swanstation_Controller1_YScale": {
+      "group": "input"
+    },
+    "swanstation_Controller1_SteeringDeadzone": {
+      "group": "input"
+    },
+    "swanstation_Controller1_TwistResponse": {
+      "group": "input"
+    },
+    "swanstation_Controller2_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller2_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller2_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller2_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller2_XScale": {
+      "group": "input"
+    },
+    "swanstation_Controller2_YScale": {
+      "group": "input"
+    },
+    "swanstation_Controller2_SteeringDeadzone": {
+      "group": "input"
+    },
+    "swanstation_Controller2_TwistResponse": {
+      "group": "input"
+    },
+    "swanstation_Controller3_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller3_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller3_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller3_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller3_SteeringDeadzone": {
+      "group": "input"
+    },
+    "swanstation_Controller3_TwistResponse": {
+      "group": "input"
+    },
+    "swanstation_Controller4_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller4_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller4_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller4_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller4_SteeringDeadzone": {
+      "group": "input"
+    },
+    "swanstation_Controller4_TwistResponse": {
+      "group": "input"
+    },
+    "swanstation_Controller5_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller5_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller5_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller5_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller6_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller6_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller6_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller6_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller7_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller7_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller7_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller7_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_Controller8_ForceAnalog": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller8_AnalogDPadInDigitalMode": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Controller8_AxisScale": {
+      "group": "input"
+    },
+    "swanstation_Controller8_VibrationBias": {
+      "group": "input"
+    },
+    "swanstation_CDROM_ReadaheadSectors": {
+      "group": "system"
+    },
+    "swanstation_CPU_Overclock": {
+      "group": "performance"
+    },
+    "swanstation_Main_ApplyGameSettings": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Logging_LogLevel": {
+      "group": "system"
+    },
+    "swanstation_CPU_RecompilerICache": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CPU_RecompilerBlockLinking": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_CPU_FastmemMode": {
+      "group": "performance"
+    },
+    "swanstation_CPU_FastmemRewrite": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_TextureReplacements_EnableVRAMWriteReplacements": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_TextureReplacements_PreloadTextures": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Main_RunaheadFrameCount": {
+      "group": "performance"
+    },
+    "swanstation_Console_Enable8MBRAM": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Hacks_OldMDECRoutines": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "swanstation_Audio_FastHook": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    }
+  }
+}

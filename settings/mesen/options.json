@@ -1,0 +1,140 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "input",
+    "performance"
+  ],
+  "options": {
+    "mesen_region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mesen_ramstate": {
+      "group": "system"
+    },
+    "mesen_fdsautoinsertdisk": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_fdsfastforwardload": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_ntsc_filter": {
+      "group": "video"
+    },
+    "mesen_palette": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mesen_overscan_vertical": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "mesen_overscan_horizontal": {
+      "group": "video"
+    },
+    "mesen_aspect_ratio": {
+      "group": "video"
+    },
+    "mesen_hdpacks": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_nospritelimit": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_screenrotation": {
+      "group": "video"
+    },
+    "mesen_fake_stereo": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_mute_triangle_ultrasonic": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_reduce_dmc_popping": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_swap_duty_cycle": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_disable_noise_mode_flag": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_audio_sample_rate": {
+      "group": "audio"
+    },
+    "mesen_controllerturbospeed": {
+      "group": "input"
+    },
+    "mesen_shift_buttons_clockwise": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mesen_overclock": {
+      "group": "performance"
+    },
+    "mesen_overclock_type": {
+      "group": "performance"
+    }
+  }
+}

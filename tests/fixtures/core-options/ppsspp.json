@@ -1,0 +1,4837 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Configure system options."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Configure video options."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Configure input options."
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Hacks"
+      },
+      "description": {
+        "en": "Configure speed and emulation hacks. Can cause rendering errors!"
+      }
+    },
+    {
+      "id": "network",
+      "title": {
+        "en": "Network"
+      },
+      "description": {
+        "en": "Configure network options."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "ppsspp_cpu_core",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CPU Core"
+      },
+      "description": {},
+      "default": "JIT",
+      "choices": [
+        {
+          "value": "JIT",
+          "label": {
+            "en": "Dynarec (JIT)"
+          }
+        },
+        {
+          "value": "IR JIT",
+          "label": {
+            "en": "IR Interpreter"
+          }
+        },
+        {
+          "value": "Interpreter",
+          "label": {
+            "en": "Interpreter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_fast_memory",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Fast Memory"
+      },
+      "description": {
+        "en": "Unstable."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_ignore_bad_memory_access",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Ignore Bad Memory Accesses"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_io_timing_method",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "I/O Timing Method"
+      },
+      "description": {},
+      "default": "Fast",
+      "choices": [
+        {
+          "value": "Fast",
+          "label": {
+            "en": "Fast"
+          }
+        },
+        {
+          "value": "Host",
+          "label": {
+            "en": "Host"
+          }
+        },
+        {
+          "value": "Simulate UMD delays",
+          "label": {
+            "en": "Simulate UMD delays"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_force_lag_sync",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Force Real Clock Sync"
+      },
+      "description": {
+        "en": "Slower, less lag."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_locked_cpu_speed",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Locked CPU Speed"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "222MHz",
+          "label": {
+            "en": "222MHz"
+          }
+        },
+        {
+          "value": "266MHz",
+          "label": {
+            "en": "266MHz"
+          }
+        },
+        {
+          "value": "333MHz",
+          "label": {
+            "en": "333MHz"
+          }
+        },
+        {
+          "value": "366MHz",
+          "label": {
+            "en": "366MHz"
+          }
+        },
+        {
+          "value": "399MHz",
+          "label": {
+            "en": "399MHz"
+          }
+        },
+        {
+          "value": "432MHz",
+          "label": {
+            "en": "432MHz"
+          }
+        },
+        {
+          "value": "444MHz",
+          "label": {
+            "en": "444MHz"
+          }
+        },
+        {
+          "value": "466MHz",
+          "label": {
+            "en": "466MHz"
+          }
+        },
+        {
+          "value": "499MHz",
+          "label": {
+            "en": "499MHz"
+          }
+        },
+        {
+          "value": "532MHz",
+          "label": {
+            "en": "532MHz"
+          }
+        },
+        {
+          "value": "555MHz",
+          "label": {
+            "en": "555MHz"
+          }
+        },
+        {
+          "value": "566MHz",
+          "label": {
+            "en": "566MHz"
+          }
+        },
+        {
+          "value": "599MHz",
+          "label": {
+            "en": "599MHz"
+          }
+        },
+        {
+          "value": "632MHz",
+          "label": {
+            "en": "632MHz"
+          }
+        },
+        {
+          "value": "666MHz",
+          "label": {
+            "en": "666MHz"
+          }
+        },
+        {
+          "value": "777MHz",
+          "label": {
+            "en": "777MHz"
+          }
+        },
+        {
+          "value": "888MHz",
+          "label": {
+            "en": "888MHz"
+          }
+        },
+        {
+          "value": "999MHz",
+          "label": {
+            "en": "999MHz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_memstick_inserted",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Memory Stick Inserted"
+      },
+      "description": {
+        "en": "Some games require ejecting/inserting the Memory Stick."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_cache_iso",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Cache Full ISO in RAM"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_cheats",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Internal Cheats Support"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_language",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Game Language"
+      },
+      "description": {
+        "en": "'Automatic' will use the frontend language."
+      },
+      "default": "Automatic",
+      "choices": [
+        {
+          "value": "Automatic",
+          "label": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "value": "English",
+          "label": {
+            "en": "English"
+          }
+        },
+        {
+          "value": "Japanese",
+          "label": {
+            "en": "Japanese"
+          }
+        },
+        {
+          "value": "French",
+          "label": {
+            "en": "French"
+          }
+        },
+        {
+          "value": "Spanish",
+          "label": {
+            "en": "Spanish"
+          }
+        },
+        {
+          "value": "German",
+          "label": {
+            "en": "German"
+          }
+        },
+        {
+          "value": "Italian",
+          "label": {
+            "en": "Italian"
+          }
+        },
+        {
+          "value": "Dutch",
+          "label": {
+            "en": "Dutch"
+          }
+        },
+        {
+          "value": "Portuguese",
+          "label": {
+            "en": "Portuguese"
+          }
+        },
+        {
+          "value": "Russian",
+          "label": {
+            "en": "Russian"
+          }
+        },
+        {
+          "value": "Korean",
+          "label": {
+            "en": "Korean"
+          }
+        },
+        {
+          "value": "Chinese Traditional",
+          "label": {
+            "en": "Chinese Traditional"
+          }
+        },
+        {
+          "value": "Chinese Simplified",
+          "label": {
+            "en": "Chinese Simplified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_psp_model",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "PSP Model"
+      },
+      "description": {},
+      "default": "psp_2000_3000",
+      "choices": [
+        {
+          "value": "psp_1000",
+          "label": {
+            "en": "PSP-1000"
+          }
+        },
+        {
+          "value": "psp_2000_3000",
+          "label": {
+            "en": "PSP-2000/3000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_backend",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Backend"
+      },
+      "description": {
+        "en": "'Automatic' will use the frontend video driver. Core restart required."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "value": "opengl",
+          "label": {
+            "en": "OpenGL"
+          }
+        },
+        {
+          "value": "vulkan",
+          "label": {
+            "en": "Vulkan"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_software_rendering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Software Rendering"
+      },
+      "description": {
+        "en": "Slow, accurate. Core restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_internal_resolution",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Rendering Resolution"
+      },
+      "description": {
+        "en": "Core restart required with Vulkan."
+      },
+      "default": "480x272",
+      "choices": [
+        {
+          "value": "480x272",
+          "label": {
+            "en": "1x (480x272)"
+          }
+        },
+        {
+          "value": "960x544",
+          "label": {
+            "en": "2x (960x544)"
+          }
+        },
+        {
+          "value": "1440x816",
+          "label": {
+            "en": "3x (1440x816)"
+          }
+        },
+        {
+          "value": "1920x1088",
+          "label": {
+            "en": "4x (1920x1088)"
+          }
+        },
+        {
+          "value": "2400x1360",
+          "label": {
+            "en": "5x (2400x1360)"
+          }
+        },
+        {
+          "value": "2880x1632",
+          "label": {
+            "en": "6x (2880x1632)"
+          }
+        },
+        {
+          "value": "3360x1904",
+          "label": {
+            "en": "7x (3360x1904)"
+          }
+        },
+        {
+          "value": "3840x2176",
+          "label": {
+            "en": "8x (3840x2176)"
+          }
+        },
+        {
+          "value": "4320x2448",
+          "label": {
+            "en": "9x (4320x2448)"
+          }
+        },
+        {
+          "value": "4800x2720",
+          "label": {
+            "en": "10x (4800x2720)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_mulitsample_level",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "MSAA Antialiasing"
+      },
+      "description": {
+        "en": "Vulkan only. Core restart required."
+      },
+      "default": "Disabled",
+      "choices": [
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "x2",
+          "label": {
+            "en": "x2"
+          }
+        },
+        {
+          "value": "x4",
+          "label": {
+            "en": "x4"
+          }
+        },
+        {
+          "value": "x8",
+          "label": {
+            "en": "x8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_cropto16x9",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Crop to 16x9"
+      },
+      "description": {
+        "en": "Remove one line from top and bottom to get exact 16:9. Core restart required with Vulkan."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_frameskip",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Frameskip"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_frameskiptype",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Frameskip Type"
+      },
+      "description": {},
+      "default": "Number of frames",
+      "choices": [
+        {
+          "value": "Number of frames",
+          "label": {
+            "en": "Number of frames"
+          }
+        },
+        {
+          "value": "Percent of FPS",
+          "label": {
+            "en": "Percent of FPS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_auto_frameskip",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Auto Frameskip"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_frame_duplication",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Render Duplicate Frames to 60 Hz"
+      },
+      "description": {
+        "en": "Can make framerate smoother in games that run at lower framerates."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_detect_vsync_swap_interval",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Detect Frame Rate Changes"
+      },
+      "description": {
+        "en": "Notify frontend."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_inflight_frames",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Buffer Graphics Commands"
+      },
+      "description": {
+        "en": "GL/Vulkan only, slower, less lag, restart."
+      },
+      "default": "Up to 2",
+      "choices": [
+        {
+          "value": "No buffer",
+          "label": {
+            "en": "No buffer"
+          }
+        },
+        {
+          "value": "Up to 1",
+          "label": {
+            "en": "Up to 1"
+          }
+        },
+        {
+          "value": "Up to 2",
+          "label": {
+            "en": "Up to 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_button_preference",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Confirmation Button"
+      },
+      "description": {},
+      "default": "Cross",
+      "choices": [
+        {
+          "value": "Cross",
+          "label": {
+            "en": "Cross"
+          }
+        },
+        {
+          "value": "Circle",
+          "label": {
+            "en": "Circle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_analog_is_circular",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Circle vs Square Gate Compensation"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_analog_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Deadzone"
+      },
+      "description": {
+        "en": "Additional deadzone to apply after frontend input."
+      },
+      "default": "0.0",
+      "choices": [
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "0.05",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "0.10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "0.15",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "0.20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "0.25",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "0.30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "0.35",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "0.40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "0.45",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "0.50",
+          "label": {
+            "en": "50%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_analog_sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Axis Scale"
+      },
+      "description": {
+        "en": "Additional sensitivity factor to apply after frontend input."
+      },
+      "default": "1.00",
+      "choices": [
+        {
+          "value": "1.00",
+          "label": {
+            "en": "1.00"
+          }
+        },
+        {
+          "value": "1.01",
+          "label": {
+            "en": "1.01"
+          }
+        },
+        {
+          "value": "1.02",
+          "label": {
+            "en": "1.02"
+          }
+        },
+        {
+          "value": "1.03",
+          "label": {
+            "en": "1.03"
+          }
+        },
+        {
+          "value": "1.04",
+          "label": {
+            "en": "1.04"
+          }
+        },
+        {
+          "value": "1.05",
+          "label": {
+            "en": "1.05"
+          }
+        },
+        {
+          "value": "1.06",
+          "label": {
+            "en": "1.06"
+          }
+        },
+        {
+          "value": "1.07",
+          "label": {
+            "en": "1.07"
+          }
+        },
+        {
+          "value": "1.08",
+          "label": {
+            "en": "1.08"
+          }
+        },
+        {
+          "value": "1.09",
+          "label": {
+            "en": "1.09"
+          }
+        },
+        {
+          "value": "1.10",
+          "label": {
+            "en": "1.10"
+          }
+        },
+        {
+          "value": "1.11",
+          "label": {
+            "en": "1.11"
+          }
+        },
+        {
+          "value": "1.12",
+          "label": {
+            "en": "1.12"
+          }
+        },
+        {
+          "value": "1.13",
+          "label": {
+            "en": "1.13"
+          }
+        },
+        {
+          "value": "1.14",
+          "label": {
+            "en": "1.14"
+          }
+        },
+        {
+          "value": "1.15",
+          "label": {
+            "en": "1.15"
+          }
+        },
+        {
+          "value": "1.16",
+          "label": {
+            "en": "1.16"
+          }
+        },
+        {
+          "value": "1.17",
+          "label": {
+            "en": "1.17"
+          }
+        },
+        {
+          "value": "1.18",
+          "label": {
+            "en": "1.18"
+          }
+        },
+        {
+          "value": "1.19",
+          "label": {
+            "en": "1.19"
+          }
+        },
+        {
+          "value": "1.20",
+          "label": {
+            "en": "1.20"
+          }
+        },
+        {
+          "value": "1.21",
+          "label": {
+            "en": "1.21"
+          }
+        },
+        {
+          "value": "1.22",
+          "label": {
+            "en": "1.22"
+          }
+        },
+        {
+          "value": "1.23",
+          "label": {
+            "en": "1.23"
+          }
+        },
+        {
+          "value": "1.24",
+          "label": {
+            "en": "1.24"
+          }
+        },
+        {
+          "value": "1.25",
+          "label": {
+            "en": "1.25"
+          }
+        },
+        {
+          "value": "1.26",
+          "label": {
+            "en": "1.26"
+          }
+        },
+        {
+          "value": "1.27",
+          "label": {
+            "en": "1.27"
+          }
+        },
+        {
+          "value": "1.28",
+          "label": {
+            "en": "1.28"
+          }
+        },
+        {
+          "value": "1.29",
+          "label": {
+            "en": "1.29"
+          }
+        },
+        {
+          "value": "1.30",
+          "label": {
+            "en": "1.30"
+          }
+        },
+        {
+          "value": "1.31",
+          "label": {
+            "en": "1.31"
+          }
+        },
+        {
+          "value": "1.32",
+          "label": {
+            "en": "1.32"
+          }
+        },
+        {
+          "value": "1.33",
+          "label": {
+            "en": "1.33"
+          }
+        },
+        {
+          "value": "1.34",
+          "label": {
+            "en": "1.34"
+          }
+        },
+        {
+          "value": "1.35",
+          "label": {
+            "en": "1.35"
+          }
+        },
+        {
+          "value": "1.36",
+          "label": {
+            "en": "1.36"
+          }
+        },
+        {
+          "value": "1.37",
+          "label": {
+            "en": "1.37"
+          }
+        },
+        {
+          "value": "1.38",
+          "label": {
+            "en": "1.38"
+          }
+        },
+        {
+          "value": "1.39",
+          "label": {
+            "en": "1.39"
+          }
+        },
+        {
+          "value": "1.40",
+          "label": {
+            "en": "1.40"
+          }
+        },
+        {
+          "value": "1.41",
+          "label": {
+            "en": "1.41"
+          }
+        },
+        {
+          "value": "1.42",
+          "label": {
+            "en": "1.42"
+          }
+        },
+        {
+          "value": "1.43",
+          "label": {
+            "en": "1.43"
+          }
+        },
+        {
+          "value": "1.44",
+          "label": {
+            "en": "1.44"
+          }
+        },
+        {
+          "value": "1.45",
+          "label": {
+            "en": "1.45"
+          }
+        },
+        {
+          "value": "1.46",
+          "label": {
+            "en": "1.46"
+          }
+        },
+        {
+          "value": "1.47",
+          "label": {
+            "en": "1.47"
+          }
+        },
+        {
+          "value": "1.48",
+          "label": {
+            "en": "1.48"
+          }
+        },
+        {
+          "value": "1.49",
+          "label": {
+            "en": "1.49"
+          }
+        },
+        {
+          "value": "1.50",
+          "label": {
+            "en": "1.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_skip_buffer_effects",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Skip Buffer Effects"
+      },
+      "description": {
+        "en": "Faster, but nothing may draw in some games."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_disable_range_culling",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Disable Culling"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_skip_gpu_readbacks",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Skip GPU Readbacks"
+      },
+      "description": {
+        "en": "Some games require GPU readbacks, so be careful."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_lazy_texture_caching",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Lazy Texture Caching (Speedup)"
+      },
+      "description": {
+        "en": "Faster, but can cause text problems in a few games."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_spline_quality",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Spline/Bezier Curves Quality"
+      },
+      "description": {
+        "en": "Only used by some games, controls smoothness of curves."
+      },
+      "default": "High",
+      "choices": [
+        {
+          "value": "Low",
+          "label": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "High",
+          "label": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_lower_resolution_for_effects",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Lower Resolution for Effects"
+      },
+      "description": {
+        "en": "Reduces artifacts."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Safe",
+          "label": {
+            "en": "Safe"
+          }
+        },
+        {
+          "value": "Balanced",
+          "label": {
+            "en": "Balanced"
+          }
+        },
+        {
+          "value": "Aggressive",
+          "label": {
+            "en": "Aggressive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_gpu_hardware_transform",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Hardware Transform"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_software_skinning",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Software Skinning"
+      },
+      "description": {
+        "en": "Combine skinned model draws on the CPU, faster in most games."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_hardware_tesselation",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Hardware Tesselation"
+      },
+      "description": {
+        "en": "Uses hardware to make curves."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_scaling_type",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Upscale Type"
+      },
+      "description": {},
+      "default": "xbrz",
+      "choices": [
+        {
+          "value": "xbrz",
+          "label": {
+            "en": "xBRZ"
+          }
+        },
+        {
+          "value": "hybrid",
+          "label": {
+            "en": "Hybrid"
+          }
+        },
+        {
+          "value": "bicubic",
+          "label": {
+            "en": "Bicubic"
+          }
+        },
+        {
+          "value": "hybrid_bicubic",
+          "label": {
+            "en": "Hybrid + Bicubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_scaling_level",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Upscaling Level"
+      },
+      "description": {
+        "en": "CPU heavy, some scaling may be delayed to avoid stutter."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3x",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5x",
+          "label": {
+            "en": "5x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_deposterize",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Deposterize"
+      },
+      "description": {
+        "en": "Fixes visual banding glitches in upscaled textures."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_shader",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Shader"
+      },
+      "description": {
+        "en": "Vulkan only, overrides 'Texture Scaling Type'."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2xBRZ",
+          "label": {
+            "en": "Tex2xBRZ"
+          }
+        },
+        {
+          "value": "4xBRZ",
+          "label": {
+            "en": "Tex4xBRZ"
+          }
+        },
+        {
+          "value": "MMPX",
+          "label": {
+            "en": "TexMMPX"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_anisotropic_filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Anisotropic Filtering"
+      },
+      "description": {},
+      "default": "16x",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "16x",
+          "label": {
+            "en": "16x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Filtering"
+      },
+      "description": {},
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Nearest",
+          "label": {
+            "en": "Nearest"
+          }
+        },
+        {
+          "value": "Linear",
+          "label": {
+            "en": "Linear"
+          }
+        },
+        {
+          "value": "Auto max quality",
+          "label": {
+            "en": "Auto max quality"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_smart_2d_texture_filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Smart 2D Texture Filtering"
+      },
+      "description": {
+        "en": "Gets rid of some visual artifacts caused by unnecessary texture filtering in some 2D games, by switching to nearest filtering."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_texture_replacement",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Replacement"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_enable_wlan",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Enable Networking/WLAN (Beta, may break games)"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address01",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  1: x-:--:--:--:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address02",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  2: -x:--:--:--:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address03",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  3: --:x-:--:--:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address04",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  4: --:-x:--:--:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address05",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  5: --:--:x-:--:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address06",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  6: --:--:-x:--:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address07",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  7: --:--:--:x-:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address08",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  8: --:--:--:-x:--:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address09",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt  9: --:--:--:--:x-:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address10",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt 10: --:--:--:--:-x:--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address11",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt 11: --:--:--:--:--:x-"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_mac_address12",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "MAC Address Pt 12: --:--:--:--:--:-x"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "a",
+          "label": {
+            "en": "a"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "en": "b"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "en": "c"
+          }
+        },
+        {
+          "value": "d",
+          "label": {
+            "en": "d"
+          }
+        },
+        {
+          "value": "e",
+          "label": {
+            "en": "e"
+          }
+        },
+        {
+          "value": "f",
+          "label": {
+            "en": "f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_wlan_channel",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "WLAN Channel"
+      },
+      "description": {},
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_enable_builtin_pro_ad_hoc_server",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Enable Built-in PRO Ad Hoc Server"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_change_pro_ad_hoc_server_address",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Change PRO Ad Hoc Server IP Address ('localhost' = multiple instances)"
+      },
+      "description": {},
+      "default": "socom.cc",
+      "choices": [
+        {
+          "value": "socom.cc",
+          "label": {
+            "en": "socom.cc"
+          }
+        },
+        {
+          "value": "psp.gameplayer.club",
+          "label": {
+            "en": "psp.gameplayer.club"
+          }
+        },
+        {
+          "value": "myneighborsushicat.com",
+          "label": {
+            "en": "myneighborsushicat.com"
+          }
+        },
+        {
+          "value": "localhost",
+          "label": {
+            "en": "localhost"
+          }
+        },
+        {
+          "value": "IP address",
+          "label": {
+            "en": "IP address"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address01",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  1: x--.---.---.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address02",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  2: -x-.---.---.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address03",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  3: --x.---.---.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address04",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  4: ---.x--.---.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address05",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  5: ---.-x-.---.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address06",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  6: ---.--x.---.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address07",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  7: ---.---.x--.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address08",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  8: ---.---.-x-.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address09",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt  9: ---.---.--x.---"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address10",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt 10: ---.---.---.x--"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address11",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt 11: ---.---.---.-x-"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_pro_ad_hoc_server_address12",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "PRO Ad Hoc Server IP Address Pt 12: ---.---.---.--x"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_enable_upnp",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Enable UPnP (Need a few seconds to detect)"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_upnp_use_original_port",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "UPnP Use Original Port ('ON' = PSP compatibility)"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_port_offset",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Port Offset ('0' = PSP compatibility)"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1000",
+          "label": {
+            "en": "1000"
+          }
+        },
+        {
+          "value": "2000",
+          "label": {
+            "en": "2000"
+          }
+        },
+        {
+          "value": "3000",
+          "label": {
+            "en": "3000"
+          }
+        },
+        {
+          "value": "4000",
+          "label": {
+            "en": "4000"
+          }
+        },
+        {
+          "value": "5000",
+          "label": {
+            "en": "5000"
+          }
+        },
+        {
+          "value": "6000",
+          "label": {
+            "en": "6000"
+          }
+        },
+        {
+          "value": "7000",
+          "label": {
+            "en": "7000"
+          }
+        },
+        {
+          "value": "8000",
+          "label": {
+            "en": "8000"
+          }
+        },
+        {
+          "value": "9000",
+          "label": {
+            "en": "9000"
+          }
+        },
+        {
+          "value": "10000",
+          "label": {
+            "en": "10000"
+          }
+        },
+        {
+          "value": "11000",
+          "label": {
+            "en": "11000"
+          }
+        },
+        {
+          "value": "12000",
+          "label": {
+            "en": "12000"
+          }
+        },
+        {
+          "value": "13000",
+          "label": {
+            "en": "13000"
+          }
+        },
+        {
+          "value": "14000",
+          "label": {
+            "en": "14000"
+          }
+        },
+        {
+          "value": "15000",
+          "label": {
+            "en": "15000"
+          }
+        },
+        {
+          "value": "16000",
+          "label": {
+            "en": "16000"
+          }
+        },
+        {
+          "value": "17000",
+          "label": {
+            "en": "17000"
+          }
+        },
+        {
+          "value": "18000",
+          "label": {
+            "en": "18000"
+          }
+        },
+        {
+          "value": "19000",
+          "label": {
+            "en": "19000"
+          }
+        },
+        {
+          "value": "20000",
+          "label": {
+            "en": "20000"
+          }
+        },
+        {
+          "value": "31000",
+          "label": {
+            "en": "31000"
+          }
+        },
+        {
+          "value": "32000",
+          "label": {
+            "en": "32000"
+          }
+        },
+        {
+          "value": "33000",
+          "label": {
+            "en": "33000"
+          }
+        },
+        {
+          "value": "34000",
+          "label": {
+            "en": "34000"
+          }
+        },
+        {
+          "value": "35000",
+          "label": {
+            "en": "35000"
+          }
+        },
+        {
+          "value": "36000",
+          "label": {
+            "en": "36000"
+          }
+        },
+        {
+          "value": "37000",
+          "label": {
+            "en": "37000"
+          }
+        },
+        {
+          "value": "38000",
+          "label": {
+            "en": "38000"
+          }
+        },
+        {
+          "value": "39000",
+          "label": {
+            "en": "39000"
+          }
+        },
+        {
+          "value": "40000",
+          "label": {
+            "en": "40000"
+          }
+        },
+        {
+          "value": "41000",
+          "label": {
+            "en": "41000"
+          }
+        },
+        {
+          "value": "42000",
+          "label": {
+            "en": "42000"
+          }
+        },
+        {
+          "value": "43000",
+          "label": {
+            "en": "43000"
+          }
+        },
+        {
+          "value": "44000",
+          "label": {
+            "en": "44000"
+          }
+        },
+        {
+          "value": "45000",
+          "label": {
+            "en": "45000"
+          }
+        },
+        {
+          "value": "46000",
+          "label": {
+            "en": "46000"
+          }
+        },
+        {
+          "value": "47000",
+          "label": {
+            "en": "47000"
+          }
+        },
+        {
+          "value": "48000",
+          "label": {
+            "en": "48000"
+          }
+        },
+        {
+          "value": "49000",
+          "label": {
+            "en": "49000"
+          }
+        },
+        {
+          "value": "50000",
+          "label": {
+            "en": "50000"
+          }
+        },
+        {
+          "value": "51000",
+          "label": {
+            "en": "51000"
+          }
+        },
+        {
+          "value": "52000",
+          "label": {
+            "en": "52000"
+          }
+        },
+        {
+          "value": "53000",
+          "label": {
+            "en": "53000"
+          }
+        },
+        {
+          "value": "54000",
+          "label": {
+            "en": "54000"
+          }
+        },
+        {
+          "value": "55000",
+          "label": {
+            "en": "55000"
+          }
+        },
+        {
+          "value": "56000",
+          "label": {
+            "en": "56000"
+          }
+        },
+        {
+          "value": "57000",
+          "label": {
+            "en": "57000"
+          }
+        },
+        {
+          "value": "58000",
+          "label": {
+            "en": "58000"
+          }
+        },
+        {
+          "value": "59000",
+          "label": {
+            "en": "59000"
+          }
+        },
+        {
+          "value": "60000",
+          "label": {
+            "en": "60000"
+          }
+        },
+        {
+          "value": "61000",
+          "label": {
+            "en": "61000"
+          }
+        },
+        {
+          "value": "62000",
+          "label": {
+            "en": "62000"
+          }
+        },
+        {
+          "value": "63000",
+          "label": {
+            "en": "63000"
+          }
+        },
+        {
+          "value": "64000",
+          "label": {
+            "en": "64000"
+          }
+        },
+        {
+          "value": "65000",
+          "label": {
+            "en": "65000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_minimum_timeout",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Minimum Timeout (Override in ms, '0' = default)"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "600"
+          }
+        },
+        {
+          "value": "700",
+          "label": {
+            "en": "700"
+          }
+        },
+        {
+          "value": "800",
+          "label": {
+            "en": "800"
+          }
+        },
+        {
+          "value": "900",
+          "label": {
+            "en": "900"
+          }
+        },
+        {
+          "value": "1000",
+          "label": {
+            "en": "1000"
+          }
+        },
+        {
+          "value": "1100",
+          "label": {
+            "en": "1100"
+          }
+        },
+        {
+          "value": "1200",
+          "label": {
+            "en": "1200"
+          }
+        },
+        {
+          "value": "1300",
+          "label": {
+            "en": "1300"
+          }
+        },
+        {
+          "value": "1400",
+          "label": {
+            "en": "1400"
+          }
+        },
+        {
+          "value": "1500",
+          "label": {
+            "en": "1500"
+          }
+        },
+        {
+          "value": "1600",
+          "label": {
+            "en": "1600"
+          }
+        },
+        {
+          "value": "1700",
+          "label": {
+            "en": "1700"
+          }
+        },
+        {
+          "value": "1800",
+          "label": {
+            "en": "1800"
+          }
+        },
+        {
+          "value": "1900",
+          "label": {
+            "en": "1900"
+          }
+        },
+        {
+          "value": "2000",
+          "label": {
+            "en": "2000"
+          }
+        },
+        {
+          "value": "3100",
+          "label": {
+            "en": "3100"
+          }
+        },
+        {
+          "value": "3200",
+          "label": {
+            "en": "3200"
+          }
+        },
+        {
+          "value": "3300",
+          "label": {
+            "en": "3300"
+          }
+        },
+        {
+          "value": "3400",
+          "label": {
+            "en": "3400"
+          }
+        },
+        {
+          "value": "3500",
+          "label": {
+            "en": "3500"
+          }
+        },
+        {
+          "value": "3600",
+          "label": {
+            "en": "3600"
+          }
+        },
+        {
+          "value": "3700",
+          "label": {
+            "en": "3700"
+          }
+        },
+        {
+          "value": "3800",
+          "label": {
+            "en": "3800"
+          }
+        },
+        {
+          "value": "3900",
+          "label": {
+            "en": "3900"
+          }
+        },
+        {
+          "value": "4000",
+          "label": {
+            "en": "4000"
+          }
+        },
+        {
+          "value": "4100",
+          "label": {
+            "en": "4100"
+          }
+        },
+        {
+          "value": "4200",
+          "label": {
+            "en": "4200"
+          }
+        },
+        {
+          "value": "4300",
+          "label": {
+            "en": "4300"
+          }
+        },
+        {
+          "value": "4400",
+          "label": {
+            "en": "4400"
+          }
+        },
+        {
+          "value": "4500",
+          "label": {
+            "en": "4500"
+          }
+        },
+        {
+          "value": "4600",
+          "label": {
+            "en": "4600"
+          }
+        },
+        {
+          "value": "4700",
+          "label": {
+            "en": "4700"
+          }
+        },
+        {
+          "value": "4800",
+          "label": {
+            "en": "4800"
+          }
+        },
+        {
+          "value": "4900",
+          "label": {
+            "en": "4900"
+          }
+        },
+        {
+          "value": "5000",
+          "label": {
+            "en": "5000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppsspp_forced_first_connect",
+      "group": "network",
+      "type": "choice",
+      "title": {
+        "en": "Forced First Connect (Faster connect)"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    }
+  ]
+}

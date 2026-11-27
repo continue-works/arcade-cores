@@ -1,0 +1,265 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "performance",
+    "video",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "pcsx_rearmed_region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pcsx_rearmed_bios": {
+      "group": "system"
+    },
+    "pcsx_rearmed_show_bios_bootlogo": {
+      "group": "system"
+    },
+    "pcsx_rearmed_memcard1": {
+      "group": "system"
+    },
+    "pcsx_rearmed_memcard2": {
+      "group": "system"
+    },
+    "pcsx_rearmed_cd_readahead": {
+      "group": "system"
+    },
+    "pcsx_rearmed_psxclock": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pcsx_rearmed_dithering": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pcsx_rearmed_gpu_thread_rendering": {
+      "group": "performance"
+    },
+    "pcsx_rearmed_frameskip_type": {
+      "group": "performance"
+    },
+    "pcsx_rearmed_frameskip_threshold": {
+      "group": "performance"
+    },
+    "pcsx_rearmed_frameskip_interval": {
+      "group": "performance"
+    },
+    "pcsx_rearmed_display_fps_v2": {
+      "group": "video"
+    },
+    "pcsx_rearmed_display_info": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_fractional_framerate": {
+      "group": "video"
+    },
+    "pcsx_rearmed_alt_flip": {
+      "group": "video"
+    },
+    "pcsx_rearmed_rgb32_output": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_scale_hires": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_gpu_slow_llists": {
+      "group": "video"
+    },
+    "pcsx_rearmed_show_overscan": {
+      "group": "video"
+    },
+    "pcsx_rearmed_screen_centering": {
+      "group": "video"
+    },
+    "pcsx_rearmed_screen_centering_x": {
+      "group": "video"
+    },
+    "pcsx_rearmed_screen_centering_y": {
+      "group": "video"
+    },
+    "pcsx_rearmed_screen_centering_h_adj": {
+      "group": "video"
+    },
+    "pcsx_rearmed_neon_interlace_enable_v2": {
+      "group": "video"
+    },
+    "pcsx_rearmed_neon_enhancement_enable": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_neon_enhancement_no_main": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_neon_enhancement_tex_adj_v2": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_spu_reverb": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "pcsx_rearmed_spu_interpolation": {
+      "group": "audio"
+    },
+    "pcsx_rearmed_nocdaudio": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_noxadecoding": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_spu_thread": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_show_input_settings": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "pcsx_rearmed_analog_axis_modifier": {
+      "group": "input"
+    },
+    "pcsx_rearmed_vibration": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_analog_combo": {
+      "group": "input"
+    },
+    "pcsx_rearmed_multitap": {
+      "group": "input"
+    },
+    "pcsx_rearmed_negcon_deadzone": {
+      "group": "input"
+    },
+    "pcsx_rearmed_negcon_response": {
+      "group": "input"
+    },
+    "pcsx_rearmed_input_sensitivity": {
+      "group": "input"
+    },
+    "pcsx_rearmed_crosshair1": {
+      "group": "input"
+    },
+    "pcsx_rearmed_crosshair2": {
+      "group": "input"
+    },
+    "pcsx_rearmed_konamigunadjustx": {
+      "group": "input"
+    },
+    "pcsx_rearmed_konamigunadjusty": {
+      "group": "input"
+    },
+    "pcsx_rearmed_gunconadjustx": {
+      "group": "input"
+    },
+    "pcsx_rearmed_gunconadjusty": {
+      "group": "input"
+    },
+    "pcsx_rearmed_gunconadjustratiox": {
+      "group": "input"
+    },
+    "pcsx_rearmed_gunconadjustratioy": {
+      "group": "input"
+    },
+    "pcsx_rearmed_icache_emulation": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_exception_emulation": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_cd_turbo": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pcsx_rearmed_nostalls": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  }
+}

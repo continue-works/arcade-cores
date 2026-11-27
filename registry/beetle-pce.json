@@ -1,0 +1,35 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/beetle-pce-libretro",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:974fe085a9842be2069afc95beaf469a90e9ae44",
+    "sha": "974fe085a9842be2069afc95beaf469a90e9ae44",
+    "version": "0.0.0",
+    "cart_version": "0.2.0-batch1.1"
+  },
+  "name": "Beetle PCE",
+  "author": "Mednafen Team",
+  "license": "GPLv2",
+  "license_marker": "Copyright",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "pce",
+    "pcecd"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "Beetle PCE",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "mednafen_pce",
+  "prebuilt_source_url": "https://github.com/libretro/beetle-pce-libretro"
+}

@@ -1,0 +1,1606 @@
+{
+  "groups": {
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    },
+    "performance": {
+      "title": "Performance and timing",
+      "description": "CPU execution, frame skipping and timing. Change one option at a time and check stability."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Sound synthesis, filters and channel levels. Some settings trade accuracy for performance."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    },
+    "parallel-rdp": {
+      "title": "ParaLLEl-RDP renderer",
+      "description": "Low-level graphics rendering and the VI display stage. Requires a compatible graphics interface; internal scaling and VI filters change clarity and cost."
+    },
+    "angrylion": {
+      "title": "Angrylion renderer",
+      "description": "CPU-based rendering focused on accurate N64 output. Filters and threading trade speed against the original display behavior."
+    },
+    "glide64": {
+      "title": "Glide64 renderer",
+      "description": "Compatibility and texture settings for the Glide64 plugin. Other graphics plugins ignore these controls."
+    },
+    "gliden64": {
+      "title": "GLideN64 renderer",
+      "description": "Hardware rendering, texture filters and framebuffer effects. These settings only apply when GLideN64 is selected and the host supports its graphics interface."
+    },
+    "vr": {
+      "title": "VR and stereoscopic display",
+      "description": "Two-eye rendering and motion-controller input need explicit support from the host and a VR session. These controls do not turn an ordinary window into a headset session."
+    },
+    "arcade": {
+      "title": "Aleck64 arcade hardware",
+      "description": "Aleck64 uses N64-derived arcade hardware. Cabinet settings only affect supported arcade games, not ordinary N64 cartridges."
+    }
+  },
+  "options": {
+    "parallel-n64-gfxplugin": {
+      "title": "RDP Plugin",
+      "choices": {
+        "angrylion": "Angrylion",
+        "gliden64": "GLideN64",
+        "glide64": "Glide64",
+        "gln64": "glN64",
+        "rice": "Rice"
+      },
+      "description": "Reality Display Processor plugin."
+    },
+    "parallel-n64-rspplugin": {
+      "title": "RSP Plugin",
+      "choices": {
+        "auto": "Auto",
+        "cxd4": "Cxd4",
+        "hle": "HLE"
+      },
+      "description": "Reality Signal Processor plugin."
+    },
+    "parallel-n64-cpucore": {
+      "title": "CPU Core",
+      "choices": {
+        "cached_interpreter": "Cached Interpreter",
+        "pure_interpreter": "Pure Interpreter",
+        "dynamic_recompiler": "Dynamic Recompiler (Ari64)"
+      },
+      "description": "CPU emulation mode."
+    },
+    "parallel-n64-disable_expmem": {
+      "title": "Enable Expansion Pak RAM",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Give the console 8MB of RAM instead of 4MB, as the Expansion Pak does. Games that require the Pak (Donkey Kong 64, Majora's Mask) will not boot with this disabled. Applied when content starts."
+    },
+    "parallel-n64-64dd-hardware": {
+      "title": "64DD Hardware",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Treat content without a recognised cartridge or disk header as a 64DD disk. Development disks and MAME/SDK dumps carry no header marker; regular cartridges and retail D64 images are identified by their header and unaffected by this setting."
+    },
+    "parallel-n64-boot-device": {
+      "title": "Boot Device",
+      "choices": {
+        "Default": "Default",
+        "64DD IPL": "64DD IPL"
+      },
+      "description": "Boot device used for 64DD mode."
+    },
+    "parallel-n64-sdcard": {
+      "title": "Flashcart SD Drive",
+      "choices": {
+        "disabled": "disabled",
+        "SummerCart64": "SummerCart64"
+      },
+      "description": "Emulate a flashcart."
+    },
+    "parallel-n64-virefresh": {
+      "title": "VI Refresh",
+      "choices": {
+        "auto": "Auto",
+        "1500": "1500",
+        "2200": "2200"
+      },
+      "description": "Video Interface clock speed."
+    },
+    "parallel-n64-allow-large-roms": {
+      "title": "Allow Large ROMs",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Enable support for ROMs that are larger than 64 MiB."
+    },
+    "parallel-n64-OverrideSaveType": {
+      "title": "Save Type For Unknown ROMs",
+      "choices": {
+        "NONE": "Auto",
+        "IGNORE": "Do not force",
+        "EEPROM_4KB": "EEPROM (4kB)",
+        "EEPROM_16KB": "EEPROM (16kB)",
+        "SRAM": "SRAM",
+        "FLASH_RAM": "FlashRAM",
+        "CONTROLLER_PACK": "MemPak"
+      },
+      "description": "Force save type when not sure."
+    },
+    "parallel-n64-rtc-savestate": {
+      "title": "Rollback N64 System Clock on Savestate Load",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Use state saved timestamp for system clock after loading a state."
+    },
+    "parallel-n64-allow-unaligned-dma": {
+      "title": "Unaligned DMA Behaviour",
+      "choices": {
+        "False": "Force Alignment",
+        "True": "Allow Unaligned"
+      },
+      "description": "'Allow Unaligned' causes minor issues on Taz Express; 'Force Alignment' is accurate to N64, but breaks some romhacks."
+    },
+    "parallel-n64-dma-timing": {
+      "title": "PI/SI DMA Timing",
+      "choices": {
+        "fixed": "Fixed",
+        "registers": "Bus Registers"
+      },
+      "description": "'Bus Registers' times cartridge and controller DMAs from the PI domain timing registers and the joybus command list, as the hardware does. 'Fixed' keeps the per-device durations."
+    },
+    "parallel-n64-goldeneye-tlb-hack": {
+      "title": "GoldenEye TLB Mapping Hack (Restart)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Map GoldenEye's demand-paged 0x7F000000 code segment directly onto the ROM, bypassing the game's own TLB pager (ari64 dynarec only). Historically required for GoldenEye to run at all; on desktop-class hosts the accurate path now measures just as fast. Disable for hardware-faithful TLB behaviour or for modified ROMs that relocate the game segment, which the mapping would corrupt."
+    },
+    "parallel-n64-upscaling": {
+      "title": "Upscaling Factor",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x"
+      },
+      "description": "Render at a multiple of the console's resolution. ParaLLEl-RDP honours every factor; Angrylion renders at up to 4x and treats 8x as 4x."
+    },
+    "parallel-n64-parallel-rdp-native-texture-lod": {
+      "title": "Use Native Texture LOD When Upscaling",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Pick texture mip levels as the console would, from a console pixel's footprint rather than an upscaled pixel's. Without it an upscaled render selects sharper levels, and games that use the level as a switch show the wrong image (the painting at the end of the castle corridor in Super Mario 64)."
+    },
+    "parallel-n64-screensize": {
+      "title": "Resolution",
+      "choices": {
+        "320x240": "320x240",
+        "640x480": "640x480",
+        "960x720": "960x720",
+        "1280x960": "1280x960",
+        "1440x1080": "1440x1080",
+        "1600x1200": "1600x1200",
+        "1920x1440": "1920x1440",
+        "2240x1680": "2240x1680",
+        "2880x2160": "2880x2160",
+        "5760x4320": "5760x4320"
+      },
+      "description": "Render resolution for gl renderers. Restart required."
+    },
+    "parallel-n64-aspectratiohint": {
+      "title": "Aspect Ratio Hint",
+      "choices": {
+        "normal": "Normal",
+        "widescreen": "Widescreen"
+      },
+      "description": "Force display aspect ratio."
+    },
+    "parallel-n64-angrylion-vioverlay": {
+      "title": "Angrylion: VI Overlay",
+      "choices": {
+        "Filtered": "Filtered",
+        "AA+Blur": "AA+Blur",
+        "AA+Dedither": "AA+Dedither",
+        "AA only": "AA only",
+        "Unfiltered": "Unfiltered",
+        "Depth": "Depth",
+        "Coverage": "Coverage"
+      },
+      "description": "Accuracy and performance related post-processings."
+    },
+    "parallel-n64-angrylion-deinterlace": {
+      "title": "Angrylion: Deinterlacing",
+      "choices": {
+        "weave": "Weave",
+        "bob": "Bob"
+      },
+      "description": "How interlaced (480i) content is displayed. 'Weave' merges both fields (sharp but combs on motion), 'Bob' line-doubles the current field (no combing, slight shimmer). Affects 480i games like Kuru Kuru Fever or Hanabi de Doon and hi-res title screens."
+    },
+    "parallel-n64-dithering": {
+      "title": "Angrylion: Dithering",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Make Mach bands less apparent with 16-bit pixels."
+    },
+    "parallel-n64-angrylion-sync": {
+      "title": "Angrylion: Thread Sync Level",
+      "choices": {
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High"
+      },
+      "description": "Sacrifice accuracy for performance."
+    },
+    "parallel-n64-angrylion-multithread": {
+      "title": "Angrylion: Multithreading",
+      "choices": {
+        "off": "disabled",
+        "all threads": "All threads",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8"
+      },
+      "description": "'OFF' renders synchronously on the emulator thread: no worker pool, no command buffering, no thread synchronization. Numeric values use the threaded renderer with that many worker threads ('1' keeps the threaded pipeline with a single worker). 'All threads' uses the host's physical cores, at most 8. Every worker replays the whole command stream, so past 8 the duplicated work outweighs what more workers take off the spans, and a second thread on the same core only adds contention."
+    },
+    "parallel-n64-angrylion-overscan": {
+      "title": "Angrylion: Crop Overscan",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Crop overscan border pixels."
+    },
+    "parallel-n64-gfxplugin-accuracy": {
+      "title": "Glide64: GFX Accuracy",
+      "choices": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "veryhigh": "Very High"
+      },
+      "description": "Controls graphics accuracy in the Glide64 renderer; other renderers do not use this setting."
+    },
+    "parallel-n64-filtering": {
+      "title": "Glide64: Texture Filtering",
+      "choices": {
+        "automatic": "Auto",
+        "N64 3-point": "N64 3-point",
+        "bilinear": "Bilinear",
+        "nearest": "Nearest"
+      },
+      "description": "Selects texture filtering for the Glide64 renderer."
+    },
+    "parallel-n64-polyoffset-factor": {
+      "title": "Glide64: Polygon Offset Factor",
+      "choices": {
+        "-5.0": "-5.0",
+        "-4.5": "-4.5",
+        "-4.0": "-4.0",
+        "-3.5": "-3.5",
+        "-3.0": "-3.0",
+        "-2.5": "-2.5",
+        "-2.0": "-2.0",
+        "-1.5": "-1.5",
+        "-1.0": "-1.0",
+        "-0.5": "-0.5",
+        "0.0": "0.0",
+        "0.5": "0.5",
+        "1.0": "1.0",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "2.5": "2.5",
+        "3.0": "3.0",
+        "3.5": "3.5",
+        "4.0": "4.0",
+        "4.5": "4.5",
+        "5.0": "5.0"
+      },
+      "description": "Adjusts depth offset in Glide64 to address overlapping-surface artifacts. Keep the default without a specific issue."
+    },
+    "parallel-n64-polyoffset-units": {
+      "title": "Glide64: Polygon Offset Units",
+      "choices": {
+        "-5.0": "-5.0",
+        "-4.5": "-4.5",
+        "-4.0": "-4.0",
+        "-3.5": "-3.5",
+        "-3.0": "-3.0",
+        "-2.5": "-2.5",
+        "-2.0": "-2.0",
+        "-1.5": "-1.5",
+        "-1.0": "-1.0",
+        "-0.5": "-0.5",
+        "0.0": "0.0",
+        "0.5": "0.5",
+        "1.0": "1.0",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "2.5": "2.5",
+        "3.0": "3.0",
+        "3.5": "3.5",
+        "4.0": "4.0",
+        "4.5": "4.5",
+        "5.0": "5.0"
+      },
+      "description": "Adjusts the constant part of polygon depth offset in Glide64."
+    },
+    "parallel-n64-gliden64-viewport-hack": {
+      "title": "GLideN64: Widescreen Hack",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled",
+        "steamdeck": "Steam Deck (16:10)"
+      },
+      "description": "Hack that adjusts the viewport to allow unstretched 16:9"
+    },
+    "parallel-n64-gliden64-EnableNativeResFactor": {
+      "title": "GLideN64: Native Resolution Factor",
+      "choices": {
+        "0": "disabled",
+        "1": "1x",
+        "2": "2x",
+        "3": "3x",
+        "4": "4x",
+        "5": "5x",
+        "6": "6x",
+        "7": "7x",
+        "8": "8x"
+      },
+      "description": "Render at N times the native resolution."
+    },
+    "parallel-n64-gliden64-BilinearMode": {
+      "title": "GLideN64: Bilinear Filtering Mode",
+      "choices": {
+        "standard": "Standard",
+        "3point": "3-point"
+      },
+      "description": "Select a Bilinear filtering method, 3point is the original system specific way."
+    },
+    "parallel-n64-gliden64-MultiSampling": {
+      "title": "GLideN64: MSAA Level",
+      "choices": {
+        "0": "disabled",
+        "2": "2x",
+        "4": "4x",
+        "8": "8x",
+        "16": "16x"
+      },
+      "description": "Anti-Aliasing level."
+    },
+    "parallel-n64-gliden64-FXAA": {
+      "title": "GLideN64: FXAA",
+      "choices": {
+        "0": "disabled",
+        "1": "enabled"
+      },
+      "description": "Fast Approximate Anti-Aliasing shader, moderately blur textures."
+    },
+    "parallel-n64-gliden64-EnableLODEmulation": {
+      "title": "GLideN64: LOD Emulation",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Calculate per-pixel level of details to select texture mip levels and blend them with each other using LOD fraction."
+    },
+    "parallel-n64-gliden64-EnableFBEmulation": {
+      "title": "GLideN64: Framebuffer Emulation",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Frame/depth buffer emulation. Disabling it can shorten input lag for particular games, but also break some special effects."
+    },
+    "parallel-n64-gliden64-EnableCopyAuxToRDRAM": {
+      "title": "GLideN64: Copy Auxiliary Buffers to RDRAM",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Copy auxiliary buffers to RDRAM. Fixes some game artifacts like Paper Mario intro."
+    },
+    "parallel-n64-gliden64-EnableCopyColorToRDRAM": {
+      "title": "GLideN64: Color Buffer to RDRAM",
+      "choices": {
+        "Off": "disabled",
+        "Sync": "Sync",
+        "Async": "DoubleBuffer",
+        "TripleBuffer": "TripleBuffer"
+      },
+      "description": "Color buffer copy to RDRAM. 'OFF' trades compatibility for performance."
+    },
+    "parallel-n64-gliden64-EnableCopyColorFromRDRAM": {
+      "title": "GLideN64: Color Buffer From RDRAM",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Always copy the color buffer from RDRAM. GLideN64 already does this by itself whenever it detects that the CPU painted the frame the VI is about to show, so this setting only adds a second, unconditional trigger for the titles that detection misses (Donkey Kong 64 anti-aliased shadows, some Indiana Jones effects). Needs Framebuffer Emulation on. Default off for the performance cost."
+    },
+    "parallel-n64-gliden64-EnableCopyDepthToRDRAM": {
+      "title": "GLideN64: Depth Buffer to RDRAM",
+      "choices": {
+        "Off": "disabled",
+        "Software": "Software",
+        "FromMem": "FromMem"
+      },
+      "description": "Depth buffer copy to RDRAM (Off will trade compatibility for Performance)."
+    },
+    "parallel-n64-gliden64-GLideN64IniBehaviour": {
+      "title": "GLideN64: Per-game Settings",
+      "choices": {
+        "disabled": "disabled",
+        "late": "Late",
+        "early": "Early"
+      },
+      "description": "When to apply GLideN64's built-in per-game settings. 'Late' lets them override your choices below, 'Early' lets your choices win, 'OFF' ignores them entirely."
+    },
+    "parallel-n64-gliden64-BackgroundMode": {
+      "title": "GLideN64: Background Mode",
+      "choices": {
+        "Stripped": "Stripped",
+        "OnePiece": "OnePiece"
+      },
+      "description": "Render backgrounds mode (HLE only). One piece (fast), Stripped (precise)."
+    },
+    "parallel-n64-gliden64-EnableHWLighting": {
+      "title": "GLideN64: Hardware Per-pixel Lighting",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Standard per-vertex lighting when disabled. Slightly different rendering."
+    },
+    "parallel-n64-gliden64-CorrectTexrectCoords": {
+      "title": "GLideN64: Continuous Texrect Coords",
+      "choices": {
+        "Off": "disabled",
+        "Auto": "Auto",
+        "Force": "Force"
+      },
+      "description": "Make texrect coordinates continuous to avoid black lines between them."
+    },
+    "parallel-n64-gliden64-EnableInaccurateTextureCoordinates": {
+      "title": "GLideN64: Enable Inaccurate Texture Coordinates",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Enables inaccurate texture coordinate calculations. This can improve performance and texture pack compatibity at the cost of accuracy."
+    },
+    "parallel-n64-gliden64-EnableNativeResTexrects": {
+      "title": "GLideN64: Native Resolution 2D Texrects",
+      "choices": {
+        "Disabled": "disabled",
+        "Unoptimized": "Unoptimized",
+        "Optimized": "Optimized"
+      },
+      "description": "Render 2D texrects in native resolution to fix misalignment between parts of 2D image (example: Mario Kart driver selection portraits)."
+    },
+    "parallel-n64-gliden64-EnableLegacyBlending": {
+      "title": "GLideN64: Less Accurate Blending Mode",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Do not use shaders to emulate N64 blending modes. Works faster on slow GPU. Can cause glitches."
+    },
+    "parallel-n64-gliden64-EnableFragmentDepthWrite": {
+      "title": "GLideN64: GPU Shader Depth Write",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Enable writing of fragment depth. Some mobile GPUs do not support it, thus it's optional. Leave enabled."
+    },
+    "parallel-n64-gliden64-API": {
+      "title": "GLideN64: Graphics API (Restart)",
+      "choices": {
+        "auto": "Automatic",
+        "opengl": "OpenGL",
+        "vulkan": "Vulkan"
+      },
+      "description": "Automatic follows the frontend's video driver."
+    },
+    "parallel-n64-glide64-API": {
+      "title": "Glide64: Graphics API (Restart)",
+      "choices": {
+        "opengl": "OpenGL",
+        "vulkan": "Vulkan",
+        "auto": "Automatic"
+      },
+      "description": "Vulkan draws Glide64 through GLideN64's Vulkan renderer. Automatic follows the frontend's video driver."
+    },
+    "parallel-n64-glide64-shared-shader": {
+      "title": "Glide64: OpenGL Shared Shader (Restart)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "On OpenGL, one shader for every colour combiner is built when the game loads and draws each new combiner until its own shader is ready: compiled in the background where the driver can, else at the next load. Avoids stutter when a game first uses a combiner. Disabled compiles each combiner's own shader when it is first met, as before."
+    },
+    "parallel-n64-gliden64-EnableN64DepthCompare": {
+      "title": "GLideN64: N64 Depth Compare",
+      "choices": {
+        "False": "disabled",
+        "True": "Fast",
+        "Compatible": "Compatible"
+      },
+      "description": "Enable N64 depth compare instead of OpenGL standard one. Experimental, Fast mode will have more glitches."
+    },
+    "parallel-n64-gliden64-EnableShadersStorage": {
+      "title": "GLideN64: Cache GPU Shaders",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Use persistent storage for compiled shaders."
+    },
+    "parallel-n64-gliden64-EnableTextureCache": {
+      "title": "GLideN64: Cache Textures",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Save texture cache to hard disk."
+    },
+    "parallel-n64-gliden64-EnableOverscan": {
+      "title": "GLideN64: Overscan",
+      "choices": {
+        "Disabled": "disabled",
+        "Enabled": "enabled"
+      },
+      "description": "Crop black borders from the overscan region around the screen."
+    },
+    "parallel-n64-gliden64-OverscanTop": {
+      "title": "GLideN64: Overscan Offset (Top)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "Overscan top offset."
+    },
+    "parallel-n64-gliden64-OverscanLeft": {
+      "title": "GLideN64: Overscan Offset (Left)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "Overscan left offset."
+    },
+    "parallel-n64-gliden64-OverscanRight": {
+      "title": "GLideN64: Overscan Offset (Right)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "Overscan right offset."
+    },
+    "parallel-n64-gliden64-OverscanBottom": {
+      "title": "GLideN64: Overscan Offset (Bottom)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "Overscan bottom offset."
+    },
+    "parallel-n64-gliden64-txFilterMode": {
+      "title": "GLideN64: Texture Filter",
+      "choices": {
+        "None": "disabled",
+        "Smooth filtering 1": "Smooth filtering 1",
+        "Smooth filtering 2": "Smooth filtering 2",
+        "Smooth filtering 3": "Smooth filtering 3",
+        "Smooth filtering 4": "Smooth filtering 4",
+        "Sharp filtering 1": "Sharp filtering 1",
+        "Sharp filtering 2": "Sharp filtering 2"
+      },
+      "description": "Select Texture Filtering mode."
+    },
+    "parallel-n64-gliden64-txEnhancementMode": {
+      "title": "GLideN64: Texture Enhancement",
+      "choices": {
+        "None": "disabled",
+        "As Is": "Cached",
+        "X2": "X2",
+        "X2SAI": "X2SAI",
+        "HQ2X": "HQ2X",
+        "HQ2XS": "HQ2XS",
+        "LQ2X": "LQ2X",
+        "LQ2XS": "LQ2XS",
+        "HQ4X": "HQ4X",
+        "2xBRZ": "2xBRZ",
+        "3xBRZ": "3xBRZ",
+        "4xBRZ": "4xBRZ",
+        "5xBRZ": "5xBRZ",
+        "6xBRZ": "6xBRZ"
+      },
+      "description": "Various texture filters."
+    },
+    "parallel-n64-gliden64-txFilterIgnoreBG": {
+      "title": "GLideN64: Don't Filter Background Textures",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Ignore filtering for background textures."
+    },
+    "parallel-n64-gliden64-txHiresEnable": {
+      "title": "GLideN64: Use High-Res Textures",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Enable high-res texture packs if available."
+    },
+    "parallel-n64-gliden64-txCacheCompression": {
+      "title": "GLideN64: Use High-Res Texture Cache Compression",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Compress created texture caches."
+    },
+    "parallel-n64-gliden64-txHiresFullAlphaChannel": {
+      "title": "GLideN64: Use High-Res Full Alpha Channel",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "This should be enabled unless it's an old RICE texture pack."
+    },
+    "parallel-n64-gliden64-EnableHiResAltCRC": {
+      "title": "GLideN64: Use Alternative Method for High-Res Checksums",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Use an alternative method for High-Res paletted textures CRC calculations."
+    },
+    "parallel-n64-gliden64-IniBehaviour": {
+      "title": "GLideN64: INI Behaviour",
+      "choices": {
+        "disabled": "Disable INI",
+        "late": "Prioritize INI over Core Options",
+        "early": "Prioritize Core Options over INI"
+      },
+      "description": "Specifies INI Settings behaviour. This should really only contain essential options. Changing this can and will break ROM's, if the correct options aren't set manually. Some options may only be set via INI (fbInfoDisabled)."
+    },
+    "parallel-n64-gliden64-LegacySm64ToolsHacks": {
+      "title": "GLideN64: Patch SM64 Hacks Made With SM64 Editor",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Make plugin behave like Jabo in certain case to fix compatibility with legacy SM64 hacks. It adds undocumented behavior that may interfere with real N64 games (unlikely)."
+    },
+    "parallel-n64-gliden64-RemoveFBBlackBars": {
+      "title": "GLideN64: Fix VI Resolution",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Remove the black bars added by VI emulation of the FrameBuffer."
+    },
+    "parallel-n64-send_allist_to_hle_rsp": {
+      "title": "Audio Processing",
+      "choices": {
+        "disabled": "Same as RSP Plugin",
+        "hle": "Fast (HLE)",
+        "accurate": "Accurate (LLE)"
+      },
+      "description": "Which RSP runs the audio microcode, independently of the one running graphics. 'Same as RSP Plugin' follows the RSP Plugin setting. 'Fast (HLE)' emulates audio lists at a high level instead of cycle-by-cycle, which is faster but glitches in some games. 'Accurate (LLE)' keeps audio cycle-accurate even when graphics run on the HLE RSP, which is the pairing to use if you want HLE speed for graphics without HLE audio glitches."
+    },
+    "parallel-n64-enhanced-hle-audio": {
+      "title": "Enhanced RSP HLE Audio",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Replace the audio microcode's four-tap voice interpolator with a windowed-sinc resampler. The microcode's kernel cannot band-limit a sample that is played back faster than it was recorded, so its image folds back into the audible range - the grain and grit on high-pitched sounds. This removes most of that and is slightly less muffled besides. Only affects the HLE RSP audio path. Deliberately not bit-accurate to the hardware, so leave it off if you want the exact output the console produced."
+    },
+    "parallel-n64-enhanced-hle-audio-quality": {
+      "title": "Enhanced RSP HLE Audio Quality",
+      "choices": {
+        "16": "16 taps",
+        "32": "32 taps",
+        "64": "64 taps"
+      },
+      "description": "How many taps the enhanced resampler uses. More taps reject more of the folded-back image and cost a little more CPU and memory: 16 taps is already a large improvement over the microcode's four, 32 and 64 taps tighten the filter further. Has no effect unless Enhanced RSP HLE Audio is enabled."
+    },
+    "parallel-n64-pak1": {
+      "title": "Player 1 Pak",
+      "choices": {
+        "none": "disabled",
+        "memory": "Memory",
+        "rumble": "Rumble",
+        "biosensor": "Biosensor",
+        "transfer": "Transfer"
+      },
+      "description": "Controller Pak for port 1."
+    },
+    "parallel-n64-pak2": {
+      "title": "Player 2 Pak",
+      "choices": {
+        "none": "disabled",
+        "memory": "Memory",
+        "rumble": "Rumble",
+        "biosensor": "Biosensor",
+        "transfer": "Transfer"
+      },
+      "description": "Controller Pak for port 2."
+    },
+    "parallel-n64-pak3": {
+      "title": "Player 3 Pak",
+      "choices": {
+        "none": "disabled",
+        "memory": "Memory",
+        "rumble": "Rumble",
+        "biosensor": "Biosensor",
+        "transfer": "Transfer"
+      },
+      "description": "Controller Pak for port 3."
+    },
+    "parallel-n64-pak4": {
+      "title": "Player 4 Pak",
+      "choices": {
+        "none": "disabled",
+        "memory": "Memory",
+        "rumble": "Rumble",
+        "biosensor": "Biosensor",
+        "transfer": "Transfer"
+      },
+      "description": "Controller Pak for port 4."
+    },
+    "parallel-n64-alt-map": {
+      "title": "Independent C-button Controls",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Make C-buttons as separate buttons instead of behind R2 toggle. Restart required."
+    },
+    "parallel-n64-astick-deadzone": {
+      "title": "Analog Deadzone",
+      "choices": {
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%"
+      },
+      "description": "How far the analog stick must be pushed for the input to register."
+    },
+    "parallel-n64-astick-sensitivity": {
+      "title": "Analog Sensitivity",
+      "choices": {
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%",
+        "105": "105%",
+        "110": "110%",
+        "115": "115%",
+        "120": "120%",
+        "125": "125%",
+        "130": "130%",
+        "135": "135%",
+        "140": "140%",
+        "145": "145%",
+        "150": "150%",
+        "200": "200%"
+      },
+      "description": "How far the analog stick can be pushed."
+    },
+    "parallel-n64-astick-snap-angle-active": {
+      "title": "Snap Controller Angle",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Snap analog stick angle to multiples of 45 degrees, to better support circular design controllers that should behave like classic N64 controllers."
+    },
+    "parallel-n64-astick-snap-max-angle": {
+      "title": "Snap Maximum Angle",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21"
+      },
+      "description": "Maximum deviation from a 45-degree multiple at which snapping is applied (e.g. value of 5 means 85 to 95 degrees are snapped to 90)."
+    },
+    "parallel-n64-astick-snap-min-displacement-percent": {
+      "title": "Snap Minimum Displacement",
+      "choices": {
+        "0": "0%",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      },
+      "description": "Percentage of stick displacement from the center required before snapping activates (0 means always)."
+    },
+    "parallel-n64-mouse-mode": {
+      "title": "Mouse to Analog Stick",
+      "choices": {
+        "False": "disabled",
+        "True": "enabled"
+      },
+      "description": "Use mouse input to control the N64 analog stick with player 1. The mouse takes over whenever the real stick is neutral. Useful for FPS games."
+    },
+    "parallel-n64-mouse-sensitivity-x": {
+      "title": "Mouse Sensitivity X (percent)",
+      "choices": {
+        "-500": "-500",
+        "-400": "-400",
+        "-300": "-300",
+        "-250": "-250",
+        "-200": "-200",
+        "-175": "-175",
+        "-150": "-150",
+        "-125": "-125",
+        "-100": "-100",
+        "-75": "-75",
+        "-50": "-50",
+        "0": "0",
+        "50": "50",
+        "75": "75",
+        "100": "100",
+        "125": "125",
+        "150": "150",
+        "175": "175",
+        "200": "200",
+        "250": "250",
+        "300": "300",
+        "400": "400",
+        "500": "500"
+      },
+      "description": "Horizontal mouse sensitivity. Negative values invert the axis. Set to 0 to disable horizontal movement."
+    },
+    "parallel-n64-mouse-sensitivity-y": {
+      "title": "Mouse Sensitivity Y (percent)",
+      "choices": {
+        "-500": "-500",
+        "-400": "-400",
+        "-300": "-300",
+        "-250": "-250",
+        "-200": "-200",
+        "-175": "-175",
+        "-150": "-150",
+        "-125": "-125",
+        "-100": "-100",
+        "-75": "-75",
+        "-50": "-50",
+        "0": "0",
+        "50": "50",
+        "75": "75",
+        "100": "100",
+        "125": "125",
+        "150": "150",
+        "175": "175",
+        "200": "200",
+        "250": "250",
+        "300": "300",
+        "400": "400",
+        "500": "500"
+      },
+      "description": "Vertical mouse sensitivity. Negative values invert the axis; the default is negative because positive mouse Y points down. Set to 0 for Doom-like horizontal-only control."
+    },
+    "parallel-n64-mouse-boost": {
+      "title": "Mouse Small Movement Boost",
+      "choices": {
+        "0": "Off",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      },
+      "description": "Amplifies small mouse movements to make fine aiming practical. Higher = more boost; at 10 the stick follows the square root of the motion."
+    },
+    "parallel-n64-mouse-left": {
+      "title": "Mouse Left Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right"
+      },
+      "description": "Map mouse left button to an N64 button."
+    },
+    "parallel-n64-mouse-right": {
+      "title": "Mouse Right Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right"
+      },
+      "description": "Map mouse right button to an N64 button."
+    },
+    "parallel-n64-mouse-middle": {
+      "title": "Mouse Middle Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right"
+      },
+      "description": "Map mouse middle button to an N64 button."
+    },
+    "parallel-n64-mouse-wheel-up": {
+      "title": "Mouse Wheel Up",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right"
+      },
+      "description": "Map mouse wheel up to an N64 button."
+    },
+    "parallel-n64-mouse-wheel-down": {
+      "title": "Mouse Wheel Down",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right"
+      },
+      "description": "Map mouse wheel down to an N64 button."
+    },
+    "parallel-n64-vr-mode": {
+      "title": "VR Mode",
+      "choices": {
+        "off": "disabled",
+        "stereoscopic": "Stereoscopic",
+        "immersive": "Immersive"
+      },
+      "description": "'Stereoscopic' renders each eye separately for real depth. 'Immersive' needs a VR headset: the game fills the view and turning your head turns the game's camera; scenes that can't fill the view fall back to the screen. Both double the rendering work, turn on frame buffer emulation and need a frontend that supports video views. Resolution and aspect ratio apply per eye. Restart required."
+    },
+    "parallel-n64-vr-separation": {
+      "title": "VR Eye Separation",
+      "choices": {
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30",
+        "35": "35",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "80": "80",
+        "100": "100",
+        "120": "120"
+      },
+      "description": "Strength of the 3D effect: the parallax of distant objects, in thousandths of the screen width. Lower is more comfortable."
+    },
+    "parallel-n64-vr-depth-boost": {
+      "title": "VR Depth Boost",
+      "choices": {
+        "0": "0%",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%",
+        "100": "100%"
+      },
+      "description": "Spreads deep scenes, such as race tracks, that would otherwise look flat near the horizon."
+    },
+    "parallel-n64-vr-immersive-world-scale": {
+      "title": "VR Immersive World Size",
+      "choices": {
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "description": "Immersive mode only. Shows the scene at a smaller angle, as if the game's camera had a narrower view. Head turns still match. Below 100% the picture no longer fills the view."
+    },
+    "parallel-n64-vr-immersive-hud-scale": {
+      "title": "VR Immersive HUD Size",
+      "choices": {
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "description": "Immersive mode only. How wide the HUD and overlays are spread. At 100% they cover as much of the view as the game's own camera, which can push them into the corners."
+    },
+    "parallel-n64-vr-immersive-distance": {
+      "title": "VR Immersive Camera Distance",
+      "choices": {
+        "0": "0%",
+        "25": "25%",
+        "50": "50%",
+        "75": "75%",
+        "100": "100%",
+        "125": "125%",
+        "150": "150%",
+        "175": "175%",
+        "200": "200%",
+        "225": "225%",
+        "250": "250%",
+        "275": "275%",
+        "300": "300%"
+      },
+      "description": "Immersive mode only. Moves the camera back along its own axis, in percent of the nearest depth of the scene."
+    },
+    "parallel-n64-vr-aim-controller": {
+      "title": "VR Laser Pointer Aim",
+      "choices": {
+        "off": "disabled",
+        "left": "Left Controller",
+        "right": "Right Controller"
+      },
+      "description": "Aim with a VR motion controller like a laser pointer. This drives the N64 analog stick. Needs a headset session."
+    },
+    "parallel-n64-vr-aim-output": {
+      "title": "VR Laser Pointer Output",
+      "choices": {
+        "stick": "Analog Stick (Pad 1)",
+        "buttons": "Four Buttons (Pad 1)",
+        "stick-p2": "Analog Stick (Pad 2)",
+        "buttons-p2": "Four Buttons (Pad 2)"
+      },
+      "description": "The laser pointer drives the analog stick, or four configurable buttons. Only used while VR Laser Pointer Aim is set to a controller."
+    },
+    "parallel-n64-vr-aim-invert-y": {
+      "title": "VR Laser Pointer Invert Y (Thumbstick mode only)",
+      "choices": {
+        "off": "disabled",
+        "on": "enabled"
+      },
+      "description": "Invert the vertical axis of laser pointer aim. Only used while VR Laser Pointer Aim is set to a controller."
+    },
+    "parallel-n64-vr-aim-button-threshold": {
+      "title": "VR Laser Pointer Button Threshold (Four Buttons mode only)",
+      "choices": {
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%"
+      },
+      "description": "Four Buttons output only. How far from the centre the pointer must be to press a direction, in percent of its range. Releases a little closer to the centre than it presses."
+    },
+    "parallel-n64-vr-aim-button-up": {
+      "title": "VR Laser Pointer Up Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right",
+        "D-Pad Up": "D-Pad Up",
+        "D-Pad Down": "D-Pad Down",
+        "D-Pad Left": "D-Pad Left",
+        "D-Pad Right": "D-Pad Right"
+      },
+      "description": "Four Buttons output only. Button pressed while the pointer is above the threshold."
+    },
+    "parallel-n64-vr-aim-button-down": {
+      "title": "VR Laser Pointer Down Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right",
+        "D-Pad Up": "D-Pad Up",
+        "D-Pad Down": "D-Pad Down",
+        "D-Pad Left": "D-Pad Left",
+        "D-Pad Right": "D-Pad Right"
+      },
+      "description": "Four Buttons output only. Button pressed while the pointer is below the threshold."
+    },
+    "parallel-n64-vr-aim-button-left": {
+      "title": "VR Laser Pointer Left Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right",
+        "D-Pad Up": "D-Pad Up",
+        "D-Pad Down": "D-Pad Down",
+        "D-Pad Left": "D-Pad Left",
+        "D-Pad Right": "D-Pad Right"
+      },
+      "description": "Four Buttons output only. Button pressed while the pointer is left of the threshold."
+    },
+    "parallel-n64-vr-aim-button-right": {
+      "title": "VR Laser Pointer Right Button",
+      "choices": {
+        "None": "disabled",
+        "A": "A Button",
+        "B": "B Button",
+        "Z": "Z Trigger",
+        "L": "L Trigger",
+        "R": "R Trigger",
+        "Start": "Start",
+        "C-Up": "C-Up",
+        "C-Down": "C-Down",
+        "C-Left": "C-Left",
+        "C-Right": "C-Right",
+        "D-Pad Up": "D-Pad Up",
+        "D-Pad Down": "D-Pad Down",
+        "D-Pad Left": "D-Pad Left",
+        "D-Pad Right": "D-Pad Right"
+      },
+      "description": "Four Buttons output only. Button pressed while the pointer is right of the threshold."
+    },
+    "parallel-n64-aleck64-testmode": {
+      "title": "Aleck64: Test Mode",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Boot the arcade board's test menu instead of the game."
+    },
+    "parallel-n64-aleck64-coinage": {
+      "title": "Aleck64: Coinage",
+      "choices": {
+        "1 Coin 1 Credit": "1 Coin 1 Credit",
+        "1 Coin 2 Credits": "1 Coin 2 Credits",
+        "1 Coin 3 Credits": "1 Coin 3 Credits",
+        "1 Coin 4 Credits": "1 Coin 4 Credits",
+        "2 Coins 1 Credit": "2 Coins 1 Credit",
+        "3 Coins 1 Credit": "3 Coins 1 Credit",
+        "4 Coins 1 Credit": "4 Coins 1 Credit",
+        "5 Coins 1 Credit": "5 Coins 1 Credit"
+      },
+      "description": "Coins needed per credit (Star Soldier, Vivid Dolls, Hi Pai Paradise 1/2)."
+    },
+    "parallel-n64-aleck64-difficulty": {
+      "title": "Aleck64: Difficulty",
+      "choices": {
+        "Normal": "Normal",
+        "Easy": "Easy",
+        "Hard": "Hard",
+        "Hardest": "Hardest"
+      },
+      "description": "Game difficulty (Star Soldier, Vivid Dolls, Hi Pai Paradise 1/2)."
+    },
+    "parallel-n64-aleck64-demosound": {
+      "title": "Aleck64: Demo Sounds",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Play sound in attract mode (Star Soldier, Hi Pai Paradise 1/2)."
+    },
+    "parallel-n64-aleck64-language": {
+      "title": "Aleck64: Language (Star Soldier)",
+      "choices": {
+        "English": "English",
+        "Japanese": "Japanese"
+      },
+      "description": "In-game language for Star Soldier: Vanishing Earth."
+    },
+    "parallel-n64-aleck64-players": {
+      "title": "Aleck64: Players (Star Soldier)",
+      "choices": {
+        "3": "3",
+        "4": "4",
+        "2": "2",
+        "1": "1"
+      },
+      "description": "Number of players supported by the cabinet."
+    },
+    "parallel-n64-aleck64-joystick": {
+      "title": "Aleck64: Joystick Type (Star Soldier)",
+      "choices": {
+        "2D": "2D",
+        "3D": "3D"
+      },
+      "description": "Cabinet joystick type."
+    },
+    "parallel-n64-aleck64-autolevel": {
+      "title": "Aleck64: Auto Level (Star Soldier)",
+      "choices": {
+        "Normal": "Normal",
+        "Slow": "Slow",
+        "Fast1": "Fast1",
+        "Fast2": "Fast2"
+      },
+      "description": "Auto level speed."
+    },
+    "parallel-n64-aleck64-rapid": {
+      "title": "Aleck64: Rapid Fire (Star Soldier)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enable rapid fire."
+    },
+    "parallel-n64-aleck64-extend": {
+      "title": "Aleck64: Extend (Star Soldier)",
+      "choices": {
+        "30,000,000": "30,000,000",
+        "50,000,000": "50,000,000",
+        "70,000,000": "70,000,000",
+        "None": "None"
+      },
+      "description": "Score for an extra life."
+    },
+    "parallel-n64-aleck64-lives": {
+      "title": "Aleck64: Lives (Vivid Dolls)",
+      "choices": {
+        "4": "4",
+        "3": "3",
+        "2": "2",
+        "1": "1"
+      },
+      "description": "Number of lives."
+    },
+    "parallel-n64-aleck64-freeplay": {
+      "title": "Aleck64: Free Play (Hi Pai Paradise)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Play without credits."
+    },
+    "parallel-n64-aleck64-continue": {
+      "title": "Aleck64: Allow Continue (Hi Pai Paradise)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Allow continuing after a loss."
+    },
+    "parallel-n64-aleck64-kuitan": {
+      "title": "Aleck64: Kuitan (Hi Pai Paradise)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Mahjong kuitan rule."
+    }
+  }
+}

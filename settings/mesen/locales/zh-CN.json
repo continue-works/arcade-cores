@@ -1,0 +1,213 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统"
+    },
+    "video": {
+      "title": "画面"
+    },
+    "audio": {
+      "title": "音频"
+    },
+    "input": {
+      "title": "输入"
+    },
+    "performance": {
+      "title": "性能与时序"
+    }
+  },
+  "options": {
+    "mesen_region": {
+      "title": "区域制式",
+      "choices": {
+        "Auto": "自动",
+        "NTSC": "NTSC",
+        "PAL": "PAL",
+        "Dendy": "Dendy"
+      }
+    },
+    "mesen_ramstate": {
+      "title": "开机时 RAM 状态",
+      "choices": {
+        "All 0s (Default)": "全部为 0（默认）",
+        "All 1s": "全部为 1",
+        "Random Values": "随机值"
+      }
+    },
+    "mesen_fdsautoinsertdisk": {
+      "title": "FDS 自动插入磁盘",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "mesen_fdsfastforwardload": {
+      "title": "FDS 加载时快进",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "mesen_ntsc_filter": {
+      "title": "NTSC 滤镜",
+      "choices": {
+        "Disabled": "关闭",
+        "Composite (Blargg)": "复合视频（Blargg）",
+        "S-Video (Blargg)": "S-Video（Blargg）",
+        "RGB (Blargg)": "RGB（Blargg）",
+        "Monochrome (Blargg)": "单色（Blargg）",
+        "Bisqwit 2x": "Bisqwit 2x",
+        "Bisqwit 4x": "Bisqwit 4x",
+        "Bisqwit 8x": "Bisqwit 8x"
+      }
+    },
+    "mesen_palette": {
+      "title": "调色板",
+      "choices": {
+        "Default": "默认",
+        "Composite Direct (by FirebrandX)": "Composite Direct (by FirebrandX)",
+        "Nes Classic": "Nes Classic",
+        "Nestopia (RGB)": "Nestopia (RGB)",
+        "Original Hardware (by FirebrandX)": "Original Hardware (by FirebrandX)",
+        "PVM Style (by FirebrandX)": "PVM Style (by FirebrandX)",
+        "Sony CXA2025AS": "Sony CXA2025AS",
+        "Unsaturated v6 (by FirebrandX)": "Unsaturated v6 (by FirebrandX)",
+        "YUV v3 (by FirebrandX)": "YUV v3 (by FirebrandX)",
+        "Wavebeam (by nakedarthur)": "Wavebeam (by nakedarthur)",
+        "Custom": "自定义",
+        "Raw": "原始"
+      }
+    },
+    "mesen_overscan_vertical": {
+      "title": "垂直过扫描裁剪",
+      "choices": {
+        "None": "无",
+        "8px": "8px",
+        "16px": "16px"
+      }
+    },
+    "mesen_overscan_horizontal": {
+      "title": "水平过扫描裁剪",
+      "choices": {
+        "None": "无",
+        "8px": "8px",
+        "16px": "16px"
+      }
+    },
+    "mesen_aspect_ratio": {
+      "title": "画面比例",
+      "choices": {
+        "Auto": "自动",
+        "No Stretching": "不拉伸",
+        "NTSC": "NTSC",
+        "PAL": "PAL",
+        "4:3": "4:3",
+        "16:9": "16:9"
+      }
+    },
+    "mesen_hdpacks": {
+      "title": "高清素材包",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    },
+    "mesen_nospritelimit": {
+      "title": "移除精灵数量限制",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    },
+    "mesen_screenrotation": {
+      "title": "画面旋转",
+      "choices": {
+        "None": "无",
+        "90 degrees": "90 度",
+        "180 degrees": "180 度",
+        "270 degrees": "270 度"
+      }
+    },
+    "mesen_fake_stereo": {
+      "title": "模拟立体声",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "mesen_mute_triangle_ultrasonic": {
+      "title": "减少三角波通道爆音",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    },
+    "mesen_reduce_dmc_popping": {
+      "title": "减少 DMC 通道爆音",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    },
+    "mesen_swap_duty_cycle": {
+      "title": "交换方波通道占空比",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "mesen_disable_noise_mode_flag": {
+      "title": "禁用噪声通道模式标志",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "mesen_audio_sample_rate": {
+      "title": "音频输出采样率",
+      "choices": {
+        "96000": "96000",
+        "192000": "192000",
+        "384000": "384000",
+        "11025": "11025",
+        "22050": "22050",
+        "44100": "44100",
+        "48000": "48000"
+      }
+    },
+    "mesen_controllerturbospeed": {
+      "title": "手柄连发速度",
+      "choices": {
+        "Fast": "快速",
+        "Very Fast": "很快",
+        "Disabled": "关闭",
+        "Slow": "慢速",
+        "Normal": "正常"
+      }
+    },
+    "mesen_shift_buttons_clockwise": {
+      "title": "顺时针轮换 A/B/X/Y 按键",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "mesen_overclock": {
+      "title": "超频等级",
+      "choices": {
+        "None": "无",
+        "Low": "低",
+        "Medium": "中",
+        "High": "高",
+        "Very High": "很高"
+      }
+    },
+    "mesen_overclock_type": {
+      "title": "超频时机",
+      "choices": {
+        "Before NMI (Recommended)": "NMI 之前（推荐）",
+        "After NMI": "NMI 之后"
+      }
+    }
+  }
+}

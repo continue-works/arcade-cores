@@ -1,0 +1,2348 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "video",
+      "title": {
+        "en": "Video",
+        "zh-CN": "视频"
+      },
+      "description": {
+        "en": "Configure aspect ratio, display cropping and other image output parameters.",
+        "zh-CN": "配置宽高比、显示裁剪和其他图像输出参数。"
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio",
+        "zh-CN": "音频"
+      },
+      "description": {
+        "en": "Configure emulated audio devices.",
+        "zh-CN": "配置模拟音频设备"
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input",
+        "zh-CN": "输入"
+      },
+      "description": {
+        "en": "Configure light gun, mouse and controller input.",
+        "zh-CN": "配置光枪、鼠标和控制器输入。"
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks",
+        "zh-CN": "模拟修改"
+      },
+      "description": {
+        "en": "Configure processor overclocking and emulation accuracy parameters affecting low-level performance and compatibility.",
+        "zh-CN": "配置处理器超时和模拟精确参数，影响低级性能和兼容性。"
+      }
+    },
+    {
+      "id": "cd",
+      "title": {
+        "en": "PC Engine CD"
+      },
+      "description": {
+        "en": "Configure settings related to the PC Engine CD emulation.",
+        "zh-CN": "配置与 PC Engine CD 仿真相关的设置。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "pce_palette",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Color Palette",
+        "zh-CN": "调色板"
+      },
+      "description": {
+        "en": "Composite tries to recreate the original console output and can show more details in some games.",
+        "zh-CN": "使用复合设计模式尝试复现原始的控制台显示，在部分游戏中可以显示更多细节"
+      },
+      "default": "RGB",
+      "choices": [
+        {
+          "value": "RGB",
+          "label": {
+            "en": "RGB"
+          }
+        },
+        {
+          "value": "Composite",
+          "label": {
+            "en": "Composite",
+            "zh-CN": "合成"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_aspect_ratio",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio",
+        "zh-CN": "纵横比"
+      },
+      "description": {
+        "en": "Choose the preferred content aspect ratio. This will only apply when RetroArch's aspect ratio is set to 'Core provided' in the Video settings.",
+        "zh-CN": "选择首选内容宽高比。这只适用于RetroArch的宽高比设置为视频设置中的“核心提供”。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "6:5",
+          "label": {
+            "en": "6:5"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "4:3"
+          }
+        },
+        {
+          "value": "uncorrected",
+          "label": {
+            "en": "Uncorrected",
+            "zh-CN": "未校正"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_scaling",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Resolution Scaling",
+        "zh-CN": "分辨率缩放"
+      },
+      "description": {
+        "en": "'Auto' will allow the resolution to change. 'Low Resolution' can crush pixels. 'High Resolution' will stay on the maximum width.",
+        "zh-CN": "“自动”允许改变分辨率。“低分辨率”可以压缩像素。“高分辨率”将保持最大宽度。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "lores",
+          "label": {
+            "en": "Low Resolution",
+            "zh-CN": "低分辨率"
+          }
+        },
+        {
+          "value": "hires",
+          "label": {
+            "en": "High Resolution",
+            "zh-CN": "高分辨率"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_hires_blend",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "High Resolution Blending Strength"
+      },
+      "description": {
+        "en": "Blend pixels together when in High Resolution mode. Higher values will blur the picture more.",
+        "zh-CN": "在高分辨率模式下，将像素混合在一起。数值越高，图片越模糊。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_h_overscan",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Show Horizontal Overscan",
+        "zh-CN": "显示水平过扫描"
+      },
+      "description": {
+        "en": "'Auto' will try to adapt to games, cropping empty areas.",
+        "zh-CN": "“自动”将尝试适应游戏，裁剪空白区域。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_initial_scanline",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Initial Scanline",
+        "zh-CN": "初始扫描线"
+      },
+      "description": {
+        "en": "First rendered scanline. Higher values will crop the top of the image.",
+        "zh-CN": "扫描线渲染的上界，超出设定值的部分将从图像顶部被裁剪"
+      },
+      "default": "3",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 (Default)",
+            "zh-CN": "3 (默认)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_last_scanline",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Last Scanline",
+        "zh-CN": "终末扫描线"
+      },
+      "description": {
+        "en": "Last rendered scanline. Lower values will crop the bottom of the image.",
+        "zh-CN": "扫描线渲染的下界，超出设定值的部分将从图像底部被裁剪。"
+      },
+      "default": "242",
+      "choices": [
+        {
+          "value": "208",
+          "label": {
+            "en": "208"
+          }
+        },
+        {
+          "value": "209",
+          "label": {
+            "en": "209"
+          }
+        },
+        {
+          "value": "210",
+          "label": {
+            "en": "210"
+          }
+        },
+        {
+          "value": "211",
+          "label": {
+            "en": "211"
+          }
+        },
+        {
+          "value": "212",
+          "label": {
+            "en": "212"
+          }
+        },
+        {
+          "value": "213",
+          "label": {
+            "en": "213"
+          }
+        },
+        {
+          "value": "214",
+          "label": {
+            "en": "214"
+          }
+        },
+        {
+          "value": "215",
+          "label": {
+            "en": "215"
+          }
+        },
+        {
+          "value": "216",
+          "label": {
+            "en": "216"
+          }
+        },
+        {
+          "value": "217",
+          "label": {
+            "en": "217"
+          }
+        },
+        {
+          "value": "218",
+          "label": {
+            "en": "218"
+          }
+        },
+        {
+          "value": "219",
+          "label": {
+            "en": "219"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220"
+          }
+        },
+        {
+          "value": "221",
+          "label": {
+            "en": "221"
+          }
+        },
+        {
+          "value": "222",
+          "label": {
+            "en": "222"
+          }
+        },
+        {
+          "value": "223",
+          "label": {
+            "en": "223"
+          }
+        },
+        {
+          "value": "224",
+          "label": {
+            "en": "224"
+          }
+        },
+        {
+          "value": "225",
+          "label": {
+            "en": "225"
+          }
+        },
+        {
+          "value": "226",
+          "label": {
+            "en": "226"
+          }
+        },
+        {
+          "value": "227",
+          "label": {
+            "en": "227"
+          }
+        },
+        {
+          "value": "228",
+          "label": {
+            "en": "228"
+          }
+        },
+        {
+          "value": "229",
+          "label": {
+            "en": "229"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "231",
+          "label": {
+            "en": "231"
+          }
+        },
+        {
+          "value": "232",
+          "label": {
+            "en": "232"
+          }
+        },
+        {
+          "value": "233",
+          "label": {
+            "en": "233"
+          }
+        },
+        {
+          "value": "234",
+          "label": {
+            "en": "234"
+          }
+        },
+        {
+          "value": "235",
+          "label": {
+            "en": "235"
+          }
+        },
+        {
+          "value": "236",
+          "label": {
+            "en": "236"
+          }
+        },
+        {
+          "value": "237",
+          "label": {
+            "en": "237"
+          }
+        },
+        {
+          "value": "238",
+          "label": {
+            "en": "238"
+          }
+        },
+        {
+          "value": "239",
+          "label": {
+            "en": "239"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "241",
+          "label": {
+            "en": "241"
+          }
+        },
+        {
+          "value": "242",
+          "label": {
+            "en": "242 (Default)",
+            "zh-CN": "242 (默认)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_psgrevision",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "PSG Audio Chip (Restart Required)",
+        "zh-CN": "PSG 音频芯片(需要重启)"
+      },
+      "description": {
+        "en": "HuC6280 represents the original PC Engine, HuC6280A the SuperGrafx and CoreGrafx I."
+      },
+      "default": "HuC6280A",
+      "choices": [
+        {
+          "value": "HuC6280",
+          "label": {
+            "en": "HuC6280"
+          }
+        },
+        {
+          "value": "HuC6280A",
+          "label": {
+            "en": "HuC6280A"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_resamp_quality",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Owl Resampler Quality"
+      },
+      "description": {
+        "en": "Higher values give better signal-to-noise ratio and preservation of higher frequencies but increase the computation cost and may cause higher latency and clipping if the volume is set too high.",
+        "zh-CN": "数值越大，信噪比越好，频率越高，但计算成本也越高，如果音量设置过高，可能会导致更高的延迟和削波。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 (Default)",
+            "zh-CN": "3 (默认)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_show_advanced_input_settings",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Advanced Input/Turbo Settings"
+      },
+      "description": {
+        "en": "Show Multitap, Mouse, Turbo Buttons and advanced parameters. NOTE: You may need to go back in game and re-enter the menu to refresh the list."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_mouse_sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Sensitivity",
+        "zh-CN": "鼠标灵敏度"
+      },
+      "description": {
+        "en": "Higher values will make the mouse cursor move faster.",
+        "zh-CN": "更高的值将使鼠标光标移动更快。"
+      },
+      "default": "1.25",
+      "choices": [
+        {
+          "value": "0.125",
+          "label": {
+            "en": "0.125"
+          }
+        },
+        {
+          "value": "0.250",
+          "label": {
+            "en": "0.250"
+          }
+        },
+        {
+          "value": "0.375",
+          "label": {
+            "en": "0.375"
+          }
+        },
+        {
+          "value": "0.500",
+          "label": {
+            "en": "0.500"
+          }
+        },
+        {
+          "value": "0.625",
+          "label": {
+            "en": "0.625"
+          }
+        },
+        {
+          "value": "0.750",
+          "label": {
+            "en": "0.750"
+          }
+        },
+        {
+          "value": "0.875",
+          "label": {
+            "en": "0.875"
+          }
+        },
+        {
+          "value": "1.000",
+          "label": {
+            "en": "1.000"
+          }
+        },
+        {
+          "value": "1.125",
+          "label": {
+            "en": "1.125"
+          }
+        },
+        {
+          "value": "1.25",
+          "label": {
+            "en": "1.25"
+          }
+        },
+        {
+          "value": "1.50",
+          "label": {
+            "en": "1.50"
+          }
+        },
+        {
+          "value": "1.75",
+          "label": {
+            "en": "1.75"
+          }
+        },
+        {
+          "value": "2.00",
+          "label": {
+            "en": "2.00"
+          }
+        },
+        {
+          "value": "2.25",
+          "label": {
+            "en": "2.25"
+          }
+        },
+        {
+          "value": "2.50",
+          "label": {
+            "en": "2.50"
+          }
+        },
+        {
+          "value": "2.75",
+          "label": {
+            "en": "2.75"
+          }
+        },
+        {
+          "value": "3.00",
+          "label": {
+            "en": "3.00"
+          }
+        },
+        {
+          "value": "3.25",
+          "label": {
+            "en": "3.25"
+          }
+        },
+        {
+          "value": "3.50",
+          "label": {
+            "en": "3.50"
+          }
+        },
+        {
+          "value": "3.75",
+          "label": {
+            "en": "3.75"
+          }
+        },
+        {
+          "value": "4.00",
+          "label": {
+            "en": "4.00"
+          }
+        },
+        {
+          "value": "4.25",
+          "label": {
+            "en": "4.25"
+          }
+        },
+        {
+          "value": "4.50",
+          "label": {
+            "en": "4.50"
+          }
+        },
+        {
+          "value": "4.75",
+          "label": {
+            "en": "4.75"
+          }
+        },
+        {
+          "value": "5.00",
+          "label": {
+            "en": "5.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_up_down_allowed",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Allow Opposing Directions",
+        "zh-CN": "允许相反方向的输入"
+      },
+      "description": {
+        "en": "Enabling this will allow pressing / quickly alternating / holding both left and right (or up and down) directions at the same time. This may cause movement-based glitches.",
+        "zh-CN": "启用此功能将允许同时按下/快速交替/按住左右(或上下)两个方向。这可能会导致基于移动的故障。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_disable_softreset",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Disable Soft Reset (RUN+SELECT)",
+        "zh-CN": "禁用软重置 (RUN+SELECT)"
+      },
+      "description": {
+        "en": "When RUN and SELECT are pressed simultaneously, disable both buttons temporarily instead of resetting.",
+        "zh-CN": "当同时按下 RUN 和 SELECT 两个按键时，暂时禁用两个按键而不是触发软重置。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_multitap",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Multitap 5-port Controller"
+      },
+      "description": {
+        "en": "Enable up to 5-player multitap emulation. Disabling this is only needed in some cases (e.g. Cho Aniki)."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_default_joypad_type_p1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P1 Default Joypad Type",
+        "zh-CN": "P1 默认手柄类型"
+      },
+      "description": {
+        "en": "Choose if port 1 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games.",
+        "zh-CN": "选择端口 1 手柄默认为 2 键或 6 键。 此选项仅在核心启动时应用，如果您想要在内容运行时切换，请使用“模式切换”按钮。 注意：6 键手柄在不兼容的游戏中可能会有一些意想不到的行为。"
+      },
+      "default": "2 Buttons",
+      "choices": [
+        {
+          "value": "2 Buttons",
+          "label": {
+            "en": "2 Buttons",
+            "zh-CN": "2 键"
+          }
+        },
+        {
+          "value": "6 Buttons",
+          "label": {
+            "en": "6 Buttons",
+            "zh-CN": "6 键"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_default_joypad_type_p2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P2 Default Joypad Type",
+        "zh-CN": "P2 默认手柄类型"
+      },
+      "description": {
+        "en": "Choose if port 2 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games.",
+        "zh-CN": "选择端口 2 手柄默认为 2 或 6 按钮。此选项仅在核心启动时应用，如果您想在内容运行时切换，请使用 \"模式切换 \"按钮。注意：在不兼容的游戏中，6 按钮手柄可能会有奇怪的行为。"
+      },
+      "default": "2 Buttons",
+      "choices": [
+        {
+          "value": "2 Buttons",
+          "label": {
+            "en": "2 Buttons",
+            "zh-CN": "2 键"
+          }
+        },
+        {
+          "value": "6 Buttons",
+          "label": {
+            "en": "6 Buttons",
+            "zh-CN": "6 键"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_default_joypad_type_p3",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P3 Default Joypad Type",
+        "zh-CN": "P3 默认手柄类型"
+      },
+      "description": {
+        "en": "Choose if port 3 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games.",
+        "zh-CN": "选择端口 3 手柄默认为 2 键还是 6 键。此选项仅在核心启动时应用，如果您想要在内容运行时切换，请使用“模式切换”按钮。 注意：6 键手柄在不兼容的游戏中可能会有一些意想不到的行为。"
+      },
+      "default": "2 Buttons",
+      "choices": [
+        {
+          "value": "2 Buttons",
+          "label": {
+            "en": "2 Buttons",
+            "zh-CN": "2 键"
+          }
+        },
+        {
+          "value": "6 Buttons",
+          "label": {
+            "en": "6 Buttons",
+            "zh-CN": "6 键"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_default_joypad_type_p4",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P4 Default Joypad Type",
+        "zh-CN": "P4 默认手柄类型"
+      },
+      "description": {
+        "en": "Choose if port 4 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games.",
+        "zh-CN": "选择端口 4 手柄默认为 2 键还是 6 键。此选项仅在核心启动时应用，如果您想要在内容运行时切换，请使用“模式切换”按钮。 注意：6 键手柄在不兼容的游戏中可能会有一些意想不到的行为。"
+      },
+      "default": "2 Buttons",
+      "choices": [
+        {
+          "value": "2 Buttons",
+          "label": {
+            "en": "2 Buttons",
+            "zh-CN": "2 键"
+          }
+        },
+        {
+          "value": "6 Buttons",
+          "label": {
+            "en": "6 Buttons",
+            "zh-CN": "6 键"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_default_joypad_type_p5",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P5 Default Joypad Type",
+        "zh-CN": "P5 默认手柄类型"
+      },
+      "description": {
+        "en": "Choose if port 5 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games.",
+        "zh-CN": "选择端口 5 手柄默认为 2 键还是 6 键。此选项仅在核心启动时应用，如果您想要在内容运行时切换，请使用“模式切换”按钮。 注意：6 键手柄在不兼容的游戏中可能会有一些意想不到的行为。"
+      },
+      "default": "2 Buttons",
+      "choices": [
+        {
+          "value": "2 Buttons",
+          "label": {
+            "en": "2 Buttons",
+            "zh-CN": "2 键"
+          }
+        },
+        {
+          "value": "6 Buttons",
+          "label": {
+            "en": "6 Buttons",
+            "zh-CN": "6 键"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_Turbo_Toggling",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Turbo Hotkey Mode",
+        "zh-CN": "Turbo 热键模式"
+      },
+      "description": {
+        "en": "Enable turbo buttons. Hotkeys (buttons III and IV) can behave as either toggle switches or dedicated (hold to use) turbo buttons."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "toggle",
+          "label": {
+            "en": "Toggle",
+            "zh-CN": "切换"
+          }
+        },
+        {
+          "value": "always",
+          "label": {
+            "en": "Dedicated"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_turbo_toggle_hotkey",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Alternate Turbo Hotkey",
+        "zh-CN": "备用连发热键"
+      },
+      "description": {
+        "en": "Assign RetroPad's L3/R3 buttons as turbo hotkeys instead of buttons III and IV. Works only in 'Toggle' mode and only as long as nothing is assigned to the L3/R3 buttons. You can avoid remapping buttons III and IV when switching to 6-button controller mode with this."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_Turbo_Delay",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Turbo Speed"
+      },
+      "description": {
+        "en": "Choose how fast button presses are repeated.",
+        "zh-CN": "选择重复按键的速度。"
+      },
+      "default": "Fast",
+      "choices": [
+        {
+          "value": "Fast",
+          "label": {
+            "en": "Fast",
+            "zh-CN": "快"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": {
+            "en": "Medium",
+            "zh-CN": "中等"
+          }
+        },
+        {
+          "value": "Slow",
+          "label": {
+            "en": "Slow",
+            "zh-CN": "慢"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p0_turbo_I_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P1 Turbo I"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p0_turbo_II_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P1 Turbo II"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p1_turbo_I_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P2 Turbo I"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p1_turbo_II_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P2 Turbo II"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p2_turbo_I_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P3 Turbo I"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p2_turbo_II_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P3 Turbo II"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p3_turbo_I_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P4 Turbo I"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p3_turbo_II_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P4 Turbo II"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p4_turbo_I_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P5 Turbo I"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_p4_turbo_II_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "P5 Turbo II"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_cdimagecache",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "CD Image Cache (Restart Required)",
+        "zh-CN": "启用CD光盘缓存（重启以生效）"
+      },
+      "description": {
+        "en": "Load the complete image into memory at startup. Can potentially decrease loading times at the cost of an increased startup time.",
+        "zh-CN": "在启动时将完整的镜像加载到内存中，以增加启动时间为代价，或许能减少游戏中的加载时间。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_cdbios",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "CD Bios (Restart Required)",
+        "zh-CN": "设置CD的BIOS (需要重启)"
+      },
+      "description": {
+        "en": "Most games can run on 'System Card 3'. 'Games Express' is needed for several unlicensed games.",
+        "zh-CN": "大部分的游戏可以在BIOS“System Card 3”上运行，但是一些未经授权的游戏需要“Games Express”。"
+      },
+      "default": "System Card 3",
+      "choices": [
+        {
+          "value": "Games Express",
+          "label": {
+            "en": "Games Express"
+          }
+        },
+        {
+          "value": "System Card 1",
+          "label": {
+            "en": "System Card 1"
+          }
+        },
+        {
+          "value": "System Card 2",
+          "label": {
+            "en": "System Card 2"
+          }
+        },
+        {
+          "value": "System Card 3",
+          "label": {
+            "en": "System Card 3"
+          }
+        },
+        {
+          "value": "System Card 2 US",
+          "label": {
+            "en": "System Card 2 US"
+          }
+        },
+        {
+          "value": "System Card 3 US",
+          "label": {
+            "en": "System Card 3 US"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_arcadecard",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "Arcade Card (Restart Required)",
+        "zh-CN": "街机卡 (需要重启)"
+      },
+      "description": {
+        "en": "Leave this option enabled to allow enhanced modes of ACD-enhanced SCD games."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_cdspeed",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "(CD) CD Speed",
+        "zh-CN": "(CD) CD 加载速度"
+      },
+      "description": {
+        "en": "Higher values enable faster loading times but can cause issues with a couple of games.",
+        "zh-CN": "较高的数值可以加快加载速度，但会使一些游戏出现问题。"
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_adpcmextraprec",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "(CD) ADPCM precision",
+        "zh-CN": "(CD) ADPCM 精度"
+      },
+      "description": {
+        "en": "Full precision of 12-bits for the MSM5205 ADPCM predictor can reduce whining noise during ADPCM playback.",
+        "zh-CN": "MSM5205 ADPCM 预测器的全精度为 12 位，可减少 ADPCM 播放时的啸叫噪音。"
+      },
+      "default": "10-bit",
+      "choices": [
+        {
+          "value": "10-bit",
+          "label": {
+            "en": "10-bit",
+            "zh-CN": "10 位"
+          }
+        },
+        {
+          "value": "12-bit",
+          "label": {
+            "en": "12-bit",
+            "zh-CN": "12 位"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_adpcmvolume",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "(CD) ADPCM Volume %",
+        "zh-CN": "(CD) ADPCM 音量百分比"
+      },
+      "description": {
+        "en": "CD game only. Setting this volume control too high may cause sample clipping.",
+        "zh-CN": "仅CD游戏生效。将此音量控制设置得太高可能会导致采样削波。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_cddavolume",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "(CD) CDDA Volume %",
+        "zh-CN": "(CD) CDDA 音量百分比"
+      },
+      "description": {
+        "en": "CD game only. Setting this volume control too high may cause sample clipping.",
+        "zh-CN": "仅CD游戏生效。将此音量控制设置得太高可能会导致采样削波。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_cdpsgvolume",
+      "group": "cd",
+      "type": "choice",
+      "title": {
+        "en": "(CD) CD PSG Volume %",
+        "zh-CN": "(CD) CD PSG 音量百分比"
+      },
+      "description": {
+        "en": "CD game only. Setting this volume control too high may cause sample clipping.",
+        "zh-CN": "仅CD游戏生效。将此音量控制设置得太高可能会导致采样削波。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_nospritelimit",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "No Sprite Limit",
+        "zh-CN": "无 Sprite 限制"
+      },
+      "description": {
+        "en": "Remove 16-sprites-per-scanline hardware limit. WARNING: May cause graphics glitching on some games (such as Bloody Wolf).",
+        "zh-CN": "移除每条扫描线16个符号的硬件限制。警告！可能会导致某些游戏的显示问题(如 Bloody Wolf)。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pce_ocmultiplier",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "CPU Overclock Multiplier",
+        "zh-CN": "CPU 超频倍数"
+      },
+      "description": {
+        "en": "Higher values can reduce slowdowns in games. WARNING: Can cause glitches and crashes.",
+        "zh-CN": "更高的值可以减少游戏中的降速。注意！可能导致故障和崩溃。"
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    }
+  ]
+}

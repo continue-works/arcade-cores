@@ -1,0 +1,5154 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "gb_link",
+      "title": {
+        "en": "Game Link",
+        "zh-CN": "游戏链接"
+      },
+      "description": {
+        "en": "Change networked Game Link (multiplayer) settings.",
+        "zh-CN": "更改网络化游戏连接（多人游戏）设置。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "gambatte_gb_colorization",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "GB Colorization",
+        "zh-CN": "GB 色彩化"
+      },
+      "description": {
+        "en": "Enables colorization of Game Boy games. 'Auto' selects the 'best' (most colorful/appropriate) palette. 'GBC' selects game-specific Game Boy Color palette if defined, otherwise 'GBC - Dark Green'. 'SGB' selects game-specific Super Game Boy palette if defined, otherwise 'SGB - 1A'. 'Internal' uses 'Internal Palette' core option. 'Custom' loads user-created palette from system directory.",
+        "zh-CN": "启用 Game Boy 游戏的色彩化功能。“自动”会选取“最佳”（最鲜艳/最合适）的调色板。“GBC”会在游戏有预设的 SGB/GBC 调色板时选择特定于该游戏的 Game Boy Color 调色板，否则选择“GBC - 深绿色”。“SGB”会在游戏有预设的 SGB 调色板时选择特定于该游戏的 Super Game Boy 调色板，否则选择“SGB - 1A”。“内部”使用“内部调色板”核心选项。“自定义”从系统目录加载用户创建的调色板。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "GBC",
+          "label": {
+            "en": "GBC"
+          }
+        },
+        {
+          "value": "SGB",
+          "label": {
+            "en": "SGB"
+          }
+        },
+        {
+          "value": "internal",
+          "label": {
+            "en": "Internal",
+            "zh-CN": "内部"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Custom",
+            "zh-CN": "自定义"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_internal_palette",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Internal Palette",
+        "zh-CN": "内部调色板"
+      },
+      "description": {
+        "en": "Selects palette used for colorizing Game Boy games when 'GB Colorization' is set to 'Internal', or when 'GB Colorization' is set to 'Auto' and game has no pre-defined SGB/GBC palette. 'GB' palettes mimic the display of original Game Boy hardware. 'GBC' palettes are identical to the built-in presets of the Game Boy Color. 'SGB' palettes are identical to the built-in presets of the Super Game Boy.",
+        "zh-CN": "当“GB 色彩化”设为“内部”，或当“GB 色彩化”设为“自动”且游戏没有预设的 SGB/GBC 调色板时，选择用于为 Game Boy 游戏着色的调色板。“GB”调色板模拟原始 Game Boy 硬件的显示效果。“GBC”调色板与 Game Boy Color 内置预设完全相同。“SGB”调色板与 Super Game Boy 内置预设完全相同。"
+      },
+      "default": "GB - DMG",
+      "choices": [
+        {
+          "value": "GB - DMG",
+          "label": {
+            "en": "GB - DMG"
+          }
+        },
+        {
+          "value": "GB - Pocket",
+          "label": {
+            "en": "GB - Pocket"
+          }
+        },
+        {
+          "value": "GB - Light",
+          "label": {
+            "en": "GB - Light"
+          }
+        },
+        {
+          "value": "GBC - Blue",
+          "label": {
+            "en": "GBC - Blue",
+            "zh-CN": "GBC - 蓝色"
+          }
+        },
+        {
+          "value": "GBC - Brown",
+          "label": {
+            "en": "GBC - Brown",
+            "zh-CN": "GBC - 棕色"
+          }
+        },
+        {
+          "value": "GBC - Dark Blue",
+          "label": {
+            "en": "GBC - Dark Blue",
+            "zh-CN": "GBC - 深蓝色"
+          }
+        },
+        {
+          "value": "GBC - Dark Brown",
+          "label": {
+            "en": "GBC - Dark Brown",
+            "zh-CN": "GBC - 深棕色"
+          }
+        },
+        {
+          "value": "GBC - Dark Green",
+          "label": {
+            "en": "GBC - Dark Green",
+            "zh-CN": "GBC - 深绿色"
+          }
+        },
+        {
+          "value": "GBC - Grayscale",
+          "label": {
+            "en": "GBC - Grayscale",
+            "zh-CN": "GBC - 灰度"
+          }
+        },
+        {
+          "value": "GBC - Green",
+          "label": {
+            "en": "GBC - Green",
+            "zh-CN": "GBC - 绿色"
+          }
+        },
+        {
+          "value": "GBC - Inverted",
+          "label": {
+            "en": "GBC - Inverted",
+            "zh-CN": "GBC - 反色"
+          }
+        },
+        {
+          "value": "GBC - Orange",
+          "label": {
+            "en": "GBC - Orange",
+            "zh-CN": "GBC - 橙色"
+          }
+        },
+        {
+          "value": "GBC - Pastel Mix",
+          "label": {
+            "en": "GBC - Pastel Mix",
+            "zh-CN": "GBC - 柔和混色 / GBC - 马卡龙混色"
+          }
+        },
+        {
+          "value": "GBC - Red",
+          "label": {
+            "en": "GBC - Red",
+            "zh-CN": "GBC - 红色"
+          }
+        },
+        {
+          "value": "GBC - Yellow",
+          "label": {
+            "en": "GBC - Yellow",
+            "zh-CN": "GBC - 黄色"
+          }
+        },
+        {
+          "value": "SGB - 1A",
+          "label": {
+            "en": "SGB - 1A"
+          }
+        },
+        {
+          "value": "SGB - 1B",
+          "label": {
+            "en": "SGB - 1B"
+          }
+        },
+        {
+          "value": "SGB - 1C",
+          "label": {
+            "en": "SGB - 1C"
+          }
+        },
+        {
+          "value": "SGB - 1D",
+          "label": {
+            "en": "SGB - 1D"
+          }
+        },
+        {
+          "value": "SGB - 1E",
+          "label": {
+            "en": "SGB - 1E"
+          }
+        },
+        {
+          "value": "SGB - 1F",
+          "label": {
+            "en": "SGB - 1F"
+          }
+        },
+        {
+          "value": "SGB - 1G",
+          "label": {
+            "en": "SGB - 1G"
+          }
+        },
+        {
+          "value": "SGB - 1H",
+          "label": {
+            "en": "SGB - 1H"
+          }
+        },
+        {
+          "value": "SGB - 2A",
+          "label": {
+            "en": "SGB - 2A"
+          }
+        },
+        {
+          "value": "SGB - 2B",
+          "label": {
+            "en": "SGB - 2B"
+          }
+        },
+        {
+          "value": "SGB - 2C",
+          "label": {
+            "en": "SGB - 2C"
+          }
+        },
+        {
+          "value": "SGB - 2D",
+          "label": {
+            "en": "SGB - 2D"
+          }
+        },
+        {
+          "value": "SGB - 2E",
+          "label": {
+            "en": "SGB - 2E"
+          }
+        },
+        {
+          "value": "SGB - 2F",
+          "label": {
+            "en": "SGB - 2F"
+          }
+        },
+        {
+          "value": "SGB - 2G",
+          "label": {
+            "en": "SGB - 2G"
+          }
+        },
+        {
+          "value": "SGB - 2H",
+          "label": {
+            "en": "SGB - 2H"
+          }
+        },
+        {
+          "value": "SGB - 3A",
+          "label": {
+            "en": "SGB - 3A"
+          }
+        },
+        {
+          "value": "SGB - 3B",
+          "label": {
+            "en": "SGB - 3B"
+          }
+        },
+        {
+          "value": "SGB - 3C",
+          "label": {
+            "en": "SGB - 3C"
+          }
+        },
+        {
+          "value": "SGB - 3D",
+          "label": {
+            "en": "SGB - 3D"
+          }
+        },
+        {
+          "value": "SGB - 3E",
+          "label": {
+            "en": "SGB - 3E"
+          }
+        },
+        {
+          "value": "SGB - 3F",
+          "label": {
+            "en": "SGB - 3F"
+          }
+        },
+        {
+          "value": "SGB - 3G",
+          "label": {
+            "en": "SGB - 3G"
+          }
+        },
+        {
+          "value": "SGB - 3H",
+          "label": {
+            "en": "SGB - 3H"
+          }
+        },
+        {
+          "value": "SGB - 4A",
+          "label": {
+            "en": "SGB - 4A"
+          }
+        },
+        {
+          "value": "SGB - 4B",
+          "label": {
+            "en": "SGB - 4B"
+          }
+        },
+        {
+          "value": "SGB - 4C",
+          "label": {
+            "en": "SGB - 4C"
+          }
+        },
+        {
+          "value": "SGB - 4D",
+          "label": {
+            "en": "SGB - 4D"
+          }
+        },
+        {
+          "value": "SGB - 4E",
+          "label": {
+            "en": "SGB - 4E"
+          }
+        },
+        {
+          "value": "SGB - 4F",
+          "label": {
+            "en": "SGB - 4F"
+          }
+        },
+        {
+          "value": "SGB - 4G",
+          "label": {
+            "en": "SGB - 4G"
+          }
+        },
+        {
+          "value": "SGB - 4H",
+          "label": {
+            "en": "SGB - 4H"
+          }
+        },
+        {
+          "value": "Special 1",
+          "label": {
+            "en": "Special 1"
+          }
+        },
+        {
+          "value": "Special 2",
+          "label": {
+            "en": "Special 2"
+          }
+        },
+        {
+          "value": "Special 3",
+          "label": {
+            "en": "Special 3"
+          }
+        },
+        {
+          "value": "Special 4 (TI-83 Legacy)",
+          "label": {
+            "en": "Special 4 (TI-83 Legacy)"
+          }
+        },
+        {
+          "value": "TWB64 - Pack 1",
+          "label": {
+            "en": "TWB64 - Pack 1"
+          }
+        },
+        {
+          "value": "TWB64 - Pack 2",
+          "label": {
+            "en": "TWB64 - Pack 2"
+          }
+        },
+        {
+          "value": "TWB64 - Pack 3",
+          "label": {
+            "en": "TWB64 - Pack 3"
+          }
+        },
+        {
+          "value": "PixelShift - Pack 1",
+          "label": {
+            "en": "PixelShift - Pack 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_palette_twb64_1",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "> TWB64 - Pack 1 Palette",
+        "zh-CN": "> TWB64 - Pack 1 调色板"
+      },
+      "description": {
+        "en": "Selects internal colorization palette when 'Internal Palette' is set to 'TWB64 - Pack 1'.",
+        "zh-CN": "当“内部调色板”设为“TWB64 - Pack 1”时，选择内部色彩化调色板。"
+      },
+      "default": "TWB64 001 - Aqours Blue",
+      "choices": [
+        {
+          "value": "TWB64 001 - Aqours Blue",
+          "label": {
+            "en": "TWB64 001 - Aqours Blue",
+            "zh-CN": "TWB64 001 - 海洋蓝"
+          }
+        },
+        {
+          "value": "TWB64 002 - Anime Expo Ver.",
+          "label": {
+            "en": "TWB64 002 - Anime Expo Ver.",
+            "zh-CN": "TWB64 002 - 动漫博览会版"
+          }
+        },
+        {
+          "value": "TWB64 003 - SpongeBob Yellow",
+          "label": {
+            "en": "TWB64 003 - SpongeBob Yellow",
+            "zh-CN": "TWB64 003 - 海绵宝宝黄"
+          }
+        },
+        {
+          "value": "TWB64 004 - Patrick Star Pink",
+          "label": {
+            "en": "TWB64 004 - Patrick Star Pink",
+            "zh-CN": "TWB64 004 - 派大星粉"
+          }
+        },
+        {
+          "value": "TWB64 005 - Neon Red",
+          "label": {
+            "en": "TWB64 005 - Neon Red",
+            "zh-CN": "TWB64 005 - 霓虹红"
+          }
+        },
+        {
+          "value": "TWB64 006 - Neon Blue",
+          "label": {
+            "en": "TWB64 006 - Neon Blue",
+            "zh-CN": "TWB64 006 - 霓虹蓝"
+          }
+        },
+        {
+          "value": "TWB64 007 - Neon Yellow",
+          "label": {
+            "en": "TWB64 007 - Neon Yellow",
+            "zh-CN": "TWB64 007 - 霓虹黄"
+          }
+        },
+        {
+          "value": "TWB64 008 - Neon Green",
+          "label": {
+            "en": "TWB64 008 - Neon Green",
+            "zh-CN": "TWB64 008 - 霓虹绿"
+          }
+        },
+        {
+          "value": "TWB64 009 - Neon Pink",
+          "label": {
+            "en": "TWB64 009 - Neon Pink",
+            "zh-CN": "TWB64 009 - 霓虹粉"
+          }
+        },
+        {
+          "value": "TWB64 010 - Mario Red",
+          "label": {
+            "en": "TWB64 010 - Mario Red",
+            "zh-CN": "TWB64 010 - 马里奥红"
+          }
+        },
+        {
+          "value": "TWB64 011 - Nick Orange",
+          "label": {
+            "en": "TWB64 011 - Nick Orange",
+            "zh-CN": "TWB64 011 - 尼克橙"
+          }
+        },
+        {
+          "value": "TWB64 012 - Virtual Vision",
+          "label": {
+            "en": "TWB64 012 - Virtual Vision",
+            "zh-CN": "TWB64 012 - 虚拟视觉"
+          }
+        },
+        {
+          "value": "TWB64 013 - Golden Wild",
+          "label": {
+            "en": "TWB64 013 - Golden Wild",
+            "zh-CN": "TWB64 013 - 金色狂野"
+          }
+        },
+        {
+          "value": "TWB64 014 - DMG-099",
+          "label": {
+            "en": "TWB64 014 - DMG-099"
+          }
+        },
+        {
+          "value": "TWB64 015 - Classic Blurple",
+          "label": {
+            "en": "TWB64 015 - Classic Blurple",
+            "zh-CN": "TWB64 015 - 经典模糊紫"
+          }
+        },
+        {
+          "value": "TWB64 016 - 765 Production Ver.",
+          "label": {
+            "en": "TWB64 016 - 765 Production Ver.",
+            "zh-CN": "TWB64 016 - 765 生产版"
+          }
+        },
+        {
+          "value": "TWB64 017 - Superball Ivory",
+          "label": {
+            "en": "TWB64 017 - Superball Ivory",
+            "zh-CN": "TWB64 017 - 超级弹珠台象牙白"
+          }
+        },
+        {
+          "value": "TWB64 018 - Crunchyroll Orange",
+          "label": {
+            "en": "TWB64 018 - Crunchyroll Orange",
+            "zh-CN": "TWB64 018 - 咀嚼果橙"
+          }
+        },
+        {
+          "value": "TWB64 019 - Muse Pink",
+          "label": {
+            "en": "TWB64 019 - Muse Pink",
+            "zh-CN": "TWB64 019 - 缪斯粉"
+          }
+        },
+        {
+          "value": "TWB64 020 - School Idol Blue",
+          "label": {
+            "en": "TWB64 020 - School Idol Blue",
+            "zh-CN": "TWB64 020 - 学园偶像蓝"
+          }
+        },
+        {
+          "value": "TWB64 021 - Gamate Ver.",
+          "label": {
+            "en": "TWB64 021 - Gamate Ver.",
+            "zh-CN": "TWB64 021 - 游戏机版（Gamate）"
+          }
+        },
+        {
+          "value": "TWB64 022 - Greenscale Ver.",
+          "label": {
+            "en": "TWB64 022 - Greenscale Ver.",
+            "zh-CN": "TWB64 022 - 绿色标度版"
+          }
+        },
+        {
+          "value": "TWB64 023 - Odyssey Gold",
+          "label": {
+            "en": "TWB64 023 - Odyssey Gold",
+            "zh-CN": "TWB64 023 - 奥德赛金"
+          }
+        },
+        {
+          "value": "TWB64 024 - Super Saiyan God",
+          "label": {
+            "en": "TWB64 024 - Super Saiyan God",
+            "zh-CN": "TWB64 024 - 超级赛亚神"
+          }
+        },
+        {
+          "value": "TWB64 025 - Super Saiyan Blue",
+          "label": {
+            "en": "TWB64 025 - Super Saiyan Blue",
+            "zh-CN": "TWB64 025 - 超级赛亚蓝"
+          }
+        },
+        {
+          "value": "TWB64 026 - ANIMAX BLUE",
+          "label": {
+            "en": "TWB64 026 - ANIMAX BLUE",
+            "zh-CN": "TWB64 026 - ANIMAX 蓝"
+          }
+        },
+        {
+          "value": "TWB64 027 - BMO Ver.",
+          "label": {
+            "en": "TWB64 027 - BMO Ver.",
+            "zh-CN": "TWB64 027 - BMO 版"
+          }
+        },
+        {
+          "value": "TWB64 028 - Game.com Ver.",
+          "label": {
+            "en": "TWB64 028 - Game.com Ver.",
+            "zh-CN": "TWB64 028 - Game.com 版"
+          }
+        },
+        {
+          "value": "TWB64 029 - Sanrio Pink",
+          "label": {
+            "en": "TWB64 029 - Sanrio Pink",
+            "zh-CN": "TWB64 029 - 三丽鸥粉"
+          }
+        },
+        {
+          "value": "TWB64 030 - Timmy Turner Pink",
+          "label": {
+            "en": "TWB64 030 - Timmy Turner Pink",
+            "zh-CN": "TWB64 030 - 提米·特纳粉"
+          }
+        },
+        {
+          "value": "TWB64 031 - Fairly OddPalette",
+          "label": {
+            "en": "TWB64 031 - Fairly OddPalette",
+            "zh-CN": "TWB64 031 - 相当奇怪的调色板"
+          }
+        },
+        {
+          "value": "TWB64 032 - Danny Phantom Silver",
+          "label": {
+            "en": "TWB64 032 - Danny Phantom Silver",
+            "zh-CN": "TWB64 032 - 丹尼幽灵银"
+          }
+        },
+        {
+          "value": "TWB64 033 - Link's Awakening DX Ver.",
+          "label": {
+            "en": "TWB64 033 - Link's Awakening DX Ver.",
+            "zh-CN": "TWB64 033 - 林克的觉醒 DX 版"
+          }
+        },
+        {
+          "value": "TWB64 034 - Travel Wood",
+          "label": {
+            "en": "TWB64 034 - Travel Wood",
+            "zh-CN": "TWB64 034 - 旅行木"
+          }
+        },
+        {
+          "value": "TWB64 035 - Pokemon Ver.",
+          "label": {
+            "en": "TWB64 035 - Pokemon Ver.",
+            "zh-CN": "TWB64 035 - 宝可梦版"
+          }
+        },
+        {
+          "value": "TWB64 036 - Game Grump Orange",
+          "label": {
+            "en": "TWB64 036 - Game Grump Orange",
+            "zh-CN": "TWB64 036 - 游戏怪兽橙"
+          }
+        },
+        {
+          "value": "TWB64 037 - Scooby-Doo Mystery Ver.",
+          "label": {
+            "en": "TWB64 037 - Scooby-Doo Mystery Ver.",
+            "zh-CN": "TWB64 037 - 史酷比-杜神秘版"
+          }
+        },
+        {
+          "value": "TWB64 038 - Pokemon mini Ver.",
+          "label": {
+            "en": "TWB64 038 - Pokemon mini Ver.",
+            "zh-CN": "TWB64 038 - 宝可梦迷你版"
+          }
+        },
+        {
+          "value": "TWB64 039 - Supervision Ver.",
+          "label": {
+            "en": "TWB64 039 - Supervision Ver.",
+            "zh-CN": "TWB64 039 - 监督版"
+          }
+        },
+        {
+          "value": "TWB64 040 - DMG Ver.",
+          "label": {
+            "en": "TWB64 040 - DMG Ver.",
+            "zh-CN": "TWB64 040 - DMG 版"
+          }
+        },
+        {
+          "value": "TWB64 041 - Pocket Ver.",
+          "label": {
+            "en": "TWB64 041 - Pocket Ver.",
+            "zh-CN": "TWB64 041 - Pocket 版"
+          }
+        },
+        {
+          "value": "TWB64 042 - Light Ver.",
+          "label": {
+            "en": "TWB64 042 - Light Ver.",
+            "zh-CN": "TWB64 042 - Light 版"
+          }
+        },
+        {
+          "value": "TWB64 043 - All Might Hero Palette",
+          "label": {
+            "en": "TWB64 043 - All Might Hero Palette",
+            "zh-CN": "TWB64 043 - 全能英雄调色板"
+          }
+        },
+        {
+          "value": "TWB64 044 - U.A. High School Uniform",
+          "label": {
+            "en": "TWB64 044 - U.A. High School Uniform",
+            "zh-CN": "TWB64 044 - U.A. 高中校服"
+          }
+        },
+        {
+          "value": "TWB64 045 - Pikachu Yellow",
+          "label": {
+            "en": "TWB64 045 - Pikachu Yellow",
+            "zh-CN": "TWB64 045 - 皮卡丘黄"
+          }
+        },
+        {
+          "value": "TWB64 046 - Eevee Brown",
+          "label": {
+            "en": "TWB64 046 - Eevee Brown",
+            "zh-CN": "TWB64 046 - 伊布棕"
+          }
+        },
+        {
+          "value": "TWB64 047 - Microvision Ver.",
+          "label": {
+            "en": "TWB64 047 - Microvision Ver.",
+            "zh-CN": "TWB64 047 - Microvision 版"
+          }
+        },
+        {
+          "value": "TWB64 048 - TI-83 Ver.",
+          "label": {
+            "en": "TWB64 048 - TI-83 Ver.",
+            "zh-CN": "TWB64 048 - TI-83 版"
+          }
+        },
+        {
+          "value": "TWB64 049 - Aegis Cherry",
+          "label": {
+            "en": "TWB64 049 - Aegis Cherry",
+            "zh-CN": "TWB64 049 - 爱琴海樱桃"
+          }
+        },
+        {
+          "value": "TWB64 050 - Labo Fawn",
+          "label": {
+            "en": "TWB64 050 - Labo Fawn",
+            "zh-CN": "TWB64 050 - 拉博浅褐"
+          }
+        },
+        {
+          "value": "TWB64 051 - MILLION LIVE GOLD!",
+          "label": {
+            "en": "TWB64 051 - MILLION LIVE GOLD!",
+            "zh-CN": "TWB64 051 - 百万现场黄金版！"
+          }
+        },
+        {
+          "value": "TWB64 052 - Squidward Sea Foam Green",
+          "label": {
+            "en": "TWB64 052 - Squidward Sea Foam Green",
+            "zh-CN": "TWB64 052 - 乌贼王海泡绿"
+          }
+        },
+        {
+          "value": "TWB64 053 - VMU Ver.",
+          "label": {
+            "en": "TWB64 053 - VMU Ver.",
+            "zh-CN": "TWB64 053 - VMU 版"
+          }
+        },
+        {
+          "value": "TWB64 054 - Game Master Ver.",
+          "label": {
+            "en": "TWB64 054 - Game Master Ver.",
+            "zh-CN": "TWB64 054 - Game Master 版"
+          }
+        },
+        {
+          "value": "TWB64 055 - Android Green",
+          "label": {
+            "en": "TWB64 055 - Android Green",
+            "zh-CN": "TWB64 055 - 安卓绿"
+          }
+        },
+        {
+          "value": "TWB64 056 - Amazon Vision",
+          "label": {
+            "en": "TWB64 056 - Amazon Vision",
+            "zh-CN": "TWB64 056 - 亚马逊视觉"
+          }
+        },
+        {
+          "value": "TWB64 057 - Google Red",
+          "label": {
+            "en": "TWB64 057 - Google Red",
+            "zh-CN": "TWB64 057 - 谷歌红"
+          }
+        },
+        {
+          "value": "TWB64 058 - Google Blue",
+          "label": {
+            "en": "TWB64 058 - Google Blue",
+            "zh-CN": "TWB64 058 - 谷歌蓝"
+          }
+        },
+        {
+          "value": "TWB64 059 - Google Yellow",
+          "label": {
+            "en": "TWB64 059 - Google Yellow",
+            "zh-CN": "TWB64 059 - 谷歌黄"
+          }
+        },
+        {
+          "value": "TWB64 060 - Google Green",
+          "label": {
+            "en": "TWB64 060 - Google Green",
+            "zh-CN": "TWB64 060 - 谷歌绿"
+          }
+        },
+        {
+          "value": "TWB64 061 - WonderSwan Ver.",
+          "label": {
+            "en": "TWB64 061 - WonderSwan Ver.",
+            "zh-CN": "TWB64 061 - 奇幻天鹅版（万代 WS）"
+          }
+        },
+        {
+          "value": "TWB64 062 - Neo Geo Pocket Ver.",
+          "label": {
+            "en": "TWB64 062 - Neo Geo Pocket Ver.",
+            "zh-CN": "TWB64 062 - Neo Geo Pocket 版"
+          }
+        },
+        {
+          "value": "TWB64 063 - Dew Green",
+          "label": {
+            "en": "TWB64 063 - Dew Green",
+            "zh-CN": "TWB64 063 - 露珠绿"
+          }
+        },
+        {
+          "value": "TWB64 064 - Coca-Cola Vision",
+          "label": {
+            "en": "TWB64 064 - Coca-Cola Vision",
+            "zh-CN": "TWB64 064 - 可口可乐视觉"
+          }
+        },
+        {
+          "value": "TWB64 065 - GameKing Ver.",
+          "label": {
+            "en": "TWB64 065 - GameKing Ver.",
+            "zh-CN": "TWB64 065 - GameKing 版"
+          }
+        },
+        {
+          "value": "TWB64 066 - Do The Dew Ver.",
+          "label": {
+            "en": "TWB64 066 - Do The Dew Ver.",
+            "zh-CN": "TWB64 066 - 喝露版"
+          }
+        },
+        {
+          "value": "TWB64 067 - Digivice Ver.",
+          "label": {
+            "en": "TWB64 067 - Digivice Ver.",
+            "zh-CN": "TWB64 067 - 数码宝贝版"
+          }
+        },
+        {
+          "value": "TWB64 068 - Bikini Bottom Ver.",
+          "label": {
+            "en": "TWB64 068 - Bikini Bottom Ver.",
+            "zh-CN": "TWB64 068 - 比基尼底部版"
+          }
+        },
+        {
+          "value": "TWB64 069 - Blossom Pink",
+          "label": {
+            "en": "TWB64 069 - Blossom Pink",
+            "zh-CN": "TWB64 069 - 盛开粉"
+          }
+        },
+        {
+          "value": "TWB64 070 - Bubbles Blue",
+          "label": {
+            "en": "TWB64 070 - Bubbles Blue",
+            "zh-CN": "TWB64 070 - 泡泡蓝"
+          }
+        },
+        {
+          "value": "TWB64 071 - Buttercup Green",
+          "label": {
+            "en": "TWB64 071 - Buttercup Green",
+            "zh-CN": "TWB64 071 - 黄油杯绿"
+          }
+        },
+        {
+          "value": "TWB64 072 - NASCAR Ver.",
+          "label": {
+            "en": "TWB64 072 - NASCAR Ver.",
+            "zh-CN": "TWB64 072 - NASCAR 版"
+          }
+        },
+        {
+          "value": "TWB64 073 - Lemon-Lime Green",
+          "label": {
+            "en": "TWB64 073 - Lemon-Lime Green",
+            "zh-CN": "TWB64 073 - 柠檬青柠绿"
+          }
+        },
+        {
+          "value": "TWB64 074 - Mega Man V Ver.",
+          "label": {
+            "en": "TWB64 074 - Mega Man V Ver.",
+            "zh-CN": "TWB64 074 - 洛克人 V 版"
+          }
+        },
+        {
+          "value": "TWB64 075 - Tamagotchi Ver.",
+          "label": {
+            "en": "TWB64 075 - Tamagotchi Ver.",
+            "zh-CN": "TWB64 075 - 电子宠物版"
+          }
+        },
+        {
+          "value": "TWB64 076 - Phantom Red",
+          "label": {
+            "en": "TWB64 076 - Phantom Red",
+            "zh-CN": "TWB64 076 - 幽灵红"
+          }
+        },
+        {
+          "value": "TWB64 077 - Halloween Ver.",
+          "label": {
+            "en": "TWB64 077 - Halloween Ver.",
+            "zh-CN": "TWB64 077 - 万圣节版"
+          }
+        },
+        {
+          "value": "TWB64 078 - Christmas Ver.",
+          "label": {
+            "en": "TWB64 078 - Christmas Ver.",
+            "zh-CN": "TWB64 078 - 圣诞节版"
+          }
+        },
+        {
+          "value": "TWB64 079 - Cardcaptor Pink",
+          "label": {
+            "en": "TWB64 079 - Cardcaptor Pink",
+            "zh-CN": "TWB64 079 - 卡片捕手粉"
+          }
+        },
+        {
+          "value": "TWB64 080 - Pretty Guardian Gold",
+          "label": {
+            "en": "TWB64 080 - Pretty Guardian Gold",
+            "zh-CN": "TWB64 080 - 美丽守护者金"
+          }
+        },
+        {
+          "value": "TWB64 081 - Camouflage Ver.",
+          "label": {
+            "en": "TWB64 081 - Camouflage Ver.",
+            "zh-CN": "TWB64 081 - 迷彩版"
+          }
+        },
+        {
+          "value": "TWB64 082 - Legendary Super Saiyan",
+          "label": {
+            "en": "TWB64 082 - Legendary Super Saiyan",
+            "zh-CN": "TWB64 082 - 传说级超级赛亚人"
+          }
+        },
+        {
+          "value": "TWB64 083 - Super Saiyan Rose",
+          "label": {
+            "en": "TWB64 083 - Super Saiyan Rose",
+            "zh-CN": "TWB64 083 - 超级赛亚人玫瑰"
+          }
+        },
+        {
+          "value": "TWB64 084 - Super Saiyan",
+          "label": {
+            "en": "TWB64 084 - Super Saiyan",
+            "zh-CN": "TWB64 084 - 超级赛亚人"
+          }
+        },
+        {
+          "value": "TWB64 085 - Perfected Ultra Instinct",
+          "label": {
+            "en": "TWB64 085 - Perfected Ultra Instinct",
+            "zh-CN": "TWB64 085 - 完美超本能"
+          }
+        },
+        {
+          "value": "TWB64 086 - Saint Snow Red",
+          "label": {
+            "en": "TWB64 086 - Saint Snow Red",
+            "zh-CN": "TWB64 086 - 圣诞雪红"
+          }
+        },
+        {
+          "value": "TWB64 087 - Yellow Banana",
+          "label": {
+            "en": "TWB64 087 - Yellow Banana",
+            "zh-CN": "TWB64 087 - 黄香蕉"
+          }
+        },
+        {
+          "value": "TWB64 088 - Green Banana",
+          "label": {
+            "en": "TWB64 088 - Green Banana",
+            "zh-CN": "TWB64 088 - 绿香蕉"
+          }
+        },
+        {
+          "value": "TWB64 089 - Super Saiyan 3",
+          "label": {
+            "en": "TWB64 089 - Super Saiyan 3",
+            "zh-CN": "TWB64 089 - 超级赛亚人 3"
+          }
+        },
+        {
+          "value": "TWB64 090 - Super Saiyan Blue Evolved",
+          "label": {
+            "en": "TWB64 090 - Super Saiyan Blue Evolved",
+            "zh-CN": "TWB64 090 - 进化版超级赛亚人蓝"
+          }
+        },
+        {
+          "value": "TWB64 091 - Pocket Tales Ver.",
+          "label": {
+            "en": "TWB64 091 - Pocket Tales Ver.",
+            "zh-CN": "TWB64 091 - 口袋传说版"
+          }
+        },
+        {
+          "value": "TWB64 092 - Investigation Yellow",
+          "label": {
+            "en": "TWB64 092 - Investigation Yellow",
+            "zh-CN": "TWB64 092 - 调查黄"
+          }
+        },
+        {
+          "value": "TWB64 093 - S.E.E.S. Blue",
+          "label": {
+            "en": "TWB64 093 - S.E.E.S. Blue",
+            "zh-CN": "TWB64 093 - S.E.E.S. 蓝"
+          }
+        },
+        {
+          "value": "TWB64 094 - Ultra Instinct Sign",
+          "label": {
+            "en": "TWB64 094 - Ultra Instinct Sign",
+            "zh-CN": "TWB64 094 - 超本能标志"
+          }
+        },
+        {
+          "value": "TWB64 095 - Hokage Orange",
+          "label": {
+            "en": "TWB64 095 - Hokage Orange",
+            "zh-CN": "TWB64 095 - 北海道橙"
+          }
+        },
+        {
+          "value": "TWB64 096 - Straw Hat Red",
+          "label": {
+            "en": "TWB64 096 - Straw Hat Red",
+            "zh-CN": "TWB64 096 - 草帽红"
+          }
+        },
+        {
+          "value": "TWB64 097 - Sword Art Cyan",
+          "label": {
+            "en": "TWB64 097 - Sword Art Cyan",
+            "zh-CN": "TWB64 097 - 刀剑神域青"
+          }
+        },
+        {
+          "value": "TWB64 098 - Deku Alpha Emerald",
+          "label": {
+            "en": "TWB64 098 - Deku Alpha Emerald",
+            "zh-CN": "TWB64 098 - 德库阿尔法翡翠"
+          }
+        },
+        {
+          "value": "TWB64 099 - Blue Stripes Ver.",
+          "label": {
+            "en": "TWB64 099 - Blue Stripes Ver.",
+            "zh-CN": "TWB64 099 - 蓝条纹版"
+          }
+        },
+        {
+          "value": "TWB64 100 - Precure Marble Raspberry",
+          "label": {
+            "en": "TWB64 100 - Precure Marble Raspberry",
+            "zh-CN": "TWB64 100 - 珍珠大理石覆盆子"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_palette_twb64_2",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "> TWB64 - Pack 2 Palette",
+        "zh-CN": "> TWB64 - Pack 2 调色板"
+      },
+      "description": {
+        "en": "Selects internal colorization palette when 'Internal Palette' is set to 'TWB64 - Pack 2'.",
+        "zh-CN": "当“内部调色板”设为“TWB64 - Pack 2”时，选择内部色彩化调色板。"
+      },
+      "default": "TWB64 101 - 765PRO Pink",
+      "choices": [
+        {
+          "value": "TWB64 101 - 765PRO Pink",
+          "label": {
+            "en": "TWB64 101 - 765PRO Pink",
+            "zh-CN": "TWB64 101 - 765PRO 粉"
+          }
+        },
+        {
+          "value": "TWB64 102 - CINDERELLA Blue",
+          "label": {
+            "en": "TWB64 102 - CINDERELLA Blue",
+            "zh-CN": "TWB64 102 - 灰姑娘蓝"
+          }
+        },
+        {
+          "value": "TWB64 103 - MILLION Yellow!",
+          "label": {
+            "en": "TWB64 103 - MILLION Yellow!",
+            "zh-CN": "TWB64 103 - 百万现场黄！"
+          }
+        },
+        {
+          "value": "TWB64 104 - SideM Green",
+          "label": {
+            "en": "TWB64 104 - SideM Green",
+            "zh-CN": "TWB64 104 - SideM 绿"
+          }
+        },
+        {
+          "value": "TWB64 105 - SHINY Sky Blue",
+          "label": {
+            "en": "TWB64 105 - SHINY Sky Blue",
+            "zh-CN": "TWB64 105 - 闪耀天蓝"
+          }
+        },
+        {
+          "value": "TWB64 106 - Angry Volcano Ver.",
+          "label": {
+            "en": "TWB64 106 - Angry Volcano Ver.",
+            "zh-CN": "TWB64 106 - 愤怒火山版"
+          }
+        },
+        {
+          "value": "TWB64 107 - NBA Vision",
+          "label": {
+            "en": "TWB64 107 - NBA Vision",
+            "zh-CN": "TWB64 107 - NBA 视觉"
+          }
+        },
+        {
+          "value": "TWB64 108 - NFL Vision",
+          "label": {
+            "en": "TWB64 108 - NFL Vision",
+            "zh-CN": "TWB64 108 - NFL 视觉"
+          }
+        },
+        {
+          "value": "TWB64 109 - MLB Vision",
+          "label": {
+            "en": "TWB64 109 - MLB Vision",
+            "zh-CN": "TWB64 109 - MLB 视觉"
+          }
+        },
+        {
+          "value": "TWB64 110 - Anime Digivice Ver.",
+          "label": {
+            "en": "TWB64 110 - Anime Digivice Ver.",
+            "zh-CN": "TWB64 110 - 动漫数码宝贝版"
+          }
+        },
+        {
+          "value": "TWB64 111 - Aquatic Iro",
+          "label": {
+            "en": "TWB64 111 - Aquatic Iro",
+            "zh-CN": "TWB64 111 - 水生铁"
+          }
+        },
+        {
+          "value": "TWB64 112 - Tea Midori",
+          "label": {
+            "en": "TWB64 112 - Tea Midori",
+            "zh-CN": "TWB64 112 - 茶绿"
+          }
+        },
+        {
+          "value": "TWB64 113 - Sakura Pink",
+          "label": {
+            "en": "TWB64 113 - Sakura Pink",
+            "zh-CN": "TWB64 113 - 樱花粉"
+          }
+        },
+        {
+          "value": "TWB64 114 - Wisteria Murasaki",
+          "label": {
+            "en": "TWB64 114 - Wisteria Murasaki",
+            "zh-CN": "TWB64 114 - 紫藤村村长"
+          }
+        },
+        {
+          "value": "TWB64 115 - Oni Aka",
+          "label": {
+            "en": "TWB64 115 - Oni Aka",
+            "zh-CN": "TWB64 115 - 鬼赤"
+          }
+        },
+        {
+          "value": "TWB64 116 - Golden Kiiro",
+          "label": {
+            "en": "TWB64 116 - Golden Kiiro",
+            "zh-CN": "TWB64 116 - 金色木户"
+          }
+        },
+        {
+          "value": "TWB64 117 - Silver Shiro",
+          "label": {
+            "en": "TWB64 117 - Silver Shiro",
+            "zh-CN": "TWB64 117 - 银城"
+          }
+        },
+        {
+          "value": "TWB64 118 - Fruity Orange",
+          "label": {
+            "en": "TWB64 118 - Fruity Orange",
+            "zh-CN": "TWB64 118 - 果香橙"
+          }
+        },
+        {
+          "value": "TWB64 119 - AKB48 Pink",
+          "label": {
+            "en": "TWB64 119 - AKB48 Pink",
+            "zh-CN": "TWB64 119 - AKB48 粉"
+          }
+        },
+        {
+          "value": "TWB64 120 - Miku Blue",
+          "label": {
+            "en": "TWB64 120 - Miku Blue",
+            "zh-CN": "TWB64 120 - 初音未来蓝"
+          }
+        },
+        {
+          "value": "TWB64 121 - Tri Digivice Ver.",
+          "label": {
+            "en": "TWB64 121 - Tri Digivice Ver.",
+            "zh-CN": "TWB64 121 - 三数码宝贝版"
+          }
+        },
+        {
+          "value": "TWB64 122 - Survey Corps Uniform",
+          "label": {
+            "en": "TWB64 122 - Survey Corps Uniform",
+            "zh-CN": "TWB64 122 - 测量队制服"
+          }
+        },
+        {
+          "value": "TWB64 123 - Island Green",
+          "label": {
+            "en": "TWB64 123 - Island Green",
+            "zh-CN": "TWB64 123 - 岛屿绿"
+          }
+        },
+        {
+          "value": "TWB64 124 - Nogizaka46 Purple",
+          "label": {
+            "en": "TWB64 124 - Nogizaka46 Purple",
+            "zh-CN": "TWB64 124 - 乃木坂46 紫"
+          }
+        },
+        {
+          "value": "TWB64 125 - Ninja Turtle Green",
+          "label": {
+            "en": "TWB64 125 - Ninja Turtle Green",
+            "zh-CN": "TWB64 125 - 忍者神龟绿"
+          }
+        },
+        {
+          "value": "TWB64 126 - Slime Blue",
+          "label": {
+            "en": "TWB64 126 - Slime Blue",
+            "zh-CN": "TWB64 126 - 黏液蓝"
+          }
+        },
+        {
+          "value": "TWB64 127 - Lime Midori",
+          "label": {
+            "en": "TWB64 127 - Lime Midori",
+            "zh-CN": "TWB64 127 - 青柠茶"
+          }
+        },
+        {
+          "value": "TWB64 128 - Ghostly Aoi",
+          "label": {
+            "en": "TWB64 128 - Ghostly Aoi",
+            "zh-CN": "TWB64 128 - 幽灵苍"
+          }
+        },
+        {
+          "value": "TWB64 129 - Retro Bogeda",
+          "label": {
+            "en": "TWB64 129 - Retro Bogeda",
+            "zh-CN": "TWB64 129 - 复古波哥大"
+          }
+        },
+        {
+          "value": "TWB64 130 - Royal Blue",
+          "label": {
+            "en": "TWB64 130 - Royal Blue",
+            "zh-CN": "TWB64 130 - 皇家蓝"
+          }
+        },
+        {
+          "value": "TWB64 131 - Neon Purple",
+          "label": {
+            "en": "TWB64 131 - Neon Purple",
+            "zh-CN": "TWB64 131 - 霓虹紫"
+          }
+        },
+        {
+          "value": "TWB64 132 - Neon Orange",
+          "label": {
+            "en": "TWB64 132 - Neon Orange",
+            "zh-CN": "TWB64 132 - 霓虹橙"
+          }
+        },
+        {
+          "value": "TWB64 133 - Moonlight Vision",
+          "label": {
+            "en": "TWB64 133 - Moonlight Vision",
+            "zh-CN": "TWB64 133 - 月光视觉"
+          }
+        },
+        {
+          "value": "TWB64 134 - Rising Sun Red",
+          "label": {
+            "en": "TWB64 134 - Rising Sun Red",
+            "zh-CN": "TWB64 134 - 升起的太阳红"
+          }
+        },
+        {
+          "value": "TWB64 135 - Burger King Color Combo",
+          "label": {
+            "en": "TWB64 135 - Burger King Color Combo",
+            "zh-CN": "TWB64 135 - 汉堡王配色组合"
+          }
+        },
+        {
+          "value": "TWB64 136 - Grand Zeno Coat",
+          "label": {
+            "en": "TWB64 136 - Grand Zeno Coat",
+            "zh-CN": "TWB64 136 - Grand Zeno 外套"
+          }
+        },
+        {
+          "value": "TWB64 137 - Pac-Man Yellow",
+          "label": {
+            "en": "TWB64 137 - Pac-Man Yellow",
+            "zh-CN": "TWB64 137 - 吃豆人黄"
+          }
+        },
+        {
+          "value": "TWB64 138 - Irish Green",
+          "label": {
+            "en": "TWB64 138 - Irish Green",
+            "zh-CN": "TWB64 138 - 爱尔兰绿"
+          }
+        },
+        {
+          "value": "TWB64 139 - Goku Gi",
+          "label": {
+            "en": "TWB64 139 - Goku Gi",
+            "zh-CN": "TWB64 139 - 悟空旗"
+          }
+        },
+        {
+          "value": "TWB64 140 - Dragon Ball Orange",
+          "label": {
+            "en": "TWB64 140 - Dragon Ball Orange",
+            "zh-CN": "TWB64 140 - 龙珠橙"
+          }
+        },
+        {
+          "value": "TWB64 141 - Christmas Gold",
+          "label": {
+            "en": "TWB64 141 - Christmas Gold",
+            "zh-CN": "TWB64 141 - 圣诞金"
+          }
+        },
+        {
+          "value": "TWB64 142 - Pepsi Vision",
+          "label": {
+            "en": "TWB64 142 - Pepsi Vision",
+            "zh-CN": "TWB64 142 - 百事视觉"
+          }
+        },
+        {
+          "value": "TWB64 143 - Bubblun Green",
+          "label": {
+            "en": "TWB64 143 - Bubblun Green",
+            "zh-CN": "TWB64 143 - Bubblun 绿"
+          }
+        },
+        {
+          "value": "TWB64 144 - Bobblun Blue",
+          "label": {
+            "en": "TWB64 144 - Bobblun Blue",
+            "zh-CN": "TWB64 144 - Bubblun 蓝"
+          }
+        },
+        {
+          "value": "TWB64 145 - Baja Blast Storm",
+          "label": {
+            "en": "TWB64 145 - Baja Blast Storm",
+            "zh-CN": "TWB64 145 - Baja Blast 风暴"
+          }
+        },
+        {
+          "value": "TWB64 146 - Olympic Gold",
+          "label": {
+            "en": "TWB64 146 - Olympic Gold",
+            "zh-CN": "TWB64 146 - 奥运金"
+          }
+        },
+        {
+          "value": "TWB64 147 - LisAni Orange!",
+          "label": {
+            "en": "TWB64 147 - LisAni Orange!",
+            "zh-CN": "TWB64 147 - LisAni 橙！"
+          }
+        },
+        {
+          "value": "TWB64 148 - Liella Purple!",
+          "label": {
+            "en": "TWB64 148 - Liella Purple!",
+            "zh-CN": "TWB64 148 - Liella 紫！"
+          }
+        },
+        {
+          "value": "TWB64 149 - Olympic Silver",
+          "label": {
+            "en": "TWB64 149 - Olympic Silver",
+            "zh-CN": "TWB64 149 - 奥运银"
+          }
+        },
+        {
+          "value": "TWB64 150 - Olympic Bronze",
+          "label": {
+            "en": "TWB64 150 - Olympic Bronze",
+            "zh-CN": "TWB64 150 - 奥运铜"
+          }
+        },
+        {
+          "value": "TWB64 151 - ANA Flight Blue",
+          "label": {
+            "en": "TWB64 151 - ANA Flight Blue",
+            "zh-CN": "TWB64 151 - ANA 航班蓝"
+          }
+        },
+        {
+          "value": "TWB64 152 - Nijigasaki Orange",
+          "label": {
+            "en": "TWB64 152 - Nijigasaki Orange",
+            "zh-CN": "TWB64 152 - Nijigasaki 橙"
+          }
+        },
+        {
+          "value": "TWB64 153 - Holoblue",
+          "label": {
+            "en": "TWB64 153 - Holoblue"
+          }
+        },
+        {
+          "value": "TWB64 154 - WWE White and Red",
+          "label": {
+            "en": "TWB64 154 - WWE White and Red",
+            "zh-CN": "TWB64 154 - WWE 白与红"
+          }
+        },
+        {
+          "value": "TWB64 155 - Yoshi Egg Green",
+          "label": {
+            "en": "TWB64 155 - Yoshi Egg Green",
+            "zh-CN": "TWB64 155 - 耀西蛋绿"
+          }
+        },
+        {
+          "value": "TWB64 156 - Pokedex Red",
+          "label": {
+            "en": "TWB64 156 - Pokedex Red",
+            "zh-CN": "TWB64 156 - 宝可梦图鉴红"
+          }
+        },
+        {
+          "value": "TWB64 157 - FamilyMart Vision",
+          "label": {
+            "en": "TWB64 157 - FamilyMart Vision",
+            "zh-CN": "TWB64 157 - 家庭马特视觉"
+          }
+        },
+        {
+          "value": "TWB64 158 - Xbox Green",
+          "label": {
+            "en": "TWB64 158 - Xbox Green",
+            "zh-CN": "TWB64 158 - Xbox 绿"
+          }
+        },
+        {
+          "value": "TWB64 159 - Sonic Mega Blue",
+          "label": {
+            "en": "TWB64 159 - Sonic Mega Blue",
+            "zh-CN": "TWB64 159 - 索尼克超级蓝"
+          }
+        },
+        {
+          "value": "TWB64 160 - Sprite Green",
+          "label": {
+            "en": "TWB64 160 - Sprite Green",
+            "zh-CN": "TWB64 160 - 雪碧绿"
+          }
+        },
+        {
+          "value": "TWB64 161 - Scarlett Green",
+          "label": {
+            "en": "TWB64 161 - Scarlett Green",
+            "zh-CN": "TWB64 161 - 斯嘉丽绿"
+          }
+        },
+        {
+          "value": "TWB64 162 - Glitchy Blue",
+          "label": {
+            "en": "TWB64 162 - Glitchy Blue",
+            "zh-CN": "TWB64 162 - 故障蓝"
+          }
+        },
+        {
+          "value": "TWB64 163 - Classic LCD",
+          "label": {
+            "en": "TWB64 163 - Classic LCD",
+            "zh-CN": "TWB64 163 - 经典 LCD"
+          }
+        },
+        {
+          "value": "TWB64 164 - 3DS Virtual Console Ver.",
+          "label": {
+            "en": "TWB64 164 - 3DS Virtual Console Ver.",
+            "zh-CN": "TWB64 164 - 3DS 虚拟主机版"
+          }
+        },
+        {
+          "value": "TWB64 165 - PocketStation Ver.",
+          "label": {
+            "en": "TWB64 165 - PocketStation Ver.",
+            "zh-CN": "TWB64 165 - PocketStation 版"
+          }
+        },
+        {
+          "value": "TWB64 166 - Timeless Gold and Red",
+          "label": {
+            "en": "TWB64 166 - Timeless Gold and Red",
+            "zh-CN": "TWB64 166 - 永恒金与红"
+          }
+        },
+        {
+          "value": "TWB64 167 - Smurfy Blue",
+          "label": {
+            "en": "TWB64 167 - Smurfy Blue",
+            "zh-CN": "TWB64 167 - 蓝精灵蓝"
+          }
+        },
+        {
+          "value": "TWB64 168 - Swampy Ogre Green",
+          "label": {
+            "en": "TWB64 168 - Swampy Ogre Green",
+            "zh-CN": "TWB64 168 - 沼泽食人魔绿"
+          }
+        },
+        {
+          "value": "TWB64 169 - Sailor Spinach Green",
+          "label": {
+            "en": "TWB64 169 - Sailor Spinach Green",
+            "zh-CN": "TWB64 169 - 水手菠菜绿"
+          }
+        },
+        {
+          "value": "TWB64 170 - Shenron Green",
+          "label": {
+            "en": "TWB64 170 - Shenron Green",
+            "zh-CN": "TWB64 170 - 沈龙绿"
+          }
+        },
+        {
+          "value": "TWB64 171 - Berserk Blood",
+          "label": {
+            "en": "TWB64 171 - Berserk Blood",
+            "zh-CN": "TWB64 171 - 狂战士之血"
+          }
+        },
+        {
+          "value": "TWB64 172 - Super Star Pink",
+          "label": {
+            "en": "TWB64 172 - Super Star Pink",
+            "zh-CN": "TWB64 172 - 超级明星粉"
+          }
+        },
+        {
+          "value": "TWB64 173 - Gamebuino Classic Ver.",
+          "label": {
+            "en": "TWB64 173 - Gamebuino Classic Ver.",
+            "zh-CN": "TWB64 173 - Gamebuino 经典版"
+          }
+        },
+        {
+          "value": "TWB64 174 - Barbie Pink",
+          "label": {
+            "en": "TWB64 174 - Barbie Pink",
+            "zh-CN": "TWB64 174 - 芭比粉"
+          }
+        },
+        {
+          "value": "TWB64 175 - YOASOBI AMARANTH",
+          "label": {
+            "en": "TWB64 175 - YOASOBI AMARANTH",
+            "zh-CN": "TWB64 175 - YOASOBI 胭脂草"
+          }
+        },
+        {
+          "value": "TWB64 176 - Nokia 3310 Ver.",
+          "label": {
+            "en": "TWB64 176 - Nokia 3310 Ver.",
+            "zh-CN": "TWB64 176 - 诺基亚 3310 版"
+          }
+        },
+        {
+          "value": "TWB64 177 - Clover Green",
+          "label": {
+            "en": "TWB64 177 - Clover Green",
+            "zh-CN": "TWB64 177 - 三叶草绿"
+          }
+        },
+        {
+          "value": "TWB64 178 - Goku GT Gi",
+          "label": {
+            "en": "TWB64 178 - Goku GT Gi",
+            "zh-CN": "TWB64 178 - 悟空 GT 旗"
+          }
+        },
+        {
+          "value": "TWB64 179 - Famicom Disk Yellow",
+          "label": {
+            "en": "TWB64 179 - Famicom Disk Yellow",
+            "zh-CN": "TWB64 179 - Famicom 磁盘黄"
+          }
+        },
+        {
+          "value": "TWB64 180 - Team Rocket Uniform",
+          "label": {
+            "en": "TWB64 180 - Team Rocket Uniform",
+            "zh-CN": "TWB64 180 - 火箭队制服"
+          }
+        },
+        {
+          "value": "TWB64 181 - SEIKO Timely Vision",
+          "label": {
+            "en": "TWB64 181 - SEIKO Timely Vision",
+            "zh-CN": "TWB64 181 - SEIKO 适时视觉"
+          }
+        },
+        {
+          "value": "TWB64 182 - PASTEL109",
+          "label": {
+            "en": "TWB64 182 - PASTEL109"
+          }
+        },
+        {
+          "value": "TWB64 183 - Doraemon Tricolor",
+          "label": {
+            "en": "TWB64 183 - Doraemon Tricolor",
+            "zh-CN": "TWB64 183 - 哆啦A梦三色"
+          }
+        },
+        {
+          "value": "TWB64 184 - Fury Blue",
+          "label": {
+            "en": "TWB64 184 - Fury Blue",
+            "zh-CN": "TWB64 184 - 怒火蓝"
+          }
+        },
+        {
+          "value": "TWB64 185 - GOOD SMILE VISION",
+          "label": {
+            "en": "TWB64 185 - GOOD SMILE VISION",
+            "zh-CN": "TWB64 185 - GOOD SMILE 视觉"
+          }
+        },
+        {
+          "value": "TWB64 186 - Puyo Puyo Green",
+          "label": {
+            "en": "TWB64 186 - Puyo Puyo Green",
+            "zh-CN": "TWB64 186 - Puyo Puyo 绿"
+          }
+        },
+        {
+          "value": "TWB64 187 - Circle K Color Combo",
+          "label": {
+            "en": "TWB64 187 - Circle K Color Combo",
+            "zh-CN": "TWB64 187 - Circle K 配色组合"
+          }
+        },
+        {
+          "value": "TWB64 188 - Pizza Hut Red",
+          "label": {
+            "en": "TWB64 188 - Pizza Hut Red",
+            "zh-CN": "TWB64 188 - 比萨 Hut 红"
+          }
+        },
+        {
+          "value": "TWB64 189 - Emerald Green",
+          "label": {
+            "en": "TWB64 189 - Emerald Green",
+            "zh-CN": "TWB64 189 - 翡翠绿"
+          }
+        },
+        {
+          "value": "TWB64 190 - Grand Ivory",
+          "label": {
+            "en": "TWB64 190 - Grand Ivory",
+            "zh-CN": "TWB64 190 - 大象牙白"
+          }
+        },
+        {
+          "value": "TWB64 191 - Demon's Gold",
+          "label": {
+            "en": "TWB64 191 - Demon's Gold",
+            "zh-CN": "TWB64 191 - 恶魔金"
+          }
+        },
+        {
+          "value": "TWB64 192 - SEGA Tokyo Blue",
+          "label": {
+            "en": "TWB64 192 - SEGA Tokyo Blue",
+            "zh-CN": "TWB64 192 - SEGA 东京蓝"
+          }
+        },
+        {
+          "value": "TWB64 193 - Champion's Tunic",
+          "label": {
+            "en": "TWB64 193 - Champion's Tunic",
+            "zh-CN": "TWB64 193 - 冠军队服"
+          }
+        },
+        {
+          "value": "TWB64 194 - DK Barrel Brown",
+          "label": {
+            "en": "TWB64 194 - DK Barrel Brown",
+            "zh-CN": "TWB64 194 - DK 桶棕"
+          }
+        },
+        {
+          "value": "TWB64 195 - EVA-01",
+          "label": {
+            "en": "TWB64 195 - EVA-01"
+          }
+        },
+        {
+          "value": "TWB64 196 - Wild West Vision",
+          "label": {
+            "en": "TWB64 196 - Wild West Vision",
+            "zh-CN": "TWB64 196 - 荒野西部视觉"
+          }
+        },
+        {
+          "value": "TWB64 197 - Optimus Prime Palette",
+          "label": {
+            "en": "TWB64 197 - Optimus Prime Palette",
+            "zh-CN": "TWB64 197 - 擎天柱主调色板"
+          }
+        },
+        {
+          "value": "TWB64 198 - Niconico Sea Green",
+          "label": {
+            "en": "TWB64 198 - Niconico Sea Green"
+          }
+        },
+        {
+          "value": "TWB64 199 - Duracell Copper",
+          "label": {
+            "en": "TWB64 199 - Duracell Copper",
+            "zh-CN": "TWB64 199 - Duracell 铜"
+          }
+        },
+        {
+          "value": "TWB64 200 - TOKYO SKYTREE CLOUDY BLUE",
+          "label": {
+            "en": "TWB64 200 - TOKYO SKYTREE CLOUDY BLUE",
+            "zh-CN": "TWB64 200 - 东京晴空塔阴天蓝"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_palette_twb64_3",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "> TWB64 - Pack 3 Palette",
+        "zh-CN": "> TWB64 - Pack 3 调色板"
+      },
+      "description": {
+        "en": "Selects internal colorization palette when 'Internal Palette' is set to 'TWB64 - Pack 3'.",
+        "zh-CN": "当“内部调色板”设为“TWB64 - Pack 3”时，选择内部色彩化调色板。"
+      },
+      "default": "TWB64 201 - DMG-GOLD",
+      "choices": [
+        {
+          "value": "TWB64 201 - DMG-GOLD",
+          "label": {
+            "en": "TWB64 201 - DMG-GOLD",
+            "zh-CN": "TWB64 201 - DMG-金"
+          }
+        },
+        {
+          "value": "TWB64 202 - LCD Clock Green",
+          "label": {
+            "en": "TWB64 202 - LCD Clock Green",
+            "zh-CN": "TWB64 202 - LCD 时钟绿"
+          }
+        },
+        {
+          "value": "TWB64 203 - Famicom Frenzy",
+          "label": {
+            "en": "TWB64 203 - Famicom Frenzy",
+            "zh-CN": "TWB64 203 - Famicom 狂热"
+          }
+        },
+        {
+          "value": "TWB64 204 - DK Arcade Blue",
+          "label": {
+            "en": "TWB64 204 - DK Arcade Blue",
+            "zh-CN": "TWB64 204 - DK 街机蓝"
+          }
+        },
+        {
+          "value": "TWB64 205 - Advanced Indigo",
+          "label": {
+            "en": "TWB64 205 - Advanced Indigo",
+            "zh-CN": "TWB64 205 - 高级靛蓝"
+          }
+        },
+        {
+          "value": "TWB64 206 - Ultra Black",
+          "label": {
+            "en": "TWB64 206 - Ultra Black",
+            "zh-CN": "TWB64 206 - 超黑"
+          }
+        },
+        {
+          "value": "TWB64 207 - Chaos Emerald Green",
+          "label": {
+            "en": "TWB64 207 - Chaos Emerald Green",
+            "zh-CN": "TWB64 207 - 混沌翡翠绿"
+          }
+        },
+        {
+          "value": "TWB64 208 - Blue Bomber Vision",
+          "label": {
+            "en": "TWB64 208 - Blue Bomber Vision",
+            "zh-CN": "TWB64 208 - 蓝色轰炸机视觉"
+          }
+        },
+        {
+          "value": "TWB64 209 - Krispy Kreme Vision",
+          "label": {
+            "en": "TWB64 209 - Krispy Kreme Vision",
+            "zh-CN": "TWB64 209 - Krispy Kreme 视觉"
+          }
+        },
+        {
+          "value": "TWB64 210 - Steam Gray",
+          "label": {
+            "en": "TWB64 210 - Steam Gray",
+            "zh-CN": "TWB64 210 - 蒸汽灰"
+          }
+        },
+        {
+          "value": "TWB64 211 - Dream Land GB Ver.",
+          "label": {
+            "en": "TWB64 211 - Dream Land GB Ver.",
+            "zh-CN": "TWB64 211 - 梦境大陆 GB 版"
+          }
+        },
+        {
+          "value": "TWB64 212 - Pokemon Pinball Ver.",
+          "label": {
+            "en": "TWB64 212 - Pokemon Pinball Ver.",
+            "zh-CN": "TWB64 212 - 宝可梦弹珠台版"
+          }
+        },
+        {
+          "value": "TWB64 213 - Poketch Ver.",
+          "label": {
+            "en": "TWB64 213 - Poketch Ver.",
+            "zh-CN": "TWB64 213 - Poketch 版"
+          }
+        },
+        {
+          "value": "TWB64 214 - COLLECTION of SaGa Ver.",
+          "label": {
+            "en": "TWB64 214 - COLLECTION of SaGa Ver.",
+            "zh-CN": "TWB64 214 - SaGa 收藏版"
+          }
+        },
+        {
+          "value": "TWB64 215 - Rocky-Valley Holiday",
+          "label": {
+            "en": "TWB64 215 - Rocky-Valley Holiday",
+            "zh-CN": "TWB64 215 - 洛基山谷假日"
+          }
+        },
+        {
+          "value": "TWB64 216 - Giga Kiwi DMG",
+          "label": {
+            "en": "TWB64 216 - Giga Kiwi DMG"
+          }
+        },
+        {
+          "value": "TWB64 217 - DMG Pea Green",
+          "label": {
+            "en": "TWB64 217 - DMG Pea Green",
+            "zh-CN": "TWB64 217 - DMG 豌豆绿"
+          }
+        },
+        {
+          "value": "TWB64 218 - Timing Hero Ver.",
+          "label": {
+            "en": "TWB64 218 - Timing Hero Ver.",
+            "zh-CN": "TWB64 218 - 计时英雄版"
+          }
+        },
+        {
+          "value": "TWB64 219 - Invincible Yellow and Blue",
+          "label": {
+            "en": "TWB64 219 - Invincible Yellow and Blue",
+            "zh-CN": "TWB64 219 - 无敌黄与蓝"
+          }
+        },
+        {
+          "value": "TWB64 220 - Grinchy Green",
+          "label": {
+            "en": "TWB64 220 - Grinchy Green",
+            "zh-CN": "TWB64 220 - Grinchy 绿"
+          }
+        },
+        {
+          "value": "TWB64 221 - Animate Vision",
+          "label": {
+            "en": "TWB64 221 - Animate Vision"
+          }
+        },
+        {
+          "value": "TWB64 222 - School Idol Mix",
+          "label": {
+            "en": "TWB64 222 - School Idol Mix",
+            "zh-CN": "TWB64 222 - 学园偶像混合"
+          }
+        },
+        {
+          "value": "TWB64 223 - Green Awakening",
+          "label": {
+            "en": "TWB64 223 - Green Awakening",
+            "zh-CN": "TWB64 223 - 绿色觉醒"
+          }
+        },
+        {
+          "value": "TWB64 224 - Goomba Brown",
+          "label": {
+            "en": "TWB64 224 - Goomba Brown",
+            "zh-CN": "TWB64 224 - Goomba 棕"
+          }
+        },
+        {
+          "value": "TWB64 225 - WarioWare MicroBlue",
+          "label": {
+            "en": "TWB64 225 - WarioWare MicroBlue",
+            "zh-CN": "TWB64 225 - WarioWare 微蓝"
+          }
+        },
+        {
+          "value": "TWB64 226 - KonoSuba Sherbet",
+          "label": {
+            "en": "TWB64 226 - KonoSuba Sherbet",
+            "zh-CN": "TWB64 226 - KonoSuba 芝士雪葩"
+          }
+        },
+        {
+          "value": "TWB64 227 - Spooky Purple",
+          "label": {
+            "en": "TWB64 227 - Spooky Purple",
+            "zh-CN": "TWB64 227 - 幽灵紫"
+          }
+        },
+        {
+          "value": "TWB64 228 - Treasure Gold",
+          "label": {
+            "en": "TWB64 228 - Treasure Gold",
+            "zh-CN": "TWB64 228 - 宝藏金"
+          }
+        },
+        {
+          "value": "TWB64 229 - Cherry Blossom Pink",
+          "label": {
+            "en": "TWB64 229 - Cherry Blossom Pink",
+            "zh-CN": "TWB64 229 - 樱花粉"
+          }
+        },
+        {
+          "value": "TWB64 230 - Golden Trophy",
+          "label": {
+            "en": "TWB64 230 - Golden Trophy",
+            "zh-CN": "TWB64 230 - 金色奖杯"
+          }
+        },
+        {
+          "value": "TWB64 231 - Glacial Winter Blue",
+          "label": {
+            "en": "TWB64 231 - Glacial Winter Blue",
+            "zh-CN": "TWB64 231 - 冰川冬蓝"
+          }
+        },
+        {
+          "value": "TWB64 232 - Leprechaun Green",
+          "label": {
+            "en": "TWB64 232 - Leprechaun Green",
+            "zh-CN": "TWB64 232 - 小精灵绿"
+          }
+        },
+        {
+          "value": "TWB64 233 - SAITAMA SUPER BLUE",
+          "label": {
+            "en": "TWB64 233 - SAITAMA SUPER BLUE",
+            "zh-CN": "TWB64 233 - 埼玉超级蓝"
+          }
+        },
+        {
+          "value": "TWB64 234 - SAITAMA SUPER GREEN",
+          "label": {
+            "en": "TWB64 234 - SAITAMA SUPER GREEN",
+            "zh-CN": "TWB64 234 - 埼玉超级绿"
+          }
+        },
+        {
+          "value": "TWB64 235 - Duolingo Green",
+          "label": {
+            "en": "TWB64 235 - Duolingo Green",
+            "zh-CN": "TWB64 235 - Duolingo 绿"
+          }
+        },
+        {
+          "value": "TWB64 236 - Super Mushroom Vision",
+          "label": {
+            "en": "TWB64 236 - Super Mushroom Vision",
+            "zh-CN": "TWB64 236 - 超级蘑菇视觉"
+          }
+        },
+        {
+          "value": "TWB64 237 - Ancient Hisuian Brown",
+          "label": {
+            "en": "TWB64 237 - Ancient Hisuian Brown",
+            "zh-CN": "TWB64 237 - 古代希苏安棕"
+          }
+        },
+        {
+          "value": "TWB64 238 - Sky Pop Ivory",
+          "label": {
+            "en": "TWB64 238 - Sky Pop Ivory",
+            "zh-CN": "TWB64 238 - 天空流行象牙白"
+          }
+        },
+        {
+          "value": "TWB64 239 - LAWSON BLUE",
+          "label": {
+            "en": "TWB64 239 - LAWSON BLUE",
+            "zh-CN": "TWB64 239 - LAWSON 蓝"
+          }
+        },
+        {
+          "value": "TWB64 240 - Anime Expo Red",
+          "label": {
+            "en": "TWB64 240 - Anime Expo Red",
+            "zh-CN": "TWB64 240 - 动漫博览会红"
+          }
+        },
+        {
+          "value": "TWB64 241 - Brilliant Diamond Blue",
+          "label": {
+            "en": "TWB64 241 - Brilliant Diamond Blue",
+            "zh-CN": "TWB64 241 - 辉煌钻石蓝"
+          }
+        },
+        {
+          "value": "TWB64 242 - Shining Pearl Pink",
+          "label": {
+            "en": "TWB64 242 - Shining Pearl Pink",
+            "zh-CN": "TWB64 242 - 闪耀珍珠粉"
+          }
+        },
+        {
+          "value": "TWB64 243 - Funimation Melon",
+          "label": {
+            "en": "TWB64 243 - Funimation Melon",
+            "zh-CN": "TWB64 243 - Funimation 蜜瓜"
+          }
+        },
+        {
+          "value": "TWB64 244 - Teyvat Brown",
+          "label": {
+            "en": "TWB64 244 - Teyvat Brown",
+            "zh-CN": "TWB64 244 - Teyvat 棕"
+          }
+        },
+        {
+          "value": "TWB64 245 - Chozo Blue",
+          "label": {
+            "en": "TWB64 245 - Chozo Blue",
+            "zh-CN": "TWB64 245 - Chozo 蓝"
+          }
+        },
+        {
+          "value": "TWB64 246 - Spotify Green",
+          "label": {
+            "en": "TWB64 246 - Spotify Green",
+            "zh-CN": "TWB64 246 - Spotify 绿"
+          }
+        },
+        {
+          "value": "TWB64 247 - Dr Pepper Red",
+          "label": {
+            "en": "TWB64 247 - Dr Pepper Red",
+            "zh-CN": "TWB64 247 - 胡椒博士红"
+          }
+        },
+        {
+          "value": "TWB64 248 - NHK Silver Gray",
+          "label": {
+            "en": "TWB64 248 - NHK Silver Gray",
+            "zh-CN": "TWB64 248 - NHK 银灰"
+          }
+        },
+        {
+          "value": "TWB64 249 - Dunkin' Vision",
+          "label": {
+            "en": "TWB64 249 - Dunkin' Vision",
+            "zh-CN": "TWB64 249 - Dunkin' 视觉"
+          }
+        },
+        {
+          "value": "TWB64 250 - Deku Gamma Palette",
+          "label": {
+            "en": "TWB64 250 - Deku Gamma Palette",
+            "zh-CN": "TWB64 250 - Deku Gamma 调色板"
+          }
+        },
+        {
+          "value": "TWB64 251 - Universal Studios Blue",
+          "label": {
+            "en": "TWB64 251 - Universal Studios Blue",
+            "zh-CN": "TWB64 251 - 环球影城蓝"
+          }
+        },
+        {
+          "value": "TWB64 252 - Hogwarts Goldius",
+          "label": {
+            "en": "TWB64 252 - Hogwarts Goldius",
+            "zh-CN": "TWB64 252 - 霍格沃茨金"
+          }
+        },
+        {
+          "value": "TWB64 253 - Kentucky Fried Red",
+          "label": {
+            "en": "TWB64 253 - Kentucky Fried Red",
+            "zh-CN": "TWB64 253 - 肯德基炸鸡红"
+          }
+        },
+        {
+          "value": "TWB64 254 - Cheeto Orange",
+          "label": {
+            "en": "TWB64 254 - Cheeto Orange",
+            "zh-CN": "TWB64 254 - 奇多橙"
+          }
+        },
+        {
+          "value": "TWB64 255 - Namco Idol Pink",
+          "label": {
+            "en": "TWB64 255 - Namco Idol Pink",
+            "zh-CN": "TWB64 255 - Namco 偶像粉"
+          }
+        },
+        {
+          "value": "TWB64 256 - Domino's Pizza Vision",
+          "label": {
+            "en": "TWB64 256 - Domino's Pizza Vision",
+            "zh-CN": "TWB64 256 - 达美乐披萨视觉"
+          }
+        },
+        {
+          "value": "TWB64 257 - Pac-Man Vision",
+          "label": {
+            "en": "TWB64 257 - Pac-Man Vision",
+            "zh-CN": "TWB64 257 - 吃豆人视觉"
+          }
+        },
+        {
+          "value": "TWB64 258 - Bill's PC Screen",
+          "label": {
+            "en": "TWB64 258 - Bill's PC Screen",
+            "zh-CN": "TWB64 258 - Bill 的电脑屏幕"
+          }
+        },
+        {
+          "value": "TWB64 259 - Ebott Prolouge",
+          "label": {
+            "en": "TWB64 259 - Ebott Prolouge"
+          }
+        },
+        {
+          "value": "TWB64 260 - Fool's Gold and Silver",
+          "label": {
+            "en": "TWB64 260 - Fool's Gold and Silver",
+            "zh-CN": "TWB64 260 - 笨蛋的金与银"
+          }
+        },
+        {
+          "value": "TWB64 261 - UTA VISION",
+          "label": {
+            "en": "TWB64 261 - UTA VISION",
+            "zh-CN": "TWB64 261 - UTA 视觉"
+          }
+        },
+        {
+          "value": "TWB64 262 - Metallic Paldea Brass",
+          "label": {
+            "en": "TWB64 262 - Metallic Paldea Brass",
+            "zh-CN": "TWB64 262 - 金属帕尔迪亚黄铜"
+          }
+        },
+        {
+          "value": "TWB64 263 - Classy Christmas",
+          "label": {
+            "en": "TWB64 263 - Classy Christmas",
+            "zh-CN": "TWB64 263 - 优雅圣诞"
+          }
+        },
+        {
+          "value": "TWB64 264 - Winter Christmas",
+          "label": {
+            "en": "TWB64 264 - Winter Christmas",
+            "zh-CN": "TWB64 264 - 冬季圣诞"
+          }
+        },
+        {
+          "value": "TWB64 265 - IDOL WORLD TRICOLOR!!!",
+          "label": {
+            "en": "TWB64 265 - IDOL WORLD TRICOLOR!!!",
+            "zh-CN": "TWB64 265 - IDOL WORLD 三色！！！"
+          }
+        },
+        {
+          "value": "TWB64 266 - Inkling Tricolor",
+          "label": {
+            "en": "TWB64 266 - Inkling Tricolor",
+            "zh-CN": "TWB64 266 - 墨水三色"
+          }
+        },
+        {
+          "value": "TWB64 267 - 7-Eleven Color Combo",
+          "label": {
+            "en": "TWB64 267 - 7-Eleven Color Combo",
+            "zh-CN": "TWB64 267 - 7-Eleven 配色组合"
+          }
+        },
+        {
+          "value": "TWB64 268 - PAC-PALETTE",
+          "label": {
+            "en": "TWB64 268 - PAC-PALETTE"
+          }
+        },
+        {
+          "value": "TWB64 269 - Vulnerable Blue",
+          "label": {
+            "en": "TWB64 269 - Vulnerable Blue",
+            "zh-CN": "TWB64 269 - 易碎蓝"
+          }
+        },
+        {
+          "value": "TWB64 270 - Nightvision Green",
+          "label": {
+            "en": "TWB64 270 - Nightvision Green",
+            "zh-CN": "TWB64 270 - Nightvision 绿"
+          }
+        },
+        {
+          "value": "TWB64 271 - Bandai Namco Tricolor",
+          "label": {
+            "en": "TWB64 271 - Bandai Namco Tricolor",
+            "zh-CN": "TWB64 271 - 万代南梦宫三色"
+          }
+        },
+        {
+          "value": "TWB64 272 - Gold, Silver, and Bronze",
+          "label": {
+            "en": "TWB64 272 - Gold, Silver, and Bronze",
+            "zh-CN": "TWB64 272 - 金、银与青铜"
+          }
+        },
+        {
+          "value": "TWB64 273 - Deku Vigilante Palette",
+          "label": {
+            "en": "TWB64 273 - Deku Vigilante Palette",
+            "zh-CN": "TWB64 273 - Deku Vigilante 调色板"
+          }
+        },
+        {
+          "value": "TWB64 274 - Super Famicom Supreme",
+          "label": {
+            "en": "TWB64 274 - Super Famicom Supreme",
+            "zh-CN": "TWB64 274 - 超级 Famicom 至尊"
+          }
+        },
+        {
+          "value": "TWB64 275 - Absorbent and Yellow",
+          "label": {
+            "en": "TWB64 275 - Absorbent and Yellow",
+            "zh-CN": "TWB64 275 - 吸收性与黄色"
+          }
+        },
+        {
+          "value": "TWB64 276 - 765PRO TRICOLOR",
+          "label": {
+            "en": "TWB64 276 - 765PRO TRICOLOR",
+            "zh-CN": "TWB64 276 - 765PRO 三色"
+          }
+        },
+        {
+          "value": "TWB64 277 - GameCube Glimmer",
+          "label": {
+            "en": "TWB64 277 - GameCube Glimmer",
+            "zh-CN": "TWB64 277 - GameCube 闪烁"
+          }
+        },
+        {
+          "value": "TWB64 278 - 1st Vision Pastel",
+          "label": {
+            "en": "TWB64 278 - 1st Vision Pastel",
+            "zh-CN": "TWB64 278 - 第一视觉柔和色"
+          }
+        },
+        {
+          "value": "TWB64 279 - Perfect Majin Emperor",
+          "label": {
+            "en": "TWB64 279 - Perfect Majin Emperor",
+            "zh-CN": "TWB64 279 - 完美魔神皇帝"
+          }
+        },
+        {
+          "value": "TWB64 280 - J-Pop Idol Sherbet",
+          "label": {
+            "en": "TWB64 280 - J-Pop Idol Sherbet",
+            "zh-CN": "TWB64 280 - J-Pop 偶像雪葩"
+          }
+        },
+        {
+          "value": "TWB64 281 - Ryuuguu Sunset",
+          "label": {
+            "en": "TWB64 281 - Ryuuguu Sunset",
+            "zh-CN": "TWB64 281 - 琉球日落"
+          }
+        },
+        {
+          "value": "TWB64 282 - Tropical Starfall",
+          "label": {
+            "en": "TWB64 282 - Tropical Starfall",
+            "zh-CN": "TWB64 282 - 热带星坠"
+          }
+        },
+        {
+          "value": "TWB64 283 - Colorful Horizons",
+          "label": {
+            "en": "TWB64 283 - Colorful Horizons",
+            "zh-CN": "TWB64 283 - 多彩地平线"
+          }
+        },
+        {
+          "value": "TWB64 284 - BLACKPINK BLINK PINK",
+          "label": {
+            "en": "TWB64 284 - BLACKPINK BLINK PINK",
+            "zh-CN": "TWB64 284 - BLACKPINK BLINK 粉"
+          }
+        },
+        {
+          "value": "TWB64 285 - DMG-SWITCH",
+          "label": {
+            "en": "TWB64 285 - DMG-SWITCH"
+          }
+        },
+        {
+          "value": "TWB64 286 - POCKET SWITCH",
+          "label": {
+            "en": "TWB64 286 - POCKET SWITCH"
+          }
+        },
+        {
+          "value": "TWB64 287 - Sunny Passion Paradise",
+          "label": {
+            "en": "TWB64 287 - Sunny Passion Paradise",
+            "zh-CN": "TWB64 287 - 阳光热情天堂"
+          }
+        },
+        {
+          "value": "TWB64 288 - Saiyan Beast Silver",
+          "label": {
+            "en": "TWB64 288 - Saiyan Beast Silver",
+            "zh-CN": "TWB64 288 - 赛亚兽银"
+          }
+        },
+        {
+          "value": "TWB64 289 - RADIANT SMILE RAMP",
+          "label": {
+            "en": "TWB64 289 - RADIANT SMILE RAMP",
+            "zh-CN": "TWB64 289 - 辉煌微笑冲击波"
+          }
+        },
+        {
+          "value": "TWB64 290 - A-RISE BLUE",
+          "label": {
+            "en": "TWB64 290 - A-RISE BLUE",
+            "zh-CN": "TWB64 290 - A-RISE 蓝"
+          }
+        },
+        {
+          "value": "TWB64 291 - TROPICAL TWICE APRICOT",
+          "label": {
+            "en": "TWB64 291 - TROPICAL TWICE APRICOT",
+            "zh-CN": "TWB64 291 - 热带 TWICE 杏色"
+          }
+        },
+        {
+          "value": "TWB64 292 - Odyssey Boy",
+          "label": {
+            "en": "TWB64 292 - Odyssey Boy",
+            "zh-CN": "TWB64 292 - 奥德赛男孩"
+          }
+        },
+        {
+          "value": "TWB64 293 - Frog Coin Green",
+          "label": {
+            "en": "TWB64 293 - Frog Coin Green",
+            "zh-CN": "TWB64 293 - 青蛙硬币绿"
+          }
+        },
+        {
+          "value": "TWB64 294 - Garfield Vision",
+          "label": {
+            "en": "TWB64 294 - Garfield Vision",
+            "zh-CN": "TWB64 294 - 加菲猫视觉"
+          }
+        },
+        {
+          "value": "TWB64 295 - Bedrock Caveman Vision",
+          "label": {
+            "en": "TWB64 295 - Bedrock Caveman Vision",
+            "zh-CN": "TWB64 295 - Bedrock 洞穴人视觉"
+          }
+        },
+        {
+          "value": "TWB64 296 - BANGTAN ARMY PURPLE",
+          "label": {
+            "en": "TWB64 296 - BANGTAN ARMY PURPLE",
+            "zh-CN": "TWB64 296 - BANGTAN 军队紫"
+          }
+        },
+        {
+          "value": "TWB64 297 - LE SSERAFIM FEARLESS BLUE",
+          "label": {
+            "en": "TWB64 297 - LE SSERAFIM FEARLESS BLUE",
+            "zh-CN": "TWB64 297 - LE SSERAFIM 无畏蓝"
+          }
+        },
+        {
+          "value": "TWB64 298 - Baja Blast Beach",
+          "label": {
+            "en": "TWB64 298 - Baja Blast Beach",
+            "zh-CN": "TWB64 298 - Baja Blast 海滩"
+          }
+        },
+        {
+          "value": "TWB64 299 - 3DS Virtual Console Green",
+          "label": {
+            "en": "TWB64 299 - 3DS Virtual Console Green",
+            "zh-CN": "TWB64 299 - 3DS 虚拟主机绿"
+          }
+        },
+        {
+          "value": "TWB64 300 - Wonder Purple",
+          "label": {
+            "en": "TWB64 300 - Wonder Purple",
+            "zh-CN": "TWB64 300 - 奇迹紫"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_palette_pixelshift_1",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "> PixelShift - Pack 1 Palette",
+        "zh-CN": "> PixelShift - Pack 1 调色板"
+      },
+      "description": {
+        "en": "Selects internal colorization palette when 'Internal Palette' is set to 'PixelShift - Pack 1'.",
+        "zh-CN": "当“内部调色板”设为“PixelShift - Pack 1”时，选择内部色彩化调色板。"
+      },
+      "default": "PixelShift 01 - Arctic Green",
+      "choices": [
+        {
+          "value": "PixelShift 01 - Arctic Green",
+          "label": {
+            "en": "PixelShift 01 - Arctic Green",
+            "zh-CN": "PixelShift 01 - 北极绿"
+          }
+        },
+        {
+          "value": "PixelShift 02 - Arduboy",
+          "label": {
+            "en": "PixelShift 02 - Arduboy",
+            "zh-CN": "PixelShift 02 - ArduBoy"
+          }
+        },
+        {
+          "value": "PixelShift 03 - BGB 0.3 Emulator",
+          "label": {
+            "en": "PixelShift 03 - BGB 0.3 Emulator",
+            "zh-CN": "PixelShift 03 - BGB 0.3 模拟器"
+          }
+        },
+        {
+          "value": "PixelShift 04 - Camouflage",
+          "label": {
+            "en": "PixelShift 04 - Camouflage",
+            "zh-CN": "PixelShift 04 - 迷彩"
+          }
+        },
+        {
+          "value": "PixelShift 05 - Chocolate Bar",
+          "label": {
+            "en": "PixelShift 05 - Chocolate Bar",
+            "zh-CN": "PixelShift 05 - 巧克力棒"
+          }
+        },
+        {
+          "value": "PixelShift 06 - CMYK",
+          "label": {
+            "en": "PixelShift 06 - CMYK"
+          }
+        },
+        {
+          "value": "PixelShift 07 - Cotton Candy",
+          "label": {
+            "en": "PixelShift 07 - Cotton Candy",
+            "zh-CN": "PixelShift 07 - 棉花糖"
+          }
+        },
+        {
+          "value": "PixelShift 08 - Easy Greens",
+          "label": {
+            "en": "PixelShift 08 - Easy Greens",
+            "zh-CN": "PixelShift 08 - 轻松绿"
+          }
+        },
+        {
+          "value": "PixelShift 09 - Gamate",
+          "label": {
+            "en": "PixelShift 09 - Gamate"
+          }
+        },
+        {
+          "value": "PixelShift 10 - Game Boy Light",
+          "label": {
+            "en": "PixelShift 10 - Game Boy Light"
+          }
+        },
+        {
+          "value": "PixelShift 11 - Game Boy Pocket",
+          "label": {
+            "en": "PixelShift 11 - Game Boy Pocket"
+          }
+        },
+        {
+          "value": "PixelShift 12 - Game Boy Pocket Alt",
+          "label": {
+            "en": "PixelShift 12 - Game Boy Pocket Alt",
+            "zh-CN": "PixelShift 12 - Game Boy Pocket 替代版"
+          }
+        },
+        {
+          "value": "PixelShift 13 - Game Pocket Computer",
+          "label": {
+            "en": "PixelShift 13 - Game Pocket Computer",
+            "zh-CN": "PixelShift 13 - Game Pocket 计算机"
+          }
+        },
+        {
+          "value": "PixelShift 14 - Game & Watch Ball",
+          "label": {
+            "en": "PixelShift 14 - Game & Watch Ball",
+            "zh-CN": "PixelShift 14 - Game & Watch 球"
+          }
+        },
+        {
+          "value": "PixelShift 15 - GB Backlight Blue",
+          "label": {
+            "en": "PixelShift 15 - GB Backlight Blue",
+            "zh-CN": "PixelShift 15 - GB 背光蓝"
+          }
+        },
+        {
+          "value": "PixelShift 16 - GB Backlight Faded",
+          "label": {
+            "en": "PixelShift 16 - GB Backlight Faded",
+            "zh-CN": "PixelShift 16 - GB 背光褪色"
+          }
+        },
+        {
+          "value": "PixelShift 17 - GB Backlight Orange",
+          "label": {
+            "en": "PixelShift 17 - GB Backlight Orange",
+            "zh-CN": "PixelShift 17 - GB 背光橙"
+          }
+        },
+        {
+          "value": "PixelShift 18 - GB Backlight White ",
+          "label": {
+            "en": "PixelShift 18 - GB Backlight White ",
+            "zh-CN": "PixelShift 18 - GB 背光白 "
+          }
+        },
+        {
+          "value": "PixelShift 19 - GB Backlight Yellow Dark",
+          "label": {
+            "en": "PixelShift 19 - GB Backlight Yellow Dark",
+            "zh-CN": "PixelShift 19 - GB 背光暗黄"
+          }
+        },
+        {
+          "value": "PixelShift 20 - GB Bootleg",
+          "label": {
+            "en": "PixelShift 20 - GB Bootleg"
+          }
+        },
+        {
+          "value": "PixelShift 21 - GB Hunter",
+          "label": {
+            "en": "PixelShift 21 - GB Hunter"
+          }
+        },
+        {
+          "value": "PixelShift 22 - GB Kiosk",
+          "label": {
+            "en": "PixelShift 22 - GB Kiosk"
+          }
+        },
+        {
+          "value": "PixelShift 23 - GB Kiosk 2",
+          "label": {
+            "en": "PixelShift 23 - GB Kiosk 2"
+          }
+        },
+        {
+          "value": "PixelShift 24 - GB New",
+          "label": {
+            "en": "PixelShift 24 - GB New"
+          }
+        },
+        {
+          "value": "PixelShift 25 - GB Nuked",
+          "label": {
+            "en": "PixelShift 25 - GB Nuked"
+          }
+        },
+        {
+          "value": "PixelShift 26 - GB Old",
+          "label": {
+            "en": "PixelShift 26 - GB Old"
+          }
+        },
+        {
+          "value": "PixelShift 27 - GBP Bivert",
+          "label": {
+            "en": "PixelShift 27 - GBP Bivert",
+            "zh-CN": "PixelShift 27 - GBP 双色调"
+          }
+        },
+        {
+          "value": "PixelShift 28 - GB Washed Yellow Backlight",
+          "label": {
+            "en": "PixelShift 28 - GB Washed Yellow Backlight",
+            "zh-CN": "PixelShift 28 - GB 洗白黄背光"
+          }
+        },
+        {
+          "value": "PixelShift 29 - Ghost",
+          "label": {
+            "en": "PixelShift 29 - Ghost",
+            "zh-CN": "PixelShift 29 - 幽灵"
+          }
+        },
+        {
+          "value": "PixelShift 30 - Glow In The Dark",
+          "label": {
+            "en": "PixelShift 30 - Glow In The Dark",
+            "zh-CN": "PixelShift 30 - 黑暗中发光"
+          }
+        },
+        {
+          "value": "PixelShift 31 - Gold Bar",
+          "label": {
+            "en": "PixelShift 31 - Gold Bar",
+            "zh-CN": "PixelShift 31 - 金条"
+          }
+        },
+        {
+          "value": "PixelShift 32 - Grapefruit",
+          "label": {
+            "en": "PixelShift 32 - Grapefruit",
+            "zh-CN": "PixelShift 32 - 西柚"
+          }
+        },
+        {
+          "value": "PixelShift 33 - Gray Green Mix",
+          "label": {
+            "en": "PixelShift 33 - Gray Green Mix",
+            "zh-CN": "PixelShift 33 - 灰绿混合"
+          }
+        },
+        {
+          "value": "PixelShift 34 - Missingno",
+          "label": {
+            "en": "PixelShift 34 - Missingno"
+          }
+        },
+        {
+          "value": "PixelShift 35 - MS-Dos",
+          "label": {
+            "en": "PixelShift 35 - MS-Dos"
+          }
+        },
+        {
+          "value": "PixelShift 36 - Newspaper",
+          "label": {
+            "en": "PixelShift 36 - Newspaper",
+            "zh-CN": "PixelShift 36 - 报纸"
+          }
+        },
+        {
+          "value": "PixelShift 37 - Pip-Boy",
+          "label": {
+            "en": "PixelShift 37 - Pip-Boy"
+          }
+        },
+        {
+          "value": "PixelShift 38 - Pocket Girl",
+          "label": {
+            "en": "PixelShift 38 - Pocket Girl"
+          }
+        },
+        {
+          "value": "PixelShift 39 - Silhouette",
+          "label": {
+            "en": "PixelShift 39 - Silhouette",
+            "zh-CN": "PixelShift 39 - 剪影"
+          }
+        },
+        {
+          "value": "PixelShift 40 - Sunburst",
+          "label": {
+            "en": "PixelShift 40 - Sunburst",
+            "zh-CN": "PixelShift 40 - 日出"
+          }
+        },
+        {
+          "value": "PixelShift 41 - Technicolor",
+          "label": {
+            "en": "PixelShift 41 - Technicolor"
+          }
+        },
+        {
+          "value": "PixelShift 42 - Tron",
+          "label": {
+            "en": "PixelShift 42 - Tron"
+          }
+        },
+        {
+          "value": "PixelShift 43 - Vaporwave",
+          "label": {
+            "en": "PixelShift 43 - Vaporwave",
+            "zh-CN": "PixelShift 43 - 蒸汽波"
+          }
+        },
+        {
+          "value": "PixelShift 44 - Virtual Boy",
+          "label": {
+            "en": "PixelShift 44 - Virtual Boy"
+          }
+        },
+        {
+          "value": "PixelShift 45 - Wish",
+          "label": {
+            "en": "PixelShift 45 - Wish",
+            "zh-CN": "PixelShift 45 - 愿望"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gbc_color_correction",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Color Correction",
+        "zh-CN": "色彩校正"
+      },
+      "description": {
+        "en": "Adjusts output colors to match the display of real Game Boy Color hardware. 'GBC Only' ensures that correction will only be applied when playing Game Boy Color games, or when using a Game Boy Color palette to colorize a Game Boy game. 'Always' applies color correction to all content, and will produce unexpected/suboptimal results when using 'GB' or 'SGB' internal color palettes.",
+        "zh-CN": "调整输出颜色以匹配真实 Game Boy Color 硬件的显示效果。“仅 GBC”确保校正仅在玩 Game Boy Color 游戏或使用 Game Boy Color 调色板为 Game Boy 游戏着色时应用。“始终”会对所有内容应用色彩校正，在使用“GB”或“SGB”内部调色板时可能会产生意外/次优结果。"
+      },
+      "default": "GBC only",
+      "choices": [
+        {
+          "value": "GBC only",
+          "label": {
+            "en": "GBC Only",
+            "zh-CN": "仅 GBC"
+          }
+        },
+        {
+          "value": "always",
+          "label": {
+            "en": "Always",
+            "zh-CN": "始终"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gbc_color_correction_mode",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Color Correction Mode",
+        "zh-CN": "色彩校正模式"
+      },
+      "description": {
+        "en": "Specifies method used when performing color correction. 'Accurate' produces output almost indistinguishable from a real Game Boy Color LCD panel. 'Fast' merely darkens colors and reduces saturation, and may be used on low-end hardware if the 'Accurate' method is too slow.",
+        "zh-CN": "指定执行色彩校正时使用的方法。“精确”产生的输出与真实的 Game Boy Color LCD 面板几乎无法区分。“快速”仅使颜色变暗并降低饱和度，如果“精确”方法太慢，可在低端硬件上使用。"
+      },
+      "default": "accurate",
+      "choices": [
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate",
+            "zh-CN": "精确"
+          }
+        },
+        {
+          "value": "fast",
+          "label": {
+            "en": "Fast",
+            "zh-CN": "快速"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gbc_frontlight_position",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Color Correction - Frontlight Position",
+        "zh-CN": "色彩校正 - 前灯位置"
+      },
+      "description": {
+        "en": "Simulates the physical response of the Game Boy Color LCD panel when illuminated from different angles. 'Central' represents standard color reproduction. 'Above Screen' increases brightness. 'Below Screen' reduces brightness. This setting only applies when 'Color Correction Mode' is set to 'Accurate'.",
+        "zh-CN": "模拟 Game Boy Color LCD 面板在从不同角度照射时的物理响应。“中央”代表标准色彩再现。“屏幕上方”增加亮度。“屏幕下方”降低亮度。此设置仅在“色彩校正模式”设为“精确”时适用。"
+      },
+      "default": "central",
+      "choices": [
+        {
+          "value": "central",
+          "label": {
+            "en": "Central",
+            "zh-CN": "中央"
+          }
+        },
+        {
+          "value": "above screen",
+          "label": {
+            "en": "Above Screen",
+            "zh-CN": "屏幕上方"
+          }
+        },
+        {
+          "value": "below screen",
+          "label": {
+            "en": "Below Screen",
+            "zh-CN": "屏幕下方"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_dark_filter_level",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Dark Filter Level (%)",
+        "zh-CN": "暗部滤镜级别（%）"
+      },
+      "description": {
+        "en": "Enable luminosity-based brightness reduction. May be used to avoid glare/eye strain when playing games with white backgrounds, which are intended for display on a non-backlit Game Boy Color and can therefore appear uncomfortably bright when viewed on a modern backlit screen.",
+        "zh-CN": "启用基于亮度的亮度降低功能。可用于避免在玩带有白色背景的游戏时（这些游戏旨在显示在非背光的 Game Boy Color 上，因此在现代背光屏幕上观看时可能显得过于刺眼）出现眩光/眼睛疲劳。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_mix_frames",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Interframe Blending",
+        "zh-CN": "帧间混合"
+      },
+      "description": {
+        "en": "Simulates LCD ghosting effects. 'Simple' performs a 50:50 mix of the current and previous frames. 'LCD Ghosting' mimics natural LCD response times by combining multiple buffered frames. 'Simple' blending is required when playing games that rely on LCD ghosting for transparency effects (Wave Race, Ballistic, Chikyuu Kaihou Gun ZAS...).",
+        "zh-CN": "模拟 LCD 残影效果。“简单”对当前和前一帧进行 50:50 的混合。“LCD 残影（精确）”通过组合多个缓冲帧来模拟自然的 LCD 响应时间。当玩依赖 LCD 残影实现透明效果的游戏时（如《波浪赛车》、《弹珠台》、《超级机器人大战ZAS...》），需要使用“简单”混合。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "mix",
+          "label": {
+            "en": "Simple",
+            "zh-CN": "简单"
+          }
+        },
+        {
+          "value": "lcd_ghosting",
+          "label": {
+            "en": "LCD Ghosting (Accurate)",
+            "zh-CN": "LCD 残影（精确）"
+          }
+        },
+        {
+          "value": "lcd_ghosting_fast",
+          "label": {
+            "en": "LCD Ghosting (Fast)",
+            "zh-CN": "LCD 残影（快速）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_audio_resampler",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Audio Resampler",
+        "zh-CN": "音频重采样器"
+      },
+      "description": {
+        "en": "Specify which algorithm to use when resampling generated audio (the Game Boy audio rate is limited only by its CPU write speed, such that 'native' frequencies are impractical on modern sound devices and must be downsampled). 'Sinc' produces the highest quality. 'Cosine' improves performance on low-end hardware.",
+        "zh-CN": "指定在重采样生成的音频时使用的算法（Game Boy 音频速率仅受其 CPU 写入速度限制，因此“原生”频率在现代音响设备上不切实际，必须进行降采样）。“Sinc”产生最高质量。“Cosine”在低端硬件上提升性能。"
+      },
+      "default": "sinc",
+      "choices": [
+        {
+          "value": "sinc",
+          "label": {
+            "en": "Sinc"
+          }
+        },
+        {
+          "value": "cc",
+          "label": {
+            "en": "Cosine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_hwmode",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Emulated Hardware (Restart Required)",
+        "zh-CN": "模拟硬件（需重启）"
+      },
+      "description": {
+        "en": "Specify which type of hardware to emulate. 'Auto' is recommended. Selecting 'GBA' unlocks extra features in certain 'GBA Enhanced' Game Boy Color games (Shantae, Wendy - Every Witch Way, Legend of Zelda: Oracle of Seasons/Ages...).",
+        "zh-CN": "指定要模拟的硬件类型。“自动”是推荐选项。选择“GBA”会在某些“GBA 增强版”Game Boy Color 游戏中解锁额外功能（如《仙乐》、《温蒂 - 每个女巫之路》、《塞尔达传说：季节之章/年龄之章》等）。"
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "GB",
+          "label": {
+            "en": "GB"
+          }
+        },
+        {
+          "value": "GBC",
+          "label": {
+            "en": "GBC"
+          }
+        },
+        {
+          "value": "GBA",
+          "label": {
+            "en": "GBA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_bootloader",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Use Official Bootloader (Restart Required)",
+        "zh-CN": "使用官方引导程序（需重启）"
+      },
+      "description": {
+        "en": "Enable support for official Game Boy and Game Boy Color bootloaders, with corresponding start-up logo animations.",
+        "zh-CN": "启用对官方 Game Boy 和 Game Boy Color 引导程序的支持，并附带相应的启动动画。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_up_down_allowed",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Allow Opposing Directions",
+        "zh-CN": "允许反向方向"
+      },
+      "description": {
+        "en": "Enabling this will allow pressing/quickly alternating/holding both left and right (or up and down) directions at the same time. This may cause movement-based glitches.",
+        "zh-CN": "启用此功能将允许同时按压/快速交替按压/按住左右（或上下）方向键。这可能会导致基于运动的故障。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_turbo_period",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Turbo Button Period",
+        "zh-CN": "连发按钮周期"
+      },
+      "description": {
+        "en": "Specify the repeat interval (in frames) when holding down the Turbo A/B buttons.",
+        "zh-CN": "指定按住 Turbo A/B 按钮时的重复间隔（以帧为单位）。"
+      },
+      "default": "4",
+      "choices": [
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "66",
+          "label": {
+            "en": "66"
+          }
+        },
+        {
+          "value": "67",
+          "label": {
+            "en": "67"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "69",
+          "label": {
+            "en": "69"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "71",
+          "label": {
+            "en": "71"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "73",
+          "label": {
+            "en": "73"
+          }
+        },
+        {
+          "value": "74",
+          "label": {
+            "en": "74"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "77",
+          "label": {
+            "en": "77"
+          }
+        },
+        {
+          "value": "78",
+          "label": {
+            "en": "78"
+          }
+        },
+        {
+          "value": "79",
+          "label": {
+            "en": "79"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "81",
+          "label": {
+            "en": "81"
+          }
+        },
+        {
+          "value": "82",
+          "label": {
+            "en": "82"
+          }
+        },
+        {
+          "value": "83",
+          "label": {
+            "en": "83"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "86",
+          "label": {
+            "en": "86"
+          }
+        },
+        {
+          "value": "87",
+          "label": {
+            "en": "87"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "89",
+          "label": {
+            "en": "89"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "91",
+          "label": {
+            "en": "91"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "93",
+          "label": {
+            "en": "93"
+          }
+        },
+        {
+          "value": "94",
+          "label": {
+            "en": "94"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "97",
+          "label": {
+            "en": "97"
+          }
+        },
+        {
+          "value": "98",
+          "label": {
+            "en": "98"
+          }
+        },
+        {
+          "value": "99",
+          "label": {
+            "en": "99"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "101",
+          "label": {
+            "en": "101"
+          }
+        },
+        {
+          "value": "102",
+          "label": {
+            "en": "102"
+          }
+        },
+        {
+          "value": "103",
+          "label": {
+            "en": "103"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "105",
+          "label": {
+            "en": "105"
+          }
+        },
+        {
+          "value": "106",
+          "label": {
+            "en": "106"
+          }
+        },
+        {
+          "value": "107",
+          "label": {
+            "en": "107"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "109",
+          "label": {
+            "en": "109"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "111",
+          "label": {
+            "en": "111"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "113",
+          "label": {
+            "en": "113"
+          }
+        },
+        {
+          "value": "114",
+          "label": {
+            "en": "114"
+          }
+        },
+        {
+          "value": "115",
+          "label": {
+            "en": "115"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "117",
+          "label": {
+            "en": "117"
+          }
+        },
+        {
+          "value": "118",
+          "label": {
+            "en": "118"
+          }
+        },
+        {
+          "value": "119",
+          "label": {
+            "en": "119"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_rumble_level",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Controller Rumble Strength",
+        "zh-CN": "控制器震动强度"
+      },
+      "description": {
+        "en": "Enables haptic feedback effects for supported games (Pokemon Pinball, Perfect Dark...).",
+        "zh-CN": "为支持的游戏（如《宝可梦弹珠台》、《完美黑暗》等）启用触觉反馈效果。"
+      },
+      "default": "10",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_show_gb_link_settings",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Game Link Settings",
+        "zh-CN": "显示游戏连接设置"
+      },
+      "description": {
+        "en": "Enable configuration of networked Game Link (multiplayer) options. NOTE: Quick Menu may need to be toggled for this setting to take effect.",
+        "zh-CN": "启用网络化游戏连接（多人游戏）选项的配置。注意：可能需要切换快速菜单才能使此设置生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_mode",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Game Link Mode",
+        "zh-CN": "游戏连接模式"
+      },
+      "description": {
+        "en": "When enabling networked Game Link functionality, specify whether current instance should run as a server or client.",
+        "zh-CN": "当启用网络化游戏连接功能时，指定当前实例应作为服务器还是客户端运行。"
+      },
+      "default": "Not Connected",
+      "choices": [
+        {
+          "value": "Not Connected",
+          "label": {
+            "en": "Not Connected",
+            "zh-CN": "未连接"
+          }
+        },
+        {
+          "value": "Network Server",
+          "label": {
+            "en": "Network Server",
+            "zh-CN": "网络服务器"
+          }
+        },
+        {
+          "value": "Network Client",
+          "label": {
+            "en": "Network Client",
+            "zh-CN": "网络客户端"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_port",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Port",
+        "zh-CN": "游戏连接端口"
+      },
+      "description": {
+        "en": "Specify port used for Game Link network communication.",
+        "zh-CN": "指定用于游戏连接网络通信的端口。"
+      },
+      "default": "56400",
+      "choices": [
+        {
+          "value": "56400",
+          "label": {
+            "en": "56400"
+          }
+        },
+        {
+          "value": "56401",
+          "label": {
+            "en": "56401"
+          }
+        },
+        {
+          "value": "56402",
+          "label": {
+            "en": "56402"
+          }
+        },
+        {
+          "value": "56403",
+          "label": {
+            "en": "56403"
+          }
+        },
+        {
+          "value": "56404",
+          "label": {
+            "en": "56404"
+          }
+        },
+        {
+          "value": "56405",
+          "label": {
+            "en": "56405"
+          }
+        },
+        {
+          "value": "56406",
+          "label": {
+            "en": "56406"
+          }
+        },
+        {
+          "value": "56407",
+          "label": {
+            "en": "56407"
+          }
+        },
+        {
+          "value": "56408",
+          "label": {
+            "en": "56408"
+          }
+        },
+        {
+          "value": "56409",
+          "label": {
+            "en": "56409"
+          }
+        },
+        {
+          "value": "56410",
+          "label": {
+            "en": "56410"
+          }
+        },
+        {
+          "value": "56411",
+          "label": {
+            "en": "56411"
+          }
+        },
+        {
+          "value": "56412",
+          "label": {
+            "en": "56412"
+          }
+        },
+        {
+          "value": "56413",
+          "label": {
+            "en": "56413"
+          }
+        },
+        {
+          "value": "56414",
+          "label": {
+            "en": "56414"
+          }
+        },
+        {
+          "value": "56415",
+          "label": {
+            "en": "56415"
+          }
+        },
+        {
+          "value": "56416",
+          "label": {
+            "en": "56416"
+          }
+        },
+        {
+          "value": "56417",
+          "label": {
+            "en": "56417"
+          }
+        },
+        {
+          "value": "56418",
+          "label": {
+            "en": "56418"
+          }
+        },
+        {
+          "value": "56419",
+          "label": {
+            "en": "56419"
+          }
+        },
+        {
+          "value": "56420",
+          "label": {
+            "en": "56420"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_1",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 01: x__.___.___.___",
+        "zh-CN": "网络连接服务器地址 Pt. 01:  x__.___.___.___"
+      },
+      "description": {
+        "en": "1st digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第一位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_2",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 02: _x_.___.___.___",
+        "zh-CN": "网络连接服务器地址 Pt. 02: x__.___.___.___"
+      },
+      "description": {
+        "en": "2nd digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第二位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_3",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 03: __x.___.___.___",
+        "zh-CN": "网络连接服务器地址 Pt. 03: x__.___.___.___"
+      },
+      "description": {
+        "en": "3rd digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第三位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_4",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 04: ___.x__.___.___",
+        "zh-CN": "网络连接服务器地址 Pt. 04: x__.___.___.___"
+      },
+      "description": {
+        "en": "4th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第四位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_5",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 05: ___._x_.___.___",
+        "zh-CN": "网络连接服务器地址 Pt. 05: x__.___.___.___"
+      },
+      "description": {
+        "en": "5th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第五位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_6",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 06: ___.__x.___.___",
+        "zh-CN": "网络连接服务器地址 Pt. 06: x__.___.___.___"
+      },
+      "description": {
+        "en": "6th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第六位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_7",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 07: ___.___.x__.___",
+        "zh-CN": "网络连接服务器地址 Pt. 07: x__.___.___.___"
+      },
+      "description": {
+        "en": "7th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第七位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_8",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 08: ___.___._x_.___",
+        "zh-CN": "网络连接服务器地址 Pt. 08: x__.___.___.___"
+      },
+      "description": {
+        "en": "8th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第八位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_9",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 09: ___.___.__x.___",
+        "zh-CN": "网络连接服务器地址 Pt. 09: x__.___.___.___"
+      },
+      "description": {
+        "en": "9th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第九位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_10",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 10: ___.___.___.x__",
+        "zh-CN": "网络连接服务器地址 Pt. 10:  x__.___.___.___"
+      },
+      "description": {
+        "en": "10th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第十位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_11",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 11: ___.___.___._x_",
+        "zh-CN": "网络连接服务器地址 Pt. 11:  x__.___.___.___"
+      },
+      "description": {
+        "en": "11th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第十一位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambatte_gb_link_network_server_ip_12",
+      "group": "gb_link",
+      "type": "choice",
+      "title": {
+        "en": "Network Link Server Address Pt. 12: ___.___.___.__x",
+        "zh-CN": "网络连接服务器地址 Pt. 12:  x__.___.___.___"
+      },
+      "description": {
+        "en": "12th digit of remote Game Link network server IP address. Only used when 'Game Link Mode' is set to 'Network Client'.",
+        "zh-CN": "远程游戏连接网络服务器 IP 地址的第十二位数字。仅当“游戏连接模式”设为“网络客户端”时使用。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    }
+  ]
+}

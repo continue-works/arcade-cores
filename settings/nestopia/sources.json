@@ -1,0 +1,19 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "2.0.0 39e4b45",
+  "binarySha256": "c54566c7c2311c5c115589e578c231a3f053c3c6f420e9e53beee43f70ede8fd",
+  "referenceCommit": "39e4b456cea6f5e962ce3e65bcdcd7313711a905",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/nestopia_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/nestopia/tree/39e4b456cea6f5e962ce3e65bcdcd7313711a905"
+  },
+  "editorialPolicy": "原始声明来自冻结二进制。优先保留实际导出的上游中文；自有分组及基础标题已整理。未审校的中文不填假值，沿用英文并在生成报告列出。参考源码不冒充二进制精确源码。",
+  "localizationReview": {
+    "pendingFields": [
+      "nestopia_blargg_ntsc_filter.choices.rgb",
+      "nestopia_palette.choices.royaltea",
+      "nestopia_ram_power_state.choices.0xFF"
+    ],
+    "status": "partial"
+  }
+}

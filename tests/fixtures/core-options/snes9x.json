@@ -1,0 +1,2793 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks"
+      },
+      "description": {
+        "en": "Configure processor overclocking and emulation accuracy parameters affecting low-level performance and compatibility."
+      }
+    },
+    {
+      "id": "lightgun",
+      "title": {
+        "en": "Light Gun"
+      },
+      "description": {
+        "en": "Configure Super Scope / Justifier / M.A.C.S. rifle input."
+      }
+    },
+    {
+      "id": "advanced_av",
+      "title": {
+        "en": "Advanced Audio/Video Settings"
+      },
+      "description": {
+        "en": "Configure low-level video layer / GFX effect / audio channel parameters."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "snes9x_region",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Console Region (Reload Core)"
+      },
+      "description": {
+        "en": "Specify which region the system is from. 'PAL' is 50hz, 'NTSC' is 60hz. Games will run faster or slower than normal if the incorrect region is selected."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_aspect",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Preferred Aspect Ratio"
+      },
+      "description": {
+        "en": "Choose the preferred content aspect ratio. This will only apply when RetroArch's aspect ratio is set to 'Core provided' in the Video settings."
+      },
+      "default": "4:3",
+      "choices": [
+        {
+          "value": "4:3",
+          "label": {
+            "en": "4:3"
+          }
+        },
+        {
+          "value": "4:3 scaled",
+          "label": {
+            "en": "4:3 (Preserved)"
+          }
+        },
+        {
+          "value": "uncorrected",
+          "label": {
+            "en": "Uncorrected"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_overscan",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Crop Overscan"
+      },
+      "description": {
+        "en": "Remove the borders at the top and bottom of the screen, typically unused by games and hidden by the bezel of a standard-definition television. 'Auto' will attempt to detect and crop the ~8 pixel overscan based on the current content."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "~8 Pixels"
+          }
+        },
+        {
+          "value": "12_pixels",
+          "label": {
+            "en": "12 Pixels"
+          }
+        },
+        {
+          "value": "16_pixels",
+          "label": {
+            "en": "16 Pixels"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (~8 Pixels)"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_mode7_hires",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "HD Mode 7 Scale"
+      },
+      "description": {
+        "en": "Render Mode 7 backgrounds at a higher horizontal resolution. 2x/4x sample the rotation matrix at sub-pixel steps; the _hv variants additionally resample vertically for square pixels. From snes9x2010."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "2x_hv",
+          "label": {
+            "en": "2x (H+V)"
+          }
+        },
+        {
+          "value": "4x_hv",
+          "label": {
+            "en": "4x (H+V)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_mode7_hires_bilinear",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "HD Mode 7 Filtering"
+      },
+      "description": {
+        "en": "Texture sampling filter for HD Mode 7. 'Stable' bilinear snaps to texel centres to avoid shimmer; 'Smooth' is full bilinear."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "stable",
+          "label": {
+            "en": "Stable"
+          }
+        },
+        {
+          "value": "smooth",
+          "label": {
+            "en": "Smooth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_hires_blend",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Hi-Res Blending"
+      },
+      "description": {
+        "en": "Blend adjacent pixels when game switches to hi-res mode (512x448). Required for certain games that use hi-res mode to produce transparency effects (Kirby's Dream Land, Jurassic Park...)."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "merge",
+          "label": {
+            "en": "Merge"
+          }
+        },
+        {
+          "value": "blur",
+          "label": {
+            "en": "Blur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_blargg",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Blargg NTSC Filter"
+      },
+      "description": {
+        "en": "Apply a video filter to mimic various NTSC TV signals."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "monochrome",
+          "label": {
+            "en": "Monochrome"
+          }
+        },
+        {
+          "value": "rf",
+          "label": {
+            "en": "RF"
+          }
+        },
+        {
+          "value": "composite",
+          "label": {
+            "en": "Composite"
+          }
+        },
+        {
+          "value": "s-video",
+          "label": {
+            "en": "S-Video"
+          }
+        },
+        {
+          "value": "rgb",
+          "label": {
+            "en": "RGB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_audio_interpolation",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Audio Interpolation"
+      },
+      "description": {
+        "en": "Apply an audio filter. 'Gaussian' reproduces the bass-heavy sound of the original hardware. 'Cubic' and 'Sinc' are less accurate, and preserve more of the high range."
+      },
+      "default": "gaussian",
+      "choices": [
+        {
+          "value": "gaussian",
+          "label": {
+            "en": "Gaussian"
+          }
+        },
+        {
+          "value": "cubic",
+          "label": {
+            "en": "Cubic"
+          }
+        },
+        {
+          "value": "sinc",
+          "label": {
+            "en": "Sinc"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "linear",
+          "label": {
+            "en": "Linear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_up_down_allowed",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Allow Opposing Directions"
+      },
+      "description": {
+        "en": "Enabling this will allow pressing / quickly alternating / holding both left and right (or up and down) directions at the same time. This may cause movement-based glitches."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_overclock_superfx",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "SuperFX Overclocking"
+      },
+      "description": {
+        "en": "SuperFX coprocessor frequency multiplier. Can improve frame rate or cause timing errors. Values under 100% can improve game performance on slow devices."
+      },
+      "default": "100%",
+      "choices": [
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        },
+        {
+          "value": "250%",
+          "label": {
+            "en": "250%"
+          }
+        },
+        {
+          "value": "300%",
+          "label": {
+            "en": "300%"
+          }
+        },
+        {
+          "value": "350%",
+          "label": {
+            "en": "350%"
+          }
+        },
+        {
+          "value": "400%",
+          "label": {
+            "en": "400%"
+          }
+        },
+        {
+          "value": "450%",
+          "label": {
+            "en": "450%"
+          }
+        },
+        {
+          "value": "500%",
+          "label": {
+            "en": "500%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_superfx_timing",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "SuperFX Timing Model (Experimental)"
+      },
+      "description": {
+        "en": "'Compatibility' runs the GSU with snes9x2010's field-tested per-line budget. 'Hardware-derived' charges each instruction its approximate real GSU cycle cost (cache-aware fetches, 5-cycle memory accesses, amortized plot flushes), matching ares/MiSTer wait states; backported from mainline Snes9x. More accurate, less field-tested. Works together with SuperFX Overclocking."
+      },
+      "default": "compat",
+      "choices": [
+        {
+          "value": "compat",
+          "label": {
+            "en": "Compatibility (snes9x2010)"
+          }
+        },
+        {
+          "value": "hardware",
+          "label": {
+            "en": "Hardware-derived"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_overclock_cycles",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Reduce Slowdown (Hack, Unsafe)"
+      },
+      "description": {
+        "en": "Overclock SNES CPU. May cause games to crash! Use 'Light' for shorter loading times, 'Compatible' for most games exhibiting slowdown and 'Max' only if absolutely required (Gradius 3, Super R-type...)."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "light",
+          "label": {
+            "en": "Light"
+          }
+        },
+        {
+          "value": "compatible",
+          "label": {
+            "en": "Compatible"
+          }
+        },
+        {
+          "value": "max",
+          "label": {
+            "en": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_reduce_sprite_flicker",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Reduce Flickering (Hack, Unsafe)"
+      },
+      "description": {
+        "en": "Increases number of sprites that can be drawn simultaneously on screen."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_randomize_memory",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Randomize Memory (Unsafe)"
+      },
+      "description": {
+        "en": "Randomizes system RAM upon start-up. Some games such as 'Super Off Road' use system RAM as a random number generator for item placement and AI behavior, to make gameplay more unpredictable."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_block_invalid_vram_access",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Block Invalid VRAM Access"
+      },
+      "description": {
+        "en": "Some homebrew/ROM hacks require this option to be disabled for correct operation."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_echo_buffer_hack",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Echo Buffer Hack (Unsafe, only enable for old addmusic hacks)"
+      },
+      "description": {
+        "en": "Some homebrew/ROM hacks require this option to be enabled for correct operation."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_show_lightgun_settings",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Light Gun Settings"
+      },
+      "description": {
+        "en": "Enable configuration of Super Scope / Justifier / M.A.C.S. rifle input. NOTE: Quick Menu must be toggled for this setting to take effect."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_lightgun_mode",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Light Gun Mode"
+      },
+      "description": {
+        "en": "Use a mouse-controlled 'Light Gun' or 'Touchscreen' input."
+      },
+      "default": "Lightgun",
+      "choices": [
+        {
+          "value": "Lightgun",
+          "label": {
+            "en": "Light Gun"
+          }
+        },
+        {
+          "value": "Touchscreen",
+          "label": {
+            "en": "Touchscreen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_superscope_reverse_buttons",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Super Scope Reverse Trigger Buttons"
+      },
+      "description": {
+        "en": "Swap the positions of the Super Scope 'Fire' and 'Cursor' buttons."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_superscope_crosshair",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Super Scope Crosshair"
+      },
+      "description": {
+        "en": "Change the crosshair size on screen."
+      },
+      "default": "2",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_superscope_color",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Super Scope Color"
+      },
+      "description": {
+        "en": "Change the crosshair color on screen."
+      },
+      "default": "White",
+      "choices": [
+        {
+          "value": "White",
+          "label": {
+            "en": "White"
+          }
+        },
+        {
+          "value": "White (blend)",
+          "label": {
+            "en": "White (blend)"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "Red (blend)",
+          "label": {
+            "en": "Red (blend)"
+          }
+        },
+        {
+          "value": "Orange",
+          "label": {
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "Orange (blend)",
+          "label": {
+            "en": "Orange (blend)"
+          }
+        },
+        {
+          "value": "Yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "Yellow (blend)",
+          "label": {
+            "en": "Yellow (blend)"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green"
+          }
+        },
+        {
+          "value": "Green (blend)",
+          "label": {
+            "en": "Green (blend)"
+          }
+        },
+        {
+          "value": "Cyan",
+          "label": {
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "Cyan (blend)",
+          "label": {
+            "en": "Cyan (blend)"
+          }
+        },
+        {
+          "value": "Sky",
+          "label": {
+            "en": "Sky"
+          }
+        },
+        {
+          "value": "Sky (blend)",
+          "label": {
+            "en": "Sky (blend)"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "Blue (blend)",
+          "label": {
+            "en": "Blue (blend)"
+          }
+        },
+        {
+          "value": "Violet",
+          "label": {
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "Violet (blend)",
+          "label": {
+            "en": "Violet (blend)"
+          }
+        },
+        {
+          "value": "Pink",
+          "label": {
+            "en": "Pink"
+          }
+        },
+        {
+          "value": "Pink (blend)",
+          "label": {
+            "en": "Pink (blend)"
+          }
+        },
+        {
+          "value": "Purple",
+          "label": {
+            "en": "Purple"
+          }
+        },
+        {
+          "value": "Purple (blend)",
+          "label": {
+            "en": "Purple (blend)"
+          }
+        },
+        {
+          "value": "Black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "Black (blend)",
+          "label": {
+            "en": "Black (blend)"
+          }
+        },
+        {
+          "value": "25% Grey",
+          "label": {
+            "en": "25% Grey"
+          }
+        },
+        {
+          "value": "25% Grey (blend)",
+          "label": {
+            "en": "25% Grey (blend)"
+          }
+        },
+        {
+          "value": "50% Grey",
+          "label": {
+            "en": "50% Grey"
+          }
+        },
+        {
+          "value": "50% Grey (blend)",
+          "label": {
+            "en": "50% Grey (blend)"
+          }
+        },
+        {
+          "value": "75% Grey",
+          "label": {
+            "en": "75% Grey"
+          }
+        },
+        {
+          "value": "75% Grey (blend)",
+          "label": {
+            "en": "75% Grey (blend)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_justifier1_crosshair",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Justifier 1 Crosshair"
+      },
+      "description": {
+        "en": "Change the crosshair size on screen."
+      },
+      "default": "4",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_justifier1_color",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Justifier 1 Color"
+      },
+      "description": {
+        "en": "Change the crosshair color on screen."
+      },
+      "default": "Blue",
+      "choices": [
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "Blue (blend)",
+          "label": {
+            "en": "Blue (blend)"
+          }
+        },
+        {
+          "value": "Violet",
+          "label": {
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "Violet (blend)",
+          "label": {
+            "en": "Violet (blend)"
+          }
+        },
+        {
+          "value": "Pink",
+          "label": {
+            "en": "Pink"
+          }
+        },
+        {
+          "value": "Pink (blend)",
+          "label": {
+            "en": "Pink (blend)"
+          }
+        },
+        {
+          "value": "Purple",
+          "label": {
+            "en": "Purple"
+          }
+        },
+        {
+          "value": "Purple (blend)",
+          "label": {
+            "en": "Purple (blend)"
+          }
+        },
+        {
+          "value": "Black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "Black (blend)",
+          "label": {
+            "en": "Black (blend)"
+          }
+        },
+        {
+          "value": "25% Grey",
+          "label": {
+            "en": "25% Grey"
+          }
+        },
+        {
+          "value": "25% Grey (blend)",
+          "label": {
+            "en": "25% Grey (blend)"
+          }
+        },
+        {
+          "value": "50% Grey",
+          "label": {
+            "en": "50% Grey"
+          }
+        },
+        {
+          "value": "50% Grey (blend)",
+          "label": {
+            "en": "50% Grey (blend)"
+          }
+        },
+        {
+          "value": "75% Grey",
+          "label": {
+            "en": "75% Grey"
+          }
+        },
+        {
+          "value": "75% Grey (blend)",
+          "label": {
+            "en": "75% Grey (blend)"
+          }
+        },
+        {
+          "value": "White",
+          "label": {
+            "en": "White"
+          }
+        },
+        {
+          "value": "White (blend)",
+          "label": {
+            "en": "White (blend)"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "Red (blend)",
+          "label": {
+            "en": "Red (blend)"
+          }
+        },
+        {
+          "value": "Orange",
+          "label": {
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "Orange (blend)",
+          "label": {
+            "en": "Orange (blend)"
+          }
+        },
+        {
+          "value": "Yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "Yellow (blend)",
+          "label": {
+            "en": "Yellow (blend)"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green"
+          }
+        },
+        {
+          "value": "Green (blend)",
+          "label": {
+            "en": "Green (blend)"
+          }
+        },
+        {
+          "value": "Cyan",
+          "label": {
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "Cyan (blend)",
+          "label": {
+            "en": "Cyan (blend)"
+          }
+        },
+        {
+          "value": "Sky",
+          "label": {
+            "en": "Sky"
+          }
+        },
+        {
+          "value": "Sky (blend)",
+          "label": {
+            "en": "Sky (blend)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_justifier2_crosshair",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Justifier 2 Crosshair"
+      },
+      "description": {
+        "en": "Change the crosshair size on screen."
+      },
+      "default": "4",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_justifier2_color",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "Justifier 2 Color"
+      },
+      "description": {
+        "en": "Change the crosshair color on screen."
+      },
+      "default": "Pink",
+      "choices": [
+        {
+          "value": "Pink",
+          "label": {
+            "en": "Pink"
+          }
+        },
+        {
+          "value": "Pink (blend)",
+          "label": {
+            "en": "Pink (blend)"
+          }
+        },
+        {
+          "value": "Purple",
+          "label": {
+            "en": "Purple"
+          }
+        },
+        {
+          "value": "Purple (blend)",
+          "label": {
+            "en": "Purple (blend)"
+          }
+        },
+        {
+          "value": "Black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "Black (blend)",
+          "label": {
+            "en": "Black (blend)"
+          }
+        },
+        {
+          "value": "25% Grey",
+          "label": {
+            "en": "25% Grey"
+          }
+        },
+        {
+          "value": "25% Grey (blend)",
+          "label": {
+            "en": "25% Grey (blend)"
+          }
+        },
+        {
+          "value": "50% Grey",
+          "label": {
+            "en": "50% Grey"
+          }
+        },
+        {
+          "value": "50% Grey (blend)",
+          "label": {
+            "en": "50% Grey (blend)"
+          }
+        },
+        {
+          "value": "75% Grey",
+          "label": {
+            "en": "75% Grey"
+          }
+        },
+        {
+          "value": "75% Grey (blend)",
+          "label": {
+            "en": "75% Grey (blend)"
+          }
+        },
+        {
+          "value": "White",
+          "label": {
+            "en": "White"
+          }
+        },
+        {
+          "value": "White (blend)",
+          "label": {
+            "en": "White (blend)"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "Red (blend)",
+          "label": {
+            "en": "Red (blend)"
+          }
+        },
+        {
+          "value": "Orange",
+          "label": {
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "Orange (blend)",
+          "label": {
+            "en": "Orange (blend)"
+          }
+        },
+        {
+          "value": "Yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "Yellow (blend)",
+          "label": {
+            "en": "Yellow (blend)"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green"
+          }
+        },
+        {
+          "value": "Green (blend)",
+          "label": {
+            "en": "Green (blend)"
+          }
+        },
+        {
+          "value": "Cyan",
+          "label": {
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "Cyan (blend)",
+          "label": {
+            "en": "Cyan (blend)"
+          }
+        },
+        {
+          "value": "Sky",
+          "label": {
+            "en": "Sky"
+          }
+        },
+        {
+          "value": "Sky (blend)",
+          "label": {
+            "en": "Sky (blend)"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "Blue (blend)",
+          "label": {
+            "en": "Blue (blend)"
+          }
+        },
+        {
+          "value": "Violet",
+          "label": {
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "Violet (blend)",
+          "label": {
+            "en": "Violet (blend)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_rifle_crosshair",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "M.A.C.S. Rifle Crosshair"
+      },
+      "description": {
+        "en": "Change the crosshair size on screen."
+      },
+      "default": "2",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_rifle_color",
+      "group": "lightgun",
+      "type": "choice",
+      "title": {
+        "en": "M.A.C.S. Rifle Color"
+      },
+      "description": {
+        "en": "Change the crosshair color on screen."
+      },
+      "default": "White",
+      "choices": [
+        {
+          "value": "White",
+          "label": {
+            "en": "White"
+          }
+        },
+        {
+          "value": "White (blend)",
+          "label": {
+            "en": "White (blend)"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "Red (blend)",
+          "label": {
+            "en": "Red (blend)"
+          }
+        },
+        {
+          "value": "Orange",
+          "label": {
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "Orange (blend)",
+          "label": {
+            "en": "Orange (blend)"
+          }
+        },
+        {
+          "value": "Yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "Yellow (blend)",
+          "label": {
+            "en": "Yellow (blend)"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green"
+          }
+        },
+        {
+          "value": "Green (blend)",
+          "label": {
+            "en": "Green (blend)"
+          }
+        },
+        {
+          "value": "Cyan",
+          "label": {
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "Cyan (blend)",
+          "label": {
+            "en": "Cyan (blend)"
+          }
+        },
+        {
+          "value": "Sky",
+          "label": {
+            "en": "Sky"
+          }
+        },
+        {
+          "value": "Sky (blend)",
+          "label": {
+            "en": "Sky (blend)"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "Blue (blend)",
+          "label": {
+            "en": "Blue (blend)"
+          }
+        },
+        {
+          "value": "Violet",
+          "label": {
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "Violet (blend)",
+          "label": {
+            "en": "Violet (blend)"
+          }
+        },
+        {
+          "value": "Pink",
+          "label": {
+            "en": "Pink"
+          }
+        },
+        {
+          "value": "Pink (blend)",
+          "label": {
+            "en": "Pink (blend)"
+          }
+        },
+        {
+          "value": "Purple",
+          "label": {
+            "en": "Purple"
+          }
+        },
+        {
+          "value": "Purple (blend)",
+          "label": {
+            "en": "Purple (blend)"
+          }
+        },
+        {
+          "value": "Black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "Black (blend)",
+          "label": {
+            "en": "Black (blend)"
+          }
+        },
+        {
+          "value": "25% Grey",
+          "label": {
+            "en": "25% Grey"
+          }
+        },
+        {
+          "value": "25% Grey (blend)",
+          "label": {
+            "en": "25% Grey (blend)"
+          }
+        },
+        {
+          "value": "50% Grey",
+          "label": {
+            "en": "50% Grey"
+          }
+        },
+        {
+          "value": "50% Grey (blend)",
+          "label": {
+            "en": "50% Grey (blend)"
+          }
+        },
+        {
+          "value": "75% Grey",
+          "label": {
+            "en": "75% Grey"
+          }
+        },
+        {
+          "value": "75% Grey (blend)",
+          "label": {
+            "en": "75% Grey (blend)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_msu1_enhanced_audio",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "MSU-1 Enhanced Audio"
+      },
+      "description": {
+        "en": "Run the audio pipeline at 44.1 kHz when an MSU-1 game is loaded. When disabled, MSU-1's 44.1 kHz PCM stream is decimated to the SNES's native ~32 kHz output with no anti-alias filtering, folding the track's top octave into the audible band as slight hiss. When enabled, the MSU-1 stream passes through bit-exactly and the SPC sound is upsampled cleanly. Has no effect on non-MSU-1 games. Changing this takes effect on the next content load."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_show_advanced_av_settings",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Advanced Audio/Video Settings"
+      },
+      "description": {
+        "en": "Enable configuration of low-level video layer / GFX effect / audio channel parameters. NOTE: Quick Menu must be toggled for this setting to take effect."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_layer_1",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Show Layer 1"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_layer_2",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Show Layer 2"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_layer_3",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Show Layer 3"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_layer_4",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Show Layer 4"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_layer_5",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Show Sprite Layer"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_gfx_transp",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Enable Transparency Effects"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_1",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 1"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_2",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 2"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_3",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 3"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_4",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 4"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_5",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 5"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_6",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 6"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_7",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 7"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snes9x_sndchan_volume_8",
+      "group": "advanced_av",
+      "type": "choice",
+      "title": {
+        "en": "Volume % for Sound Channel 8"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    }
+  ]
+}

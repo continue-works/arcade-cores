@@ -87,8 +87,8 @@ macOS/aarch64 实测仅依赖 **Foundation.framework** 和 **libSystem.B.dylib**
 仓库首次设置必须启用 GitHub immutable releases，再启用正式发布：
 
 ```sh
-gh api --method PUT repos/continue-arcade/cores/immutable-releases
-gh api repos/continue-arcade/cores/immutable-releases
+gh api --method PUT repos/continue-works/arcade-cores/immutable-releases
+gh api repos/continue-works/arcade-cores/immutable-releases
 ```
 
 发布从 Draft 开始，全部包、逐包报告、全发布报告、需要的对应源码和 SHA256SUMS 收齐后才公开。
@@ -99,9 +99,9 @@ GitHub immutable 功能锁定公开 tag 和资产，脚本还检查发布响应�
 
 ## 首轮已发布
 
-[试发布 Cart 0.1.0-smoke.1](https://github.com/continue-arcade/cores/releases/tag/mgba/v0.1.0-smoke.1) 已公开，prerelease=true、immutable=true，共 10 个资产。
-[三平台成功工作流](https://github.com/continue-arcade/cores/actions/runs/40929193047)，构建配方 commit `7f119ec`。
-发布后本地检测返回 `update:false`，[CI 再次运行](https://github.com/continue-arcade/cores/actions/runs/40929847081) 确认 check 成功、build/publish 均 skipped；完整实际构建差异与验证范围见 [验证记录](docs/verification-20261030.md)。
+[试发布 Cart 0.1.0-smoke.1](https://github.com/continue-works/arcade-cores/releases/tag/mgba/v0.1.0-smoke.1) 已公开，prerelease=true、immutable=true，共 10 个资产。
+[三平台成功工作流](https://github.com/continue-works/arcade-cores/actions/runs/40929193047)，构建配方 commit `7f119ec`。
+发布后本地检测返回 `update:false`，[CI 再次运行](https://github.com/continue-works/arcade-cores/actions/runs/40929847081) 确认 check 成功、build/publish 均 skipped；完整实际构建差异与验证范围见 [验证记录](docs/verification-20261030.md)。
 
 
 ## 新增 NES / SNES / PSP
@@ -113,14 +113,14 @@ GitHub immutable 功能锁定公开 tag 和资产，脚本还检查发布响应�
 | PSP | PPSSPP | hrydgard/ppsspp v1.20.4 | 固定递归子模块，完整 assets 随包放入 system/PPSSPP |
 
 三个 Core 初次 Cart 都已完成三平台源码构建并发布各自的 `0.1.0-smoke.1`：
-[Mesen](https://github.com/continue-arcade/cores/releases/tag/mesen/v0.1.0-smoke.1)、[bsnes](https://github.com/continue-arcade/cores/releases/tag/bsnes/v0.1.0-smoke.1)、[PPSSPP](https://github.com/continue-arcade/cores/releases/tag/ppsspp/v0.1.0-smoke.1)。均为不可变 prerelease，既有发布不因混合供应策略调整而重打或覆盖。
+[Mesen](https://github.com/continue-works/arcade-cores/releases/tag/mesen/v0.1.0-smoke.1)、[bsnes](https://github.com/continue-works/arcade-cores/releases/tag/bsnes/v0.1.0-smoke.1)、[PPSSPP](https://github.com/continue-works/arcade-cores/releases/tag/ppsspp/v0.1.0-smoke.1)。均为不可变 prerelease，既有发布不因混合供应策略调整而重打或覆盖。
 
 ```sh
 mise run core-release -- check mesen
 mise run core-release -- check bsnes
 mise run core-release -- check ppsspp
-gh workflow run release.yml --repo continue-arcade/cores -f core=ppsspp
-gh workflow run all-releases.yml --repo continue-arcade/cores
+gh workflow run release.yml --repo continue-works/arcade-cores -f core=ppsspp
+gh workflow run all-releases.yml --repo continue-works/arcade-cores
 ```
 
 每个 Core 各自维护 tag 前缀、来源账本和 Cart 版本，不以多个 Core 共用一次版本号。其他来源的 tag 不进入当前 Core 账本。
@@ -131,3 +131,32 @@ FFmpeg 等静态库采用上游固定子模块内提供的版本，编入包的�
 NES 的 FDS、SNES 的 Super Game Boy 等内容另需用户自己的合法固件，本仓不打包外部固件或游戏。
 
 上游选择、许可证及各平台构建依据见 [来源研究](docs/additional-core-sources-20261030.md)。Snes9x 因非商业许可约束未进入本轮默认分发。
+
+## Core 设置自动提取
+
+每个 Core 的封面位于 `media/<core>/cover.png`，来源和授权状态保存在同目录 `provenance.json`。打包统一写入 `presentation.cover`，将图片、来源和摘要随 Cart 分发；文件也进入对应配方指纹。当前四张图原样复用 Continue 已整理的 640 × 320 卡带版，未重新绘制或放大。公开分发授权尚未核验，本机使用与公开发布分开记录。
+
+四个已登记 Core 的源码和预编译供应都会在原生 ABI 检查后，使用 `scripts/core_settings.py` 从这份动态库读取设置，并转换为 `continue.settings.v1`。每个目标独立提取；不从网页或源码正则拼设置表，不加载游戏。当前支持环境注册阶段声明的 Core Options v0/v1/v2 与上游已有的简体中文文本。
+
+```sh
+mise exec -- python3 scripts/core_settings.py /absolute/path/mgba.dylib --core mgba --output settings.json
+```
+
+自动构建将描述放进 `cores/mgba/settings.json`，在 `[core]` 声明 `settings` 和 `settings_binary_sha256`；设置文件摘要也进入构建报告与验包。带设置的 mGBA 包使用 Cartfile v2，并包含使用说明、增量说明与许可。安装到支持此协议的 Continue Arcade 后，在「工坊 → 我的卡带 → 配置」编辑并保存，下次用该 Core 启动游戏时生效。
+
+新脚本已纳入配方指纹；旧输入锁需要重新 `prepare`。mGBA、Mesen、bsnes 和 PPSSPP 均启用此步骤；设置探测失败会阻止对应 Core 打包。设置清单不包含用户配置、游戏或 BIOS。公共发布仍需收齐已登记目标并完成既有发布验收；本机单目标草稿不直接发布。
+
+每个 Core 的自有设置资料位于 `settings/<core>/options.json` 和 `settings/<core>/locales/{en,zh-CN}.json`。前者维护分组、按原始 key 对应的归属与顺序、控件和常用项；后者维护分组、标题、说明及按原始 value 对应的候选标签。打包时先提取真实二进制声明，再合并资料与翻译，生成 `settings.json`。原始 key、候选值和默认值不变；自有翻译优先于上游翻译。
+
+所有资料 JSON 均进入对应 Core 的配方指纹；新增语言文件也会改变输入锁。生成报告进入 `build-report.json` 的 `evidence.settings_curation`，列出上游新增选项、当前二进制未包含的映射、失效候选标签和缺失翻译。新增选项保留上游信息，没有分组时放入「其他选项」；不因零星翻译缺失阻断生产。无效分组引用、未知资料字段和错误开关映射会失败。维护方法及边界见 [Core 设置资料](settings/README.md)。
+
+
+2026-11-23：Mesen 0.9.9 和 bsnes v115 的 v0 `SET_VARIABLES` 声明转换为同一格式，首个原始候选值作为默认值；PPSSPP v1.20.4 使用 v2，随包保留系统运行资源。原生已提取 Mesen 22 项、bsnes 24 项、PPSSPP 76 项。多 Core 文案、署名与标签从当前 registry 生成，不再沿用 mGBA 的名称和平台。三个新包仍为本机草稿，没有覆盖或发布原有 Release。
+
+### 第一批 17 个 Core 扩展
+
+2026-11-24：注册表已扩至 21 个 Core。新增 17 个采用 `pinned-reference` 和独立 `prebuilt_binary_name`，支持上游带连字符的产品名与实际下划线动态库名分离；macOS 的合法 Mach-O bundle 与 dylib 均按系统依赖约束核对。
+
+新增 15 个已有设置与封面的本机草稿；FBNeo、MAME 2003 Plus 等匹配内容后再提取，不产出假空设置。详情见 `settings/README.md` 和各 Core 的 `sources.json` / `pending.json`。正式发布仍要求三目标、许可及验包齐全。Actions 的手动选择已列出新 Core，但固定源码参考不参与正式版本自动追更；`check` 会明确返回该政策，不能把下拉项存在当作已发布。
+
+2026-11-24 续作：本机草稿升为 `0.2.0-batch1.6`，五个复杂 Core 的 450 项中文已齐，15 包共 891 项、81 组。数据与脚本仍在此独立仓库维护；本地资料更新不代表 GitHub 已采用或 Release 已发布。原机固件继续独立于 Core，未来社区系统资源包另行制作。

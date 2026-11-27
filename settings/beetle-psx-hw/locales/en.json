@@ -1,0 +1,1597 @@
+{
+  "groups": {
+    "performance": {
+      "title": "Performance and timing",
+      "description": "CPU execution, frame skipping and timing. Change one option at a time and check stability."
+    },
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    }
+  },
+  "options": {
+    "beetle_psx_hw_cpu_freq_scale": {
+      "title": "CPU Frequency Scaling (Overclock)",
+      "choices": {
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100% (Native)",
+        "110%": "110%",
+        "120%": "120%",
+        "130%": "130%",
+        "140%": "140%",
+        "150%": "150%",
+        "160%": "160%",
+        "170%": "170%",
+        "180%": "180%",
+        "190%": "190%",
+        "200%": "200%",
+        "210%": "210%",
+        "220%": "220%",
+        "230%": "230%",
+        "240%": "240%",
+        "250%": "250%",
+        "260%": "260%",
+        "270%": "270%",
+        "280%": "280%",
+        "290%": "290%",
+        "300%": "300%",
+        "310%": "310%",
+        "320%": "320%",
+        "330%": "330%",
+        "340%": "340%",
+        "350%": "350%",
+        "360%": "360%",
+        "370%": "370%",
+        "380%": "380%",
+        "390%": "390%",
+        "400%": "400%",
+        "410%": "410%",
+        "420%": "420%",
+        "430%": "430%",
+        "440%": "440%",
+        "450%": "450%",
+        "460%": "460%",
+        "470%": "470%",
+        "480%": "480%",
+        "490%": "490%",
+        "500%": "500%",
+        "510%": "510%",
+        "520%": "520%",
+        "530%": "530%",
+        "540%": "540%",
+        "550%": "550%",
+        "560%": "560%",
+        "570%": "570%",
+        "580%": "580%",
+        "590%": "590%",
+        "600%": "600%",
+        "610%": "610%",
+        "620%": "620%",
+        "630%": "630%",
+        "640%": "640%",
+        "650%": "650%",
+        "660%": "660%",
+        "670%": "670%",
+        "680%": "680%",
+        "690%": "690%",
+        "700%": "700%",
+        "710%": "710%",
+        "720%": "720%",
+        "730%": "730%",
+        "740%": "740%",
+        "750%": "750%"
+      },
+      "description": "Overclock (or underclock) the emulated PSX CPU. Overclocking can eliminate slowdown and improve frame rates in certain games at the expense of increased performance requirements. Note that some games have an internal frame rate limiter and may not benefit from overclocking. May cause certain effects to animate faster than intended in some titles when overclocked."
+    },
+    "beetle_psx_hw_gpu_overclock": {
+      "title": "GPU Rasterizer Overclock",
+      "choices": {
+        "1x(native)": "1x (Native)",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "16x": "16x",
+        "32x": "32x"
+      },
+      "description": "Enable overclocking of the 2D rasterizer contained within the emulated PSX's GPU. Does not improve 3D rendering, and in general has little effect."
+    },
+    "beetle_psx_hw_gte_overclock": {
+      "title": "GTE Overclock",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Lower all emulated GTE (CPU coprocessor for 3D graphics) operations to a constant one-cycle latency. For games that make heavy use of the GTE, this can greatly improve frame rate and frame time stability."
+    },
+    "beetle_psx_hw_cd_access_method": {
+      "title": "CD Access Method",
+      "choices": {
+        "sync": "Synchronous",
+        "async": "Asynchronous",
+        "precache": "Pre-Cache"
+      },
+      "description": "'Synchronous' mimics original hardware. 'Asynchronous' can reduce stuttering on devices with slow storage. 'Pre-Cache' loads the entire disk image into memory when launching content, which may improve in-game loading times at the cost of an initial delay at startup. 'Pre-Cache' may cause issues on systems with low RAM, and will fall back to 'Synchronous' for physical media. Restart required."
+    },
+    "beetle_psx_hw_cd_fastload": {
+      "title": "CD Loading Speed",
+      "choices": {
+        "2x(native)": "2x (Native)",
+        "4x": "4x",
+        "6x": "6x",
+        "8x": "8x",
+        "10x": "10x",
+        "12x": "12x",
+        "14x": "14x"
+      },
+      "description": "Values higher than '2x (Native)' can greatly reduce in-game loading times, but may introduce timing errors. Some games may not function properly above a certain value."
+    },
+    "beetle_psx_hw_skip_bios": {
+      "title": "Skip BIOS",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Skip the PlayStation BIOS boot animation normally displayed when loading content. Note: Enabling this causes compatibility issues with a number of games (PAL copy protected games, Saga Frontier, etc.)."
+    },
+    "beetle_psx_hw_override_bios": {
+      "title": "Override BIOS",
+      "choices": {
+        "disabled": "disabled",
+        "psxonpsp": "PSP PS1 BIOS",
+        "ps1_rom": "PS3 PS1 BIOS",
+        "openbios": "OpenBIOS"
+      },
+      "description": "Override the standard region specific BIOS with a region-free one if found. Restart required."
+    },
+    "beetle_psx_hw_region": {
+      "title": "System Region",
+      "choices": {
+        "auto": "Auto",
+        "ntsc-j": "NTSC-J (Japan)",
+        "ntsc-u": "NTSC-U (North America)",
+        "pal": "PAL (Europe)"
+      },
+      "description": "Sets the fallback region used when content cannot be auto-detected (e.g. raw PS-X EXE files). Disc-based games still use the region embedded on the disc. Restart required."
+    },
+    "beetle_psx_hw_internal_resolution": {
+      "title": "Internal GPU Resolution",
+      "choices": {
+        "1x(native)": "1x (Native)",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "16x": "16x"
+      },
+      "description": "Resolutions higher than '1x (Native)' improve fidelity of 3D models at the expense of increased performance requirements. 2D elements are generally unaffected by this setting."
+    },
+    "beetle_psx_hw_renderer": {
+      "title": "Renderer",
+      "choices": {
+        "hardware": "Hardware (Auto)",
+        "hardware_gl": "Hardware (OpenGL)",
+        "hardware_vk": "Hardware (Vulkan)",
+        "software": "Software"
+      },
+      "description": "The software renderer is the most accurate but has steep performance requirements when running at increased internal GPU resolutions. The hardware renderers, while less accurate, improve performance over the software renderer at increased internal resolutions and enable various graphical enhancements. 'Hardware (Auto)' automatically selects the Vulkan or OpenGL renderer, depending upon the current libretro frontend video driver. If the provided video driver is not Vulkan or OpenGL 3.3-compatible, then the core will fall back to the software renderer. Restart required."
+    },
+    "beetle_psx_hw_renderer_software_fb": {
+      "title": "Software Framebuffer",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Keeps a native-resolution copy of VRAM drawn by the software renderer alongside the hardware renderer, on the GPU Thread where it can run. The game's reads of VRAM and savestates then come from that copy, exactly as the hardware would give them. Disabled, they are read back from the GPU, which stalls emulation and, at an upscaled internal resolution, gives the game downscaled pixels that can show as graphical errors. Disabling only saves time where the GPU Thread does not run: on a single fast core, with a light gun connected, or where the CPU's cores are not reported, unless a lane count is chosen. Leave enabled if unsure."
+    },
+    "beetle_psx_hw_gpu_thread": {
+      "title": "GPU Thread",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled",
+        "1": "1 Lane",
+        "2": "2 Lanes",
+        "3": "3 Lanes",
+        "4": "4 Lanes",
+        "6": "6 Lanes",
+        "8": "8 Lanes"
+      },
+      "description": "Draws the software renderer's picture, and the Software Framebuffer under the hardware renderers, on a thread of its own when the CPU has two or more fast cores. 'Enabled' also splits upscaled pictures across the fast cores left over, in bands of rows; a number of lanes splits every picture across that many threads. With a light gun connected, or where the CPU's cores are not reported, 'Enabled' keeps drawing on the emulation thread; a number of lanes starts the threads anyway. The picture and the emulated timing are the same either way."
+    },
+    "beetle_psx_hw_color_format": {
+      "title": "Color Format",
+      "choices": {
+        "24bit": "24-bit (Standard)",
+        "30bit_hdr": "30-bit Color (HDR)",
+        "64bit_scrgb": "64-bit Color (HDR, scRGB)"
+      },
+      "description": "Selects the output color depth. '24-bit (Standard)' is the historical 8-bit-per-channel output. '30-bit Color (HDR)' outputs 10-bit-per-channel, PQ-encoded Rec.2020 (HDR10) for display on an HDR-capable screen: the renderer already carries more than 8 bits of internal precision, so this both reduces banding on upscaled gradients and lets emissive content sit above SDR white. '64-bit Color (HDR, scRGB)' outputs 16-bit floating point, linear Rec.709 (scRGB): the same picture as 30-bit HDR without the 10-bit PQ quantisation, and colours outside Rec.709 carried as negative values rather than through a Rec.2020 container; it falls back to 30-bit HDR when the frontend does not offer scRGB input. Takes effect with the Vulkan and OpenGL hardware renderers and requires frontend HDR support; it falls back to 24-bit on the Software renderer or when the frontend cannot present HDR. Restart required."
+    },
+    "beetle_psx_hw_hdr_display_transform": {
+      "title": "Display Transform (Tone Curve)",
+      "choices": {
+        "reinhard": "Reinhard (Soft Knee)",
+        "knee_exp": "Exponential Knee",
+        "rplain": "Reinhard (Plain)",
+        "rext": "Reinhard (Extended, White 4)",
+        "jodie": "Reinhard-Jodie (Hue-Preserving)",
+        "devlin": "Reinhard-Devlin (Classic)",
+        "aces": "ACES (Narkowicz)",
+        "acesfit": "ACES Fitted (Hill)",
+        "aces2": "ACES 2.0 Tone Scale",
+        "aces2full": "ACES 2.0 (Full Output Transform)",
+        "hejl": "Hejl (Filmic)",
+        "filmicalu": "Filmic ALU (Hejl 2015)",
+        "filmiclog": "Filmic (Sobotka)",
+        "hable": "Hable (Uncharted 2)",
+        "hable2017": "Hable (2017 Piecewise)",
+        "lottes": "Lottes (AMD)",
+        "gt": "GT (Uchimura)",
+        "unreal": "Unreal",
+        "neutral": "Khronos PBR Neutral",
+        "agx": "AgX",
+        "drago": "Drago (Logarithmic)",
+        "expo": "Exponential",
+        "tumblin": "Tumblin-Rushmeier (Classic)",
+        "ward": "Ward (Classic, Linear)",
+        "schlick": "Schlick (Classic)"
+      },
+      "description": "How the picture is mapped onto the HDR display, and how highlights use the headroom between paper white and the display's peak. 'Reinhard (Soft Knee)' is the reference: everything up to paper white matches 24-bit output exactly and only over-white highlights ease toward the peak. 'Exponential Knee' is the same knee with a faster shoulder. The filmic curves reshape the whole range: ACES, Hejl and Unreal lift mid-tones (mid grey from 0.18 to about 0.33) for a brighter filmic look, GT and Hable stay close to the reference, and Lottes is far darker and contrastier in exchange for the longest highlight range. Each is pinned so paper white stays paper white and is carried to the display peak by a shoulder. 'ACES 2.0 Tone Scale' is that curve alone, per channel; 'ACES 2.0 (Full Output Transform)' is the whole transform - appearance model, chroma compression and gamut compression - which desaturates bright colours toward white instead of letting one channel clip, and decides luminance itself from the display's peak. AgX and Khronos PBR Neutral likewise work on the whole colour. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode."
+    },
+    "beetle_psx_hw_hdr_peak": {
+      "title": "HDR Display Peak Luminance",
+      "choices": {
+        "auto": "Auto (ask the frontend)",
+        "display": "Display (the panel's reported peak)",
+        "400": "400 nits",
+        "600": "600 nits",
+        "1000": "1000 nits",
+        "1500": "1500 nits",
+        "2000": "2000 nits",
+        "4000": "4000 nits"
+      },
+      "description": "Overrides the peak brightness the frontend reports, which every Display Transform curve carries highlights up to. 'Display' takes the peak the panel itself reports, when the frontend knows it. ACES 2.0 (Full) is parameterised by this single number and re-solves its tables when it moves, so it retargets the whole transform rather than just scaling the output. Leave on Auto unless the frontend reports nothing or your display's real peak differs from what it claims. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode."
+    },
+    "beetle_psx_hw_hdr_expansion": {
+      "title": "HDR Expansion",
+      "choices": {
+        "disabled": "None",
+        "inverse": "Inverse Tonemap (Basic Expansion)",
+        "hue": "Hue-Preserving Expansion"
+      },
+      "description": "PlayStation content is standard range, so without expansion only additive blending ever rises above paper white. Expansion lifts the top of the range into the HDR headroom so bright areas read brighter than white; mid-tones below the knee never move. 'Inverse Tonemap' expands each channel on its own and over-saturates bright colours; 'Hue-Preserving' expands the brightest channel and scales the others with it, so a highlight brightens along its own colour. Applies with every Display Transform curve except the Soft and Exponential Knees. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode."
+    },
+    "beetle_psx_hw_hdr_highlight_hue": {
+      "title": "Highlight Hue Preservation",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Keeps the hue of saturated highlights under the per-channel Display Transform curves. Without it a bright colour clips one channel at a time and its hue slides toward whichever channel survives - a hot orange goes yellow, then white. With it the colour is mixed toward an achromatic peak by however much that peak was compressed, so it desaturates along its own hue. ACES 2.0 (Full), AgX and Khronos PBR Neutral already do this. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode."
+    },
+    "beetle_psx_hw_hdr_aces2_surround": {
+      "title": "ACES 2.0: Surround",
+      "choices": {
+        "dark": "dark",
+        "dim": "dim",
+        "average": "average"
+      },
+      "description": "The viewing-environment compensation of the full ACES 2.0 transform: dim is the reference assumption, dark suits a lights-off room, average a bright one. Changing it re-solves the transform tables. Only affects 'ACES 2.0 (Full Output Transform)'."
+    },
+    "beetle_psx_hw_hdr_aces2_gamut": {
+      "title": "ACES 2.0: Limiting Gamut",
+      "choices": {
+        "auto": "Auto (the display's, else P3-D65)",
+        "rec2020": "Rec.2020 (widest)",
+        "p3": "P3-D65 (most HDR displays)",
+        "rec709": "Rec.709 (SDR gamut)"
+      },
+      "description": "Which gamut the full ACES 2.0 transform compresses colour toward. Its gamut compression pulls out-of-range colour onto a boundary, so the boundary should be the one the display actually has. 'Auto' takes the display's own primaries when the frontend reports them, else P3-D65, which most HDR displays are close to. Leaving this at Rec.2020 on a P3 panel means the compression stops short and the panel clips the difference itself. Only affects 'ACES 2.0 (Full Output Transform)'."
+    },
+    "beetle_psx_hw_hdr_agx_look": {
+      "title": "AgX: Look",
+      "choices": {
+        "default": "default",
+        "punchy": "punchy"
+      },
+      "description": "A grade applied only under the AgX Display Transform. Punchy is the official higher-contrast, higher-saturation look - contrast 1.35 and saturation 1.4 - applied to the transform's output."
+    },
+    "beetle_psx_hw_hdr_gt_toe": {
+      "title": "GT: Toe",
+      "choices": {
+        "0.10": "0.10 (short toe)",
+        "0.16": "0.16",
+        "0.22": "0.22 (default)",
+        "0.30": "0.30",
+        "0.40": "0.40 (long toe)"
+      },
+      "description": "Where the GT (Uchimura) curve's linear section starts. Everything below is the toe, so a larger value gives a longer, softer approach out of black and slightly darker mid-tones. Only affects the GT Display Transform."
+    },
+    "beetle_psx_hw_hdr_gt_linear": {
+      "title": "GT: Linear Length",
+      "choices": {
+        "0.20": "0.20 (early shoulder)",
+        "0.30": "0.30",
+        "0.40": "0.40 (default)",
+        "0.50": "0.50",
+        "0.70": "0.70 (late shoulder)"
+      },
+      "description": "How long the GT (Uchimura) curve's straight middle section runs before its shoulder begins. A shorter section starts compressing highlights earlier. Only affects the GT Display Transform."
+    },
+    "beetle_psx_hw_hdr_filmiclog_contrast": {
+      "title": "Filmic: Contrast",
+      "choices": {
+        "verylow": "Very Low (most shadow detail)",
+        "low": "Low",
+        "medium": "Medium",
+        "base": "Base (default)",
+        "medhigh": "Medium High",
+        "high": "High",
+        "veryhigh": "Very High (most crushed)"
+      },
+      "description": "Which of Troy Sobotka's seven Filmic contrast curves the 'Filmic (Sobotka)' Display Transform uses, from lifted shadows to crushed ones. Each is its own authored lookup. Only affects the Filmic (Sobotka) Display Transform."
+    },
+    "beetle_psx_hw_hdr_filmiclog_range": {
+      "title": "Filmic: Highlight Range",
+      "choices": {
+        "4": "4 stops (Blender default)",
+        "6": "6 stops (saturates at 64)",
+        "8": "8 stops (saturates at 256)",
+        "10": "10 stops (saturates at 1024)"
+      },
+      "description": "How many stops above mid grey the 'Filmic (Sobotka)' Display Transform's log encode reaches before it saturates. More stops keep very bright content separable at the cost of a flatter image. Only affects the Filmic (Sobotka) Display Transform."
+    },
+    "beetle_psx_hw_hdr_bloom": {
+      "title": "HDR Bloom",
+      "choices": {
+        "disabled": "disabled",
+        "subtle": "Subtle",
+        "standard": "Standard",
+        "intense": "Intense"
+      },
+      "description": "Multi-band bloom for the HDR outputs (Hardware renderers, 30-bit HDR or 16-bit scRGB colour format). Bright content is extracted in linear light, blurred at two scales - a tight core and a wide haze - and added before the Display Transform, so the glow genuinely exceeds paper white and lands in the HDR headroom. Firefly-compressed at extraction so a single bright texel cannot make the halo flicker. 'Disabled' (default) leaves the picture as before."
+    },
+    "beetle_psx_hw_hdr_bloom_select": {
+      "title": "HDR Bloom: Selection",
+      "choices": {
+        "classic": "Classic",
+        "knee": "Curve Knee"
+      },
+      "description": "What counts as a highlight for 'HDR Bloom'. 'Classic' keeps the 0.70 threshold the bloom was tuned against. 'Curve Knee' derives it from the active Display Transform: Neutral's 0.76 start of compression, or GT's solved shoulder start, so the bloom picks exactly the pixels the curve will compress. Other curves keep 0.70."
+    },
+    "beetle_psx_hw_hdr_bloom_range": {
+      "title": "HDR Bloom: Range",
+      "choices": {
+        "standard": "Standard (clamped)",
+        "wide": "Wide (4x)",
+        "widest": "Widest (16x)"
+      },
+      "description": "How much brightness the bloom extraction may carry. The bright pass limits what it extracts so one hot texel cannot flicker the halo; 'Standard' caps every extraction below 1.0, so very bright and moderately bright sources bloom alike. 'Wide' and 'Widest' keep the anti-flicker property but let a brighter source bloom brighter. Shows most with Additive Overbright and a curve with headroom, such as ACES 2.0 or Filmic."
+    },
+    "beetle_psx_hw_hdr_bloom_convolution": {
+      "title": "HDR Bloom: Convolution",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Replaces the bloom's two fixed blur scales with a six-octave pyramid accumulated back up with a tent filter - an approximation of one wide, heavy-tailed point spread. Glow carries much further and fades out smoothly instead of stopping at the blur kernel's edge. Total bloom energy is the same, so cores are softer and spill wider. Needs 'HDR Bloom'."
+    },
+    "beetle_psx_hw_hdr_halation": {
+      "title": "HDR Halation",
+      "choices": {
+        "disabled": "disabled",
+        "subtle": "Subtle",
+        "strong": "Strong"
+      },
+      "description": "Warms the bloom around bright areas toward red-orange, the way film does: light passing through the emulsion scatters off the base and comes back reddened. Tints the existing bloom rather than adding a pass, so it needs 'HDR Bloom'. Pairs naturally with the Filmic Display Transform but is not tied to it."
+    },
+    "beetle_psx_hw_hdr_chromatic": {
+      "title": "HDR Chromatic Aberration",
+      "choices": {
+        "disabled": "disabled",
+        "subtle": "Subtle",
+        "strong": "Strong",
+        "heavy": "Heavy"
+      },
+      "description": "Splits red and blue slightly apart toward the edges of the frame, as a lens does when it focuses different wavelengths at different magnifications. Grows with the square of the distance from the centre, so the middle stays clean and only the corners fringe. The offset is a fixed fraction of the frame, so it looks the same at every internal resolution. Applies to the HDR outputs."
+    },
+    "beetle_psx_hw_hdr_post_compact": {
+      "title": "HDR Post: Compact Intermediates",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Stores the images the HDR post effects work on - the full-size scene and the bloom chain - as packed 32-bit floats (11/11/10 bits) instead of 64-bit half floats, halving the memory traffic of the effects. Worth it on integrated and mobile GPUs, where that traffic is a real share of the frame. The picture changes slightly: a few 10-bit HDR output steps at most, up to about six in blue in dim bloom glow. Only matters while HDR Bloom or HDR Chromatic Aberration is on, on the HDR outputs."
+    },
+    "beetle_psx_hw_src_primaries": {
+      "title": "Source Colour Primaries",
+      "choices": {
+        "off": "Rec.709 (Match 24-bit)",
+        "auto": "Auto (By Region)",
+        "smptec": "SMPTE-C (NTSC Studio)",
+        "ebu": "EBU (PAL)",
+        "ntsc1953": "NTSC 1953 (Wide)"
+      },
+      "description": "Selects the chromaticities the game's colours are interpreted against. PSX content was not authored on a modern Rec.709 display, and which real colours a given RGB value stands for depends on the monitor it was made on. This is independent of 'Analog Video Cable' - primaries belong to the authoring display, not the wire - so it applies to RGB output as well. 'Rec.709' (default) leaves the picture matching the 24-bit path. 'SMPTE-C' is the NTSC-era studio standard and shifts colour by around 6%. 'EBU' is the PAL equivalent and differs from Rec.709 in green alone, by about 4%. 'NTSC 1953' is the original FCC standard, dramatically wider - its green sits 40% outside Rec.709 and is only representable at all on a wide-gamut HDR display. 'Auto' picks SMPTE-C or EBU from the disc region. Works in 24-bit mode too, though every option maps some colours outside Rec.709 and a standard display clips those - 'NTSC 1953' in particular only shows properly on a wide-gamut HDR screen."
+    },
+    "beetle_psx_hw_black_setup": {
+      "title": "NTSC Black Setup",
+      "choices": {
+        "off": "Matched (No Shift)",
+        "lifted": "Lifted (NTSC-M Signal, 0 IRE Display)",
+        "crushed": "Crushed (NTSC-J Signal, 7.5 IRE Display)"
+      },
+      "description": "Simulates a mismatch in where black sits in the signal. NTSC-M, as used in North America, places black 7.5 IRE above blanking; NTSC-J in Japan and PAL everywhere else place it at 0. A console and television from the same market cancel out and look correct, so this does nothing by default - it only matters when a disc crossed between them, which is the better documented difference between NTSC-J and NTSC-M hardware. 'Lifted' reads a North American signal without the compensation, raising black to about 7.5% so the picture looks washed out. 'Crushed' reads a Japanese signal as though it carried the pedestal, clipping everything below 7.5% to black and raising contrast. Only affects 'Analog Video Cable' modes other than RGB, which carries no pedestal, and has no effect on PAL discs."
+    },
+    "beetle_psx_hw_phase_error": {
+      "title": "Analog Carrier Phase Error",
+      "choices": {
+        "0": "Off",
+        "5": "5 degrees",
+        "10": "10 degrees",
+        "25": "25 degrees",
+        "45": "45 degrees"
+      },
+      "description": "Misaligns the decoder's colour carrier by the given number of degrees, as a mistuned or drifting television would be. Zero on a direct cable; a real effect over RF, where the modulator and channel introduce it. The two systems fail very differently, which is the point: on NTSC the whole picture shifts hue and stays shifted, while on PAL the error lands opposite on alternate lines and the decoder's delay line averages most of it back out, trading a little saturation for it. Only affects 'Analog Video Cable' modes other than RGB."
+    },
+    "beetle_psx_hw_video_cable": {
+      "title": "Analog Video Cable",
+      "choices": {
+        "off": "No Simulation",
+        "rgb": "RGB (SCART)",
+        "svideo": "S-Video",
+        "composite": "Composite",
+        "rf": "RF"
+      },
+      "description": "Simulates the cable between the console and the television, including the colour encoding and the television's decoder. 'No Simulation' switches the chain off entirely and hands the framebuffer straight to the display (default). 'RGB (SCART)' is the sharpest output the PSX could produce: the multi-out carries analog RGB, so nothing is modulated and none of the encoding artifacts below can occur - but it is still an analog wire, so it is band-limited by the console's video amplifier and the set's input stage rather than being infinitely sharp. 'S-Video' band-limits colour heavily but keeps luma and colour on separate wires, so fine detail stays clean. 'Composite' sums them onto one wire, which the decoder then has to pull apart again, costing luma detail and adding colour smearing and rainbow fringing on fine patterns. 'RF' models an external modulator - the console itself has none, only a DC jack to power one - narrowing luma further and adding the beat pattern the sound carrier makes against the colour subcarrier, which is strongest on saturated colour. Works at any internal resolution: the extra samples are resolved down before the signal is generated, so higher settings act as supersampling into the cable rather than a wider signal, and the output still carries the sub-pixel detail the decoder produces. Supported by the Vulkan and OpenGL renderers, and ignored by the Software renderer. On OpenGL the filter that removes 'hanging dots' - the fine dotted pattern along horizontal colour edges - needs GL 4.3 or GLES 3.1; on an older driver the simulation still runs, but 'Composite' and 'RF' will show those dots. Applies immediately; no restart needed."
+    },
+    "beetle_psx_hw_hdr_sdr_gamma": {
+      "title": "Reference Display Gamma",
+      "choices": {
+        "bt1886": "BT.1886 (Gamma 2.4)",
+        "gamma22": "Gamma 2.2",
+        "srgb": "sRGB (Piecewise)"
+      },
+      "description": "Selects the display gamma the console's output is assumed to be viewed through. Used in two places: to linearise the picture before re-encoding it for HDR, and to decide what 'average' means when supersampled or multisampled samples are combined - those estimate how much light a pixel emits, so they are averaged as light rather than as stored values. This decides whether HDR lands at the same brightness the standard path did on your screen - it does not change accuracy, only the match between the two. 'BT.1886 (Gamma 2.4)' is the default and matches the frontend's own SDR-to-HDR conversion and a TV-like reference. 'Gamma 2.2' suits a PC monitor tracking sRGB's nominal gamma. 'sRGB (Piecewise)' matches how Windows composites standard content onto an HDR desktop and lifts shadow detail. If HDR looks dimmer or more contrasty than 24-bit on the same display, try 'Gamma 2.2' or 'sRGB (Piecewise)'. Has no effect on the Software renderer."
+    },
+    "beetle_psx_hw_hdr_overbright": {
+      "title": "HDR Additive Overbright",
+      "choices": {
+        "clamped": "Off (Reference White Sources)",
+        "hot": "On (Boosted Sources)"
+      },
+      "description": "Controls whether additive and subtractive blend sources may exceed reference white on the hardware-renderer HDR path, when 'Color Format' is set to '30-bit Color (HDR)'. On the OpenGL renderer this affects additive sources only. 'Off' clamps each source to reference white before blending (matching real hardware), so highlights only rise above white where translucent layers stack - accurate and controlled. 'On' lets bright modulated sources push additive/subtractive effects roughly twice as hard for punchier single-layer glow (lasers, lightning, flames), at the cost of accuracy. Opaque surfaces are clamped either way. No effect on the Software renderer or in 24-bit mode."
+    },
+    "beetle_psx_hw_hdr_multipass": {
+      "title": "HDR True Multi-Pass Blending",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Selects how subtractive semi-transparency is blended on the Vulkan HDR path, when 'Color Format' is set to '30-bit Color (HDR)'. Both settings floor the result at zero exactly as real hardware does. 'Off' uses fixed-function blending followed by a single cheap floor pass per batch - hardware-accurate at almost no cost. 'On' instead routes every subtractive primitive through the same per-primitive programmable blend path used for mask-tested draws; this additionally lets 'HDR Additive Overbright' boost subtractive sources (deeper single-layer cuts), at a per-primitive synchronisation cost that can add up in subtractive-heavy scenes such as drop shadows and screen fades. No effect on the OpenGL/Software renderers or in 24-bit mode."
+    },
+    "beetle_psx_hw_depth": {
+      "title": "Internal Color Depth",
+      "choices": {
+        "native": "Native (Unexpanded)",
+        "16bpp(native)": "16 bpp",
+        "32bpp": "32 bpp"
+      },
+      "description": "'Native (Unexpanded)' uses PS1 color limits. '16 bpp' expands the color range to full white and preserves extra shades from enhancements. '32 bpp' uses more color shades for smoother gradients. Active HDR overrides this setting."
+    },
+    "beetle_psx_hw_dither_mode": {
+      "title": "Dithering Pattern",
+      "choices": {
+        "1x(native)": "1x (Native)",
+        "internal resolution": "Internal Resolution",
+        "disabled": "disabled"
+      },
+      "description": "'1x (Native)' keeps PS1 dither resolution; 'Internal Resolution' uses internal-resolution dithering. Disabled in HDR."
+    },
+    "beetle_psx_hw_scaled_uv_offset": {
+      "title": "Texture UV Offset",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Sample textures for 3D polygons at an offset for higher than 1x internal resolution. Reduces texture seams but may cause unintended graphical glitches."
+    },
+    "beetle_psx_hw_filter": {
+      "title": "Texture Filtering",
+      "choices": {
+        "nearest": "Nearest",
+        "SABR": "SABR",
+        "xBR": "xBR",
+        "bilinear": "Bilinear",
+        "3-point": "3-Point",
+        "JINC2": "JINC2"
+      },
+      "description": "'Nearest' emulates original hardware. 'Bilinear' and '3-Point' are smoothing filters, which reduce pixelation via blurring. 'SABR', 'xBR', and 'JINC2' are upscaling filters that may improve texture fidelity/sharpness at the expense of increased performance requirements. Only supported by the hardware renderers."
+    },
+    "beetle_psx_hw_filter_exclude_sprite": {
+      "title": "Exclude Sprites from Filtering",
+      "choices": {
+        "disabled": "disabled",
+        "opaque": "Opaque Only",
+        "all": "Opaque and Semi-Transparent"
+      },
+      "description": "Do not apply texture filtering to sprites. Prevents seams in various games with 2D sprite-rendered backgrounds. Use together with Adaptive Smoothing or another post-processing filter for best effect."
+    },
+    "beetle_psx_hw_filter_exclude_2d_polygon": {
+      "title": "Exclude 2D Polygons from Filtering",
+      "choices": {
+        "disabled": "disabled",
+        "opaque": "Opaque Only",
+        "all": "Opaque and Semi-Transparent"
+      },
+      "description": "Do not apply texture filtering to 2D polygons. 2D polygons are detected with a heuristic and there may be glitches. Use together with Adaptive Smoothing or another post-processing filter for best effect."
+    },
+    "beetle_psx_hw_adaptive_smoothing": {
+      "title": "Adaptive Smoothing",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Smooth out 2D artwork and UI elements without blurring 3D rendered objects. Only supported by the Vulkan renderer."
+    },
+    "beetle_psx_hw_super_sampling": {
+      "title": "Supersampling (Downsample to Native Resolution)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Downsample rendered content from upscaled internal resolution down to native resolution. Combining this with higher internal resolution multipliers allows for games to be displayed with anti-aliased 3D objects at native low resolution. Produces best results when applied to titles that mix 2D and 3D elements (e.g. 3D characters on pre-rendered backgrounds), and works well in conjunction with CRT shaders. Only supported by the Vulkan renderer. Note: 'Dithering Pattern' is recommended to be disabled when enabling this option."
+    },
+    "beetle_psx_hw_msaa": {
+      "title": "Multi-Sampled Anti Aliasing",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "16x": "16x"
+      },
+      "description": "MSAA improves the appearance of 3D objects. Only supported by the Vulkan renderer."
+    },
+    "beetle_psx_hw_mdec_yuv": {
+      "title": "MDEC YUV Chroma Filter",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Improve the quality of FMV playback by reducing 'macroblocking' artifacts (squares/jagged edges). Only supported by the Vulkan renderer."
+    },
+    "beetle_psx_hw_track_textures": {
+      "title": "Track Textures",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Prerequisite for texture dumping and replacement. Will probably crash in most games."
+    },
+    "beetle_psx_hw_dump_textures": {
+      "title": "Dump Textures",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Dump used textures to <cd>-texture-dump/"
+    },
+    "beetle_psx_hw_hd_dump_mode": {
+      "title": "HD Dump Mode",
+      "choices": {
+        "upload_rect": "Upload-rect (match master)",
+        "page_aligned": "Page-aligned (experimental)",
+        "both": "Both (dump to both folders)"
+      },
+      "description": "How dumped textures are laid out (experimental). 'Upload-rect' (default) dumps each tracked upload to <cd>-texture-dump/ (matches stock Beetle). 'Page-aligned' dumps whole VRAM texture pages to <cd>-texture-dump-pages/ for cleaner tiles. 'Both' dumps to both folders simultaneously, so a single playthrough collects both pack types (folders stay separate; pick which to edit afterwards). Page packs are NOT interchangeable with upload-rect packs (the hash covers a different region)."
+    },
+    "beetle_psx_hw_replace_textures": {
+      "title": "Replace Textures",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Replace textures using HD versions from <cd>-texture-replacements/"
+    },
+    "beetle_psx_hw_texture_directory": {
+      "title": "HD Texture Folder",
+      "choices": {
+        "content": "Content directory (default)",
+        "system": "System directory",
+        "save": "Save directory"
+      },
+      "description": "Where texture dump and replacement folders are kept. 'Content directory' (default) keeps them next to the game image (current behaviour). 'System directory' / 'Save directory' put them under RetroArch's configured System or Save folder instead - one central location for every game's packs (set those paths in Settings > Directory). Each game still gets its own '<name>-texture-dump' / '-replacements' subfolder, so games never collide. Changing this re-scans replacements from the new folder."
+    },
+    "beetle_psx_hw_hd_replacement_mode": {
+      "title": "HD Replacement Mode",
+      "choices": {
+        "upload_rect": "Upload-rect (match master)",
+        "page_aligned": "Page-aligned (experimental)"
+      },
+      "description": "Where replacement textures are looked up (experimental). 'Upload-rect' (default) matches per-upload textures from <cd>-texture-replacements/ (matches stock Beetle). 'Page-aligned' matches whole VRAM pages from <cd>-texture-replacements-pages/. Independent of HD Dump Mode; page packs are NOT interchangeable with upload-rect packs."
+    },
+    "beetle_psx_hw_hd_replacement_fallback": {
+      "title": "HD Replacement Cross-Mode Fallback",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "On an HD texture miss in the active HD Replacement Mode, also check the OTHER mode's folder before falling back to native. Works both ways: an upload-rect pack can fill gaps from a page-aligned pack and vice-versa, without converting packs. Best with the Lazy caching method."
+    },
+    "beetle_psx_hw_reduce_palette_range": {
+      "title": "HD Reduce Palette Range",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Opt-in. When dumping/replacing HD textures, hash only the palette (CLUT) entries the texture actually uses instead of the whole CLUT. This makes a texture's hash ignore unused palette entries that games often leave as garbage or rewrite over time, so one replacement keeps matching across those variations - fewer dumps and far better match coverage (most useful for 8bpp textures). Filenames are unchanged in format and remain loadable; old full-palette packs still match with this enabled (the matcher falls back to the full-palette hash when no reduced file is present). Applies to both the upload-rect and page-aligned paths. Re-dump a game to benefit."
+    },
+    "beetle_psx_hw_hd_caching_method": {
+      "title": "HD Texture Caching Method",
+      "choices": {
+        "eager": "Eager (match master)",
+        "lazy": "Lazy (async, on demand)",
+        "lazy_sync": "Lazy (synchronous, no pop-in)"
+      },
+      "description": "How HD replacement textures are loaded. 'Eager' prefetches all palette variants of a texture when it is uploaded (matches stock Beetle). 'Lazy' loads each texture+palette only when first drawn, in the background (leaner; brief pop-in possible on first use). 'Lazy (synchronous)' also loads on first use but blocks the renderer until ready (no pop-in, but may briefly stutter when many new textures appear at once). Both use the VRAM/RAM caches and budgets below."
+    },
+    "beetle_psx_hw_hd_cache_vram_budget": {
+      "title": "HD Texture VRAM Cache Budget",
+      "choices": {
+        "256": "256 MB",
+        "512": "512 MB",
+        "1024": "1 GB",
+        "1536": "1.5 GB",
+        "2048": "2 GB",
+        "3072": "3 GB",
+        "4096": "4 GB",
+        "6144": "6 GB",
+        "8192": "8 GB"
+      },
+      "description": "Maximum VRAM used to keep uploaded HD replacement textures resident. Higher keeps more textures ready (smoother) but can exhaust VRAM on smaller GPUs and cause slowdown; lower it if you see stutter. Only used with Replace Textures."
+    },
+    "beetle_psx_hw_hd_cache_ram_budget": {
+      "title": "HD Texture RAM Cache Budget",
+      "choices": {
+        "256": "256 MB",
+        "512": "512 MB",
+        "1024": "1 GB",
+        "2048": "2 GB",
+        "4096": "4 GB",
+        "8192": "8 GB"
+      },
+      "description": "Maximum system RAM used to keep decoded HD replacement textures, so they don't have to be re-read from disk. Only used with Replace Textures."
+    },
+    "beetle_psx_hw_pgxp_mode": {
+      "title": "PGXP Operation Mode",
+      "choices": {
+        "disabled": "disabled",
+        "memory only": "Memory Only",
+        "memory + CPU": "Memory + CPU (Buggy)"
+      },
+      "description": "Render 3D objects with subpixel precision, minimizing distortion and jitter of 3D objects seen on original hardware due to the usage of fixed point vertex coordinates. 'Memory Only' mode has minimal compatibility issues and is recommended for general use. 'Memory + CPU (Buggy)' mode can reduce jitter even further but has high performance requirements and may cause various geometry errors."
+    },
+    "beetle_psx_hw_pgxp_2d_tol": {
+      "title": "PGXP 2D Geometry Tolerance",
+      "choices": {
+        "disabled": "disabled",
+        "0px": "0px",
+        "1px": "1px",
+        "2px": "2px",
+        "3px": "3px",
+        "4px": "4px",
+        "5px": "5px",
+        "6px": "6px",
+        "7px": "7px",
+        "8px": "8px"
+      },
+      "description": "Hide more glaring errors in PGXP operations: the value specifies the tolerance in which PGXP values will be kept in case of geometries without proper depth information."
+    },
+    "beetle_psx_hw_pgxp_nclip": {
+      "title": "PGXP Primitive Culling",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Use PGXP's NCLIP implementation. Improves appearance by reducing holes in geometries with PGXP coordinates. Known to cause some games to lock up in various circumstances."
+    },
+    "beetle_psx_hw_pgxp_vertex": {
+      "title": "PGXP Vertex Cache",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Cache PGXP-enhanced vertex positions for re-use across polygon draws. Can potentially improve object alignment and reduce visible seams when rendering textures, but false positives when querying the cache may produce graphical glitches. It is currently recommended to leave this option disabled. This option is applied only when PGXP Operation Mode is enabled. Only supported by the hardware renderers."
+    },
+    "beetle_psx_hw_pgxp_texture": {
+      "title": "PGXP Perspective Correct Texturing",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Replace native PSX affine texture mapping with perspective correct texture mapping. Eliminates position-dependent distortion and warping of textures, resulting in properly aligned textures. This option is applied only when PGXP Operation Mode is enabled. Supported by the hardware renderers and the software renderer."
+    },
+    "beetle_psx_hw_display_internal_fps": {
+      "title": "Display Internal FPS",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Display the internal frame rate at which the emulated PlayStation system is rendering content. Note: Requires onscreen notifications to be enabled in the libretro frontend."
+    },
+    "beetle_psx_hw_display_osd": {
+      "title": "Display OSD Messages",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Display OSD messages generated by the core."
+    },
+    "beetle_psx_hw_display_vram": {
+      "title": "Display Full VRAM (Debug)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Visualize the entire emulated console's VRAM. Only supported by the OpenGL and Vulkan hardware renderers. Note: This is for debugging purposes, and should normally be disabled."
+    },
+    "beetle_psx_hw_analog_calibration": {
+      "title": "Analog Self-Calibration",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enable dynamic calibration of analog inputs when the device is set to DualShock, Analog Controller, Analog Joystick, or neGcon. Maximum registered input values are monitored in real time and used to scale analog coordinates passed to the emulator. This should be used for games such as Mega Man Legends 2 that expect larger values than what modern controllers provide. For best results, analog sticks should be rotated at full extent to tune the calibration algorithm each time content is loaded."
+    },
+    "beetle_psx_hw_analog_toggle": {
+      "title": "DualShock Analog Mode Toggle",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled",
+        "enabled-analog": "Default-Analog"
+      },
+      "description": "When the input device type is DualShock, this option allows the emulated DualShock to be toggled between DIGITAL and ANALOG mode like original hardware. Mode can also be toggled by using the selected button combination."
+    },
+    "beetle_psx_hw_analog_toggle_combo": {
+      "title": "DualShock Analog Mode Combo",
+      "choices": {
+        "l1+l2+r1+r2+start+select": "L1 + L2 + R1 + R2 + Start + Select",
+        "l1+r1+select": "L1 + R1 + Select",
+        "l1+r1+start": "L1 + R1 + Start",
+        "l1+r1+l3": "L1 + R1 + L3",
+        "l1+r1+r3": "L1 + R1 + R3",
+        "l2+r2+select": "L2 + R2 + Select",
+        "l2+r2+start": "L2 + R2 + Start",
+        "l2+r2+l3": "L2 + R2 + L3",
+        "l2+r2+r3": "L2 + R2 + R3",
+        "l3+r3": "L3 + R3"
+      },
+      "description": "The button combination that will be used to toggle between DIGITAL and ANALOG mode for the emulated DualShock."
+    },
+    "beetle_psx_hw_analog_toggle_hold": {
+      "title": "DualShock Analog Mode Combo Hold Delay",
+      "choices": {
+        "0": "0 Second Delay",
+        "1": "1 Second Delay",
+        "2": "2 Second Delay",
+        "3": "3 Second Delay",
+        "4": "4 Second Delay",
+        "5": "5 Second Delay"
+      },
+      "description": "Hold time for the analog mode combo buttons."
+    },
+    "beetle_psx_hw_enable_multitap_port1": {
+      "title": "Multitap on Port 1",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enable multitap functionality on port 1."
+    },
+    "beetle_psx_hw_enable_multitap_port2": {
+      "title": "Multitap on Port 2",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enable multitap functionality on port 2."
+    },
+    "beetle_psx_hw_gun_input_mode": {
+      "title": "Gun Input Mode",
+      "choices": {
+        "lightgun": "Light Gun",
+        "touchscreen": "Touchscreen"
+      },
+      "description": "Use mouse-controlled 'Light Gun' or 'Touchscreen' input when device type is set to 'Guncon/G-Con 45' or 'Justifier'."
+    },
+    "beetle_psx_hw_gun_cursor": {
+      "title": "Gun Cursor",
+      "choices": {
+        "off": "disabled",
+        "cross": "Cross",
+        "dot": "Dot"
+      },
+      "description": "Draw a cursor on screen while using the 'Guncon/G-Con 45' and 'Justifier' input device types."
+    },
+    "beetle_psx_hw_crosshair_color_p1": {
+      "title": "Gun Crosshair Color: Port 1",
+      "choices": {
+        "red": "Red",
+        "blue": "Blue",
+        "green": "Green",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "cyan": "Cyan",
+        "pink": "Pink",
+        "purple": "Purple",
+        "black": "Black",
+        "white": "White"
+      },
+      "description": "Light gun crosshair color for port 1."
+    },
+    "beetle_psx_hw_crosshair_color_p2": {
+      "title": "Gun Crosshair Color: Port 2",
+      "choices": {
+        "blue": "Blue",
+        "red": "Red",
+        "green": "Green",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "cyan": "Cyan",
+        "pink": "Pink",
+        "purple": "Purple",
+        "black": "Black",
+        "white": "White"
+      },
+      "description": "Light gun crosshair color for port 2."
+    },
+    "beetle_psx_hw_mouse_sensitivity": {
+      "title": "Mouse Sensitivity",
+      "choices": {
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%",
+        "35%": "35%",
+        "40%": "40%",
+        "45%": "45%",
+        "50%": "50%",
+        "55%": "55%",
+        "60%": "60%",
+        "65%": "65%",
+        "70%": "70%",
+        "75%": "75%",
+        "80%": "80%",
+        "85%": "85%",
+        "90%": "90%",
+        "95%": "95%",
+        "100%": "100%",
+        "105%": "105%",
+        "110%": "110%",
+        "115%": "115%",
+        "120%": "120%",
+        "125%": "125%",
+        "130%": "130%",
+        "135%": "135%",
+        "140%": "140%",
+        "145%": "145%",
+        "150%": "150%",
+        "155%": "155%",
+        "160%": "160%",
+        "165%": "165%",
+        "170%": "170%",
+        "175%": "175%",
+        "180%": "180%",
+        "185%": "185%",
+        "190%": "190%",
+        "195%": "195%",
+        "200%": "200%"
+      },
+      "description": "Responsiveness of the 'Mouse' input device type."
+    },
+    "beetle_psx_hw_negcon_response": {
+      "title": "neGcon Twist Response",
+      "choices": {
+        "linear": "Linear",
+        "quadratic": "Quadratic",
+        "cubic": "Cubic"
+      },
+      "description": "Left analog stick response type when simulating the 'twist' action of emulated 'neGcon' input devices. Analog stick displacement may be mapped to neGcon rotation angle either linearly, quadratically or cubically. 'Quadratic' allows for greater precision than 'Linear' when making small movements. 'Cubic' further increases small movement precision, but 'exaggerates' larger movements. Note: 'Linear' is only recommended when using racing wheel peripherals. Conventional controllers implement analog input in a manner fundamentally different from the neGcon 'twist' mechanism, such that linear mapping over-amplifies small movements, impairing fine control. In most cases, 'Quadratic' provides the closest approximation of real hardware."
+    },
+    "beetle_psx_hw_negcon_deadzone": {
+      "title": "neGcon Twist Deadzone",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      },
+      "description": "Left analog stick deadzone when simulating the 'twist' action of emulated 'neGcon' input devices. Used to eliminate controller drift. Note: Most neGcon-compatible titles provide in-game options for setting a 'twist' deadzone value. To avoid loss of precision, the in-game deadzone should *always* be set to zero. Any required adjustments should *only* be applied via this core option. This is particularly important when 'neGcon Twist Response' is set to 'Quadratic' or 'Cubic'."
+    },
+    "beetle_psx_hw_use_mednafen_memcard0_method": {
+      "title": "Memory Card Method",
+      "choices": {
+        "libretro": "Libretro",
+        "mednafen": "Mednafen"
+      },
+      "description": "Save data format used for the left memory card slot. 'Mednafen' may be used for compatibility with the stand-alone version of Mednafen. When used with Beetle PSX, Libretro (.srm) and Mednafen (.mcr) saves have internally identical formats and can be converted between one another via renaming. Restart required."
+    },
+    "beetle_psx_hw_enable_memcard1": {
+      "title": "Memory Card Slot 2",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Emulate a second memory card in the right memory card slot. Note: Some games require this option to be disabled for correct operation (e.g. Codename Tenka). Note: Memory Card Slot 2 uses the Mednafen (.mcr) save format. Restart required."
+    },
+    "beetle_psx_hw_shared_memory_cards": {
+      "title": "Shared Memory Cards",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Use shared memory cards instead of separate cards for each content. Note: if 'Memory Card Method' is set to 'Libretro', only memory card slot 2 will be affected. Restart required."
+    },
+    "beetle_psx_hw_memcard_left_index": {
+      "title": "Memory Card Slot 1 Index",
+      "choices": {
+        "0": "0 (Default)",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63"
+      },
+      "description": "Memory card currently loaded in the left slot. This option will only work if Memory Card Method is set to Mednafen."
+    },
+    "beetle_psx_hw_memcard_right_index": {
+      "title": "Memory Card Slot 2 Index",
+      "choices": {
+        "0": "0",
+        "1": "1 (Default)",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63"
+      },
+      "description": "Memory card currently loaded in the right slot. This option will only work if Memory Card Slot 2 is enabled."
+    },
+    "beetle_psx_hw_line_render": {
+      "title": "Line-to-Quad Hack",
+      "choices": {
+        "default": "Default",
+        "aggressive": "Aggressive",
+        "disabled": "disabled"
+      },
+      "description": "Some games (e.g. Doom, Hexen, Soul Blade, etc.) draw horizontal lines by stretching single-pixel-high triangles across the screen, which are rasterized as a row of pixels on original hardware. This hack detects these small triangles and converts them to quads as required, allowing them to be displayed properly on the hardware renderers and at upscaled internal resolutions. 'Aggressive' is required for some titles (e.g. Dark Forces, Duke Nukem) but may otherwise introduce graphical glitches. Leave at 'Default' if unsure."
+    },
+    "beetle_psx_hw_widescreen_hack": {
+      "title": "Widescreen Mode Hack",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Render 3D content anamorphically and output the emulated framebuffer at a widescreen aspect ratio. Produces best results with fully 3D games. 2D elements will be horizontally stretched and may be misaligned."
+    },
+    "beetle_psx_hw_widescreen_hack_aspect_ratio": {
+      "title": "Widescreen Mode Hack Aspect Ratio",
+      "choices": {
+        "16:9": "16:9",
+        "16:10": "16:10",
+        "18:9": "18:9",
+        "19:9": "19:9",
+        "20:9": "20:9",
+        "21:9": "21:9",
+        "32:9": "32:9"
+      },
+      "description": "Aspect ratio to be used by the Widescreen Mode Hack."
+    },
+    "beetle_psx_hw_spu_silent_voice": {
+      "title": "SPU Silent Voice Optimization",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Skip the per-sample processing of voices whose envelope has fully released. Audio output is identical; the optimization automatically disables itself while the SPU IRQ is in use. Saves roughly 5-10% of frame time. Disable for fully accurate SPU register state."
+    },
+    "beetle_psx_hw_cpu_dynarec": {
+      "title": "CPU Dynarec",
+      "choices": {
+        "disabled": "Disabled (Beetle Interpreter)",
+        "execute": "Max Performance",
+        "run_interpreter": "Lightrec Interpreter"
+      },
+      "description": "Dynamically recompile CPU instructions to native instructions. Much faster than interpreter, but CPU timing is less accurate, and may have bugs."
+    },
+    "beetle_psx_hw_dynarec_invalidate": {
+      "title": "Dynarec Code Invalidation",
+      "choices": {
+        "full": "Full",
+        "dma": "DMA Only (Slightly Faster)"
+      },
+      "description": "Some games require 'Full' invalidation, some require 'DMA Only'."
+    },
+    "beetle_psx_hw_dynarec_op_cycles": {
+      "title": "Dynarec Cycles Per Instruction",
+      "choices": {
+        "2": "2 (Default)",
+        "1": "1 (Accurate, Fixes Parasite Eve 2 etc.)"
+      },
+      "description": "Cycles the dynarec charges per CPU instruction. '2' is faster, but the emulated CPU appears half-speed to games that pace themselves against it - set '1' for games whose CD streaming stalls or hangs under the dynarec (e.g. Parasite Eve 2). The '1' setting charges memory accesses two cycles and everything else one, close to the real CPU."
+    },
+    "beetle_psx_hw_dynarec_eventcycles": {
+      "title": "Dynarec DMA/GPU/MDEC/Timer Event Cycles",
+      "choices": {
+        "128": "128 (Default)",
+        "256": "256",
+        "384": "384",
+        "512": "512",
+        "640": "640",
+        "768": "768",
+        "896": "896",
+        "1024": "1024",
+        "1152": "1152",
+        "1280": "1280",
+        "1408": "1408",
+        "1536": "1536",
+        "1664": "1664",
+        "1792": "1792",
+        "1920": "1920",
+        "2048": "2048"
+      },
+      "description": "Max cycles run by CPU before a GPU/DMA/MDEC/Timer Update is checked, higher number will be faster, has much less impact on beetle interpreter than dynarec."
+    },
+    "beetle_psx_hw_dynarec_spu_samples": {
+      "title": "Dynarec SPU Samples",
+      "choices": {
+        "1": "1 (Default)",
+        "4": "4",
+        "16": "16"
+      },
+      "description": "Max SPU samples to run before a SPU Update is checked, higher number will be faster, but will cause sound glitches in some games with anything other than 1."
+    },
+    "beetle_psx_hw_dynarec_spgp_opt": {
+      "title": "Dynarec SP GP Hit RAM Optimization",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enabled will generate faster code, but potentially crash, by assuming sp and gp registers always point to ram, disabled is more widely compatible"
+    },
+    "beetle_psx_hw_compatibility_settings": {
+      "title": "Compatibility Settings",
+      "choices": {
+        "enabled": "Enabled (Recommended)",
+        "disabled": "Disabled (Allow Overrides)"
+      },
+      "description": "Apply compatibility settings per game and per setting. Disable to allow user-selected settings to override them."
+    },
+    "beetle_psx_hw_core_timing_fps": {
+      "title": "Core-Reported FPS Timing",
+      "choices": {
+        "auto_toggle": "Automatic Toggling",
+        "force_progressive": "Force Progressive Rate",
+        "force_interlaced": "Force Interlaced Rate"
+      },
+      "description": "Automatic Toggling allows the core to switch between progressive and interlaced rates."
+    },
+    "beetle_psx_hw_deinterlacer": {
+      "title": "Deinterlace Method",
+      "choices": {
+        "weave": "Weave",
+        "bob": "Bob",
+        "bob_offset": "Bob (Offset)",
+        "fastmad": "FastMAD (Motion Adaptive)",
+        "off": "Off"
+      },
+      "description": "'Weave' shows both fields on the same frame for full high resolution still image, 'Bob' sacrificies resolution clarity for motion clarity. 'Bob (Offset)' is Bob with the current field doubled into the full surface height with a one-line offset between fields, preserving the libretro output resolution while keeping Bob-style smooth motion. 'FastMAD (Motion Adaptive)' weaves still pixels and vertically-interpolates moving pixels per-pixel, full output height with neither weave's comb on motion nor bob's halved resolution. 'Off' makes the software renderer match the hardware (Vulkan/OpenGL) renderer behaviour by rasterising to all VRAM lines every frame and deferring scanout to the end of the frame, eliminating comb-on-motion in interlaced games. Note: programs that DMA to VRAM during scanout (some demos using >512-line PAL framebuffer-wrap tricks), or that update moving sprites via CPU-to-VRAM image transfers tied to the displayed field (e.g. Pro Pinball), may show stale rows or sprite ghosting under 'Off'; use 'Weave', 'Bob', 'Bob (Offset)', or 'FastMAD' for those."
+    },
+    "beetle_psx_hw_frame_duping": {
+      "title": "Frame Duping",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Let the frontend repeat the previous frame when the game has nothing new to display, instead of the core sending it again. With the frontend's 'Skip Duplicate Frames', those repeats are not presented, so the display receives the game's own frame rate (for frame generation and interpolation tools)."
+    },
+    "beetle_psx_hw_pal_video_timing_override": {
+      "title": "PAL Video Timing Override",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Due to different standards, PAL games often appear slowed down compared to the American or Japanese NTSC releases. This option can be used to override PAL timings in order to attempt to run these games with the NTSC framerate."
+    },
+    "beetle_psx_hw_aspect_ratio": {
+      "title": "Core Aspect Ratio",
+      "choices": {
+        "corrected": "Corrected",
+        "uncorrected": "Uncorrected",
+        "4:3": "Force 4:3",
+        "ntsc": "Force NTSC",
+        "16:9": "Force 16:9"
+      },
+      "description": "This setting is ignored when the Widescreen Mode Hack or Display Full VRAM options are enabled."
+    },
+    "beetle_psx_hw_crop_overscan": {
+      "title": "Crop Overscan",
+      "choices": {
+        "disabled": "Disabled",
+        "static": "Horizontal",
+        "smart": "Horizontal + Vertical"
+      },
+      "description": "Full native image or no borders."
+    },
+    "beetle_psx_hw_image_crop": {
+      "title": "Additional Cropping",
+      "choices": {
+        "disabled": "0",
+        "1px": "1px",
+        "2px": "2px",
+        "3px": "3px",
+        "4px": "4px",
+        "5px": "5px",
+        "6px": "6px",
+        "7px": "7px",
+        "8px": "8px",
+        "9px": "9px",
+        "10px": "10px",
+        "11px": "11px",
+        "12px": "12px",
+        "13px": "13px",
+        "14px": "14px",
+        "15px": "15px",
+        "16px": "16px",
+        "17px": "17px",
+        "18px": "18px",
+        "19px": "19px",
+        "20px": "20px"
+      },
+      "description": "Reduce the width of the cropped image by the specified number of pixels."
+    },
+    "beetle_psx_hw_image_offset": {
+      "title": "Offset Cropped Image",
+      "choices": {
+        "-12px": "-12px",
+        "-11px": "-11px",
+        "-10px": "-10px",
+        "-9px": "-9px",
+        "-8px": "-8px",
+        "-7px": "-7px",
+        "-6px": "-6px",
+        "-5px": "-5px",
+        "-4px": "-4px",
+        "-3px": "-3px",
+        "-2px": "-2px",
+        "-1px": "-1px",
+        "disabled": "0",
+        "+1px": "+1px",
+        "+2px": "+2px",
+        "+3px": "+3px",
+        "+4px": "+4px",
+        "+5px": "+5px",
+        "+6px": "+6px",
+        "+7px": "+7px",
+        "+8px": "+8px",
+        "+9px": "+9px",
+        "+10px": "+10px",
+        "+11px": "+11px",
+        "+12px": "+12px"
+      },
+      "description": "Offset horizontally to the right (positive) or left (negative) by the specified number of pixels. May be used to correct alignment issues. Only supported by the software renderer."
+    },
+    "beetle_psx_hw_image_offset_cycles": {
+      "title": "Horizontal Image Offset (GPU Cycles)",
+      "choices": {
+        "-40": "-40",
+        "-39": "-39",
+        "-38": "-38",
+        "-37": "-37",
+        "-36": "-36",
+        "-35": "-35",
+        "-34": "-34",
+        "-33": "-33",
+        "-32": "-32",
+        "-31": "-31",
+        "-30": "-30",
+        "-29": "-29",
+        "-28": "-28",
+        "-27": "-27",
+        "-26": "-26",
+        "-25": "-25",
+        "-24": "-24",
+        "-23": "-23",
+        "-22": "-22",
+        "-21": "-21",
+        "-20": "-20",
+        "-19": "-19",
+        "-18": "-18",
+        "-17": "-17",
+        "-16": "-16",
+        "-15": "-15",
+        "-14": "-14",
+        "-13": "-13",
+        "-12": "-12",
+        "-11": "-11",
+        "-10": "-10",
+        "-9": "-9",
+        "-8": "-8",
+        "-7": "-7",
+        "-6": "-6",
+        "-5": "-5",
+        "-4": "-4",
+        "-3": "-3",
+        "-2": "-2",
+        "-1": "-1",
+        "0": "0",
+        "+1": "+1",
+        "+2": "+2",
+        "+3": "+3",
+        "+4": "+4",
+        "+5": "+5",
+        "+6": "+6",
+        "+7": "+7",
+        "+8": "+8",
+        "+9": "+9",
+        "+10": "+10",
+        "+11": "+11",
+        "+12": "+12",
+        "+13": "+13",
+        "+14": "+14",
+        "+15": "+15",
+        "+16": "+16",
+        "+17": "+17",
+        "+18": "+18",
+        "+19": "+19",
+        "+20": "+20",
+        "+21": "+21",
+        "+22": "+22",
+        "+23": "+23",
+        "+24": "+24",
+        "+25": "+25",
+        "+26": "+26",
+        "+27": "+27",
+        "+28": "+28",
+        "+29": "+29",
+        "+30": "+30",
+        "+31": "+31",
+        "+32": "+32",
+        "+33": "+33",
+        "+34": "+34",
+        "+35": "+35",
+        "+36": "+36",
+        "+37": "+37",
+        "+38": "+38",
+        "+39": "+39",
+        "+40": "+40"
+      },
+      "description": "Positive values move image to the right, negative values move image to the left. Only supported by the hardware renderers."
+    },
+    "beetle_psx_hw_initial_scanline": {
+      "title": "Initial Scan Line - NTSC",
+      "choices": {
+        "0": "0 (Default)",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40"
+      },
+      "description": "First displayed scan line when running NTSC content. Values greater than zero will reduce the height of output images by cropping pixels from the topmost edge. May be used to counteract letterboxing."
+    },
+    "beetle_psx_hw_last_scanline": {
+      "title": "Last Scan Line - NTSC",
+      "choices": {
+        "210": "210",
+        "211": "211",
+        "212": "212",
+        "213": "213",
+        "214": "214",
+        "215": "215",
+        "216": "216",
+        "217": "217",
+        "218": "218",
+        "219": "219",
+        "220": "220",
+        "221": "221",
+        "222": "222",
+        "223": "223",
+        "224": "224",
+        "225": "225",
+        "226": "226",
+        "227": "227",
+        "228": "228",
+        "229": "229",
+        "230": "230",
+        "231": "231",
+        "232": "232",
+        "233": "233",
+        "234": "234",
+        "235": "235",
+        "236": "236",
+        "237": "237",
+        "238": "238",
+        "239": "239 (Default)"
+      },
+      "description": "Last displayed scan line when running NTSC content. Values less than 239 will reduce the height of output images by cropping pixels from the bottommost edge. May be used to counteract letterboxing."
+    },
+    "beetle_psx_hw_initial_scanline_pal": {
+      "title": "Initial Scan Line - PAL",
+      "choices": {
+        "0": "0 (Default)",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40"
+      },
+      "description": "First displayed scan line when running PAL content. Values greater than zero will reduce the height of output images by cropping pixels from the topmost edge. May be used to counteract letterboxing."
+    },
+    "beetle_psx_hw_last_scanline_pal": {
+      "title": "Last Scan Line - PAL",
+      "choices": {
+        "230": "230",
+        "231": "231",
+        "232": "232",
+        "233": "233",
+        "234": "234",
+        "235": "235",
+        "236": "236",
+        "237": "237",
+        "238": "238",
+        "239": "239",
+        "240": "240",
+        "241": "241",
+        "242": "242",
+        "243": "243",
+        "244": "244",
+        "245": "245",
+        "246": "246",
+        "247": "247",
+        "248": "248",
+        "249": "249",
+        "250": "250",
+        "251": "251",
+        "252": "252",
+        "253": "253",
+        "254": "254",
+        "255": "255",
+        "256": "256",
+        "257": "257",
+        "258": "258",
+        "259": "259",
+        "260": "260",
+        "261": "261",
+        "262": "262",
+        "263": "263",
+        "264": "264",
+        "265": "265",
+        "266": "266",
+        "267": "267",
+        "268": "268",
+        "269": "269",
+        "270": "270",
+        "271": "271",
+        "272": "272",
+        "273": "273",
+        "274": "274",
+        "275": "275",
+        "276": "276",
+        "277": "277",
+        "278": "278",
+        "279": "279",
+        "280": "280",
+        "281": "281",
+        "282": "282",
+        "283": "283",
+        "284": "284",
+        "285": "285",
+        "286": "286",
+        "287": "287 (Default)"
+      },
+      "description": "Last displayed scan line when running PAL content. Values below 287 will reduce the height of output images by cropping pixels from the bottommost edge. May be used to counteract letterboxing."
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "audio",
+    "video",
+    "input",
+    "performance"
+  ],
+  "options": {
+    "fceumm_region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "fceumm_game_genie": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_aspect": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "fceumm_overscan_h_left": {
+      "group": "video"
+    },
+    "fceumm_overscan_h_right": {
+      "group": "video"
+    },
+    "fceumm_overscan_v_top": {
+      "group": "video"
+    },
+    "fceumm_overscan_v_bottom": {
+      "group": "video"
+    },
+    "fceumm_palette": {
+      "group": "video"
+    },
+    "fceumm_ntsc_filter": {
+      "group": "video"
+    },
+    "fceumm_hdpacks": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_sndrate_hint": {
+      "group": "audio"
+    },
+    "fceumm_sndquality": {
+      "group": "audio"
+    },
+    "fceumm_sndlowpass": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_removetrianglenoise": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_reducedmcpopping": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_sndstereodelay": {
+      "group": "audio"
+    },
+    "fceumm_swapduty": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_sndvolume": {
+      "group": "audio"
+    },
+    "fceumm_apu_1": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_apu_2": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_apu_3": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_apu_4": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_apu_5": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_apu_fds": {
+      "group": "audio"
+    },
+    "fceumm_apu_s5b": {
+      "group": "audio"
+    },
+    "fceumm_apu_n163": {
+      "group": "audio"
+    },
+    "fceumm_apu_vrc6": {
+      "group": "audio"
+    },
+    "fceumm_apu_vrc7": {
+      "group": "audio"
+    },
+    "fceumm_apu_mmc5": {
+      "group": "audio"
+    },
+    "fceumm_turbo_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "fceumm_turbo_delay": {
+      "group": "input"
+    },
+    "fceumm_zapper_mode": {
+      "group": "input"
+    },
+    "fceumm_show_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_zapper_tolerance": {
+      "group": "input"
+    },
+    "fceumm_zapper_trigger": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_zapper_sensor": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_arkanoid_mode": {
+      "group": "input"
+    },
+    "fceumm_mouse_sensitivity": {
+      "group": "input"
+    },
+    "fceumm_up_down_allowed": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_nospritelimit": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "fceumm_overclocking": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "fceumm_ramstate": {
+      "group": "system"
+    }
+  },
+  "excludedOptions": {
+    "fceumm_show_adv_system_options": "仅控制上游菜单可见性；Continue 已直接展示系统参数。",
+    "fceumm_show_adv_sound_options": "仅控制上游菜单可见性；Continue 已直接展示声音参数。"
+  }
+}

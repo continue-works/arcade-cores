@@ -1,0 +1,540 @@
+{
+  "groups": {
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Sound synthesis, filters and channel levels. Some settings trade accuracy for performance."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    }
+  },
+  "options": {
+    "nestopia_favored_system": {
+      "title": "Favored System",
+      "choices": {
+        "ntsc": "NTSC",
+        "pal": "PAL",
+        "famicom": "Famicom",
+        "dendy": "Dendy"
+      },
+      "description": "System to prefer for images that do not say which one they want. Images that do say, and images found in the NstDatabase.xml database file, are unaffected. Only applies while 'Force System' is set to 'Auto'. Requires a restart."
+    },
+    "nestopia_force_system": {
+      "title": "Force System",
+      "choices": {
+        "auto": "Auto",
+        "ntsc": "NTSC",
+        "pal": "PAL",
+        "famicom": "Famicom",
+        "dendy": "Dendy"
+      },
+      "description": "Ignore the system the image asks for and use this one instead. Changing this setting will restart the game."
+    },
+    "nestopia_fds_auto_insert": {
+      "title": "FDS Auto Insert",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Automatically insert first FDS disk on reset."
+    },
+    "nestopia_fds_savefile_format": {
+      "title": "FDS Savefile Format",
+      "choices": {
+        "sav_ups": "SAV + UPS (Default)",
+        "ups": "UPS (Standalone Nestopia)",
+        "ips": "IPS (Mesen)"
+      },
+      "description": "Define which format will be used by savefiles generated for FDS games. Based on the format chosen, FDS savefiles might be used interchangeably with other cores and standalone emulators. It is recommended to use with caution, as improper handling may cause undesired overwrites, or deletion of the existing saves."
+    },
+    "nestopia_blargg_ntsc_filter": {
+      "title": "Blargg NTSC Filter",
+      "choices": {
+        "disabled": "disabled",
+        "composite": "Composite Video",
+        "svideo": "S-Video",
+        "rgb": "RGB SCART",
+        "monochrome": "Monochrome"
+      },
+      "description": "Enable Blargg NTSC filters."
+    },
+    "nestopia_palette": {
+      "title": "Palette",
+      "choices": {
+        "royaltea": "Royaltea",
+        "cxa2025as": "CXA2025AS (US)",
+        "cxa2025as_jp": "CXA2025AS (JP)",
+        "consumer": "Consumer",
+        "canonical": "Canonical",
+        "alternative": "Alternative",
+        "rgb": "RGB",
+        "pal": "PAL",
+        "digital-prime-fbx": "Digital Prime FBX",
+        "magnum-fbx": "Magnum FBX",
+        "smoothv2-fbx": "Smooth V2 FBX",
+        "composite-direct-fbx": "Composite Direct FBX",
+        "pvm-style-d93-fbx": "PVM-style D93 FBX",
+        "ntsc-hardware-fbx": "NTSC hardware FBX",
+        "nes-classic-fbx-fs": "NES Classic FBx (fixed)",
+        "restored-wii-vc": "Restored Wii VC",
+        "wii-vc": "Wii Virtual Console",
+        "raw": "Raw",
+        "custom": "Custom"
+      },
+      "description": "Color palette to be used. If 'Custom' is selected, the palette used will be taken from the 'custom.pal' file placed in the RetroArch System/BIOS directory."
+    },
+    "nestopia_overscan_v_top": {
+      "title": "Mask Overscan (Top Vertical)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24"
+      },
+      "description": "Mask out (vertically) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen."
+    },
+    "nestopia_overscan_v_bottom": {
+      "title": "Mask Overscan (Bottom Vertical)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24"
+      },
+      "description": "Mask out (vertically) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen."
+    },
+    "nestopia_overscan_h_left": {
+      "title": "Mask Overscan (Left Horizontal)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16"
+      },
+      "description": "Mask out (horizontally) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen."
+    },
+    "nestopia_overscan_h_right": {
+      "title": "Mask Overscan (Right Horizontal)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16"
+      },
+      "description": "Mask out (horizontally) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen."
+    },
+    "nestopia_aspect": {
+      "title": "Preferred Aspect Ratio",
+      "choices": {
+        "auto": "Auto",
+        "ntsc": "NTSC",
+        "pal": "PAL",
+        "4:3": "4:3 (DAR)",
+        "5:4": "5:4 (DAR)",
+        "uncorrected": "Uncorrected"
+      },
+      "description": "RetroArch's aspect ratio must be set to 'Core Provided' in the Video settings. 'Auto' will use the NstDatabase.xml database file for region autodetection, defaulting to NTSC if there is no database present. 'Auto', 'NTSC' and 'PAL' give the picture its correct pixel aspect ratio, so it narrows as the overscan mask is raised. '4:3' and '5:4' are display aspect ratios, and fill that shape whatever is masked. 'Uncorrected' gives square pixels."
+    },
+    "nestopia_audio_filter": {
+      "title": "Audio Output Filter",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Approximate the analog stage that follows the DAC on real hardware, by applying a first order 220Hz high pass and a first order 14kHz low pass to the mixed output. This removes the DC offset the mixer sits on and rolls off the extreme treble."
+    },
+    "nestopia_show_advanced_av_settings": {
+      "title": "Show Advanced Audio Settings (Reopen menu)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enable configuration of low-level audio channel parameters."
+    },
+    "nestopia_audio_vol_sq1": {
+      "title": "Square 1 Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify Square 1 Channel Volume %."
+    },
+    "nestopia_audio_vol_sq2": {
+      "title": "Square 2 Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify Square 2 Channel Volume %."
+    },
+    "nestopia_audio_vol_tri": {
+      "title": "Triangle Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify Triangle Channel Volume %."
+    },
+    "nestopia_audio_vol_noise": {
+      "title": "Noise Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify Noise Channel Volume %."
+    },
+    "nestopia_audio_vol_dpcm": {
+      "title": "DPCM Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify DPCM Channel Volume %."
+    },
+    "nestopia_audio_vol_fds": {
+      "title": "FDS Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify FDS Channel Volume %."
+    },
+    "nestopia_audio_vol_mmc5": {
+      "title": "MMC5 Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify MMC5 Channel Volume %."
+    },
+    "nestopia_audio_vol_vrc6": {
+      "title": "VRC6 Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify VRC6 Channel Volume %."
+    },
+    "nestopia_audio_vol_vrc7": {
+      "title": "VRC7 Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify VRC7 Channel Volume %."
+    },
+    "nestopia_audio_vol_n163": {
+      "title": "N163 Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify N163 Channel Volume %."
+    },
+    "nestopia_audio_vol_s5b": {
+      "title": "S5B Channel Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100"
+      },
+      "description": "Modify S5B Channel Volume %."
+    },
+    "nestopia_select_adapter": {
+      "title": "4 Player Adapter",
+      "choices": {
+        "auto": "Auto",
+        "ntsc": "NTSC",
+        "famicom": "Famicom"
+      },
+      "description": "Manually select a 4 Player Adapter if needed. Some games will not recognize the adapter correctly through the NstDatabase.xml database, this option should help fix that."
+    },
+    "nestopia_button_shift": {
+      "title": "Shift Buttons Clockwise",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Rotate the A/B/X/Y buttons clockwise."
+    },
+    "nestopia_arkanoid_device": {
+      "title": "Arkanoid device",
+      "choices": {
+        "mouse": "Mouse",
+        "pointer": "Pointer"
+      },
+      "description": "Select the device you wish to use for the Arkanoid paddle."
+    },
+    "nestopia_arkanoid_paddle_range": {
+      "title": "Arkanoid Paddle Range",
+      "choices": {
+        "combined": "Combined range of both controllers (32-166)",
+        "arkanoidI": "Arkanoid I controller range (46-166)",
+        "arkanoidII": "Arkanoid II controller range (32-153)"
+      },
+      "description": "Set the range for the Arkanoid paddle."
+    },
+    "nestopia_zapper_device": {
+      "title": "Zapper device",
+      "choices": {
+        "lightgun": "Light gun",
+        "mouse": "Mouse",
+        "pointer": "Pointer"
+      },
+      "description": "Select the device you wish to use for the Zapper."
+    },
+    "nestopia_show_crosshair": {
+      "title": "Show Crosshair",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Set whether to show the crosshair when the Zapper is used."
+    },
+    "nestopia_turbo_pulse": {
+      "title": "Turbo Pulse Speed",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      },
+      "description": "Set the turbo pulse speed for the Turbo B and Turbo A buttons."
+    },
+    "nestopia_nospritelimit": {
+      "title": "Remove Sprite Limit",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Remove 8-sprites-per-scanline hardware limit."
+    },
+    "nestopia_dmc_pop_reducer": {
+      "title": "DMC Pop Reducer",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Halve large direct writes to the DMC level, which are otherwise heard as clicks. Inaccurate, and quietens samples streamed through $4011 as large swings."
+    },
+    "nestopia_genie_distortion": {
+      "title": "Game Genie Sound Distortion",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "The Game Genie cheat device could inadvertently introduce sound distortion in games. By enabling this, you can simulate the distortion it would add to a game's sound."
+    },
+    "nestopia_ram_power_state": {
+      "title": "RAM Power-on State",
+      "choices": {
+        "0x00": "0x00",
+        "0xFF": "0xFF",
+        "random": "Random"
+      },
+      "description": "RAM values on power up. Some games rely on initial RAM values for random number generation as an example."
+    }
+  }
+}

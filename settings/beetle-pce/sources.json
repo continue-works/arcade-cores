@@ -1,0 +1,25 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "v1.29.0 974fe08",
+  "binarySha256": "78363d86665d18eb7e1235c5a646de467543fd4c389a36df3f48f8e599df8f58",
+  "referenceCommit": "974fe085a9842be2069afc95beaf469a90e9ae44",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/mednafen_pce_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/beetle-pce-libretro/tree/974fe085a9842be2069afc95beaf469a90e9ae44"
+  },
+  "editorialPolicy": "原始声明来自冻结二进制。优先保留实际导出的上游中文；自有分组及基础标题已整理。未审校的中文不填假值，沿用英文并在生成报告列出。参考源码不冒充二进制精确源码。",
+  "localizationReview": {
+    "pendingFields": [
+      "pce_psgrevision.choices.HuC6280",
+      "pce_psgrevision.choices.HuC6280A",
+      "pce_Turbo_Toggling.choices.always",
+      "pce_cdbios.choices.Games Express",
+      "pce_cdbios.choices.System Card 1",
+      "pce_cdbios.choices.System Card 2",
+      "pce_cdbios.choices.System Card 3",
+      "pce_cdbios.choices.System Card 2 US",
+      "pce_cdbios.choices.System Card 3 US"
+    ],
+    "status": "partial"
+  }
+}

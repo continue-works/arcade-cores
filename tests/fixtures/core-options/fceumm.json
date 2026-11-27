@@ -1,0 +1,2753 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System",
+        "zh-CN": "系统"
+      },
+      "description": {
+        "en": "Change region and hardware add-on settings."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video",
+        "zh-CN": "视频"
+      },
+      "description": {
+        "en": "Change aspect ratio, display cropping, color palette and video filter options."
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio",
+        "zh-CN": "音频"
+      },
+      "description": {
+        "en": "Change sound quality, volume, channel enable settings."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input",
+        "zh-CN": "输入"
+      },
+      "description": {
+        "en": "Change turbo, Arkanoid and light gun settings."
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks",
+        "zh-CN": "模拟修改"
+      },
+      "description": {
+        "en": "Change processor overclocking and emulation accuracy settings affecting low-level performance and compatibility."
+      }
+    },
+    {
+      "id": "dip_switch",
+      "title": {
+        "en": "DIP Switches"
+      },
+      "description": {
+        "en": "Change arcade game settings."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "fceumm_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Region",
+        "zh-CN": "地区"
+      },
+      "description": {
+        "en": "Force core to use NTSC, PAL or Dendy region timings."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "NTSC",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "PAL",
+          "label": {
+            "en": "PAL"
+          }
+        },
+        {
+          "value": "Dendy",
+          "label": {
+            "en": "Dendy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_game_genie",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Game Genie Add-On (Restart Required)"
+      },
+      "description": {
+        "en": "Enable emulation of a Game Genie add-on cartridge, allowing cheat codes to be entered when launching games. The Game Genie ROM file 'gamegenie.nes' must be present in the frontend's system directory. Does not apply to FDS or arcade content."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_show_adv_system_options",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Advanced System Options"
+      },
+      "description": {
+        "en": "Show advanced system options and tweaks."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_show_adv_sound_options",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Show Advanced Sound Options"
+      },
+      "description": {
+        "en": "Show advanced sound options and tweaks."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_aspect",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio",
+        "zh-CN": "纵横比"
+      },
+      "description": {
+        "en": "Choose preferred aspect ratio."
+      },
+      "default": "8:7 PAR",
+      "choices": [
+        {
+          "value": "8:7 PAR",
+          "label": {
+            "en": "8:7 PAR"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "4:3"
+          }
+        },
+        {
+          "value": "PP",
+          "label": {
+            "en": "Pixel Perfect"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_overscan_h_left",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Crop Horizontal Left Overscan"
+      },
+      "description": {
+        "en": "Removes pixels from left side of the screen to simulate overscan seen on standard CRT televisions."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_overscan_h_right",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Crop Horizontal Right Overscan"
+      },
+      "description": {
+        "en": "Removes pixels from right side of the screen to simulate overscan seen on standard CRT televisions."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_overscan_v_top",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Crop Vertical Top Overscan"
+      },
+      "description": {
+        "en": "Removes pixels from the top of the screen to simulate overscan seen on standard CRT televisions."
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_overscan_v_bottom",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Crop Vertical Bottom Overscan"
+      },
+      "description": {
+        "en": "Removes pixels from the bottom of the screen to simulate overscan seen on standard CRT televisions."
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_palette",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Color Palette",
+        "zh-CN": "色板"
+      },
+      "description": {
+        "en": "Choose from pre-generated palettes, a custom 64x3 palette from file or raw format (needs to use a nes-decoder shader)."
+      },
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": {
+            "en": "Default",
+            "zh-CN": "默认"
+          }
+        },
+        {
+          "value": "asqrealc",
+          "label": {
+            "en": "AspiringSquire's Real"
+          }
+        },
+        {
+          "value": "restored-wii-vc",
+          "label": {
+            "en": "Restored Wii VC"
+          }
+        },
+        {
+          "value": "wii-vc",
+          "label": {
+            "en": "Wii Virtual Console"
+          }
+        },
+        {
+          "value": "rgb",
+          "label": {
+            "en": "Nintendo RGB PPU"
+          }
+        },
+        {
+          "value": "yuv-v3",
+          "label": {
+            "en": "FBX's YUV-V3"
+          }
+        },
+        {
+          "value": "unsaturated-final",
+          "label": {
+            "en": "FBX's Unsaturated-Final"
+          }
+        },
+        {
+          "value": "sony-cxa2025as-us",
+          "label": {
+            "en": "Sony CXA2025AS US"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL"
+          }
+        },
+        {
+          "value": "bmf-final2",
+          "label": {
+            "en": "BMF's Final 2"
+          }
+        },
+        {
+          "value": "bmf-final3",
+          "label": {
+            "en": "BMF's Final 3"
+          }
+        },
+        {
+          "value": "smooth-fbx",
+          "label": {
+            "en": "FBX's Smooth"
+          }
+        },
+        {
+          "value": "composite-direct-fbx",
+          "label": {
+            "en": "FBX's Composite Direct"
+          }
+        },
+        {
+          "value": "pvm-style-d93-fbx",
+          "label": {
+            "en": "FBX's PVM Style D93"
+          }
+        },
+        {
+          "value": "ntsc-hardware-fbx",
+          "label": {
+            "en": "FBX's NTSC Hardware"
+          }
+        },
+        {
+          "value": "nes-classic-fbx-fs",
+          "label": {
+            "en": "FBX's NES Classic (fixed)"
+          }
+        },
+        {
+          "value": "nescap",
+          "label": {
+            "en": "RGBSource's NESCAP"
+          }
+        },
+        {
+          "value": "wavebeam",
+          "label": {
+            "en": "nakedarthur's Wavebeam"
+          }
+        },
+        {
+          "value": "digital-prime-fbx",
+          "label": {
+            "en": "FBX's Digital Prime"
+          }
+        },
+        {
+          "value": "magnum-fbx",
+          "label": {
+            "en": "FBX's Magnum"
+          }
+        },
+        {
+          "value": "smooth-v2-fbx",
+          "label": {
+            "en": "FBX's Smooth V2"
+          }
+        },
+        {
+          "value": "nes-classic-fbx",
+          "label": {
+            "en": "FBX's NES Classic"
+          }
+        },
+        {
+          "value": "royaltea",
+          "label": {
+            "en": "Royaltea (PVM-2530)"
+          }
+        },
+        {
+          "value": "mugicha",
+          "label": {
+            "en": "Mugicha"
+          }
+        },
+        {
+          "value": "raw",
+          "label": {
+            "en": "Raw"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Custom",
+            "zh-CN": "自定义"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_ntsc_filter",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "NTSC Filter"
+      },
+      "description": {
+        "en": "Blargg's NTSC filters are used to replicate RF, Composite, S-Video, and RGB cable signals."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "composite",
+          "label": {
+            "en": "Composite",
+            "zh-CN": "合成"
+          }
+        },
+        {
+          "value": "svideo",
+          "label": {
+            "en": "S-Video",
+            "zh-CN": "S-视频"
+          }
+        },
+        {
+          "value": "rgb",
+          "label": {
+            "en": "RGB"
+          }
+        },
+        {
+          "value": "monochrome",
+          "label": {
+            "en": "Monochrome",
+            "zh-CN": "黑白"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_hdpacks",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Texture Packs (Restart)"
+      },
+      "description": {
+        "en": "Load Mesen-format HD texture packs from '<system>/HdPacks/<rom name>/hires.txt' when present. Replaces tiles/sprites with high-resolution artwork (PNG, DDS or WebP) and enables the pack's custom backgrounds and OGG/WAV music and sound effects. Requires a frontend that supports XRGB8888 output."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_sndrate_hint",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Sound Samplerate (Hint)"
+      },
+      "description": {
+        "en": "The NES has no sample-based audio hardware; sound is synthesized in realtime, so there is no fixed output samplerate. Select the rate the core generates audio at. Higher rates lower latency and reduce aliasing and low-pass 'smearing' from frontend resampling, at a small performance cost. 'Auto' picks whichever supported rate is closest to the frontend's target output rate."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "32KHz",
+          "label": {
+            "en": "32KHz"
+          }
+        },
+        {
+          "value": "44KHz",
+          "label": {
+            "en": "44KHz"
+          }
+        },
+        {
+          "value": "48KHz",
+          "label": {
+            "en": "48KHz"
+          }
+        },
+        {
+          "value": "96KHz",
+          "label": {
+            "en": "96KHz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_sndquality",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Sound Quality"
+      },
+      "description": {
+        "en": "Enable higher quality sound. Increases performance requirements."
+      },
+      "default": "Low",
+      "choices": [
+        {
+          "value": "Low",
+          "label": {
+            "en": "Low",
+            "zh-CN": "低"
+          }
+        },
+        {
+          "value": "High",
+          "label": {
+            "en": "High",
+            "zh-CN": "高"
+          }
+        },
+        {
+          "value": "Very High",
+          "label": {
+            "en": "Very High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_sndlowpass",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio RF Filter"
+      },
+      "description": {
+        "en": "Apply a low pass audio filter to simulate the 'muted' sound of the NES when connected to a television via the RF modulator."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_removetrianglenoise",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Reduce Triangle Channel Popping"
+      },
+      "description": {
+        "en": "Mute the triangle channel when its period drops into the ultrasonic range (period <= 3, > ~12 kHz at NTSC).  Eliminates the audible popping some games (Castlevania II: Simon's Quest, Jackal, etc.) produce in High / Very High sound quality, where the DAC reconstruction filter would otherwise fold the ultrasonic content back into the audible range.  Low quality is unaffected (it already silences ultrasonic triangle output)."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_reducedmcpopping",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Reduce DMC Channel Popping"
+      },
+      "description": {
+        "en": "Smooth direct writes to the DMC DAC register ($4011) by stepping the DAC only halfway toward each new value.  Reduces the audible click when games (Castlevania II: Simon's Quest, etc.) pulse the DAC for manual sample playback.  Normal DPCM bit-stream sample playback is unaffected."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_sndstereodelay",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Stereo Sound Effect"
+      },
+      "description": {
+        "en": "Enable a fake stereo sound effect by delaying the right audio channel when upmixing the mono signal output from the NES."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "01_ms_delay",
+          "label": {
+            "en": "1ms Delay"
+          }
+        },
+        {
+          "value": "02_ms_delay",
+          "label": {
+            "en": "2ms Delay"
+          }
+        },
+        {
+          "value": "03_ms_delay",
+          "label": {
+            "en": "3ms Delay"
+          }
+        },
+        {
+          "value": "04_ms_delay",
+          "label": {
+            "en": "4ms Delay"
+          }
+        },
+        {
+          "value": "05_ms_delay",
+          "label": {
+            "en": "5ms Delay"
+          }
+        },
+        {
+          "value": "06_ms_delay",
+          "label": {
+            "en": "6ms Delay"
+          }
+        },
+        {
+          "value": "07_ms_delay",
+          "label": {
+            "en": "7ms Delay"
+          }
+        },
+        {
+          "value": "08_ms_delay",
+          "label": {
+            "en": "8ms Delay"
+          }
+        },
+        {
+          "value": "09_ms_delay",
+          "label": {
+            "en": "9ms Delay"
+          }
+        },
+        {
+          "value": "10_ms_delay",
+          "label": {
+            "en": "10ms Delay"
+          }
+        },
+        {
+          "value": "11_ms_delay",
+          "label": {
+            "en": "11ms Delay"
+          }
+        },
+        {
+          "value": "12_ms_delay",
+          "label": {
+            "en": "12ms Delay"
+          }
+        },
+        {
+          "value": "13_ms_delay",
+          "label": {
+            "en": "13ms Delay"
+          }
+        },
+        {
+          "value": "14_ms_delay",
+          "label": {
+            "en": "14ms Delay"
+          }
+        },
+        {
+          "value": "15_ms_delay",
+          "label": {
+            "en": "15ms Delay (Default)"
+          }
+        },
+        {
+          "value": "16_ms_delay",
+          "label": {
+            "en": "16ms Delay"
+          }
+        },
+        {
+          "value": "17_ms_delay",
+          "label": {
+            "en": "17ms Delay"
+          }
+        },
+        {
+          "value": "18_ms_delay",
+          "label": {
+            "en": "18ms Delay"
+          }
+        },
+        {
+          "value": "19_ms_delay",
+          "label": {
+            "en": "19ms Delay"
+          }
+        },
+        {
+          "value": "20_ms_delay",
+          "label": {
+            "en": "20ms Delay"
+          }
+        },
+        {
+          "value": "21_ms_delay",
+          "label": {
+            "en": "21ms Delay"
+          }
+        },
+        {
+          "value": "22_ms_delay",
+          "label": {
+            "en": "22ms Delay"
+          }
+        },
+        {
+          "value": "23_ms_delay",
+          "label": {
+            "en": "23ms Delay"
+          }
+        },
+        {
+          "value": "24_ms_delay",
+          "label": {
+            "en": "24ms Delay"
+          }
+        },
+        {
+          "value": "25_ms_delay",
+          "label": {
+            "en": "25ms Delay"
+          }
+        },
+        {
+          "value": "26_ms_delay",
+          "label": {
+            "en": "26ms Delay"
+          }
+        },
+        {
+          "value": "27_ms_delay",
+          "label": {
+            "en": "27ms Delay"
+          }
+        },
+        {
+          "value": "28_ms_delay",
+          "label": {
+            "en": "28ms Delay"
+          }
+        },
+        {
+          "value": "29_ms_delay",
+          "label": {
+            "en": "29ms Delay"
+          }
+        },
+        {
+          "value": "30_ms_delay",
+          "label": {
+            "en": "30ms Delay"
+          }
+        },
+        {
+          "value": "31_ms_delay",
+          "label": {
+            "en": "31ms Delay"
+          }
+        },
+        {
+          "value": "32_ms_delay",
+          "label": {
+            "en": "32ms Delay"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_swapduty",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Swap Audio Duty Cycles"
+      },
+      "description": {
+        "en": "Simulates the sound from famiclones that have the pulse wave channels duty cycle bits reversed."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_sndvolume",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Master Volume",
+        "zh-CN": "主音量"
+      },
+      "description": {
+        "en": "Change master volume level."
+      },
+      "default": "7",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_1",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Channel 1 (Square 1)"
+      },
+      "description": {
+        "en": "Enables or disables pulse wave generator audio output 1."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_2",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Channel 2 (Square 2)"
+      },
+      "description": {
+        "en": "Enables or disables pulse wave generator audio output 2."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_3",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Channel 3 (Triangle)"
+      },
+      "description": {
+        "en": "Enables or disables triangle wave generator audio output."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_4",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Channel 4 (Noise)"
+      },
+      "description": {
+        "en": "Enables or disables noise generator audio output."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_5",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Channel 5 (PCM)"
+      },
+      "description": {
+        "en": "Enables or disables delta modulation channel audio output."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_fds",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Channel Volume (FDS)"
+      },
+      "description": {
+        "en": "Scale Famicom Disk System 2C33 wavetable expansion-audio output (0 = mute, 100 = unscaled)."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_s5b",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Channel Volume (S5B)"
+      },
+      "description": {
+        "en": "Scale Sunsoft 5B (YM2149F) expansion-audio output (0 = mute, 100 = unscaled)."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_n163",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Channel Volume (N163)"
+      },
+      "description": {
+        "en": "Scale Namco 163 expansion-audio output (0 = mute, 100 = unscaled)."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_vrc6",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Channel Volume (VRC6)"
+      },
+      "description": {
+        "en": "Scale Konami VRC6 expansion-audio output (0 = mute, 100 = unscaled)."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_vrc7",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Channel Volume (VRC7)"
+      },
+      "description": {
+        "en": "Scale Konami VRC7 (YM2413-clone) expansion-audio output (0 = mute, 100 = unscaled)."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_apu_mmc5",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Channel Volume (MMC5)"
+      },
+      "description": {
+        "en": "Scale Nintendo MMC5 PCM + square expansion-audio output (0 = mute, 100 = unscaled)."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_turbo_enable",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Turbo Enable"
+      },
+      "description": {
+        "en": "Enables or disables turbo buttons."
+      },
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        },
+        {
+          "value": "Player 1",
+          "label": {
+            "en": "Player 1",
+            "zh-CN": "玩家甲"
+          }
+        },
+        {
+          "value": "Player 2",
+          "label": {
+            "en": "Player 2",
+            "zh-CN": "玩家乙"
+          }
+        },
+        {
+          "value": "Both",
+          "label": {
+            "en": "Both",
+            "zh-CN": "全部"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_turbo_delay",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Turbo Delay (in frames)"
+      },
+      "description": {
+        "en": "Repeat rate of turbo buttons in frames."
+      },
+      "default": "3",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_zapper_mode",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Zapper Mode"
+      },
+      "description": {
+        "en": "Selects device to use for Zapper games."
+      },
+      "default": "clightgun",
+      "choices": [
+        {
+          "value": "clightgun",
+          "label": {
+            "en": "Crosshair light gun"
+          }
+        },
+        {
+          "value": "stlightgun",
+          "label": {
+            "en": "Sequential Targets light gun"
+          }
+        },
+        {
+          "value": "touchscreen",
+          "label": {
+            "en": "Touchscreen"
+          }
+        },
+        {
+          "value": "mouse",
+          "label": {
+            "en": "Mouse",
+            "zh-CN": "鼠标"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_show_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Show Zapper Crosshair"
+      },
+      "description": {
+        "en": "Shows or hides on-screen crosshairs when using a Zapper."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_zapper_tolerance",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Zapper Tolerance"
+      },
+      "description": {
+        "en": "Sets how many pixels from target area is on target."
+      },
+      "default": "6",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_zapper_trigger",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Invert Zapper Trigger Signal"
+      },
+      "description": {
+        "en": "Inverts trigger logic when using a Zapper. Disabling it resembles original hardware behavior."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_zapper_sensor",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Invert Zapper Sensor Signal"
+      },
+      "description": {
+        "en": "Inverts sensor logic when using a Zapper (Sequential Targets Light gun mode only). Disabling it resembles original NES/FC hardware behavior."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_arkanoid_mode",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Arkanoid Mode"
+      },
+      "description": {
+        "en": "Selects device to use for Arkanoid games."
+      },
+      "default": "mouse",
+      "choices": [
+        {
+          "value": "abs_mouse",
+          "label": {
+            "en": "Absolute mouse"
+          }
+        },
+        {
+          "value": "mouse",
+          "label": {
+            "en": "Mouse"
+          }
+        },
+        {
+          "value": "stelladaptor",
+          "label": {
+            "en": "Stelladaptor"
+          }
+        },
+        {
+          "value": "touchscreen",
+          "label": {
+            "en": "Touchscreen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_mouse_sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Sensitivity"
+      },
+      "description": {
+        "en": "Mouse sensitivity in percent."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_up_down_allowed",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Allow Opposing Directions"
+      },
+      "description": {
+        "en": "Allows simultaneous UP+DOWN or LEFT+RIGHT button combinations, which can create different effects in some games."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_nospritelimit",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "No Sprite Limit"
+      },
+      "description": {
+        "en": "Removes the 8-per-scanline hardware limit. This reduces sprite flickering but can cause some games to glitch since some use this for effects."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_overclocking",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Overclock"
+      },
+      "description": {
+        "en": "Enables or disables overclocking, which can reduce slowdowns in some games. Postrender method is more compatible with every game, Vblank is more effective for games like Contra Force."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2x-Postrender",
+          "label": {
+            "en": "2x-Postrender"
+          }
+        },
+        {
+          "value": "2x-VBlank",
+          "label": {
+            "en": "2x-VBlank"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fceumm_ramstate",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "RAM Power-On Fill (Restart Required)"
+      },
+      "description": {
+        "en": "RAM values on power up. Some games rely on initial RAM values for random number generation as an example."
+      },
+      "default": "fill $ff",
+      "choices": [
+        {
+          "value": "fill $ff",
+          "label": {
+            "en": "$FF"
+          }
+        },
+        {
+          "value": "fill $00",
+          "label": {
+            "en": "$00"
+          }
+        },
+        {
+          "value": "random",
+          "label": {
+            "en": "Random",
+            "zh-CN": "随机"
+          }
+        }
+      ]
+    }
+  ]
+}

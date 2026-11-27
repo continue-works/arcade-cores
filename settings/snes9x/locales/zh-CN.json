@@ -1,0 +1,491 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统与兼容性",
+      "description": "调整主机机型、固件和兼容行为；通常保持默认，遇到特定游戏需求时再修改。"
+    },
+    "video": {
+      "title": "画面",
+      "description": "调整渲染、清晰度、颜色和画面布局；提高画质可能增加性能开销。"
+    },
+    "audio": {
+      "title": "音频",
+      "description": "调整声音合成、滤波和通道音量；部分选项在准确性与性能之间取舍。"
+    },
+    "performance": {
+      "title": "性能与时序",
+      "description": "调整处理器执行、跳帧和时序；建议每次只改一项，并检查游戏是否正常。"
+    },
+    "input": {
+      "title": "输入",
+      "description": "调整手柄、指针和按键行为，按游戏需求和实际设备选择。"
+    }
+  },
+  "options": {
+    "snes9x_region": {
+      "choices": {
+        "auto": "自动",
+        "ntsc": "NTSC",
+        "pal": "PAL"
+      },
+      "title": "主机区域（重启生效）",
+      "description": "选择 50 Hz 的 PAL 或约 60 Hz 的 NTSC 制式。制式不匹配可能改变游戏速度，通常使用自动。"
+    },
+    "snes9x_aspect": {
+      "choices": {
+        "auto": "自动",
+        "4:3": "4:3",
+        "ntsc": "NTSC",
+        "pal": "PAL"
+      },
+      "title": "画面比例",
+      "description": "调整游戏画面的宽高比例；是否采用此比例还取决于前端显示设置。"
+    },
+    "snes9x_overscan": {
+      "choices": {
+        "enabled": "开启",
+        "auto": "自动",
+        "disabled": "关闭"
+      },
+      "title": "裁剪过扫描区域",
+      "description": "裁掉原本被老电视边框遮住的画面边缘。自动会按游戏判断是否裁剪。"
+    },
+    "snes9x_mode7_hires": {
+      "choices": {
+        "disabled": "关闭",
+        "2x": "2x",
+        "4x": "4x"
+      },
+      "title": "Mode 7 画面增强倍率",
+      "description": "提高旋转、缩放背景的内部渲染分辨率；倍率越高，性能开销越大。"
+    },
+    "snes9x_mode7_hires_bilinear": {
+      "choices": {
+        "disabled": "关闭"
+      },
+      "title": "Mode 7 过滤方式",
+      "description": "调整增强背景的采样方式。双线性可柔化边缘，稳定模式可减少闪烁。"
+    },
+    "snes9x_hires_blend": {
+      "choices": {
+        "disabled": "关闭"
+      },
+      "title": "高分辨率像素混合",
+      "description": "混合高分辨率模式下的相邻像素，重现部分游戏依赖的透明效果。"
+    },
+    "snes9x_blargg": {
+      "choices": {
+        "disabled": "关闭",
+        "s-video": "S-Video",
+        "rgb": "RGB"
+      },
+      "title": "Blargg NTSC 滤镜",
+      "description": "模拟不同老电视连接方式的颜色融合与模糊效果。"
+    },
+    "snes9x_audio_interpolation": {
+      "choices": {
+        "gaussian": "高斯插值",
+        "cubic": "三次插值",
+        "sinc": "Sinc 插值",
+        "none": "无",
+        "linear": "线性"
+      },
+      "title": "音频插值",
+      "description": "高斯插值接近原机听感；其他插值方式会改变高频细节和音色。"
+    },
+    "snes9x_up_down_allowed": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "允许同时输入相反方向",
+      "description": "允许同时按上下或左右，部分游戏可能出现移动异常。"
+    },
+    "snes9x_overclock_superfx": {
+      "choices": {
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%",
+        "150%": "150%",
+        "200%": "200%",
+        "250%": "250%",
+        "300%": "300%",
+        "350%": "350%",
+        "400%": "400%",
+        "450%": "450%",
+        "500%": "500%"
+      },
+      "title": "SuperFX 超频倍率",
+      "description": "调整 SuperFX 协处理器频率，可能改善游戏内部掉速，也可能引起时序问题。"
+    },
+    "snes9x_superfx_timing": {
+      "choices": {},
+      "title": "SuperFX 时序模型（实验功能）",
+      "description": "选择兼容模式或更贴近硬件周期的执行方式。实验模式可能影响部分游戏。"
+    },
+    "snes9x_overclock_cycles": {
+      "choices": {
+        "disabled": "关闭",
+        "light": "轻度",
+        "compatible": "兼容",
+        "max": "最大"
+      },
+      "title": "减少游戏内部掉速（兼容性修改）",
+      "description": "提高模拟 CPU 的可用执行量，可能缩短等待或减少掉速，也可能造成异常。"
+    },
+    "snes9x_reduce_sprite_flicker": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "减少精灵闪烁（兼容性修改）",
+      "description": "放宽同时显示的精灵数量，可能减少闪烁，也会改变依赖原机限制的画面效果。"
+    },
+    "snes9x_randomize_memory": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "随机化开机内存",
+      "description": "模拟不同的开机内存状态；部分游戏会用这些数据影响随机事件。"
+    },
+    "snes9x_block_invalid_vram_access": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "阻止无效显存访问",
+      "description": "按硬件规则限制显存访问。部分依赖旧模拟器行为的改版可能需要关闭。"
+    },
+    "snes9x_echo_buffer_hack": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "旧改版回声缓冲兼容",
+      "description": "为部分使用旧音频工具的改版提供兼容处理，普通游戏通常保持关闭。"
+    },
+    "snes9x_lightgun_mode": {
+      "choices": {
+        "Touchscreen": "触摸屏"
+      },
+      "title": "光枪输入方式",
+      "description": "选择鼠标控制或触摸输入；还需要前端提供对应输入支持。"
+    },
+    "snes9x_superscope_reverse_buttons": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "交换 Super Scope 按键",
+      "description": "交换光枪的开火与光标按键，便于匹配实际控制设备。"
+    },
+    "snes9x_superscope_crosshair": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16"
+      },
+      "title": "Super Scope 准星大小",
+      "description": "改变画面上光枪准星的大小。"
+    },
+    "snes9x_superscope_color": {
+      "choices": {},
+      "title": "Super Scope 准星颜色",
+      "description": "改变画面上光枪准星的颜色。"
+    },
+    "snes9x_justifier1_crosshair": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16"
+      },
+      "title": "Justifier 1 准星大小",
+      "description": "改变画面上光枪准星的大小。"
+    },
+    "snes9x_justifier1_color": {
+      "choices": {},
+      "title": "Justifier 1 准星颜色",
+      "description": "改变画面上光枪准星的颜色。"
+    },
+    "snes9x_justifier2_crosshair": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16"
+      },
+      "title": "Justifier 2 准星大小",
+      "description": "改变画面上光枪准星的大小。"
+    },
+    "snes9x_justifier2_color": {
+      "choices": {},
+      "title": "Justifier 2 准星颜色",
+      "description": "改变画面上光枪准星的颜色。"
+    },
+    "snes9x_rifle_crosshair": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16"
+      },
+      "title": "M.A.C.S. Rifle 准星大小",
+      "description": "改变画面上光枪准星的大小。"
+    },
+    "snes9x_rifle_color": {
+      "choices": {},
+      "title": "M.A.C.S. Rifle 准星颜色",
+      "description": "改变画面上光枪准星的颜色。"
+    },
+    "snes9x_msu1_enhanced_audio": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "MSU-1 增强音频",
+      "description": "为使用 MSU-1 音轨的游戏保留更高采样率的音频处理路径。"
+    },
+    "snes9x_layer_1": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "显示图层 1",
+      "description": "控制该图层是否绘制，关闭可用于检查其他图层，也会改变原有画面。"
+    },
+    "snes9x_layer_2": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "显示图层 2",
+      "description": "控制该图层是否绘制，关闭可用于检查其他图层，也会改变原有画面。"
+    },
+    "snes9x_layer_3": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "显示图层 3",
+      "description": "控制该图层是否绘制，关闭可用于检查其他图层，也会改变原有画面。"
+    },
+    "snes9x_layer_4": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "显示图层 4",
+      "description": "控制该图层是否绘制，关闭可用于检查其他图层，也会改变原有画面。"
+    },
+    "snes9x_layer_5": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "显示精灵图层",
+      "description": "控制该图层是否绘制，关闭可用于检查其他图层，也会改变原有画面。"
+    },
+    "snes9x_gfx_transp": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "透明效果",
+      "description": "控制图层合成中的透明效果，关闭后可能改变游戏原有画面。"
+    },
+    "snes9x_sndchan_volume_1": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 1 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_2": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 2 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_3": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 3 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_4": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 4 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_5": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 5 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_6": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 6 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_7": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 7 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    },
+    "snes9x_sndchan_volume_8": {
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100"
+      },
+      "title": "音频通道 8 音量（%）",
+      "description": "调整这一模拟声音通道的音量，0 表示静音。"
+    }
+  }
+}

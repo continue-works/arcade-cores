@@ -1,0 +1,2521 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System",
+        "zh-CN": "系统"
+      },
+      "description": {
+        "en": "Change system region and other hardware-related settings.",
+        "zh-CN": "更改系统区域及其他硬件相关设置。"
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video",
+        "zh-CN": "视频"
+      },
+      "description": {
+        "en": "Change aspect ratio, display cropping, color palette and video filter settings.",
+        "zh-CN": "更改宽高比、显示裁剪、颜色调色板和视频滤镜设置。"
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio",
+        "zh-CN": "音频"
+      },
+      "description": {
+        "en": "Change audio effects and channel volumes.",
+        "zh-CN": "更改音频效果和声道音量。"
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input",
+        "zh-CN": "输入"
+      },
+      "description": {
+        "en": "Change input devices and other input related settings.",
+        "zh-CN": "更改输入设备及其他输入相关设置。"
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks",
+        "zh-CN": "模拟破解"
+      },
+      "description": {
+        "en": "Change processor overclocking and emulation accuracy settings affecting low-level performance and compatibility.",
+        "zh-CN": "更改影响底层性能和兼容性的处理器超频及模拟精度设置。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "nestopia_favored_system",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Favored System",
+        "zh-CN": "系统偏好"
+      },
+      "description": {
+        "en": "System to prefer for images that do not say which one they want. Images that do say, and images found in the NstDatabase.xml database file, are unaffected. Only applies while 'Force System' is set to 'Auto'. Requires a restart.",
+        "zh-CN": "为未指定制式的镜像，指定优先使用的系统。已指定系统的镜像，以及 NstDatabase.xml 数据库文件中的镜像，将不受影响。仅在\"强制系统\"设为\"自动\"时生效。需要重启。"
+      },
+      "default": "ntsc",
+      "choices": [
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "NTSC",
+            "zh-CN": "北美/日本（NTSC）"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL",
+            "zh-CN": "欧洲/澳洲（PAL）"
+          }
+        },
+        {
+          "value": "famicom",
+          "label": {
+            "en": "Famicom",
+            "zh-CN": "日版（Famicom）"
+          }
+        },
+        {
+          "value": "dendy",
+          "label": {
+            "en": "Dendy",
+            "zh-CN": "俄版（Dendy）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_force_system",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Force System",
+        "zh-CN": "强制系统"
+      },
+      "description": {
+        "en": "Ignore the system the image asks for and use this one instead. Changing this setting will restart the game.",
+        "zh-CN": "忽略镜像请求的系统并强制使用此设置。更改此设置将重启游戏。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "NTSC",
+            "zh-CN": "北美/日本（NTSC）"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL",
+            "zh-CN": "欧洲/澳洲（PAL）"
+          }
+        },
+        {
+          "value": "famicom",
+          "label": {
+            "en": "Famicom",
+            "zh-CN": "日版（Famicom）"
+          }
+        },
+        {
+          "value": "dendy",
+          "label": {
+            "en": "Dendy",
+            "zh-CN": "俄版（Dendy）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_fds_auto_insert",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "FDS Auto Insert",
+        "zh-CN": "FDS 自动插入"
+      },
+      "description": {
+        "en": "Automatically insert first FDS disk on reset.",
+        "zh-CN": "重置时自动插入第一张 FDS 磁盘。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_fds_savefile_format",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "FDS Savefile Format",
+        "zh-CN": "FDS 存档格式"
+      },
+      "description": {
+        "en": "Define which format will be used by savefiles generated for FDS games. Based on the format chosen, FDS savefiles might be used interchangeably with other cores and standalone emulators. It is recommended to use with caution, as improper handling may cause undesired overwrites, or deletion of the existing saves.",
+        "zh-CN": "定义用于 FDS 游戏生成存档文件的格式。根据所选格式，FDS 存档文件可能与其他核心或独立模拟器互换使用。建议谨慎使用，因为不当处理可能导致意外覆盖或删除现有存档。"
+      },
+      "default": "sav_ups",
+      "choices": [
+        {
+          "value": "sav_ups",
+          "label": {
+            "en": "SAV + UPS (Default)",
+            "zh-CN": "SAV + UPS（默认）"
+          }
+        },
+        {
+          "value": "ups",
+          "label": {
+            "en": "UPS (Standalone Nestopia)",
+            "zh-CN": "UPS（独立 Nestopia）"
+          }
+        },
+        {
+          "value": "ips",
+          "label": {
+            "en": "IPS (Mesen)",
+            "zh-CN": "IPS（Mesen）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_blargg_ntsc_filter",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Blargg NTSC Filter",
+        "zh-CN": "Blargg NTSC 滤镜"
+      },
+      "description": {
+        "en": "Enable Blargg NTSC filters.",
+        "zh-CN": "启用 Blargg NTSC 滤镜。"
+      },
+      "default": "composite",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "composite",
+          "label": {
+            "en": "Composite Video",
+            "zh-CN": "复合视频"
+          }
+        },
+        {
+          "value": "svideo",
+          "label": {
+            "en": "S-Video",
+            "zh-CN": "S-视频"
+          }
+        },
+        {
+          "value": "rgb",
+          "label": {
+            "en": "RGB SCART"
+          }
+        },
+        {
+          "value": "monochrome",
+          "label": {
+            "en": "Monochrome",
+            "zh-CN": "单色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_palette",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Palette",
+        "zh-CN": "调色板"
+      },
+      "description": {
+        "en": "Color palette to be used. If 'Custom' is selected, the palette used will be taken from the 'custom.pal' file placed in the RetroArch System/BIOS directory.",
+        "zh-CN": "要使用的颜色调色板。如果选择“自定义”，则调色板将从放置在 RetroArch System/BIOS 目录中的 'custom.pal' 文件中读取。"
+      },
+      "default": "royaltea",
+      "choices": [
+        {
+          "value": "royaltea",
+          "label": {
+            "en": "Royaltea"
+          }
+        },
+        {
+          "value": "cxa2025as",
+          "label": {
+            "en": "CXA2025AS (US)",
+            "zh-CN": "CXA2025AS（美版）"
+          }
+        },
+        {
+          "value": "cxa2025as_jp",
+          "label": {
+            "en": "CXA2025AS (JP)",
+            "zh-CN": "CXA2025AS（日版）"
+          }
+        },
+        {
+          "value": "consumer",
+          "label": {
+            "en": "Consumer",
+            "zh-CN": "消费级"
+          }
+        },
+        {
+          "value": "canonical",
+          "label": {
+            "en": "Canonical",
+            "zh-CN": "标准色"
+          }
+        },
+        {
+          "value": "alternative",
+          "label": {
+            "en": "Alternative",
+            "zh-CN": "替代色"
+          }
+        },
+        {
+          "value": "rgb",
+          "label": {
+            "en": "RGB"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL",
+            "zh-CN": "欧洲/澳洲（PAL）"
+          }
+        },
+        {
+          "value": "digital-prime-fbx",
+          "label": {
+            "en": "Digital Prime FBX",
+            "zh-CN": "FBX 数码原色"
+          }
+        },
+        {
+          "value": "magnum-fbx",
+          "label": {
+            "en": "Magnum FBX",
+            "zh-CN": "FBX 马格南"
+          }
+        },
+        {
+          "value": "smoothv2-fbx",
+          "label": {
+            "en": "Smooth V2 FBX",
+            "zh-CN": "FBX 平滑版 V2"
+          }
+        },
+        {
+          "value": "composite-direct-fbx",
+          "label": {
+            "en": "Composite Direct FBX",
+            "zh-CN": "FBX 复合直连"
+          }
+        },
+        {
+          "value": "pvm-style-d93-fbx",
+          "label": {
+            "en": "PVM-style D93 FBX",
+            "zh-CN": "FBX PVM 风格（色温 D93） "
+          }
+        },
+        {
+          "value": "ntsc-hardware-fbx",
+          "label": {
+            "en": "NTSC hardware FBX",
+            "zh-CN": "FBX NTSC 硬件实拍"
+          }
+        },
+        {
+          "value": "nes-classic-fbx-fs",
+          "label": {
+            "en": "NES Classic FBx (fixed)",
+            "zh-CN": "FBX NES Classic 版（固定调色板）"
+          }
+        },
+        {
+          "value": "restored-wii-vc",
+          "label": {
+            "en": "Restored Wii VC",
+            "zh-CN": "修复版 Wii 虚拟主机"
+          }
+        },
+        {
+          "value": "wii-vc",
+          "label": {
+            "en": "Wii Virtual Console",
+            "zh-CN": "Wii 虚拟手柄"
+          }
+        },
+        {
+          "value": "raw",
+          "label": {
+            "en": "Raw",
+            "zh-CN": "原始"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Custom",
+            "zh-CN": "自定义"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_overscan_v_top",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Top Vertical)",
+        "zh-CN": "遮罩过扫描（顶部垂直）"
+      },
+      "description": {
+        "en": "Mask out (vertically) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen.",
+        "zh-CN": "遮蔽掉（垂直方向）可能存在的随机闪烁视频输出，这些输出原本会被标准定义电视屏幕边缘的边框所遮挡。"
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_overscan_v_bottom",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Bottom Vertical)",
+        "zh-CN": "遮罩过扫描（底部垂直）"
+      },
+      "description": {
+        "en": "Mask out (vertically) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen.",
+        "zh-CN": "遮蔽掉（垂直方向）可能存在的随机闪烁视频输出，这些输出原本会被标准定义电视屏幕边缘的边框所遮挡。"
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_overscan_h_left",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Left Horizontal)",
+        "zh-CN": "遮罩过扫描（左侧水平）"
+      },
+      "description": {
+        "en": "Mask out (horizontally) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen.",
+        "zh-CN": "遮蔽掉（水平方向）可能存在的随机闪烁视频输出，这些输出原本会被标准定义电视屏幕边缘的边框所遮挡。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_overscan_h_right",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Right Horizontal)",
+        "zh-CN": "遮罩过扫描（右侧水平）"
+      },
+      "description": {
+        "en": "Mask out (horizontally) the potentially random glitchy video output that would have been hidden by the bezel around the edge of a standard-definition television screen.",
+        "zh-CN": "遮蔽掉（水平方向）可能存在的随机闪烁视频输出，这些输出原本会被标准定义电视屏幕边缘的边框所遮挡。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_aspect",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Preferred Aspect Ratio",
+        "zh-CN": "首选宽高比"
+      },
+      "description": {
+        "en": "RetroArch's aspect ratio must be set to 'Core Provided' in the Video settings. 'Auto' will use the NstDatabase.xml database file for region autodetection, defaulting to NTSC if there is no database present. 'Auto', 'NTSC' and 'PAL' give the picture its correct pixel aspect ratio, so it narrows as the overscan mask is raised. '4:3' and '5:4' are display aspect ratios, and fill that shape whatever is masked. 'Uncorrected' gives square pixels.",
+        "zh-CN": "必须在视频设置中将 RetroArch 的宽高比设置为\"核心提供\"。\"自动\"将使用 NstDatabase.xml 数据库自动检测区域，无数据库时默认使用 NTSC。\"自动\"、\"NTSC\"和\"PAL\"会提供正确的像素宽高比(PAR)，增加过扫描遮罩时图像会收窄。\"4:3\"与\"5:4\"为显示宽高比(DAR)，并且无论遮罩如何都会填满该比例。\"未修正\"会输出正方形像素。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "NTSC",
+            "zh-CN": "北美/日本（NTSC）"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL",
+            "zh-CN": "欧洲/澳洲（PAL）"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "4:3 (DAR)",
+            "zh-CN": "4:3 (显示宽高比)"
+          }
+        },
+        {
+          "value": "5:4",
+          "label": {
+            "en": "5:4 (DAR)",
+            "zh-CN": "5:4 (显示宽高比)"
+          }
+        },
+        {
+          "value": "uncorrected",
+          "label": {
+            "en": "Uncorrected",
+            "zh-CN": "未校正"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_filter",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Output Filter",
+        "zh-CN": "音频输出滤镜"
+      },
+      "description": {
+        "en": "Approximate the analog stage that follows the DAC on real hardware, by applying a first order 220Hz high pass and a first order 14kHz low pass to the mixed output. This removes the DC offset the mixer sits on and rolls off the extreme treble.",
+        "zh-CN": "通过对混合输出施加一阶 220Hz 高通和一阶 14kHz 低通滤镜，模拟实机 DAC 之后的模拟电路阶段。这能消除混音器的直流偏置并衰减极高频噪音。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_show_advanced_av_settings",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Show Advanced Audio Settings (Reopen menu)",
+        "zh-CN": "显示高级音频设置（重新打开菜单）"
+      },
+      "description": {
+        "en": "Enable configuration of low-level audio channel parameters.",
+        "zh-CN": "启用对低级音频通道参数的配置。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_sq1",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Square 1 Channel Volume %",
+        "zh-CN": "方波 1 声道音量 %"
+      },
+      "description": {
+        "en": "Modify Square 1 Channel Volume %.",
+        "zh-CN": "修改方波 1 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_sq2",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Square 2 Channel Volume %",
+        "zh-CN": "方波 2 声道音量 %"
+      },
+      "description": {
+        "en": "Modify Square 2 Channel Volume %.",
+        "zh-CN": "修改方波 2 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_tri",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Triangle Channel Volume %",
+        "zh-CN": "三角波声道音量 %"
+      },
+      "description": {
+        "en": "Modify Triangle Channel Volume %.",
+        "zh-CN": "修改三角波声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_noise",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Noise Channel Volume %",
+        "zh-CN": "噪声声道音量 %"
+      },
+      "description": {
+        "en": "Modify Noise Channel Volume %.",
+        "zh-CN": "修改噪声声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_dpcm",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "DPCM Channel Volume %",
+        "zh-CN": "DPCM 声道音量 %"
+      },
+      "description": {
+        "en": "Modify DPCM Channel Volume %.",
+        "zh-CN": "修改 DPCM 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_fds",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "FDS Channel Volume %",
+        "zh-CN": "FDS 声道音量 %"
+      },
+      "description": {
+        "en": "Modify FDS Channel Volume %.",
+        "zh-CN": "修改 FDS 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_mmc5",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "MMC5 Channel Volume %",
+        "zh-CN": "MMC5 声道音量 %"
+      },
+      "description": {
+        "en": "Modify MMC5 Channel Volume %.",
+        "zh-CN": "修改 MMC5 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_vrc6",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "VRC6 Channel Volume %",
+        "zh-CN": "VRC6 声道音量 %"
+      },
+      "description": {
+        "en": "Modify VRC6 Channel Volume %.",
+        "zh-CN": "修改 VRC6 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_vrc7",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "VRC7 Channel Volume %",
+        "zh-CN": "VRC7 声道音量 %"
+      },
+      "description": {
+        "en": "Modify VRC7 Channel Volume %.",
+        "zh-CN": "修改 VRC7 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_n163",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "N163 Channel Volume %",
+        "zh-CN": "N163 声道音量 %"
+      },
+      "description": {
+        "en": "Modify N163 Channel Volume %.",
+        "zh-CN": "修改 N163 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_audio_vol_s5b",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "S5B Channel Volume %",
+        "zh-CN": "S5B 声道音量 %"
+      },
+      "description": {
+        "en": "Modify S5B Channel Volume %.",
+        "zh-CN": "修改 S5B 声道音量 %。"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_select_adapter",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "4 Player Adapter",
+        "zh-CN": "4 人适配器"
+      },
+      "description": {
+        "en": "Manually select a 4 Player Adapter if needed. Some games will not recognize the adapter correctly through the NstDatabase.xml database, this option should help fix that.",
+        "zh-CN": "如有需要，请手动选择一个 4 人适配器。某些游戏可能无法通过 NstDatabase.xml 数据库正确识别适配器，此选项应有助于解决该问题。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "NTSC",
+            "zh-CN": "北美/日本（NTSC）"
+          }
+        },
+        {
+          "value": "famicom",
+          "label": {
+            "en": "Famicom",
+            "zh-CN": "日版（Famicom）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_button_shift",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Shift Buttons Clockwise",
+        "zh-CN": "按钮顺时针旋转"
+      },
+      "description": {
+        "en": "Rotate the A/B/X/Y buttons clockwise.",
+        "zh-CN": "将 A/B/X/Y 按钮顺时针旋转。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_arkanoid_device",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Arkanoid device",
+        "zh-CN": "Arkanoid 设备"
+      },
+      "description": {
+        "en": "Select the device you wish to use for the Arkanoid paddle.",
+        "zh-CN": "选择您希望用于 Arkanoid 打砖块手柄的设备。"
+      },
+      "default": "mouse",
+      "choices": [
+        {
+          "value": "mouse",
+          "label": {
+            "en": "Mouse",
+            "zh-CN": "鼠标"
+          }
+        },
+        {
+          "value": "pointer",
+          "label": {
+            "en": "Pointer",
+            "zh-CN": "指针"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_arkanoid_paddle_range",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Arkanoid Paddle Range",
+        "zh-CN": "Arkanoid 手柄范围"
+      },
+      "description": {
+        "en": "Set the range for the Arkanoid paddle.",
+        "zh-CN": "设置 Arkanoid 打砖块手柄的活动范围。"
+      },
+      "default": "combined",
+      "choices": [
+        {
+          "value": "combined",
+          "label": {
+            "en": "Combined range of both controllers (32-166)",
+            "zh-CN": "两个控制器的组合范围（32-166）"
+          }
+        },
+        {
+          "value": "arkanoidI",
+          "label": {
+            "en": "Arkanoid I controller range (46-166)",
+            "zh-CN": "Arkanoid I 控制器范围（46-166）"
+          }
+        },
+        {
+          "value": "arkanoidII",
+          "label": {
+            "en": "Arkanoid II controller range (32-153)",
+            "zh-CN": "Arkanoid II 控制器范围（32-153）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_zapper_device",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Zapper device",
+        "zh-CN": "Zapper 设备"
+      },
+      "description": {
+        "en": "Select the device you wish to use for the Zapper.",
+        "zh-CN": "选择您希望用于 Zapper 光枪的设备。"
+      },
+      "default": "lightgun",
+      "choices": [
+        {
+          "value": "lightgun",
+          "label": {
+            "en": "Light gun",
+            "zh-CN": "光枪"
+          }
+        },
+        {
+          "value": "mouse",
+          "label": {
+            "en": "Mouse",
+            "zh-CN": "鼠标"
+          }
+        },
+        {
+          "value": "pointer",
+          "label": {
+            "en": "Pointer",
+            "zh-CN": "指针"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_show_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Show Crosshair",
+        "zh-CN": "显示准星"
+      },
+      "description": {
+        "en": "Set whether to show the crosshair when the Zapper is used.",
+        "zh-CN": "设置在使用 Zapper 时是否显示准星。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_turbo_pulse",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Turbo Pulse Speed",
+        "zh-CN": "连发脉冲速度"
+      },
+      "description": {
+        "en": "Set the turbo pulse speed for the Turbo B and Turbo A buttons.",
+        "zh-CN": "设置 Turbo B 和 Turbo A 按钮的连发脉冲速度。"
+      },
+      "default": "2",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_nospritelimit",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Remove Sprite Limit",
+        "zh-CN": "移除精灵数量限制"
+      },
+      "description": {
+        "en": "Remove 8-sprites-per-scanline hardware limit.",
+        "zh-CN": "移除每条扫描线 8 个精灵的硬件限制。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_dmc_pop_reducer",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "DMC Pop Reducer",
+        "zh-CN": "DMC 爆音消除器"
+      },
+      "description": {
+        "en": "Halve large direct writes to the DMC level, which are otherwise heard as clicks. Inaccurate, and quietens samples streamed through $4011 as large swings.",
+        "zh-CN": "将对 DMC 电平的大数值直接写入减半，以消除原本会听到的喀嗒声（爆音）。虽然不够严格精确，但能降低通过 $4011 端口进行大幅摆动流式传输采样时的噪音。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_genie_distortion",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Game Genie Sound Distortion",
+        "zh-CN": "游戏精灵声音失真"
+      },
+      "description": {
+        "en": "The Game Genie cheat device could inadvertently introduce sound distortion in games. By enabling this, you can simulate the distortion it would add to a game's sound.",
+        "zh-CN": "游戏精灵作弊设备可能会意外地在游戏中引入声音失真。启用此项后，您可以模拟它为游戏声音添加的失真效果。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nestopia_ram_power_state",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "RAM Power-on State",
+        "zh-CN": "内存开机状态"
+      },
+      "description": {
+        "en": "RAM values on power up. Some games rely on initial RAM values for random number generation as an example.",
+        "zh-CN": "开机时内存的初始值。某些游戏依赖于初始的内存值（例如用于随机数生成）。"
+      },
+      "default": "0x00",
+      "choices": [
+        {
+          "value": "0x00",
+          "label": {
+            "en": "0x00"
+          }
+        },
+        {
+          "value": "0xFF",
+          "label": {
+            "en": "0xFF"
+          }
+        },
+        {
+          "value": "random",
+          "label": {
+            "en": "Random",
+            "zh-CN": "随机"
+          }
+        }
+      ]
+    }
+  ]
+}

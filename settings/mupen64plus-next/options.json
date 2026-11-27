@@ -1,0 +1,290 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "gliden64",
+    "angrylion",
+    "parallel-rdp",
+    "performance",
+    "input"
+  ],
+  "options": {
+    "mupen64plus-rdp-plugin": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mupen64plus-43screensize": {
+      "group": "gliden64",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mupen64plus-169screensize": {
+      "group": "gliden64"
+    },
+    "mupen64plus-aspect": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableNativeResFactor": {
+      "group": "gliden64"
+    },
+    "mupen64plus-ThreadedRenderer": {
+      "group": "gliden64",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mupen64plus-BilinearMode": {
+      "group": "gliden64"
+    },
+    "mupen64plus-HybridFilter": {
+      "group": "gliden64"
+    },
+    "mupen64plus-DitheringPattern": {
+      "group": "gliden64"
+    },
+    "mupen64plus-DitheringQuantization": {
+      "group": "gliden64"
+    },
+    "mupen64plus-RDRAMImageDitheringMode": {
+      "group": "gliden64"
+    },
+    "mupen64plus-MultiSampling": {
+      "group": "system"
+    },
+    "mupen64plus-FXAA": {
+      "group": "system"
+    },
+    "mupen64plus-EnableLODEmulation": {
+      "group": "system"
+    },
+    "mupen64plus-EnableFBEmulation": {
+      "group": "system"
+    },
+    "mupen64plus-EnableCopyAuxToRDRAM": {
+      "group": "system"
+    },
+    "mupen64plus-EnableCopyColorToRDRAM": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableCopyColorFromRDRAM": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableCopyDepthToRDRAM": {
+      "group": "system"
+    },
+    "mupen64plus-BackgroundMode": {
+      "group": "system"
+    },
+    "mupen64plus-EnableHWLighting": {
+      "group": "system"
+    },
+    "mupen64plus-CorrectTexrectCoords": {
+      "group": "system"
+    },
+    "mupen64plus-EnableInaccurateTextureCoordinates": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableTexCoordBounds": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableNativeResTexrects": {
+      "group": "system"
+    },
+    "mupen64plus-EnableLegacyBlending": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableFragmentDepthWrite": {
+      "group": "system"
+    },
+    "mupen64plus-EnableN64DepthCompare": {
+      "group": "system"
+    },
+    "mupen64plus-EnableShadersStorage": {
+      "group": "system"
+    },
+    "mupen64plus-EnableTextureCache": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableOverscan": {
+      "group": "gliden64"
+    },
+    "mupen64plus-OverscanTop": {
+      "group": "gliden64"
+    },
+    "mupen64plus-OverscanLeft": {
+      "group": "gliden64"
+    },
+    "mupen64plus-OverscanRight": {
+      "group": "gliden64"
+    },
+    "mupen64plus-OverscanBottom": {
+      "group": "gliden64"
+    },
+    "mupen64plus-MaxHiResTxVramLimit": {
+      "group": "system"
+    },
+    "mupen64plus-MaxTxCacheSize": {
+      "group": "gliden64"
+    },
+    "mupen64plus-txFilterMode": {
+      "group": "gliden64"
+    },
+    "mupen64plus-txEnhancementMode": {
+      "group": "gliden64"
+    },
+    "mupen64plus-txFilterIgnoreBG": {
+      "group": "gliden64"
+    },
+    "mupen64plus-txHiresEnable": {
+      "group": "gliden64"
+    },
+    "mupen64plus-txCacheCompression": {
+      "group": "gliden64"
+    },
+    "mupen64plus-txHiresFullAlphaChannel": {
+      "group": "system"
+    },
+    "mupen64plus-EnableEnhancedTextureStorage": {
+      "group": "gliden64"
+    },
+    "mupen64plus-EnableHiResAltCRC": {
+      "group": "system"
+    },
+    "mupen64plus-EnableEnhancedHighResStorage": {
+      "group": "system"
+    },
+    "mupen64plus-GLideN64IniBehaviour": {
+      "group": "gliden64"
+    },
+    "mupen64plus-parallel-rdp-synchronous": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-overscan": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-divot-filter": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-gamma-dither": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-vi-aa": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-vi-bilinear": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-dither-filter": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-upscaling": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-super-sampled-read-back": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-super-sampled-read-back-dither": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-downscaling": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-native-texture-lod": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-native-tex-rect": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-parallel-rdp-deinterlace-method": {
+      "group": "parallel-rdp"
+    },
+    "mupen64plus-angrylion-vioverlay": {
+      "group": "angrylion"
+    },
+    "mupen64plus-angrylion-sync": {
+      "group": "angrylion"
+    },
+    "mupen64plus-angrylion-multithread": {
+      "group": "angrylion"
+    },
+    "mupen64plus-angrylion-overscan": {
+      "group": "angrylion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mupen64plus-cpucore": {
+      "group": "performance"
+    },
+    "mupen64plus-rsp-plugin": {
+      "group": "system"
+    },
+    "mupen64plus-FrameDuping": {
+      "group": "system"
+    },
+    "mupen64plus-Framerate": {
+      "group": "system"
+    },
+    "mupen64plus-virefresh": {
+      "group": "performance"
+    },
+    "mupen64plus-ForceDisableExtraMem": {
+      "group": "system"
+    },
+    "mupen64plus-IgnoreTLBExceptions": {
+      "group": "system"
+    },
+    "mupen64plus-CountPerOp": {
+      "group": "system"
+    },
+    "mupen64plus-CountPerOpDenomPot": {
+      "group": "performance"
+    },
+    "mupen64plus-astick-deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mupen64plus-astick-sensitivity": {
+      "group": "input"
+    },
+    "mupen64plus-r-cbutton": {
+      "group": "input"
+    },
+    "mupen64plus-l-cbutton": {
+      "group": "input"
+    },
+    "mupen64plus-d-cbutton": {
+      "group": "input"
+    },
+    "mupen64plus-u-cbutton": {
+      "group": "input"
+    },
+    "mupen64plus-alt-map": {
+      "group": "input"
+    },
+    "mupen64plus-pak1": {
+      "group": "input"
+    },
+    "mupen64plus-pak2": {
+      "group": "input"
+    },
+    "mupen64plus-pak3": {
+      "group": "input"
+    },
+    "mupen64plus-pak4": {
+      "group": "input"
+    }
+  }
+}

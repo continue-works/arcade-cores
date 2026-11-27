@@ -1,0 +1,121 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "input",
+    "network"
+  ],
+  "options": {
+    "sameboy_model": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "sameboy_auto_sgb_model": {
+      "group": "system"
+    },
+    "sameboy_mono_palette": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "sameboy_color_correction_mode": {
+      "group": "video"
+    },
+    "sameboy_light_temperature": {
+      "group": "video"
+    },
+    "sameboy_border": {
+      "group": "video"
+    },
+    "sameboy_high_pass_filter_mode": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "sameboy_audio_interference": {
+      "group": "audio"
+    },
+    "sameboy_rumble": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "sameboy_link": {
+      "group": "network",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "sameboy_model_1": {
+      "group": "system"
+    },
+    "sameboy_auto_sgb_model_1": {
+      "group": "system"
+    },
+    "sameboy_model_2": {
+      "group": "system"
+    },
+    "sameboy_auto_sgb_model_2": {
+      "group": "system"
+    },
+    "sameboy_screen_layout": {
+      "group": "video"
+    },
+    "sameboy_mono_palette_1": {
+      "group": "video"
+    },
+    "sameboy_mono_palette_2": {
+      "group": "video"
+    },
+    "sameboy_color_correction_mode_1": {
+      "group": "video"
+    },
+    "sameboy_color_correction_mode_2": {
+      "group": "video"
+    },
+    "sameboy_light_temperature_1": {
+      "group": "video"
+    },
+    "sameboy_light_temperature_2": {
+      "group": "video"
+    },
+    "sameboy_audio_output": {
+      "group": "audio"
+    },
+    "sameboy_high_pass_filter_mode_1": {
+      "group": "audio"
+    },
+    "sameboy_high_pass_filter_mode_2": {
+      "group": "audio"
+    },
+    "sameboy_audio_interference_1": {
+      "group": "audio"
+    },
+    "sameboy_audio_interference_2": {
+      "group": "audio"
+    },
+    "sameboy_rumble_1": {
+      "group": "input"
+    },
+    "sameboy_rumble_2": {
+      "group": "input"
+    },
+    "sameboy_rtc": {
+      "group": "system"
+    }
+  }
+}

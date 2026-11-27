@@ -1,0 +1,1606 @@
+{
+  "groups": {
+    "video": {
+      "title": "画面",
+      "description": "调整渲染、清晰度、颜色和画面布局；提高画质可能增加性能开销。"
+    },
+    "system": {
+      "title": "系统与兼容性",
+      "description": "调整主机机型、固件和兼容行为；通常保持默认，遇到特定游戏需求时再修改。"
+    },
+    "performance": {
+      "title": "性能与时序",
+      "description": "调整处理器执行、跳帧和时序；建议每次只改一项，并检查游戏是否正常。"
+    },
+    "audio": {
+      "title": "音频",
+      "description": "调整声音合成、滤波和通道音量；部分选项在准确性与性能之间取舍。"
+    },
+    "input": {
+      "title": "输入",
+      "description": "调整手柄、指针和按键行为，按游戏需求和实际设备选择。"
+    },
+    "parallel-rdp": {
+      "title": "ParaLLEl-RDP 渲染",
+      "description": "调整低层图形模拟与 VI 显示处理，需要兼容的图形接口；提高内部倍率更清晰，原机式过滤则会改变边缘与颗粒感。"
+    },
+    "angrylion": {
+      "title": "Angrylion 软件渲染",
+      "description": "用 CPU 绘制接近原机的画面，通常更重视准确性；过滤和线程设置用于平衡原始观感与运行速度。"
+    },
+    "glide64": {
+      "title": "Glide64 渲染",
+      "description": "调整 Glide64 插件的准确度、纹理和图形接口；其他渲染插件不使用这些选项。"
+    },
+    "gliden64": {
+      "title": "GLideN64 渲染",
+      "description": "用图形硬件绘制 N64 画面，并调整纹理和缓冲特效；只有选用 GLideN64 且宿主支持对应接口时生效。"
+    },
+    "vr": {
+      "title": "VR 与立体显示",
+      "description": "双眼渲染和动作控制需要宿主接入及头显会话；普通窗口不会因为打开这些选项就自动支持 VR。"
+    },
+    "arcade": {
+      "title": "Aleck64 街机设置",
+      "description": "Aleck64 是基于 N64 技术的街机硬件；投币、难度和机台设置只对列出的街机游戏生效，不影响普通 N64 卡带。"
+    }
+  },
+  "options": {
+    "parallel-n64-gfxplugin": {
+      "choices": {
+        "angrylion": "Angrylion",
+        "gliden64": "GLideN64",
+        "glide64": "Glide64",
+        "gln64": "glN64",
+        "rice": "Rice"
+      },
+      "title": "图形处理插件",
+      "description": "选择绘制 N64 画面的插件。Angrylion 偏重准确性且较耗 CPU；GLideN64 偏重性能；可用性取决于本二进制与宿主支持。"
+    },
+    "parallel-n64-rspplugin": {
+      "choices": {
+        "auto": "自动",
+        "cxd4": "Cxd4",
+        "hle": "高层模拟（HLE）"
+      },
+      "title": "信号处理插件",
+      "description": "RSP 负责部分图形和声音任务。HLE 通常最快；ParaLLEl 偏重高效低层模拟，CXD4 可作低层兼容选择，需与图形插件匹配。"
+    },
+    "parallel-n64-cpucore": {
+      "choices": {
+        "cached_interpreter": "缓存解释器",
+        "pure_interpreter": "纯解释器",
+        "dynamic_recompiler": "动态重编译器（Ari64）"
+      },
+      "title": "CPU 执行方式",
+      "description": "选择 R4300 CPU 模拟后端。解释器通常更兼容但较慢，动态重编译通常更快；可用方式取决于本二进制。"
+    },
+    "parallel-n64-disable_expmem": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "启用内存扩展卡",
+      "description": "把主机内存从 4 MB 增至 8 MB。需要 Expansion Pak 的游戏在关闭时无法启动，例如《大金刚 64》和《梅祖拉的假面》；下次加载生效。"
+    },
+    "parallel-n64-64dd-hardware": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "64DD 磁盘识别",
+      "description": "把没有可识别卡带或磁盘头的内容按 64DD 磁盘处理，主要用于开发磁盘或特定转储；正常卡带和标准 D64 不受影响。"
+    },
+    "parallel-n64-boot-device": {
+      "choices": {
+        "Default": "默认",
+        "64DD IPL": "64DD 启动程序（IPL）"
+      },
+      "title": "64DD 启动设备",
+      "description": "选择在 64DD 模式下从卡带还是磁盘启动。只在加载相关磁盘内容时有意义。"
+    },
+    "parallel-n64-sdcard": {
+      "choices": {
+        "disabled": "关闭",
+        "SummerCart64": "SummerCart64"
+      },
+      "title": "烧录卡虚拟 SD 卡",
+      "description": "模拟带 SD 存储的烧录卡设备，供兼容程序使用；普通游戏通常不需要。"
+    },
+    "parallel-n64-virefresh": {
+      "choices": {
+        "auto": "自动",
+        "1500": "1500",
+        "2200": "2200"
+      },
+      "title": "VI 刷新时钟",
+      "description": "自动不改变游戏原有行为；其他值会覆盖扫描线计数，改变速度或时序，可能导致兼容问题。"
+    },
+    "parallel-n64-allow-large-roms": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "允许超过 64 MiB 的 ROM",
+      "description": "允许加载大型自制程序或修改版 ROM；普通原版卡带通常无需此功能。"
+    },
+    "parallel-n64-OverrideSaveType": {
+      "choices": {
+        "NONE": "自动",
+        "IGNORE": "不强制",
+        "EEPROM_4KB": "EEPROM (4kB)",
+        "EEPROM_16KB": "EEPROM (16kB)",
+        "SRAM": "SRAM",
+        "FLASH_RAM": "FlashRAM",
+        "CONTROLLER_PACK": "记忆卡"
+      },
+      "title": "未知 ROM 的存档类型",
+      "description": "无法识别游戏时强制指定保存介质。选错可能导致无法保存或读回，已识别游戏通常保留自动。"
+    },
+    "parallel-n64-rtc-savestate": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "读档时回退主机时钟",
+      "description": "载入即时存档后采用存档中的时刻，而不是当前时间；影响使用时钟的游戏或程序。"
+    },
+    "parallel-n64-allow-unaligned-dma": {
+      "choices": {
+        "False": "强制对齐",
+        "True": "允许未对齐"
+      },
+      "title": "未对齐 DMA 处理",
+      "description": "强制对齐更接近原机，但可能破坏部分修改版 ROM；允许未对齐可能使《Taz Express》出现小问题。"
+    },
+    "parallel-n64-dma-timing": {
+      "choices": {
+        "fixed": "固定",
+        "registers": "按总线寄存器计时"
+      },
+      "title": "卡带与手柄 DMA 时序",
+      "description": "总线寄存器模式按硬件计时寄存器和手柄命令列表计算传输时间；固定模式保留每设备固定时长，可能改变兼容性。"
+    },
+    "parallel-n64-goldeneye-tlb-hack": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "《黄金眼》内存映射修正（重启生效）",
+      "description": "仅 ari64 动态重编译器使用，绕过游戏原有的分页加载。原版历史上依赖此修正，但移动了代码段的修改版可能被破坏。"
+    },
+    "parallel-n64-upscaling": {
+      "choices": {
+        "1x": "1 倍",
+        "2x": "2 倍",
+        "4x": "4 倍",
+        "8x": "8 倍"
+      },
+      "title": "内部渲染倍率",
+      "description": "提高原始分辨率以获得更清晰的画面；ParaLLEl-RDP 支持所有列出的倍率，Angrylion 最高按 4 倍处理，8 倍也按 4 倍。"
+    },
+    "parallel-n64-parallel-rdp-native-texture-lod": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "放大时保留原始纹理层级",
+      "description": "按原机像素范围选择纹理层级，避免高分辨率下切到错误纹理，例如《超级马力欧 64》部分画作。"
+    },
+    "parallel-n64-screensize": {
+      "choices": {
+        "320x240": "320x240",
+        "640x480": "640x480",
+        "960x720": "960x720",
+        "1280x960": "1280x960",
+        "1440x1080": "1440x1080",
+        "1600x1200": "1600x1200",
+        "1920x1440": "1920x1440",
+        "2240x1680": "2240x1680",
+        "2880x2160": "2880x2160",
+        "5760x4320": "5760x4320"
+      },
+      "title": "图形接口输出分辨率（重启生效）",
+      "description": "设置 GL 渲染器的绘制尺寸。提高分辨率更清晰但更耗性能，更改后需重启。"
+    },
+    "parallel-n64-aspectratiohint": {
+      "choices": {
+        "normal": "普通",
+        "widescreen": "宽屏"
+      },
+      "title": "画面比例提示",
+      "description": "向宿主报告指定的显示宽高比；实际显示还取决于宿主是否采用 Core 的比例。"
+    },
+    "parallel-n64-angrylion-vioverlay": {
+      "choices": {
+        "Filtered": "已过滤",
+        "AA+Blur": "抗锯齿与模糊",
+        "AA+Dedither": "抗锯齿与去抖动",
+        "AA only": "仅抗锯齿",
+        "Unfiltered": "未过滤",
+        "Depth": "深度",
+        "Coverage": "覆盖率"
+      },
+      "title": "Angrylion：输出过滤",
+      "description": "选择原机 VI 显示阶段的后处理，在准确性、清晰度和性能之间取舍。"
+    },
+    "parallel-n64-angrylion-deinterlace": {
+      "choices": {
+        "weave": "双场交织",
+        "bob": "逐场倍线"
+      },
+      "title": "Angrylion：去隔行方式",
+      "description": "交织合并两场，静止画面清晰但运动时有梳齿；逐场倍线没有梳齿，但可能轻微闪烁。主要影响 480i 游戏或高分辨率标题画面。"
+    },
+    "parallel-n64-dithering": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Angrylion：颜色抖动",
+      "description": "对 16 位颜色使用抖动纹理，减轻渐变色带；会保留原机式颗粒感。"
+    },
+    "parallel-n64-angrylion-sync": {
+      "choices": {
+        "Low": "低",
+        "Medium": "中",
+        "High": "高"
+      },
+      "title": "Angrylion：线程同步精度",
+      "description": "提高同步准确性会增加等待；较松同步可能更快，但会降低准确性，通常保留默认。"
+    },
+    "parallel-n64-angrylion-multithread": {
+      "choices": {
+        "off": "关闭",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "all threads": "所有线程"
+      },
+      "title": "Angrylion：工作线程数",
+      "description": "关闭在模拟线程同步绘制；数字表示后台工作线程数，1 仍使用线程化管线。所有线程最多采用 8 个物理核心，更多未必更快。"
+    },
+    "parallel-n64-angrylion-overscan": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Angrylion：裁掉过扫描边框",
+      "description": "隐藏原机电视通常不显示的边缘黑框或杂色，也会裁掉部分可见范围。"
+    },
+    "parallel-n64-gfxplugin-accuracy": {
+      "choices": {
+        "low": "低",
+        "medium": "中",
+        "high": "高",
+        "veryhigh": "很高"
+      },
+      "title": "Glide64：图形准确度",
+      "description": "调整 Glide64 的模拟精度，在速度与准确性之间取舍；其他渲染器不使用此设置。"
+    },
+    "parallel-n64-filtering": {
+      "choices": {
+        "automatic": "自动",
+        "bilinear": "双线性",
+        "nearest": "最近邻",
+        "N64 3-point": "N64 三点过滤"
+      },
+      "title": "Glide64：纹理过滤",
+      "description": "选择 Glide64 对纹理的采样方式，改变锐利度与像素边缘；不影响其他图形插件。"
+    },
+    "parallel-n64-polyoffset-factor": {
+      "choices": {
+        "-5.0": "-5.0",
+        "-4.5": "-4.5",
+        "-4.0": "-4.0",
+        "-3.5": "-3.5",
+        "-3.0": "-3.0",
+        "-2.5": "-2.5",
+        "-2.0": "-2.0",
+        "-1.5": "-1.5",
+        "-1.0": "-1.0",
+        "-0.5": "-0.5",
+        "0.0": "0.0",
+        "0.5": "0.5",
+        "1.0": "1.0",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "2.5": "2.5",
+        "3.0": "3.0",
+        "3.5": "3.5",
+        "4.0": "4.0",
+        "4.5": "4.5",
+        "5.0": "5.0"
+      },
+      "title": "Glide64：多边形深度偏移系数",
+      "description": "调整倾斜表面的深度偏移，减少重叠表面闪烁。没有明确画面问题时保留默认。"
+    },
+    "parallel-n64-polyoffset-units": {
+      "choices": {
+        "-5.0": "-5.0",
+        "-4.5": "-4.5",
+        "-4.0": "-4.0",
+        "-3.5": "-3.5",
+        "-3.0": "-3.0",
+        "-2.5": "-2.5",
+        "-2.0": "-2.0",
+        "-1.5": "-1.5",
+        "-1.0": "-1.0",
+        "-0.5": "-0.5",
+        "0.0": "0.0",
+        "0.5": "0.5",
+        "1.0": "1.0",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "2.5": "2.5",
+        "3.0": "3.0",
+        "3.5": "3.5",
+        "4.0": "4.0",
+        "4.5": "4.5",
+        "5.0": "5.0"
+      },
+      "title": "Glide64：多边形固定深度偏移",
+      "description": "调整多边形深度偏移的固定部分，辅助修正表面重叠；通常保留默认。"
+    },
+    "parallel-n64-gliden64-viewport-hack": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启",
+        "steamdeck": "Steam Deck（16:10）"
+      },
+      "title": "GLideN64：宽屏视野修正",
+      "description": "调整绘制视口，尝试得到不被横向拉伸的 16:9 画面；不保证所有游戏都能正确扩展视野。"
+    },
+    "parallel-n64-gliden64-EnableNativeResFactor": {
+      "choices": {
+        "0": "关闭",
+        "1": "1 倍",
+        "2": "2 倍",
+        "3": "3 倍",
+        "4": "4 倍",
+        "5": "5 倍",
+        "6": "6 倍",
+        "7": "7 倍",
+        "8": "8 倍"
+      },
+      "title": "GLideN64：原始分辨率倍率",
+      "description": "让 GLideN64 按原始分辨率的倍数绘制，倍率越高越清晰，也越耗性能。"
+    },
+    "parallel-n64-gliden64-BilinearMode": {
+      "choices": {
+        "standard": "标准",
+        "3point": "三点过滤"
+      },
+      "title": "GLideN64：纹理双线性过滤方式",
+      "description": "选择 GLideN64 的纹理采样方式。三点过滤接近 N64 原机，普通双线性过滤呈现方式略有不同。"
+    },
+    "parallel-n64-gliden64-MultiSampling": {
+      "choices": {
+        "0": "关闭",
+        "2": "2 倍",
+        "4": "4 倍",
+        "8": "8 倍",
+        "16": "16 倍"
+      },
+      "title": "GLideN64：多重采样抗锯齿",
+      "description": "GLideN64 平滑多边形边缘；0 表示关闭，级别越高越耗图形性能。"
+    },
+    "parallel-n64-gliden64-FXAA": {
+      "choices": {
+        "0": "关闭",
+        "1": "开启"
+      },
+      "title": "GLideN64：快速近似抗锯齿",
+      "description": "GLideN64 用后处理减轻锯齿，开销通常较低，但纹理也会略微变模糊。"
+    },
+    "parallel-n64-gliden64-EnableLODEmulation": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：模拟纹理细节层级",
+      "description": "GLideN64 逐像素计算远近纹理层级并混合，使远处纹理更接近原机；关闭可能改变纹理观感。"
+    },
+    "parallel-n64-gliden64-EnableFBEmulation": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：模拟帧缓冲与深度缓冲",
+      "description": "GLideN64 正确处理依赖缓冲的特效。关闭可能减少部分游戏的延迟，但也可能破坏动态模糊、转场等效果。"
+    },
+    "parallel-n64-gliden64-EnableCopyAuxToRDRAM": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：辅助缓冲复制到主内存",
+      "description": "GLideN64 把辅助缓冲写回主内存，可修复《纸片马力欧》开场等部分画面错误；可能增加开销。"
+    },
+    "parallel-n64-gliden64-EnableCopyColorToRDRAM": {
+      "choices": {
+        "Off": "关闭",
+        "Sync": "同步",
+        "Async": "双缓冲",
+        "TripleBuffer": "三缓冲"
+      },
+      "title": "GLideN64：颜色缓冲复制到主内存",
+      "description": "GLideN64 向主内存写回颜色画面。关闭可提高性能，但会损失依赖回读的特效或兼容性。"
+    },
+    "parallel-n64-gliden64-EnableCopyColorFromRDRAM": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：强制读取内存画面",
+      "description": "帧缓冲模拟开启时，无条件读取主内存颜色画面，可修复自动检测遗漏的阴影或特效；默认关闭以减少开销。"
+    },
+    "parallel-n64-gliden64-EnableCopyDepthToRDRAM": {
+      "choices": {
+        "Off": "关闭",
+        "Software": "软件渲染",
+        "FromMem": "从内存读取"
+      },
+      "title": "GLideN64：深度缓冲复制到主内存",
+      "description": "GLideN64 把深度结果写回主内存。关闭可能更快，但会破坏需要深度回读的效果。"
+    },
+    "parallel-n64-gliden64-GLideN64IniBehaviour": {
+      "choices": {
+        "disabled": "关闭",
+        "late": "较晚",
+        "early": "较早"
+      },
+      "title": "GLideN64：游戏专属设置优先级",
+      "description": "后应用让游戏修正覆盖手动选择；先应用让手动选择优先；关闭则忽略游戏修正，可能破坏兼容性。"
+    },
+    "parallel-n64-gliden64-BackgroundMode": {
+      "choices": {
+        "Stripped": "分条绘制（精确）",
+        "OnePiece": "整块绘制（快速）"
+      },
+      "title": "GLideN64：背景绘制方式",
+      "description": "GLideN64 的高层模拟背景可整块快速绘制，或分条更精确绘制；背景出现拼接或错位时可尝试精确方式。"
+    },
+    "parallel-n64-gliden64-EnableHWLighting": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：硬件逐像素光照",
+      "description": "GLideN64 用逐像素光照替代普通顶点光照，视觉结果略有不同；喜欢原始效果时可关闭。"
+    },
+    "parallel-n64-gliden64-CorrectTexrectCoords": {
+      "choices": {
+        "Off": "关闭",
+        "Auto": "自动",
+        "Force": "强制"
+      },
+      "title": "GLideN64：连续纹理矩形坐标",
+      "description": "GLideN64 调整相邻纹理块的坐标，减少拼接处的黑线；用于修正部分 2D 图像接缝。"
+    },
+    "parallel-n64-gliden64-EnableInaccurateTextureCoordinates": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：简化纹理坐标计算",
+      "description": "GLideN64 以部分准确性换取速度，也可能提高纹理包兼容性；有图像错误时尝试关闭。"
+    },
+    "parallel-n64-gliden64-EnableNativeResTexrects": {
+      "choices": {
+        "Disabled": "关闭",
+        "Unoptimized": "未优化",
+        "Optimized": "已优化"
+      },
+      "title": "GLideN64：2D 纹理按原始分辨率绘制",
+      "description": "GLideN64 保持 2D 纹理块原始尺寸，可修正部分拼接错位，例如《马力欧卡丁车》的选人头像。"
+    },
+    "parallel-n64-gliden64-EnableLegacyBlending": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：简化颜色混合",
+      "description": "GLideN64 不用着色器精确模拟 N64 混合，慢 GPU 上可能更快，但会引起透明或颜色错误。"
+    },
+    "parallel-n64-gliden64-EnableFragmentDepthWrite": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：着色器写入像素深度",
+      "description": "允许 GLideN64 写入片段深度，通常应开启。部分移动 GPU 不支持，遇到兼容问题时才考虑关闭。"
+    },
+    "parallel-n64-gliden64-API": {
+      "choices": {
+        "auto": "自动",
+        "opengl": "OpenGL",
+        "vulkan": "Vulkan"
+      },
+      "title": "GLideN64：图形接口（重启生效）",
+      "description": "自动跟随宿主的视频接口。手动选择需宿主支持对应上下文，更改后重启；选项存在不代表当前宿主已接入该接口。"
+    },
+    "parallel-n64-glide64-API": {
+      "choices": {
+        "auto": "自动",
+        "opengl": "OpenGL",
+        "vulkan": "Vulkan"
+      },
+      "title": "Glide64：图形接口（重启生效）",
+      "description": "Vulkan 模式借用 GLideN64 的 Vulkan 渲染器，自动跟随宿主接口；需要宿主提供匹配的图形上下文。"
+    },
+    "parallel-n64-glide64-shared-shader": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Glide64：OpenGL 共用着色器（重启生效）",
+      "description": "先用预编译的共用着色器绘制，再切换到专用结果，减少首次遇到混合效果时的卡顿；仅 OpenGL 有效。"
+    },
+    "parallel-n64-gliden64-EnableN64DepthCompare": {
+      "choices": {
+        "False": "关闭",
+        "True": "快速",
+        "Compatible": "兼容"
+      },
+      "title": "GLideN64：N64 深度比较",
+      "description": "GLideN64 使用 N64 的深度比较方式代替标准图形接口行为。此功能具有实验性，快速模式更容易出现画面错误。"
+    },
+    "parallel-n64-gliden64-EnableShadersStorage": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：缓存编译后的着色器",
+      "description": "GLideN64 在磁盘保存着色器结果，减少后续启动或再次遇到相同效果时的编译等待。"
+    },
+    "parallel-n64-gliden64-EnableTextureCache": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：磁盘纹理缓存",
+      "description": "GLideN64 在磁盘保存纹理缓存，减少重复处理；会占用额外存储空间。"
+    },
+    "parallel-n64-gliden64-EnableOverscan": {
+      "choices": {
+        "Disabled": "关闭",
+        "Enabled": "开启"
+      },
+      "title": "GLideN64：裁掉过扫描边框",
+      "description": "GLideN64 裁掉原机电视通常隐藏的边缘黑框或杂色，具体裁剪量由四边偏移设置控制。"
+    },
+    "parallel-n64-gliden64-OverscanTop": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "GLideN64：顶部裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从顶部去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "parallel-n64-gliden64-OverscanLeft": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "GLideN64：左侧裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从左侧去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "parallel-n64-gliden64-OverscanRight": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "GLideN64：右侧裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从右侧去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "parallel-n64-gliden64-OverscanBottom": {
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "title": "GLideN64：底部裁剪量",
+      "description": "GLideN64 启用过扫描裁剪后，从底部去掉指定范围；裁剪过多会损失游戏内容。"
+    },
+    "parallel-n64-gliden64-txFilterMode": {
+      "choices": {
+        "None": "关闭",
+        "Smooth filtering 1": "平滑过滤 1",
+        "Smooth filtering 2": "平滑过滤 2",
+        "Smooth filtering 3": "平滑过滤 3",
+        "Smooth filtering 4": "平滑过滤 4",
+        "Sharp filtering 1": "锐利过滤 1",
+        "Sharp filtering 2": "锐利过滤 2"
+      },
+      "title": "GLideN64：纹理平滑过滤",
+      "description": "选择 GLideN64 处理纹理的过滤算法，改变纹理边缘与细节的观感；不需要处理时关闭。"
+    },
+    "parallel-n64-gliden64-txEnhancementMode": {
+      "choices": {
+        "None": "关闭",
+        "X2": "X2",
+        "As Is": "缓存",
+        "X2SAI": "X2SAI",
+        "HQ2X": "HQ2X",
+        "HQ2XS": "HQ2XS",
+        "LQ2X": "LQ2X",
+        "LQ2XS": "LQ2XS",
+        "HQ4X": "HQ4X",
+        "2xBRZ": "2xBRZ",
+        "3xBRZ": "3xBRZ",
+        "4xBRZ": "4xBRZ",
+        "5xBRZ": "5xBRZ",
+        "6xBRZ": "6xBRZ"
+      },
+      "title": "GLideN64：纹理增强算法",
+      "description": "选择 GLideN64 的纹理放大或增强方法。保持原样只做缓存，不额外增强。"
+    },
+    "parallel-n64-gliden64-txFilterIgnoreBG": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：背景纹理不应用过滤",
+      "description": "GLideN64 保留背景纹理的原始效果，避免过滤让背景文字或像素细节变模糊。"
+    },
+    "parallel-n64-gliden64-txHiresEnable": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：使用高清纹理包",
+      "description": "GLideN64 加载已提供的高清替换纹理。需要匹配的纹理资源，此开关本身不会下载纹理包。"
+    },
+    "parallel-n64-gliden64-txCacheCompression": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：压缩高清纹理缓存",
+      "description": "GLideN64 压缩生成的纹理缓存以节省空间，代价是缓存读写时需要额外处理。"
+    },
+    "parallel-n64-gliden64-txHiresFullAlphaChannel": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：高清纹理完整透明通道",
+      "description": "GLideN64 保留完整透明度精度，通常应开启；旧式 RICE 纹理包可能需要关闭。"
+    },
+    "parallel-n64-gliden64-EnableHiResAltCRC": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "GLideN64：高清纹理备用校验方式",
+      "description": "GLideN64 用另一种方式计算调色板纹理校验值。仅当纹理包要求或纹理匹配异常时调整。"
+    },
+    "parallel-n64-gliden64-IniBehaviour": {
+      "choices": {
+        "disabled": "禁用游戏配置",
+        "late": "游戏配置优先",
+        "early": "手动选项优先"
+      },
+      "title": "GLideN64：游戏兼容配置应用方式",
+      "description": "决定 GLideN64 如何采用游戏专属配置。通常保留默认；关闭必要修正后需手动设置，否则可能破坏游戏显示。"
+    },
+    "parallel-n64-gliden64-LegacySm64ToolsHacks": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "GLideN64：旧版马力欧修改工具兼容",
+      "description": "模拟部分旧版编辑工具所依赖的 Jabo 行为，用于修复历史修改版；原版游戏通常无需开启。"
+    },
+    "parallel-n64-gliden64-RemoveFBBlackBars": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "GLideN64：修正 VI 黑边",
+      "description": "去除帧缓冲 VI 模拟额外加入的黑边；出现特定黑框问题时可尝试开启。"
+    },
+    "parallel-n64-send_allist_to_hle_rsp": {
+      "choices": {
+        "disabled": "与 RSP 插件相同",
+        "hle": "快速（高层模拟）",
+        "accurate": "精确（低层模拟）"
+      },
+      "title": "声音微代码处理方式",
+      "description": "独立选择声音使用的 RSP。HLE 较快但部分游戏可能有音频问题；LLE 更准确，可与高层图形处理搭配使用。"
+    },
+    "parallel-n64-enhanced-hle-audio": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "增强 HLE 音频插值",
+      "description": "用高质量 sinc 重采样替代原机四点插值，减轻高音颗粒与混叠，声音略更清晰；只影响 HLE 音频，追求原机逐位输出时关闭。"
+    },
+    "parallel-n64-enhanced-hle-audio-quality": {
+      "choices": {
+        "16": "16 抽头",
+        "32": "32 抽头",
+        "64": "64 抽头"
+      },
+      "title": "增强音频过滤精度",
+      "description": "增强 HLE 音频开启时，更多抽头能进一步减轻混叠，但增加 CPU 与内存开销；16 已明显优于原始插值。"
+    },
+    "parallel-n64-pak1": {
+      "choices": {
+        "none": "关闭",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "biosensor": "生物传感器",
+        "transfer": "传输包"
+      },
+      "title": "玩家 1 扩展配件",
+      "description": "选择手柄 1 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "parallel-n64-pak2": {
+      "choices": {
+        "none": "关闭",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "biosensor": "生物传感器",
+        "transfer": "传输包"
+      },
+      "title": "玩家 2 扩展配件",
+      "description": "选择手柄 2 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "parallel-n64-pak3": {
+      "choices": {
+        "none": "关闭",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "biosensor": "生物传感器",
+        "transfer": "传输包"
+      },
+      "title": "玩家 3 扩展配件",
+      "description": "选择手柄 3 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "parallel-n64-pak4": {
+      "choices": {
+        "none": "关闭",
+        "memory": "记忆卡",
+        "rumble": "震动包",
+        "biosensor": "生物传感器",
+        "transfer": "传输包"
+      },
+      "title": "玩家 4 扩展配件",
+      "description": "选择手柄 4 的配件，例如记忆卡或震动包。游戏与宿主都支持时才有相应效果。"
+    },
+    "parallel-n64-alt-map": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "独立 C 键控制方式",
+      "description": "使用另一套独立 C 键映射，适合部分第三方手柄；选错可能改变熟悉的按键布局。"
+    },
+    "parallel-n64-astick-deadzone": {
+      "choices": {
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%"
+      },
+      "title": "摇杆死区",
+      "description": "忽略摇杆中心的小幅输入以减少漂移；越大越稳定，也越难做细小动作。"
+    },
+    "parallel-n64-astick-sensitivity": {
+      "choices": {
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%",
+        "105": "105%",
+        "110": "110%",
+        "115": "115%",
+        "120": "120%",
+        "125": "125%",
+        "130": "130%",
+        "135": "135%",
+        "140": "140%",
+        "145": "145%",
+        "150": "150%",
+        "200": "200%"
+      },
+      "title": "摇杆灵敏度",
+      "description": "调整推杆到最大输入所需的幅度。提高数值可更早达到满幅，过高可能让操控过于敏感。"
+    },
+    "parallel-n64-astick-snap-angle-active": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "摇杆方向吸附",
+      "description": "把接近八个主要方向的输入吸附到 45 度倍数，使圆形行程手柄更接近 N64 八角摇杆的操作感。"
+    },
+    "parallel-n64-astick-snap-max-angle": {
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21"
+      },
+      "title": "方向吸附角度范围",
+      "description": "与目标方向相差不超过此角度时触发吸附；范围越大越容易对准，也越难保留细微角度。"
+    },
+    "parallel-n64-astick-snap-min-displacement-percent": {
+      "choices": {
+        "0": "0%",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      },
+      "title": "方向吸附最小推杆幅度",
+      "description": "达到此百分比推杆幅度后才启用吸附；0 表示始终启用，可避免轻推时方向过于僵硬。"
+    },
+    "parallel-n64-mouse-mode": {
+      "choices": {
+        "False": "关闭",
+        "True": "开启"
+      },
+      "title": "用鼠标控制摇杆",
+      "description": "玩家 1 摇杆回中时可用鼠标接管，适合第一人称游戏；需要宿主提供鼠标输入。"
+    },
+    "parallel-n64-mouse-sensitivity-x": {
+      "choices": {
+        "-500": "-500",
+        "-400": "-400",
+        "-300": "-300",
+        "-250": "-250",
+        "-200": "-200",
+        "-175": "-175",
+        "-150": "-150",
+        "-125": "-125",
+        "-100": "-100",
+        "-75": "-75",
+        "-50": "-50",
+        "0": "0",
+        "50": "50",
+        "75": "75",
+        "100": "100",
+        "125": "125",
+        "150": "150",
+        "175": "175",
+        "200": "200",
+        "250": "250",
+        "300": "300",
+        "400": "400",
+        "500": "500"
+      },
+      "title": "鼠标横向灵敏度",
+      "description": "调整横向鼠标移动到摇杆输入的比例；负值反向，0 关闭横向移动。"
+    },
+    "parallel-n64-mouse-sensitivity-y": {
+      "choices": {
+        "-500": "-500",
+        "-400": "-400",
+        "-300": "-300",
+        "-250": "-250",
+        "-200": "-200",
+        "-175": "-175",
+        "-150": "-150",
+        "-125": "-125",
+        "-100": "-100",
+        "-75": "-75",
+        "-50": "-50",
+        "0": "0",
+        "50": "50",
+        "75": "75",
+        "100": "100",
+        "125": "125",
+        "150": "150",
+        "175": "175",
+        "200": "200",
+        "250": "250",
+        "300": "300",
+        "400": "400",
+        "500": "500"
+      },
+      "title": "鼠标纵向灵敏度",
+      "description": "调整纵向鼠标移动到摇杆输入的比例；负值反向，0 关闭纵向移动。默认负值用于匹配鼠标坐标方向。"
+    },
+    "parallel-n64-mouse-boost": {
+      "choices": {
+        "0": "关闭",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      },
+      "title": "鼠标细小移动增强",
+      "description": "放大小幅鼠标动作，方便精细瞄准；数值越高增强越大，也会改变操作手感。"
+    },
+    "parallel-n64-mouse-left": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右"
+      },
+      "title": "鼠标左键映射",
+      "description": "选择鼠标左键对应的 N64 按键；需要宿主提供鼠标按键输入。"
+    },
+    "parallel-n64-mouse-right": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右"
+      },
+      "title": "鼠标右键映射",
+      "description": "选择鼠标右键对应的 N64 按键；需要宿主提供鼠标按键输入。"
+    },
+    "parallel-n64-mouse-middle": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右"
+      },
+      "title": "鼠标中键映射",
+      "description": "选择鼠标中键对应的 N64 按键；需要宿主提供鼠标按键输入。"
+    },
+    "parallel-n64-mouse-wheel-up": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右"
+      },
+      "title": "鼠标滚轮向上映射",
+      "description": "选择滚轮向上对应的 N64 按键；需要宿主提供滚轮输入。"
+    },
+    "parallel-n64-mouse-wheel-down": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右"
+      },
+      "title": "鼠标滚轮向下映射",
+      "description": "选择滚轮向下对应的 N64 按键；需要宿主提供滚轮输入。"
+    },
+    "parallel-n64-vr-mode": {
+      "choices": {
+        "off": "关闭",
+        "stereoscopic": "双眼立体",
+        "immersive": "沉浸式"
+      },
+      "title": "VR 显示模式（重启生效）",
+      "description": "立体模式分别绘制双眼；沉浸模式还需要头显会话和姿态输入。两者增加约一倍绘制工作，需要宿主支持，普通窗口不会因此自动变成 VR。"
+    },
+    "parallel-n64-vr-separation": {
+      "choices": {
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30",
+        "35": "35",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "80": "80",
+        "100": "100",
+        "120": "120"
+      },
+      "title": "VR 双眼间距",
+      "description": "调整远处物体的视差强度，单位是画面宽度的千分之一；较低通常更舒适，需要宿主支持立体显示。"
+    },
+    "parallel-n64-vr-depth-boost": {
+      "choices": {
+        "0": "0%",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%",
+        "100": "100%"
+      },
+      "title": "VR 景深增强",
+      "description": "拉开接近地平线的深场景层次，例如赛道；只在相应 VR 显示方式下有意义。"
+    },
+    "parallel-n64-vr-immersive-world-scale": {
+      "choices": {
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "title": "VR 沉浸世界大小",
+      "description": "调整沉浸模式的视野大小。低于 100% 时画面可能不再充满视野，头部转动比例保持不变。"
+    },
+    "parallel-n64-vr-immersive-hud-scale": {
+      "choices": {
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "title": "VR 沉浸界面大小",
+      "description": "调整 HUD 和叠加图像铺开的宽度；100% 接近游戏相机的视野，部分元素可能靠近角落。"
+    },
+    "parallel-n64-vr-immersive-distance": {
+      "choices": {
+        "0": "0%",
+        "25": "25%",
+        "50": "50%",
+        "75": "75%",
+        "100": "100%",
+        "125": "125%",
+        "150": "150%",
+        "175": "175%",
+        "200": "200%",
+        "225": "225%",
+        "250": "250%",
+        "275": "275%",
+        "300": "300%"
+      },
+      "title": "VR 沉浸相机后移",
+      "description": "按场景最近深度的百分比后移相机，改变沉浸观感；仅沉浸模式有效。"
+    },
+    "parallel-n64-vr-aim-controller": {
+      "choices": {
+        "off": "关闭",
+        "left": "左侧控制器",
+        "right": "右侧控制器"
+      },
+      "title": "VR 激光指针瞄准",
+      "description": "用 VR 动作控制器的指向控制 N64 输入；需要头显会话和宿主支持，不适用于普通手柄窗口。"
+    },
+    "parallel-n64-vr-aim-output": {
+      "choices": {
+        "stick": "手柄 1 摇杆",
+        "buttons": "手柄 1 四方向按键",
+        "stick-p2": "手柄 2 摇杆",
+        "buttons-p2": "手柄 2 四方向按键"
+      },
+      "title": "VR 激光指针输出",
+      "description": "让指针控制模拟摇杆或四个独立方向按键；仅启用 VR 动作控制器瞄准时有效。"
+    },
+    "parallel-n64-vr-aim-invert-y": {
+      "choices": {
+        "off": "关闭",
+        "on": "开启"
+      },
+      "title": "VR 瞄准纵轴反转",
+      "description": "在摇杆输出模式下反转激光指针的纵向输入；仅启用相应 VR 瞄准时有效。"
+    },
+    "parallel-n64-vr-aim-button-threshold": {
+      "choices": {
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%"
+      },
+      "title": "VR 方向按键阈值",
+      "description": "四按键模式下，指针离中心超过指定百分比才按下方向，回到稍近的位置时松开。"
+    },
+    "parallel-n64-vr-aim-button-up": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右",
+        "D-Pad Up": "方向键上",
+        "D-Pad Down": "方向键下",
+        "D-Pad Left": "方向键左",
+        "D-Pad Right": "方向键右"
+      },
+      "title": "VR 指针向上按键",
+      "description": "四按键模式下，指针超过上方阈值时触发此 N64 按键。"
+    },
+    "parallel-n64-vr-aim-button-down": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右",
+        "D-Pad Up": "方向键上",
+        "D-Pad Down": "方向键下",
+        "D-Pad Left": "方向键左",
+        "D-Pad Right": "方向键右"
+      },
+      "title": "VR 指针向下按键",
+      "description": "四按键模式下，指针超过下方阈值时触发此 N64 按键。"
+    },
+    "parallel-n64-vr-aim-button-left": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右",
+        "D-Pad Up": "方向键上",
+        "D-Pad Down": "方向键下",
+        "D-Pad Left": "方向键左",
+        "D-Pad Right": "方向键右"
+      },
+      "title": "VR 指针向左按键",
+      "description": "四按键模式下，指针超过左侧阈值时触发此 N64 按键。"
+    },
+    "parallel-n64-vr-aim-button-right": {
+      "choices": {
+        "None": "关闭",
+        "A": "A 键",
+        "B": "B 键",
+        "Z": "Z 扳机",
+        "L": "L 肩键",
+        "R": "R 肩键",
+        "Start": "开始键",
+        "C-Up": "C 上",
+        "C-Down": "C 下",
+        "C-Left": "C 左",
+        "C-Right": "C 右",
+        "D-Pad Up": "方向键上",
+        "D-Pad Down": "方向键下",
+        "D-Pad Left": "方向键左",
+        "D-Pad Right": "方向键右"
+      },
+      "title": "VR 指针向右按键",
+      "description": "四按键模式下，指针超过右侧阈值时触发此 N64 按键。"
+    },
+    "parallel-n64-aleck64-testmode": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Aleck64：进入测试菜单",
+      "description": "启动街机板的维护测试菜单，供检查输入与机台设置；普通游玩保持关闭。"
+    },
+    "parallel-n64-aleck64-coinage": {
+      "choices": {
+        "1 Coin 1 Credit": "1 枚币／1 局",
+        "1 Coin 2 Credits": "1 枚币／2 局",
+        "1 Coin 3 Credits": "1 枚币／3 局",
+        "1 Coin 4 Credits": "1 枚币／4 局",
+        "2 Coins 1 Credit": "2 枚币／1 局",
+        "3 Coins 1 Credit": "3 枚币／1 局",
+        "4 Coins 1 Credit": "4 枚币／1 局",
+        "5 Coins 1 Credit": "5 枚币／1 局"
+      },
+      "title": "Aleck64：投币与局数",
+      "description": "为支持的 Aleck64 游戏设置每次游玩需要的投币数量，不影响普通 N64 卡带。"
+    },
+    "parallel-n64-aleck64-difficulty": {
+      "choices": {
+        "Normal": "普通",
+        "Easy": "简单",
+        "Hard": "困难",
+        "Hardest": "最难"
+      },
+      "title": "Aleck64：难度",
+      "description": "设置支持此选项的 Aleck64 游戏难度；只对相应街机内容生效。"
+    },
+    "parallel-n64-aleck64-demosound": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "Aleck64：演示声音",
+      "description": "决定相应街机游戏在待机演示时是否播放声音，不影响普通游玩音量。"
+    },
+    "parallel-n64-aleck64-language": {
+      "choices": {
+        "English": "英语",
+        "Japanese": "日语"
+      },
+      "title": "Aleck64：《Star Soldier》语言",
+      "description": "选择《Star Soldier: Vanishing Earth》游戏内语言，只对该街机内容生效。"
+    },
+    "parallel-n64-aleck64-players": {
+      "choices": {
+        "3": "3",
+        "4": "4",
+        "2": "2",
+        "1": "1"
+      },
+      "title": "Aleck64：《Star Soldier》玩家人数",
+      "description": "设置机台支持的玩家人数，只对相应街机内容生效。"
+    },
+    "parallel-n64-aleck64-joystick": {
+      "choices": {
+        "2D": "2D",
+        "3D": "3D"
+      },
+      "title": "Aleck64：《Star Soldier》摇杆类型",
+      "description": "设置街机机台的摇杆类型，按游戏和输入设备选择。"
+    },
+    "parallel-n64-aleck64-autolevel": {
+      "choices": {
+        "Normal": "普通",
+        "Slow": "较慢",
+        "Fast1": "快速模式 1",
+        "Fast2": "快速模式 2"
+      },
+      "title": "Aleck64：《Star Soldier》自动等级速度",
+      "description": "调整自动等级变化速度，只对该街机游戏生效。"
+    },
+    "parallel-n64-aleck64-rapid": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Aleck64：《Star Soldier》连射",
+      "description": "为该街机游戏启用连射，不影响普通 N64 游戏。"
+    },
+    "parallel-n64-aleck64-extend": {
+      "choices": {
+        "None": "无",
+        "30,000,000": "30,000,000",
+        "50,000,000": "50,000,000",
+        "70,000,000": "70,000,000"
+      },
+      "title": "Aleck64：《Star Soldier》加命分数",
+      "description": "设置达到多少分可获得额外生命，只对相应街机游戏生效。"
+    },
+    "parallel-n64-aleck64-lives": {
+      "choices": {
+        "4": "4",
+        "3": "3",
+        "2": "2",
+        "1": "1"
+      },
+      "title": "Aleck64：《Vivid Dolls》初始生命",
+      "description": "设置该街机游戏的生命数量，不影响其他游戏。"
+    },
+    "parallel-n64-aleck64-freeplay": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Aleck64：《Hi Pai Paradise》免费游玩",
+      "description": "无需投币即可开始，只对支持该选项的街机游戏生效。"
+    },
+    "parallel-n64-aleck64-continue": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Aleck64：《Hi Pai Paradise》允许续关",
+      "description": "决定失败后是否可继续游玩，只对支持该选项的街机游戏生效。"
+    },
+    "parallel-n64-aleck64-kuitan": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Aleck64：《Hi Pai Paradise》食断规则",
+      "description": "决定麻将游戏是否允许食断，只对支持此规则的街机游戏生效。"
+    }
+  }
+}

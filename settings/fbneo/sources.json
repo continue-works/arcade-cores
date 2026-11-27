@@ -1,0 +1,6 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "source": "https://github.com/libretro/FBNeo",
+  "policy": "声明与翻译来自本机冻结二进制的实际内容探测；原始 key/value/default 保持不变，尚未完成自有中文审校。",
+  "probeContentSha256": "85d5ac08c2e0e05199cf099c1119ea2b5dd7b83050bad63bd21f15799646c5fe"
+}

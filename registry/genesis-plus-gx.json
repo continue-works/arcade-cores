@@ -1,0 +1,37 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/Genesis-Plus-GX",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:099c962e7374eb84cae9bba180c9e0e49e767b40",
+    "sha": "099c962e7374eb84cae9bba180c9e0e49e767b40",
+    "version": "0.0.0",
+    "cart_version": "0.2.0-batch1.1"
+  },
+  "name": "Genesis Plus GX",
+  "author": "Charles McDonald|Eke-Eke",
+  "license": "Non-commercial",
+  "license_marker": "Copyright",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "md",
+    "sms",
+    "gg",
+    "segacd"
+  ],
+  "license_files": [
+    "LICENSE.txt"
+  ],
+  "abi_name": "Genesis Plus GX",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "genesis_plus_gx",
+  "prebuilt_source_url": "https://github.com/libretro/Genesis-Plus-GX"
+}

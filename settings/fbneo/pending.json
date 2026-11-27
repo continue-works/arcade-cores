@@ -1,0 +1,11 @@
+{
+  "status": "settings-probed",
+  "rawSettings": 28,
+  "globalSettings": 16,
+  "gameSpecificSettingsExcluded": 12,
+  "remaining": [
+    "真实运行验收",
+    "三目标发行验收",
+    "中文文案审校"
+  ]
+}

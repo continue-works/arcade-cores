@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "beetle-pce",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/beetle-pce",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "74898c7ad0cd2d387072dd05c3c35890d5868857f20b9e99402775712916a316",
+  "icon_sha256": "623ef31d244b64e84f0eddde03d1d53230fff0efe3a08f004764b01fda7620fd",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

@@ -1,0 +1,265 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统与兼容性",
+      "description": "调整主机机型、固件和兼容行为；通常保持默认，遇到特定游戏需求时再修改。"
+    },
+    "video": {
+      "title": "画面",
+      "description": "调整渲染、清晰度、颜色和画面布局；提高画质可能增加性能开销。"
+    },
+    "audio": {
+      "title": "音频",
+      "description": "调整声音合成、滤波和通道音量；部分选项在准确性与性能之间取舍。"
+    },
+    "input": {
+      "title": "输入",
+      "description": "调整手柄、指针和按键行为，按游戏需求和实际设备选择。"
+    },
+    "network": {
+      "title": "联机与连接",
+      "description": "调整联机线缆和网络行为；相关功能还可能需要前端支持。"
+    }
+  },
+  "options": {
+    "sameboy_model": {
+      "choices": {
+        "Auto": "自动"
+      },
+      "title": "模拟主机机型（重启生效）",
+      "description": "选择 Game Boy 系列机型，不同机型可能启用游戏中的不同功能。"
+    },
+    "sameboy_auto_sgb_model": {
+      "choices": {},
+      "title": "自动识别的 Super Game Boy 机型（重启生效）",
+      "description": "自动识别为 Super Game Boy 内容时，选择具体模拟机型。"
+    },
+    "sameboy_mono_palette": {
+      "choices": {},
+      "title": "单色调色板",
+      "description": "为原版 Game Boy 游戏选择显示颜色。"
+    },
+    "sameboy_color_correction_mode": {
+      "choices": {
+        "off": "关闭"
+      },
+      "title": "彩色画面校正",
+      "description": "调整 Game Boy Color 游戏的颜色，还原不同屏幕的显示特征。"
+    },
+    "sameboy_light_temperature": {
+      "choices": {},
+      "title": "环境光色温",
+      "description": "模拟环境光对非背光屏幕颜色的影响。"
+    },
+    "sameboy_border": {
+      "choices": {
+        "never": "关闭"
+      },
+      "title": "显示边框",
+      "description": "选择何时显示核心提供的边框装饰。"
+    },
+    "sameboy_high_pass_filter_mode": {
+      "choices": {
+        "accurate": "精确",
+        "off": "关闭"
+      },
+      "title": "音频高通滤波",
+      "description": "减少直流偏移导致的爆音，关闭会保留更原始的声音输出。"
+    },
+    "sameboy_audio_interference": {
+      "choices": {
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "title": "音频干扰音量",
+      "description": "调整模拟电气干扰产生的嗡鸣声大小。"
+    },
+    "sameboy_rumble": {
+      "choices": {},
+      "title": "震动方式",
+      "description": "选择哪些内容触发震动，还需要前端和设备提供震动支持。"
+    },
+    "sameboy_link": {
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      },
+      "title": "模拟联机线缆",
+      "description": "在同时模拟两台 Game Boy 时启用两者之间的数据通信。"
+    },
+    "sameboy_model_1": {
+      "choices": {
+        "Auto": "自动"
+      },
+      "title": "主机 1：模拟主机机型（重启生效）",
+      "description": "选择 Game Boy 系列机型，不同机型可能启用游戏中的不同功能。"
+    },
+    "sameboy_auto_sgb_model_1": {
+      "choices": {},
+      "title": "主机 1：自动识别的 Super Game Boy 机型（重启生效）",
+      "description": "自动识别为 Super Game Boy 内容时，选择具体模拟机型。"
+    },
+    "sameboy_model_2": {
+      "choices": {
+        "Auto": "自动"
+      },
+      "title": "主机 2：模拟主机机型（重启生效）",
+      "description": "选择 Game Boy 系列机型，不同机型可能启用游戏中的不同功能。"
+    },
+    "sameboy_auto_sgb_model_2": {
+      "choices": {},
+      "title": "主机 2：自动识别的 Super Game Boy 机型（重启生效）",
+      "description": "自动识别为 Super Game Boy 内容时，选择具体模拟机型。"
+    },
+    "sameboy_screen_layout": {
+      "choices": {},
+      "title": "双机屏幕布局",
+      "description": "同时模拟两台主机时，调整两个画面的位置。"
+    },
+    "sameboy_mono_palette_1": {
+      "choices": {},
+      "title": "主机 1：单色调色板",
+      "description": "为原版 Game Boy 游戏选择显示颜色。"
+    },
+    "sameboy_mono_palette_2": {
+      "choices": {},
+      "title": "主机 2：单色调色板",
+      "description": "为原版 Game Boy 游戏选择显示颜色。"
+    },
+    "sameboy_color_correction_mode_1": {
+      "choices": {
+        "off": "关闭"
+      },
+      "title": "主机 1：彩色画面校正",
+      "description": "调整 Game Boy Color 游戏的颜色，还原不同屏幕的显示特征。"
+    },
+    "sameboy_color_correction_mode_2": {
+      "choices": {
+        "off": "关闭"
+      },
+      "title": "主机 2：彩色画面校正",
+      "description": "调整 Game Boy Color 游戏的颜色，还原不同屏幕的显示特征。"
+    },
+    "sameboy_light_temperature_1": {
+      "choices": {},
+      "title": "主机 1：环境光色温",
+      "description": "模拟环境光对非背光屏幕颜色的影响。"
+    },
+    "sameboy_light_temperature_2": {
+      "choices": {},
+      "title": "主机 2：环境光色温",
+      "description": "模拟环境光对非背光屏幕颜色的影响。"
+    },
+    "sameboy_audio_output": {
+      "choices": {},
+      "title": "双机声音输出",
+      "description": "选择输出哪台主机的声音；混合输出时两台主机需要使用相同的时钟速度。"
+    },
+    "sameboy_high_pass_filter_mode_1": {
+      "choices": {
+        "accurate": "精确",
+        "off": "关闭"
+      },
+      "title": "主机 1：音频高通滤波",
+      "description": "减少直流偏移导致的爆音，关闭会保留更原始的声音输出。"
+    },
+    "sameboy_high_pass_filter_mode_2": {
+      "choices": {
+        "accurate": "精确",
+        "off": "关闭"
+      },
+      "title": "主机 2：音频高通滤波",
+      "description": "减少直流偏移导致的爆音，关闭会保留更原始的声音输出。"
+    },
+    "sameboy_audio_interference_1": {
+      "choices": {
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "title": "主机 1：音频干扰音量",
+      "description": "调整模拟芯片与扬声器之间电气干扰的嗡鸣声大小。"
+    },
+    "sameboy_audio_interference_2": {
+      "choices": {
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "title": "主机 2：音频干扰音量",
+      "description": "调整模拟芯片与扬声器之间电气干扰的嗡鸣声大小。"
+    },
+    "sameboy_rumble_1": {
+      "choices": {},
+      "title": "主机 1：震动方式",
+      "description": "选择哪些内容触发震动，还需要前端和设备提供震动支持。"
+    },
+    "sameboy_rumble_2": {
+      "choices": {},
+      "title": "主机 2：震动方式",
+      "description": "选择哪些内容触发震动，还需要前端和设备提供震动支持。"
+    },
+    "sameboy_rtc": {
+      "choices": {
+        "accurate": "精确"
+      },
+      "title": "实时时钟模拟",
+      "description": "设置游戏实时时钟的工作方式，实际效果取决于游戏是否使用时钟。"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/FBNeo",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:c04f5f536a46cd19e5e327d105ed96e9f54d6b6d",
+    "sha": "c04f5f536a46cd19e5e327d105ed96e9f54d6b6d",
+    "version": "0.0.0",
+    "cart_version": "0.2.0-batch1.1"
+  },
+  "name": "FinalBurn Neo",
+  "author": "Team FBNeo",
+  "license": "Non-commercial",
+  "license_marker": "You may freely use",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "arcade",
+    "neogeo"
+  ],
+  "license_files": [
+    "LICENSE.md",
+    "src/license.txt"
+  ],
+  "abi_name": "FinalBurn Neo",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "fbneo",
+  "prebuilt_source_url": "https://github.com/libretro/FBNeo",
+  "settings_probe_stage": "retro_load_game",
+  "settings_probe_content_required": true,
+  "settings_probe_driver": "sf"
+}

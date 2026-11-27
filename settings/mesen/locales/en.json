@@ -1,0 +1,213 @@
+{
+  "groups": {
+    "system": {
+      "title": "System"
+    },
+    "video": {
+      "title": "Video"
+    },
+    "audio": {
+      "title": "Audio"
+    },
+    "input": {
+      "title": "Input"
+    },
+    "performance": {
+      "title": "Performance and timing"
+    }
+  },
+  "options": {
+    "mesen_region": {
+      "title": "Region",
+      "choices": {
+        "Auto": "Auto",
+        "NTSC": "NTSC",
+        "PAL": "PAL",
+        "Dendy": "Dendy"
+      }
+    },
+    "mesen_ramstate": {
+      "title": "Default power-on state for RAM",
+      "choices": {
+        "All 0s (Default)": "All 0s (Default)",
+        "All 1s": "All 1s",
+        "Random Values": "Random Values"
+      }
+    },
+    "mesen_fdsautoinsertdisk": {
+      "title": "FDS: Automatically insert disks",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mesen_fdsfastforwardload": {
+      "title": "FDS: Fast forward while loading",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mesen_ntsc_filter": {
+      "title": "NTSC filter",
+      "choices": {
+        "Disabled": "Disabled",
+        "Composite (Blargg)": "Composite (Blargg)",
+        "S-Video (Blargg)": "S-Video (Blargg)",
+        "RGB (Blargg)": "RGB (Blargg)",
+        "Monochrome (Blargg)": "Monochrome (Blargg)",
+        "Bisqwit 2x": "Bisqwit 2x",
+        "Bisqwit 4x": "Bisqwit 4x",
+        "Bisqwit 8x": "Bisqwit 8x"
+      }
+    },
+    "mesen_palette": {
+      "title": "Palette",
+      "choices": {
+        "Default": "Default",
+        "Composite Direct (by FirebrandX)": "Composite Direct (by FirebrandX)",
+        "Nes Classic": "Nes Classic",
+        "Nestopia (RGB)": "Nestopia (RGB)",
+        "Original Hardware (by FirebrandX)": "Original Hardware (by FirebrandX)",
+        "PVM Style (by FirebrandX)": "PVM Style (by FirebrandX)",
+        "Sony CXA2025AS": "Sony CXA2025AS",
+        "Unsaturated v6 (by FirebrandX)": "Unsaturated v6 (by FirebrandX)",
+        "YUV v3 (by FirebrandX)": "YUV v3 (by FirebrandX)",
+        "Wavebeam (by nakedarthur)": "Wavebeam (by nakedarthur)",
+        "Custom": "Custom",
+        "Raw": "Raw"
+      }
+    },
+    "mesen_overscan_vertical": {
+      "title": "Vertical Overscan",
+      "choices": {
+        "None": "None",
+        "8px": "8px",
+        "16px": "16px"
+      }
+    },
+    "mesen_overscan_horizontal": {
+      "title": "Horizontal Overscan",
+      "choices": {
+        "None": "None",
+        "8px": "8px",
+        "16px": "16px"
+      }
+    },
+    "mesen_aspect_ratio": {
+      "title": "Aspect Ratio",
+      "choices": {
+        "Auto": "Auto",
+        "No Stretching": "No Stretching",
+        "NTSC": "NTSC",
+        "PAL": "PAL",
+        "4:3": "4:3",
+        "16:9": "16:9"
+      }
+    },
+    "mesen_hdpacks": {
+      "title": "Enable HD Packs",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mesen_nospritelimit": {
+      "title": "Remove sprite limit",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mesen_screenrotation": {
+      "title": "Screen Rotation",
+      "choices": {
+        "None": "None",
+        "90 degrees": "90 degrees",
+        "180 degrees": "180 degrees",
+        "270 degrees": "270 degrees"
+      }
+    },
+    "mesen_fake_stereo": {
+      "title": "Enable fake stereo effect",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mesen_mute_triangle_ultrasonic": {
+      "title": "Reduce popping on Triangle channel",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mesen_reduce_dmc_popping": {
+      "title": "Reduce popping on DMC channel",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      }
+    },
+    "mesen_swap_duty_cycle": {
+      "title": "Swap Square channel duty cycles",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mesen_disable_noise_mode_flag": {
+      "title": "Disable Noise channel mode flag",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mesen_audio_sample_rate": {
+      "title": "Sound Output Sample Rate",
+      "choices": {
+        "96000": "96000",
+        "192000": "192000",
+        "384000": "384000",
+        "11025": "11025",
+        "22050": "22050",
+        "44100": "44100",
+        "48000": "48000"
+      }
+    },
+    "mesen_controllerturbospeed": {
+      "title": "Controller Turbo Speed",
+      "choices": {
+        "Fast": "Fast",
+        "Very Fast": "Very Fast",
+        "Disabled": "Disabled",
+        "Slow": "Slow",
+        "Normal": "Normal"
+      }
+    },
+    "mesen_shift_buttons_clockwise": {
+      "title": "Shift A/B/X/Y clockwise",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      }
+    },
+    "mesen_overclock": {
+      "title": "Overclock",
+      "choices": {
+        "None": "None",
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High",
+        "Very High": "Very High"
+      }
+    },
+    "mesen_overclock_type": {
+      "title": "Overclock Type",
+      "choices": {
+        "Before NMI (Recommended)": "Before NMI (Recommended)",
+        "After NMI": "After NMI"
+      }
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "audio",
+    "input",
+    "system",
+    "performance"
+  ],
+  "options": {
+    "pce_palette": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pce_aspect_ratio": {
+      "group": "video"
+    },
+    "pce_scaling": {
+      "group": "video"
+    },
+    "pce_hires_blend": {
+      "group": "video"
+    },
+    "pce_h_overscan": {
+      "group": "video"
+    },
+    "pce_initial_scanline": {
+      "group": "video"
+    },
+    "pce_last_scanline": {
+      "group": "video"
+    },
+    "pce_psgrevision": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pce_resamp_quality": {
+      "group": "audio"
+    },
+    "pce_mouse_sensitivity": {
+      "group": "input"
+    },
+    "pce_up_down_allowed": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_disable_softreset": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_multitap": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_default_joypad_type_p1": {
+      "group": "input"
+    },
+    "pce_default_joypad_type_p2": {
+      "group": "input"
+    },
+    "pce_default_joypad_type_p3": {
+      "group": "input"
+    },
+    "pce_default_joypad_type_p4": {
+      "group": "input"
+    },
+    "pce_default_joypad_type_p5": {
+      "group": "input"
+    },
+    "pce_Turbo_Toggling": {
+      "group": "input"
+    },
+    "pce_turbo_toggle_hotkey": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_Turbo_Delay": {
+      "group": "input"
+    },
+    "pce_p0_turbo_I_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p0_turbo_II_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p1_turbo_I_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p1_turbo_II_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p2_turbo_I_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p2_turbo_II_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p3_turbo_I_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p3_turbo_II_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p4_turbo_I_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_p4_turbo_II_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_cdimagecache": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "pce_cdbios": {
+      "group": "system"
+    },
+    "pce_arcadecard": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_cdspeed": {
+      "group": "system"
+    },
+    "pce_adpcmextraprec": {
+      "group": "system"
+    },
+    "pce_adpcmvolume": {
+      "group": "system"
+    },
+    "pce_cddavolume": {
+      "group": "system"
+    },
+    "pce_cdpsgvolume": {
+      "group": "system"
+    },
+    "pce_nospritelimit": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pce_ocmultiplier": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    }
+  },
+  "excludedOptions": {
+    "pce_show_advanced_input_settings": "仅控制上游菜单的高级输入参数可见性；Continue 已直接展示，不作为运行选项。"
+  }
+}

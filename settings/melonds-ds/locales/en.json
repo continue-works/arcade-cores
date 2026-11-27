@@ -1,0 +1,1710 @@
+{
+  "groups": {
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Sound synthesis, filters and channel levels. Some settings trade accuracy for performance."
+    },
+    "performance": {
+      "title": "Performance and timing",
+      "description": "CPU execution, frame skipping and timing. Change one option at a time and check stability."
+    },
+    "network": {
+      "title": "Link and network",
+      "description": "Link cables and network behavior. These features may also require frontend support."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    }
+  },
+  "options": {
+    "melonds_mic_input": {
+      "title": "Microphone Input Mode",
+      "choices": {
+        "silence": "Silence",
+        "blow": "Blow",
+        "noise": "Noise",
+        "microphone": "Microphone"
+      },
+      "description": "Choose the sound that the emulated microphone will receive:\n\nSilence: No audio input.\nBlow: Loop a built-in blowing sound.\nNoise: Random white noise.\nMicrophone: Use your real microphone if available, fall back to Silence if not."
+    },
+    "melonds_mic_input_active": {
+      "title": "Microphone Button Mode",
+      "choices": {
+        "hold": "Hold",
+        "toggle": "Toggle",
+        "always": "Always"
+      },
+      "description": "Set the behavior of the Microphone button, even if Microphone Input Mode is set to Blow or Noise. The emulated microphone receives silence when disabled by the button.\n\nHold: Button enables mic input while held.\nToggle: Button enables mic input when pressed, disables it when pressed again.\nAlways: Button is ignored, mic input is always enabled.\n\nIgnored if Microphone Input Mode is set to Silence."
+    },
+    "melonds_audio_bitdepth": {
+      "title": "Audio Bit Depth",
+      "choices": {
+        "auto": "Automatic",
+        "10bit": "10-bit",
+        "16bit": "16-bit"
+      },
+      "description": "The number of bits used for each audio sample. Automatic matches the original hardware's behavior by using 10-bit audio for DS mode and 16-bit audio for DSi mode. If unsure, set to Automatic."
+    },
+    "melonds_audio_interpolation": {
+      "title": "Audio Interpolation",
+      "choices": {
+        "disabled": "disabled",
+        "linear": "Linear",
+        "cosine": "Cosine",
+        "cubic": "Cubic",
+        "gaussian": "Gaussian"
+      },
+      "description": "Interpolates audio output for improved quality. Disable this to match the behavior of the original DS hardware."
+    },
+    "melonds_jit_enable": {
+      "title": "JIT Recompiler",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Recompiles emulated machine code into native code as it runs, considerably improving performance over plain interpretation. Takes effect at next restart. If unsure, leave enabled."
+    },
+    "melonds_jit_block_size": {
+      "title": "Block Size",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32"
+      },
+      "description": "Sets the number of instructions handled by a compiled block; larger blocks can affect speed and compatibility."
+    },
+    "melonds_jit_branch_optimisations": {
+      "title": "Branch Optimizations",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Optimizes branch handling when the JIT compiler is available."
+    },
+    "melonds_jit_literal_optimisations": {
+      "title": "Literal Optimizations",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Optimizes literal handling when the JIT compiler is available."
+    },
+    "melonds_mac_address_mode": {
+      "title": "Network MAC Address Mode",
+      "choices": {
+        "firmware": "Set from firmware",
+        "from-username": "Derive from libretro username"
+      },
+      "description": "Configures how the emulated console's MAC address is set. Changing this option might make local multiplayer impossible or block access to save files in games that use the MAC address to prevent tampering of save files (i.e. Pokémon).\nNo relation to the direct mode interface. Changes take effect at next restart.\nSee https://bit.ly/4fJtWKN for more information."
+    },
+    "melonds_network_mode": {
+      "title": "Networking Mode",
+      "choices": {
+        "disabled": "disabled",
+        "indirect": "Indirect",
+        "direct": "Direct"
+      },
+      "description": "Configures how melonDS DS emulates Nintendo WFC. If unsure, use Indirect mode.\n\nIndirect: Use libslirp to emulate the DS's network stack. Simple and needs no setup.\nDirect: Routes emulated Wi-Fi packets to the host's network interface. Faster and more reliable, but requires an ethernet connection and that libpcap is installed. If unavailable, falls back to Indirect mode.\n\nChanges take effect at next restart. Not related to local multiplayer."
+    },
+    "melonds_show_cursor": {
+      "title": "Cursor Mode",
+      "choices": {
+        "disabled": "Never",
+        "touching": "While Touching",
+        "timeout": "Until Timeout",
+        "always": "Always"
+      },
+      "description": "Determines when a cursor should appear on the bottom screen. Never is recommended for touch screens; the other settings are best suited for mouse or joystick input."
+    },
+    "melonds_cursor_timeout": {
+      "title": "Cursor Timeout",
+      "choices": {
+        "1": "1 second",
+        "2": "2 seconds",
+        "3": "3 seconds",
+        "5": "5 seconds",
+        "10": "10 seconds",
+        "15": "15 seconds",
+        "20": "20 seconds",
+        "30": "30 seconds",
+        "60": "60 seconds"
+      },
+      "description": "If Cursor Mode is set to \"Until Timeout\", then the cursor will be hidden if it hasn't been moved for a certain time."
+    },
+    "melonds_touch_mode": {
+      "title": "Touch Mode",
+      "choices": {
+        "joystick": "Joystick",
+        "touch": "Pointer",
+        "auto": "Auto"
+      },
+      "description": "Determines how the console's touch screen is emulated.\n\nJoystick: Use a joystick to control the cursor. Recommended if you don't have a mouse or a real touch screen available.\nPointer: Use your mouse or touch screen to control the cursor.\nAuto: Use either Joystick or Pointer, depending on which you last touched.\n\nIf unsure, set to Auto."
+    },
+    "melonds_joystick_cursor_deadzone": {
+      "title": "Joystick Cursor Deadzone",
+      "choices": {
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%"
+      },
+      "description": "If the joystick is within this deadzone the cursor will not move."
+    },
+    "melonds_joystick_cursor_maxspeed": {
+      "title": "Joystick Cursor Max Speed",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      },
+      "description": "Set the max speed for the joystick cursor."
+    },
+    "melonds_joystick_cursor_response": {
+      "title": "Joystick Cursor Response",
+      "choices": {
+        "100": "Linear",
+        "200": "Quadratic"
+      },
+      "description": "Set the response curve for the joystick cursor.\nLinear is a response curve where the cursor speed is 1:1 with the joystick input.\nQuadratic is a response curve that reduces the sensitivity near the joystick center for finer control, but increases the sensitivity near the edges"
+    },
+    "melonds_joystick_cursor_speedup": {
+      "title": "Joystick Cursor Multiplier",
+      "choices": {
+        "33": "33%",
+        "50": "50%",
+        "66": "66%",
+        "150": "150%",
+        "200": "200%",
+        "250": "250%",
+        "300": "300%"
+      },
+      "description": "Set the multiplier for the joystick cursor when the speedup/slowdown pointer button (L2 by default) is held"
+    },
+    "melonds_number_of_screen_layouts": {
+      "title": "# of Screen Layouts",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8"
+      },
+      "description": "The number of screen layouts to cycle through with the Next Layout button."
+    },
+    "melonds_screen_layout1": {
+      "title": "Screen Layout #1",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout2": {
+      "title": "Screen Layout #2",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout3": {
+      "title": "Screen Layout #3",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout4": {
+      "title": "Screen Layout #4",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout5": {
+      "title": "Screen Layout #5",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout6": {
+      "title": "Screen Layout #6",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout7": {
+      "title": "Screen Layout #7",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_screen_layout8": {
+      "title": "Screen Layout #8",
+      "choices": {
+        "top-bottom": "Top/Bottom",
+        "bottom-top": "Bottom/Top",
+        "left-right": "Left/Right",
+        "right-left": "Right/Left",
+        "top": "Top Only",
+        "bottom": "Bottom Only",
+        "largescreen-top": "Large Screen (Focus Top)",
+        "largescreen-bottom": "Large Screen (Focus Bottom)",
+        "flipped-largescreen-top": "Flipped Large Screen (Focus Top)",
+        "flipped-largescreen-bottom": "Flipped Large Screen (Focus Bottom)",
+        "hybrid-top": "Hybrid (Focus Top)",
+        "hybrid-bottom": "Hybrid (Focus Bottom)",
+        "flipped-hybrid-top": "Flipped Hybrid (Focus Top)",
+        "flipped-hybrid-bottom": "Flipped Hybrid (Focus Bottom)",
+        "rotate-left": "Rotated Left",
+        "rotate-right": "Rotated Right",
+        "rotate-180": "Upside Down"
+      },
+      "description": "Configures this screen-layout preset for use when switching layouts."
+    },
+    "melonds_hybrid_ratio": {
+      "title": "Hybrid/Largescreen Ratio",
+      "choices": {
+        "2": "2:1",
+        "3": "3:1"
+      },
+      "description": "The size of the larger screen relative to the smaller ones when using a hybrid or largescreen layout."
+    },
+    "melonds_hybrid_small_screen": {
+      "title": "Hybrid Small Screen Mode",
+      "choices": {
+        "one": "Show Opposite Screen",
+        "both": "Show Both Screens"
+      },
+      "description": "Choose which screens will be shown when using a hybrid layout."
+    },
+    "melonds_opengl_filtering": {
+      "title": "Hybrid/Largescreen Filtering",
+      "choices": {
+        "nearest": "Nearest",
+        "linear": "Linear"
+      },
+      "description": "Affects how the hybrid/largescreen screen is scaled up.\n\nNearest: No filtering. Graphics look blocky.\nLinear: Smooth scaling.\n"
+    },
+    "melonds_screen_gap": {
+      "title": "Screen Gap",
+      "choices": {
+        "0": "None",
+        "1": "1px",
+        "2": "2px",
+        "3": "3px",
+        "4": "4px",
+        "5": "5px",
+        "6": "6px",
+        "7": "7px",
+        "8": "8px",
+        "9": "9px",
+        "10": "10px",
+        "11": "11px",
+        "12": "12px",
+        "13": "13px",
+        "14": "14px",
+        "15": "15px",
+        "16": "16px",
+        "17": "17px",
+        "18": "18px",
+        "19": "19px",
+        "20": "20px",
+        "21": "21px",
+        "22": "22px",
+        "23": "23px",
+        "24": "24px",
+        "25": "25px",
+        "26": "26px",
+        "27": "27px",
+        "28": "28px",
+        "29": "29px",
+        "30": "30px",
+        "31": "31px",
+        "32": "32px",
+        "33": "33px",
+        "34": "34px",
+        "35": "35px",
+        "36": "36px",
+        "37": "37px",
+        "38": "38px",
+        "39": "39px",
+        "40": "40px",
+        "41": "41px",
+        "42": "42px",
+        "43": "43px",
+        "44": "44px",
+        "45": "45px",
+        "46": "46px",
+        "47": "47px",
+        "48": "48px",
+        "49": "49px",
+        "50": "50px",
+        "51": "51px",
+        "52": "52px",
+        "53": "53px",
+        "54": "54px",
+        "55": "55px",
+        "56": "56px",
+        "57": "57px",
+        "58": "58px",
+        "59": "59px",
+        "60": "60px",
+        "61": "61px",
+        "62": "62px",
+        "63": "63px",
+        "64": "64px",
+        "65": "65px",
+        "66": "66px",
+        "67": "67px",
+        "68": "68px",
+        "69": "69px",
+        "70": "70px",
+        "71": "71px",
+        "72": "72px",
+        "73": "73px",
+        "74": "74px",
+        "75": "75px",
+        "76": "76px",
+        "77": "77px",
+        "78": "78px",
+        "79": "79px",
+        "80": "80px",
+        "81": "81px",
+        "82": "82px",
+        "83": "83px",
+        "84": "84px",
+        "85": "85px",
+        "86": "86px",
+        "87": "87px",
+        "88": "88px",
+        "89": "89px",
+        "90": "90px",
+        "91": "91px",
+        "92": "92px",
+        "93": "93px",
+        "94": "94px",
+        "95": "95px",
+        "96": "96px",
+        "97": "97px",
+        "98": "98px",
+        "99": "99px",
+        "100": "100px",
+        "101": "101px",
+        "102": "102px",
+        "103": "103px",
+        "104": "104px",
+        "105": "105px",
+        "106": "106px",
+        "107": "107px",
+        "108": "108px",
+        "109": "109px",
+        "110": "110px",
+        "111": "111px",
+        "112": "112px",
+        "113": "113px",
+        "114": "114px",
+        "115": "115px",
+        "116": "116px",
+        "117": "117px",
+        "118": "118px",
+        "119": "119px",
+        "120": "120px",
+        "121": "121px",
+        "122": "122px",
+        "123": "123px",
+        "124": "124px",
+        "125": "125px",
+        "126": "126px"
+      },
+      "description": "Choose how large the gap between the screens should be. Vertical layouts (including rotations) only. Dimensions exclude the effects of the frontend's scaling."
+    },
+    "melonds_secondary_screen_scale": {
+      "title": "Secondary Screen Scale",
+      "choices": {
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%",
+        "100": "100%"
+      },
+      "description": "The size of the secondary screen relative to the primary screen. Applies to vertical layouts (Top/Bottom, Bottom/Top). At 100%, both screens are the same size. At 50%, the secondary screen is half the width and height of the primary screen."
+    },
+    "melonds_secondary_screen_filtering": {
+      "title": "Secondary Screen Filtering",
+      "choices": {
+        "nearest": "Nearest",
+        "linear": "Linear"
+      },
+      "description": "Affects how the secondary screen is scaled down.\n\nNearest: No filtering. Graphics look blocky.\nLinear: Smooth scaling. Recommended when using Secondary Screen Scale below 100%.\n"
+    },
+    "melonds_firmware_wfc_dns": {
+      "title": "DNS Override",
+      "choices": {
+        "178.62.43.212": "Kaeru WFC (178.62.43.212)",
+        "172.104.88.237": "AltWFC (172.104.88.237)",
+        "95.217.77.181": "Wiimmfi (95.217.77.181)",
+        "0.0.0.0": "Force Default DNS",
+        "default": "Don't Override"
+      },
+      "description": "The DNS server to use for the emulated access point (\"melonAP\"). Use this to play online with custom servers that reimplement the discontinued Nintendo Wi-Fi Connection services. Game support depends on the server. \nSome internet service providers may block requests to these servers. If this is the case for you, see https://tinyurl.com/393cb755 for a workaround.\n\nThe listed servers are not affiliated with libretro, Nintendo, the melonDS team, or this core's author. Please respect other players and follow the server's rules.\n\nIf unsure, leave on Kaeru WFC. Changes take effect at next restart."
+    },
+    "melonds_firmware_language": {
+      "title": "Language",
+      "choices": {
+        "auto": "Use Host",
+        "en": "English",
+        "ja": "Japanese",
+        "fr": "French",
+        "de": "German",
+        "it": "Italian",
+        "es": "Spanish",
+        "default": "Don't Override"
+      },
+      "description": "Overrides the language mode of the emulated console.\n\nUse Host: Uses the frontend's language if supported by the console.\nDon't Override: Use whatever language is already set on the firmware. This is the fallback behavior if the emulated DS (or DSi NAND) doesn't support the frontend's language.\n\nNot every game honors this setting. Changes take effect at next restart."
+    },
+    "melonds_firmware_username": {
+      "title": "Username",
+      "choices": {
+        "guess_username": "Guess",
+        "melonDS DS": "melonDS DS",
+        "existing_username": "Don't Override"
+      },
+      "description": "Overrides the username given to the emulated console.\n\nDon't Override: Uses whatever name is defined on the firmware.\nGuess: Try to get your username from the frontend. If that fails, try the USER, USERNAME, and LOGNAME environment variables.\nmelonDS DS: Uses \"melonDS DS\". This is the default if nothing else works.\n\nNames are truncated to 10 characters. Changes take effect at next restart."
+    },
+    "melonds_firmware_favorite_color": {
+      "title": "Favorite Color",
+      "choices": {
+        "0": "Gray",
+        "1": "Brown",
+        "2": "Red",
+        "3": "Light Pink",
+        "4": "Orange",
+        "5": "Yellow",
+        "6": "Lime",
+        "7": "Light Green",
+        "8": "Dark Green",
+        "9": "Turquoise",
+        "10": "Light Blue",
+        "11": "Blue",
+        "12": "Dark Blue",
+        "13": "Dark Purple",
+        "14": "Light Purple",
+        "15": "Dark Pink",
+        "default": "Don't Override"
+      },
+      "description": "The theme (\"favorite color\") of the emulated console. Changes take effect at next restart."
+    },
+    "melonds_firmware_birth_month": {
+      "title": "Birth Month",
+      "choices": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December",
+        "default": "Don't Override"
+      },
+      "description": "The month of your birthday. Changes take effect at next restart."
+    },
+    "melonds_firmware_birth_day": {
+      "title": "Birth Day",
+      "choices": {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd",
+        "4": "4th",
+        "5": "5th",
+        "6": "6th",
+        "7": "7th",
+        "8": "8th",
+        "9": "9th",
+        "10": "10th",
+        "11": "11th",
+        "12": "12th",
+        "13": "13th",
+        "14": "14th",
+        "15": "15th",
+        "16": "16th",
+        "17": "17th",
+        "18": "18th",
+        "19": "19th",
+        "20": "20th",
+        "21": "21st",
+        "22": "22nd",
+        "23": "23rd",
+        "24": "24th",
+        "25": "25th",
+        "26": "26th",
+        "27": "27th",
+        "28": "28th",
+        "29": "29th",
+        "30": "30th",
+        "31": "31st",
+        "default": "Don't Override"
+      },
+      "description": "The day within the month of your birthday. Changes take effect at next restart."
+    },
+    "melonds_firmware_enable_alarm": {
+      "title": "Enable Alarm",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled",
+        "default": "Don't Override"
+      },
+      "description": "Whether the emulated console's alarm is enabled. Changes take effect at next restart."
+    },
+    "melonds_firmware_alarm_hour": {
+      "title": "Alarm Hour",
+      "choices": {
+        "0": "12 AM",
+        "1": "1 AM",
+        "2": "2 AM",
+        "3": "3 AM",
+        "4": "4 AM",
+        "5": "5 AM",
+        "6": "6 AM",
+        "7": "7 AM",
+        "8": "8 AM",
+        "9": "9 AM",
+        "10": "10 AM",
+        "11": "11 AM",
+        "12": "12 PM",
+        "13": "1 PM",
+        "14": "2 PM",
+        "15": "3 PM",
+        "16": "4 PM",
+        "17": "5 PM",
+        "18": "6 PM",
+        "19": "7 PM",
+        "20": "8 PM",
+        "21": "9 PM",
+        "22": "10 PM",
+        "23": "11 PM",
+        "default": "Don't Override"
+      },
+      "description": "The hour of the configured alarm. Changes take effect at next restart."
+    },
+    "melonds_firmware_alarm_minute": {
+      "title": "Alarm Minute",
+      "choices": {
+        "0": "00",
+        "1": "01",
+        "2": "02",
+        "3": "03",
+        "4": "04",
+        "5": "05",
+        "6": "06",
+        "7": "07",
+        "8": "08",
+        "9": "09",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "default": "Don't Override"
+      },
+      "description": "The minute of the configured alarm. Changes take effect at next restart."
+    },
+    "melonds_console_mode": {
+      "title": "Console Mode",
+      "choices": {
+        "auto": "Auto",
+        "ds": "DS",
+        "dsi": "DSi (experimental)"
+      },
+      "description": "Whether to emulate a Nintendo DS or a Nintendo DSi.\n\nAuto uses DSi mode for games that need a DSi, and DS mode for everything else. The DS and DSi settings force the corresponding console; this is mostly useful for homebrew development.\n\nDSi mode has some limits:\n\n- Native BIOS/firmware/NAND files must be provided, including for the regular DS.\n- Some features (such as savestates) are not available in DSi mode.\n\nSee the DSi-specific options in this category for more information. If unsure, use Auto. Changes take effect at the next restart."
+    },
+    "melonds_slot2_device": {
+      "title": "Slot-2 Device",
+      "choices": {
+        "auto": "Auto",
+        "rumble-pak": "Rumble Pak",
+        "expansion-pak": "Memory Expansion Pak",
+        "solar1": "Solar Sensor (Boktai 1)",
+        "solar2": "Solar Sensor (Boktai 2)",
+        "solar3": "Solar Sensor (Boktai 3)",
+        "motion-pak-homebrew": "Motion Pak (Homebrew)",
+        "motion-pak-retail": "Motion Pack (Retail)"
+      },
+      "description": "The peripheral that will be inserted into the emulated console's Slot-2. Ignored in DSi mode, or if a GBA ROM is explicitly loaded. If a GBA ROM for any game in the Boktai trilogy is inserted, the corresponding Solar Sensor setting will be forced. In supported NDS games, each Boktai cart will have different effects. The Motion Paks read your device's accelerometer (and its gyroscope, for the homebrew pak) if the frontend supports them; otherwise, they act as if the console is lying flat and still. \nChanges take effect at next core start."
+    },
+    "melonds_rumble_intensity": {
+      "title": "Rumble Intensity",
+      "choices": {
+        "0": "Off",
+        "6554": "10%",
+        "13107": "20%",
+        "19661": "30%",
+        "26214": "40%",
+        "32768": "50%",
+        "39321": "60%",
+        "45875": "70%",
+        "52428": "80%",
+        "58982": "90%",
+        "65535": "100%"
+      },
+      "description": "How hard the Rumble Pak drives your controller's motors. The emulated Rumble Pak has no volume control of its own, so this scales whatever the game asks for.\n\nIgnored unless \"Slot-2 Device\" is set to Rumble Pak."
+    },
+    "melonds_rumble_type": {
+      "title": "Rumble Motors",
+      "choices": {
+        "both": "Both",
+        "strong": "Strong Only",
+        "weak": "Weak Only"
+      },
+      "description": "Which of your controller's motors the Rumble Pak drives. Most controllers pair a heavy motor with a lighter one; which feels closer to a real Rumble Pak depends on the controller.\n\nIgnored unless \"Slot-2 Device\" is set to Rumble Pak."
+    },
+    "melonds_solar_sensor_host_sensor": {
+      "title": "Use Host Light Sensor",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, the emulated solar sensor's light input will come from your device's real luminance sensor if available. If disabled or no sensor is available, the emulated sensor can be manually controlled with the following button combos:\n\n- L+A+Up or L+A+Down\n- Select+Up or Select+Down\n- Your mouse wheel\n\nIgnored unless \"Slot-2 Device\" is set to Solar Sensor, or if a ROM for any game in the Boktai trilogy (any region) is inserted in the emulated console's Slot-2. If unsure, leave enabled."
+    },
+    "melonds_sysfile_mode": {
+      "title": "BIOS/Firmware Mode (DS Mode)",
+      "choices": {
+        "native": "Native",
+        "builtin": "Built-In"
+      },
+      "description": "Determines whether melonDS uses native BIOS/firmware dumps or its own built-in replacements. Only applies to DS mode, as DSi mode always requires native BIOS and firmware dumps.\n\nNative mode uses BIOS and firmware files from a real DS. Place your dumps of these in the system directory or its \"melonDS DS\" subdirectory and name them as follows:\n\n- DS BIOS: bios7.bin, bios9.bin\n- DSi BIOS: dsi_bios7.bin, dsi_bios9.bin\n- Firmware: See the \"DS Firmware\" and \"DSi Firmware\" options.\n- DSi NAND: See the \"DSi NAND \" option.\n\nFalls back to Built-In if any BIOS/firmware file isn't found.\n\nBuilt-In mode uses melonDS's built-in BIOS and firmware, and is suitable for most games.\n\nChanges take effect at next restart."
+    },
+    "melonds_firmware_nds_path": {
+      "title": "DS Firmware",
+      "choices": {
+        "/notfound": "None found..."
+      },
+      "description": "Select a firmware image to use for DS mode. Files are listed here if they:\n\n- Are inside the frontend's system directory, or a subdirectory named \"melonDS DS\".\n- Are exactly 131,072 bytes (128KB), 262,144 bytes (256KB), or 524,288 bytes (512KB) long.\n- Contain valid header data for DS firmware.\n\nNintendo WFC IDs are saved to firmware, so switching firmware images may result in the loss of some WFC data. Ignored in DSi mode or if BIOS/Firmware Mode is Built-In. Changes take effect at next restart."
+    },
+    "melonds_firmware_dsi_path": {
+      "title": "DSi Firmware",
+      "choices": {
+        "/notfound": "None found..."
+      },
+      "description": "Select a firmware image to use for DSi mode. Files are listed here if they:\n\n- Are inside the frontend's system directory, or a subdirectory named \"melonDS DS\".\n- Are exactly 131,072 bytes (128KB), 262,144 bytes (256KB), or 524,288 bytes (512KB) long.\n- Contain valid header data for DSi firmware.\n\nNintendo WFC IDs are saved to firmware, so switching firmware images may result in the loss of some WFC data. Changes take effect at next restart."
+    },
+    "melonds_dsi_nand_path": {
+      "title": "DSi NAND Path",
+      "choices": {
+        "/auto": "Auto (match ROM region)",
+        "/notfound": "None found..."
+      },
+      "description": "Select a DSi NAND image to use. Required when using DSi mode. Files are listed here if they:\n\n- Are inside the frontend's system directory, or a subdirectory named \"melonDS DS\".\n- Are exactly 251,658,304 bytes (240MB) or 257,425,472 bytes (245.5MB) long with valid footer data, OR;\n- Are 64 bytes shorter than these lengths and contain equivalent data at file offset 0xFF800.\n\nSet to \"Auto\" to let the core pick a NAND image whose region matches the loaded DSiWare ROM. Changes take effect at next restart."
+    },
+    "melonds_boot_mode": {
+      "title": "Boot Mode",
+      "choices": {
+        "direct": "Direct",
+        "native": "Native"
+      },
+      "description": "Determines how melonDS boots games.\n\nNative: Load games through the system menu, similar to the real DS/DSi boot process. Requires native BIOS and firmware files in the system directory.\nDirect: Skip the system menu and go straight to the game. Supported for DSiWare if native DSi system files are available.\n\nIgnored if loaded without a game (Native is forced) or if using Built-In BIOS/Firmware (Direct is forced). Changes take effect at next restart."
+    },
+    "melonds_dsi_sdcard": {
+      "title": "Virtual SD Card (DSi)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, a virtual SD card will be made available to the emulated DSi. The card image must be within the frontend's system directory and be named dsi_sd_card.bin. If no image exists, a 4GB virtual SD card will be created. Ignored in DS mode. Changes take effect at next boot."
+    },
+    "melonds_dsi_sdcard_readonly": {
+      "title": "Read-Only Mode (DSi)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, the emulated DSi sees the virtual SD card as read-only. Changes take effect with next restart."
+    },
+    "melonds_dsi_sdcard_sync_sdcard_to_host": {
+      "title": "Sync SD Card to Host (DSi)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, the virtual SD card's files will be synced to this core's save directory. Enable this if you want to add files to the virtual SD card from outside the core. Syncing happens when loading and unloading a game, so external changes won't have any effect while the core is running. Takes effect at the next boot. Adjusting this setting may overwrite existing save data."
+    },
+    "melonds_homebrew_sdcard": {
+      "title": "Virtual SD Card",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, a virtual SD card will be made available to homebrew DS games. The card image must be within the frontend's system directory and be named dldi_sd_card.bin. If no image exists, a 4GB virtual SD card will be created. Ignored for retail games. Changes take effect at next boot."
+    },
+    "melonds_homebrew_readonly": {
+      "title": "Read-Only Mode",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, homebrew applications will see the virtual SD card as read-only. Changes take effect with next restart."
+    },
+    "melonds_homebrew_sync_sdcard_to_host": {
+      "title": "Sync SD Card to Host",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, the virtual SD card's files will be synced to this core's save directory. Enable this if you want to add files to the virtual SD card from outside the core. Syncing happens when loading and unloading a game, so external changes won't have any effect while the core is running. Takes effect at the next boot. Adjusting this setting may overwrite existing save data."
+    },
+    "melonds_battery_update_interval": {
+      "title": "Battery Update Interval",
+      "choices": {
+        "1": "1 second",
+        "2": "2 seconds",
+        "3": "3 seconds",
+        "5": "5 seconds",
+        "10": "10 seconds",
+        "15": "15 seconds",
+        "20": "20 seconds",
+        "30": "30 seconds",
+        "60": "60 seconds"
+      },
+      "description": "How often the emulated console's battery should be updated. Ignored if the frontend can't get the device's battery level."
+    },
+    "melonds_ds_battery_ok_threshold": {
+      "title": "DS Low Battery Threshold",
+      "choices": {
+        "0": "Always OK",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%",
+        "100": "Always Low"
+      },
+      "description": "If the host's battery level falls below this percentage, the emulated DS will report that its battery level is low. Ignored if running in DSi mode, no battery is available, or the frontend can't query the power status."
+    },
+    "melonds_start_time_mode": {
+      "title": "Time Mode",
+      "choices": {
+        "real": "Real",
+        "sync": "Synchronized",
+        "relative": "Relative",
+        "absolute": "Absolute"
+      },
+      "description": "The initial time of the emulated console's internal clock.\n\n- Real: Start in sync with your device's clock.\n- Synchronized: Synchronize the emulated clock to your device's clock. May cause unexpected behavior in some games when rewinding or fast-forwarding.\n- Relative: Start in sync with your device's clock, plus or minus a specified offset. Will be constrained to dates that the DS can represent.\n- Absolute: Start at a specific date and time, regardless of your device's clock.\n\nAll dates and times are in your local timezone. Changes take effect at next restart."
+    },
+    "melonds_start_time_relative_year_offset": {
+      "title": "Starting Time Offset (Years)",
+      "choices": {
+        "-20": "-20 years",
+        "-19": "-19 years",
+        "-18": "-18 years",
+        "-17": "-17 years",
+        "-16": "-16 years",
+        "-15": "-15 years",
+        "-14": "-14 years",
+        "-13": "-13 years",
+        "-12": "-12 years",
+        "-11": "-11 years",
+        "-10": "-10 years",
+        "-9": "-9 years",
+        "-8": "-8 years",
+        "-7": "-7 years",
+        "-6": "-6 years",
+        "-5": "-5 years",
+        "-4": "-4 years",
+        "-3": "-3 years",
+        "-2": "-2 years",
+        "-1": "-1 year",
+        "0": "None",
+        "1": "+1 year",
+        "2": "+2 years",
+        "3": "+3 years",
+        "4": "+4 years",
+        "5": "+5 years",
+        "6": "+6 years",
+        "7": "+7 years",
+        "8": "+8 years",
+        "9": "+9 years",
+        "10": "+10 years",
+        "11": "+11 years",
+        "12": "+12 years",
+        "13": "+13 years",
+        "14": "+14 years",
+        "15": "+15 years",
+        "16": "+16 years",
+        "17": "+17 years",
+        "18": "+18 years",
+        "19": "+19 years",
+        "20": "+20 years"
+      },
+      "description": "The number of years to offset the starting time by. Only used when Starting Time Mode is Relative. Changes take effect at next restart."
+    },
+    "melonds_start_time_relative_day_offset": {
+      "title": "Starting Time Offset (Days)",
+      "choices": {
+        "-364": "-364 days",
+        "-180": "-180 days",
+        "-150": "-150 days",
+        "-120": "-120 days",
+        "-90": "-90 days",
+        "-60": "-60 days",
+        "-30": "-30 days",
+        "-14": "-14 days",
+        "-13": "-13 days",
+        "-12": "-12 days",
+        "-11": "-11 days",
+        "-10": "-10 days",
+        "-9": "-9 days",
+        "-8": "-8 days",
+        "-7": "-7 days",
+        "-6": "-6 days",
+        "-5": "-5 days",
+        "-4": "-4 days",
+        "-3": "-3 days",
+        "-2": "-2 days",
+        "-1": "-1 day",
+        "0": "None",
+        "1": "+1 day",
+        "2": "+2 days",
+        "3": "+3 days",
+        "4": "+4 days",
+        "5": "+5 days",
+        "6": "+6 days",
+        "7": "+7 days",
+        "8": "+8 days",
+        "9": "+9 days",
+        "10": "+10 days",
+        "11": "+11 days",
+        "12": "+12 days",
+        "13": "+13 days",
+        "14": "+14 days",
+        "30": "+30 days",
+        "60": "+60 days",
+        "90": "+90 days",
+        "120": "+120 days",
+        "150": "+150 days",
+        "180": "+180 days",
+        "364": "+364 days"
+      },
+      "description": "The number of days to offset the starting time by. Only used when Starting Time Mode is Relative. Changes take effect at next restart."
+    },
+    "melonds_start_time_relative_hour_offset": {
+      "title": "Starting Time Offset (Hours)",
+      "choices": {
+        "-23": "-23 hours",
+        "-22": "-22 hours",
+        "-21": "-21 hours",
+        "-20": "-20 hours",
+        "-19": "-19 hours",
+        "-18": "-18 hours",
+        "-17": "-17 hours",
+        "-16": "-16 hours",
+        "-15": "-15 hours",
+        "-14": "-14 hours",
+        "-13": "-13 hours",
+        "-12": "-12 hours",
+        "-11": "-11 hours",
+        "-10": "-10 hours",
+        "-9": "-9 hours",
+        "-8": "-8 hours",
+        "-7": "-7 hours",
+        "-6": "-6 hours",
+        "-5": "-5 hours",
+        "-4": "-4 hours",
+        "-3": "-3 hours",
+        "-2": "-2 hours",
+        "-1": "-1 hour",
+        "0": "None",
+        "1": "+1 hour",
+        "2": "+2 hours",
+        "3": "+3 hours",
+        "4": "+4 hours",
+        "5": "+5 hours",
+        "6": "+6 hours",
+        "7": "+7 hours",
+        "8": "+8 hours",
+        "9": "+9 hours",
+        "10": "+10 hours",
+        "11": "+11 hours",
+        "12": "+12 hours",
+        "13": "+13 hours",
+        "14": "+14 hours",
+        "15": "+15 hours",
+        "16": "+16 hours",
+        "17": "+17 hours",
+        "18": "+18 hours",
+        "19": "+19 hours",
+        "20": "+20 hours",
+        "21": "+21 hours",
+        "22": "+22 hours",
+        "23": "+23 hours"
+      },
+      "description": "The number of hours to offset the starting time by. Only used when Starting Time Mode is Relative. Changes take effect at next restart."
+    },
+    "melonds_start_time_relative_minute_offset": {
+      "title": "Starting Time Offset (Minutes)",
+      "choices": {
+        "-59": "-59 minutes",
+        "-58": "-58 minutes",
+        "-57": "-57 minutes",
+        "-56": "-56 minutes",
+        "-55": "-55 minutes",
+        "-54": "-54 minutes",
+        "-53": "-53 minutes",
+        "-52": "-52 minutes",
+        "-51": "-51 minutes",
+        "-50": "-50 minutes",
+        "-49": "-49 minutes",
+        "-48": "-48 minutes",
+        "-47": "-47 minutes",
+        "-46": "-46 minutes",
+        "-45": "-45 minutes",
+        "-44": "-44 minutes",
+        "-43": "-43 minutes",
+        "-42": "-42 minutes",
+        "-41": "-41 minutes",
+        "-40": "-40 minutes",
+        "-39": "-39 minutes",
+        "-38": "-38 minutes",
+        "-37": "-37 minutes",
+        "-36": "-36 minutes",
+        "-35": "-35 minutes",
+        "-34": "-34 minutes",
+        "-33": "-33 minutes",
+        "-32": "-32 minutes",
+        "-31": "-31 minutes",
+        "-30": "-30 minutes",
+        "-29": "-29 minutes",
+        "-28": "-28 minutes",
+        "-27": "-27 minutes",
+        "-26": "-26 minutes",
+        "-25": "-25 minutes",
+        "-24": "-24 minutes",
+        "-23": "-23 minutes",
+        "-22": "-22 minutes",
+        "-21": "-21 minutes",
+        "-20": "-20 minutes",
+        "-19": "-19 minutes",
+        "-18": "-18 minutes",
+        "-17": "-17 minutes",
+        "-16": "-16 minutes",
+        "-15": "-15 minutes",
+        "-14": "-14 minutes",
+        "-13": "-13 minutes",
+        "-12": "-12 minutes",
+        "-11": "-11 minutes",
+        "-10": "-10 minutes",
+        "-9": "-9 minutes",
+        "-8": "-8 minutes",
+        "-7": "-7 minutes",
+        "-6": "-6 minutes",
+        "-5": "-5 minutes",
+        "-4": "-4 minutes",
+        "-3": "-3 minutes",
+        "-2": "-2 minutes",
+        "-1": "-1 minute",
+        "0": "None",
+        "1": "+1 minute",
+        "2": "+2 minutes",
+        "3": "+3 minutes",
+        "4": "+4 minutes",
+        "5": "+5 minutes",
+        "6": "+6 minutes",
+        "7": "+7 minutes",
+        "8": "+8 minutes",
+        "9": "+9 minutes",
+        "10": "+10 minutes",
+        "11": "+11 minutes",
+        "12": "+12 minutes",
+        "13": "+13 minutes",
+        "14": "+14 minutes",
+        "15": "+15 minutes",
+        "16": "+16 minutes",
+        "17": "+17 minutes",
+        "18": "+18 minutes",
+        "19": "+19 minutes",
+        "20": "+20 minutes",
+        "21": "+21 minutes",
+        "22": "+22 minutes",
+        "23": "+23 minutes",
+        "24": "+24 minutes",
+        "25": "+25 minutes",
+        "26": "+26 minutes",
+        "27": "+27 minutes",
+        "28": "+28 minutes",
+        "29": "+29 minutes",
+        "30": "+30 minutes",
+        "31": "+31 minutes",
+        "32": "+32 minutes",
+        "33": "+33 minutes",
+        "34": "+34 minutes",
+        "35": "+35 minutes",
+        "36": "+36 minutes",
+        "37": "+37 minutes",
+        "38": "+38 minutes",
+        "39": "+39 minutes",
+        "40": "+40 minutes",
+        "41": "+41 minutes",
+        "42": "+42 minutes",
+        "43": "+43 minutes",
+        "44": "+44 minutes",
+        "45": "+45 minutes",
+        "46": "+46 minutes",
+        "47": "+47 minutes",
+        "48": "+48 minutes",
+        "49": "+49 minutes",
+        "50": "+50 minutes",
+        "51": "+51 minutes",
+        "52": "+52 minutes",
+        "53": "+53 minutes",
+        "54": "+54 minutes",
+        "55": "+55 minutes",
+        "56": "+56 minutes",
+        "57": "+57 minutes",
+        "58": "+58 minutes",
+        "59": "+59 minutes"
+      },
+      "description": "The number of minutes to offset the starting time by. Only used when Starting Time Mode is Relative. Changes take effect at next restart."
+    },
+    "melonds_start_time_absolute_year": {
+      "title": "Starting Year",
+      "choices": {
+        "2000": "2000",
+        "2001": "2001",
+        "2002": "2002",
+        "2003": "2003",
+        "2004": "2004",
+        "2005": "2005",
+        "2006": "2006",
+        "2007": "2007",
+        "2008": "2008",
+        "2009": "2009",
+        "2010": "2010",
+        "2011": "2011",
+        "2012": "2012",
+        "2013": "2013",
+        "2014": "2014",
+        "2015": "2015",
+        "2016": "2016",
+        "2017": "2017",
+        "2018": "2018",
+        "2019": "2019",
+        "2020": "2020",
+        "2021": "2021",
+        "2022": "2022",
+        "2023": "2023",
+        "2024": "2024",
+        "2025": "2025",
+        "2026": "2026",
+        "2027": "2027",
+        "2028": "2028",
+        "2029": "2029",
+        "2030": "2030",
+        "2031": "2031",
+        "2032": "2032",
+        "2033": "2033",
+        "2034": "2034",
+        "2035": "2035",
+        "2036": "2036",
+        "2037": "2037",
+        "2038": "2038",
+        "2039": "2039",
+        "2040": "2040",
+        "2041": "2041",
+        "2042": "2042",
+        "2043": "2043",
+        "2044": "2044",
+        "2045": "2045",
+        "2046": "2046",
+        "2047": "2047",
+        "2048": "2048",
+        "2049": "2049",
+        "2050": "2050",
+        "2051": "2051",
+        "2052": "2052",
+        "2053": "2053",
+        "2054": "2054",
+        "2055": "2055",
+        "2056": "2056",
+        "2057": "2057",
+        "2058": "2058",
+        "2059": "2059",
+        "2060": "2060",
+        "2061": "2061",
+        "2062": "2062",
+        "2063": "2063",
+        "2064": "2064",
+        "2065": "2065",
+        "2066": "2066",
+        "2067": "2067",
+        "2068": "2068",
+        "2069": "2069",
+        "2070": "2070",
+        "2071": "2071",
+        "2072": "2072",
+        "2073": "2073",
+        "2074": "2074",
+        "2075": "2075",
+        "2076": "2076",
+        "2077": "2077",
+        "2078": "2078",
+        "2079": "2079",
+        "2080": "2080",
+        "2081": "2081",
+        "2082": "2082",
+        "2083": "2083",
+        "2084": "2084",
+        "2085": "2085",
+        "2086": "2086",
+        "2087": "2087",
+        "2088": "2088",
+        "2089": "2089",
+        "2090": "2090",
+        "2091": "2091",
+        "2092": "2092",
+        "2093": "2093",
+        "2094": "2094",
+        "2095": "2095",
+        "2096": "2096",
+        "2097": "2097",
+        "2098": "2098",
+        "2099": "2099",
+        "2100": "2100"
+      },
+      "description": "The initial year to use when Starting Time Mode is Absolute. Changes take effect at next restart."
+    },
+    "melonds_start_time_absolute_month": {
+      "title": "Starting Month",
+      "choices": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+      },
+      "description": "The initial month to use when Starting Time Mode is Absolute. Changes take effect at next restart."
+    },
+    "melonds_start_time_absolute_day": {
+      "title": "Starting Day",
+      "choices": {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd",
+        "4": "4th",
+        "5": "5th",
+        "6": "6th",
+        "7": "7th",
+        "8": "8th",
+        "9": "9th",
+        "10": "10th",
+        "11": "11th",
+        "12": "12th",
+        "13": "13th",
+        "14": "14th",
+        "15": "15th",
+        "16": "16th",
+        "17": "17th",
+        "18": "18th",
+        "19": "19th",
+        "20": "20th",
+        "21": "21st",
+        "22": "22nd",
+        "23": "23rd",
+        "24": "24th",
+        "25": "25th",
+        "26": "26th",
+        "27": "27th",
+        "28": "28th",
+        "29": "29th",
+        "30": "30th",
+        "31": "31st"
+      },
+      "description": "The initial day of the month to use when Starting Time Mode is Absolute. Days that extend past the end of a month will roll over to the next (e.g. April 31st will become May 1st). Changes take effect at next restart."
+    },
+    "melonds_start_time_absolute_hour": {
+      "title": "Starting Hour",
+      "choices": {
+        "0": "12 AM",
+        "1": "1 AM",
+        "2": "2 AM",
+        "3": "3 AM",
+        "4": "4 AM",
+        "5": "5 AM",
+        "6": "6 AM",
+        "7": "7 AM",
+        "8": "8 AM",
+        "9": "9 AM",
+        "10": "10 AM",
+        "11": "11 AM",
+        "12": "12 PM",
+        "13": "1 PM",
+        "14": "2 PM",
+        "15": "3 PM",
+        "16": "4 PM",
+        "17": "5 PM",
+        "18": "6 PM",
+        "19": "7 PM",
+        "20": "8 PM",
+        "21": "9 PM",
+        "22": "10 PM",
+        "23": "11 PM"
+      },
+      "description": "The initial hour to use when Starting Time Mode is Absolute. Changes take effect at next restart."
+    },
+    "melonds_start_time_absolute_minute": {
+      "title": "Starting Minute",
+      "choices": {
+        "0": ":00",
+        "1": ":01",
+        "2": ":02",
+        "3": ":03",
+        "4": ":04",
+        "5": ":05",
+        "6": ":06",
+        "7": ":07",
+        "8": ":08",
+        "9": ":09",
+        "10": ":10",
+        "11": ":11",
+        "12": ":12",
+        "13": ":13",
+        "14": ":14",
+        "15": ":15",
+        "16": ":16",
+        "17": ":17",
+        "18": ":18",
+        "19": ":19",
+        "20": ":20",
+        "21": ":21",
+        "22": ":22",
+        "23": ":23",
+        "24": ":24",
+        "25": ":25",
+        "26": ":26",
+        "27": ":27",
+        "28": ":28",
+        "29": ":29",
+        "30": ":30",
+        "31": ":31",
+        "32": ":32",
+        "33": ":33",
+        "34": ":34",
+        "35": ":35",
+        "36": ":36",
+        "37": ":37",
+        "38": ":38",
+        "39": ":39",
+        "40": ":40",
+        "41": ":41",
+        "42": ":42",
+        "43": ":43",
+        "44": ":44",
+        "45": ":45",
+        "46": ":46",
+        "47": ":47",
+        "48": ":48",
+        "49": ":49",
+        "50": ":50",
+        "51": ":51",
+        "52": ":52",
+        "53": ":53",
+        "54": ":54",
+        "55": ":55",
+        "56": ":56",
+        "57": ":57",
+        "58": ":58",
+        "59": ":59"
+      },
+      "description": "The initial minute to use when Starting Time Mode is Absolute. Changes take effect at next restart."
+    },
+    "melonds_start_time_absolute_second": {
+      "title": "Starting Second",
+      "choices": {
+        "0": ":00",
+        "1": ":01",
+        "2": ":02",
+        "3": ":03",
+        "4": ":04",
+        "5": ":05",
+        "6": ":06",
+        "7": ":07",
+        "8": ":08",
+        "9": ":09",
+        "10": ":10",
+        "11": ":11",
+        "12": ":12",
+        "13": ":13",
+        "14": ":14",
+        "15": ":15",
+        "16": ":16",
+        "17": ":17",
+        "18": ":18",
+        "19": ":19",
+        "20": ":20",
+        "21": ":21",
+        "22": ":22",
+        "23": ":23",
+        "24": ":24",
+        "25": ":25",
+        "26": ":26",
+        "27": ":27",
+        "28": ":28",
+        "29": ":29",
+        "30": ":30",
+        "31": ":31",
+        "32": ":32",
+        "33": ":33",
+        "34": ":34",
+        "35": ":35",
+        "36": ":36",
+        "37": ":37",
+        "38": ":38",
+        "39": ":39",
+        "40": ":40",
+        "41": ":41",
+        "42": ":42",
+        "43": ":43",
+        "44": ":44",
+        "45": ":45",
+        "46": ":46",
+        "47": ":47",
+        "48": ":48",
+        "49": ":49",
+        "50": ":50",
+        "51": ":51",
+        "52": ":52",
+        "53": ":53",
+        "54": ":54",
+        "55": ":55",
+        "56": ":56",
+        "57": ":57",
+        "58": ":58",
+        "59": ":59"
+      },
+      "description": "The initial second to use when Starting Time Mode is Absolute. Changes take effect at next restart."
+    },
+    "melonds_render_mode": {
+      "title": "Render Mode",
+      "choices": {
+        "software": "Software",
+        "opengl": "OpenGL (Classic)"
+      },
+      "description": "Software is fastest and most accurate. OpenGL (Classic) can scale up 3D graphics, but some games don't render correctly.\n\nFalls back to software rendering if OpenGL can't be used. Changes take effect immediately but may require the frontend's video driver to be restarted."
+    },
+    "melonds_opengl_resolution": {
+      "title": "Internal Resolution",
+      "choices": {
+        "1": "1x native (256 x 192)",
+        "2": "2x native (512 x 384)",
+        "3": "3x native (768 x 576)",
+        "4": "4x native (1024 x 768)",
+        "5": "5x native (1280 x 960)",
+        "6": "6x native (1536 x 1152)",
+        "7": "7x native (1792 x 1344)",
+        "8": "8x native (2048 x 1536)"
+      },
+      "description": "The degree to which the emulated 3D engine's graphics are scaled up. Dimensions are given per screen. OpenGL renderers only. Changing this takes a few seconds while the OpenGL (Compute) renderer recompiles its shaders."
+    },
+    "melonds_opengl_better_polygons": {
+      "title": "Improved Polygon Splitting",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enable this if your game's 3D models are not rendering correctly. OpenGL (Classic) renderer only."
+    },
+    "melonds_threaded_renderer": {
+      "title": "Threaded Software Renderer",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "If enabled, the software renderer will run on a separate thread. Changes take effect immediately. If unsure, leave this enabled."
+    },
+    "melonds_show_unsupported_features": {
+      "title": "Warn About Unsupported Features",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to display an on-screen message if melonDS tries to use certain unsupported features. These warnings will be logged regardless of this setting."
+    },
+    "melonds_show_bios_warnings": {
+      "title": "Warn About Certain BIOS Problems",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to display warnings if your BIOS files have certain known problems. A warning will always be shown if your BIOS files are missing or invalid, regardless of this setting."
+    },
+    "melonds_show_current_layout": {
+      "title": "Show Screen Layout",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to show which screen layout within the configured sequence is active."
+    },
+    "melonds_show_mic_state": {
+      "title": "Show Host Microphone State",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to show whether your device's microphone is active."
+    },
+    "melonds_show_camera_state": {
+      "title": "Show Host Camera State",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to show whether your device's camera is active."
+    },
+    "melonds_show_lid_state": {
+      "title": "Show Lid State",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to show whether the emulated screens are closed."
+    },
+    "melonds_show_sensor_reading": {
+      "title": "Show Sensor Reading",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable to show the emulated input of any peripheral sensors that aren't already managed by one of the other OSD options, e.g. the solar sensor embedded in the Boktai trilogy's carts. If no peripherals (including GBA carts) are available, this option will have no effect."
+    }
+  }
+}

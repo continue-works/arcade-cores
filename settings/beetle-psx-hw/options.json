@@ -1,0 +1,519 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "performance",
+    "system",
+    "video",
+    "input"
+  ],
+  "options": {
+    "beetle_psx_hw_cpu_freq_scale": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_psx_hw_gpu_overclock": {
+      "group": "performance"
+    },
+    "beetle_psx_hw_gte_overclock": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_cd_access_method": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_psx_hw_cd_fastload": {
+      "group": "system"
+    },
+    "beetle_psx_hw_skip_bios": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_override_bios": {
+      "group": "system"
+    },
+    "beetle_psx_hw_region": {
+      "group": "system"
+    },
+    "beetle_psx_hw_internal_resolution": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_psx_hw_renderer": {
+      "group": "video"
+    },
+    "beetle_psx_hw_renderer_software_fb": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_gpu_thread": {
+      "group": "performance"
+    },
+    "beetle_psx_hw_color_format": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_display_transform": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_peak": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_expansion": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_highlight_hue": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_hdr_aces2_surround": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_aces2_gamut": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_agx_look": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_gt_toe": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_gt_linear": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_filmiclog_contrast": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_filmiclog_range": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_bloom": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_bloom_select": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_bloom_range": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_bloom_convolution": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_hdr_halation": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_chromatic": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_post_compact": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_src_primaries": {
+      "group": "video"
+    },
+    "beetle_psx_hw_black_setup": {
+      "group": "video"
+    },
+    "beetle_psx_hw_phase_error": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_psx_hw_video_cable": {
+      "group": "input"
+    },
+    "beetle_psx_hw_hdr_sdr_gamma": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_overbright": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hdr_multipass": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_depth": {
+      "group": "video"
+    },
+    "beetle_psx_hw_dither_mode": {
+      "group": "video"
+    },
+    "beetle_psx_hw_scaled_uv_offset": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_filter": {
+      "group": "video"
+    },
+    "beetle_psx_hw_filter_exclude_sprite": {
+      "group": "video"
+    },
+    "beetle_psx_hw_filter_exclude_2d_polygon": {
+      "group": "video"
+    },
+    "beetle_psx_hw_adaptive_smoothing": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_super_sampling": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_msaa": {
+      "group": "video"
+    },
+    "beetle_psx_hw_mdec_yuv": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_track_textures": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_dump_textures": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_hd_dump_mode": {
+      "group": "video"
+    },
+    "beetle_psx_hw_replace_textures": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_texture_directory": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hd_replacement_mode": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hd_replacement_fallback": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_reduce_palette_range": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_hd_caching_method": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hd_cache_vram_budget": {
+      "group": "video"
+    },
+    "beetle_psx_hw_hd_cache_ram_budget": {
+      "group": "video"
+    },
+    "beetle_psx_hw_pgxp_mode": {
+      "group": "video"
+    },
+    "beetle_psx_hw_pgxp_2d_tol": {
+      "group": "video"
+    },
+    "beetle_psx_hw_pgxp_nclip": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_pgxp_vertex": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_pgxp_texture": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_display_internal_fps": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_display_osd": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_display_vram": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_analog_calibration": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_analog_toggle": {
+      "group": "input"
+    },
+    "beetle_psx_hw_analog_toggle_combo": {
+      "group": "input"
+    },
+    "beetle_psx_hw_analog_toggle_hold": {
+      "group": "input"
+    },
+    "beetle_psx_hw_enable_multitap_port1": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_enable_multitap_port2": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_gun_input_mode": {
+      "group": "input"
+    },
+    "beetle_psx_hw_gun_cursor": {
+      "group": "input"
+    },
+    "beetle_psx_hw_crosshair_color_p1": {
+      "group": "input"
+    },
+    "beetle_psx_hw_crosshair_color_p2": {
+      "group": "input"
+    },
+    "beetle_psx_hw_mouse_sensitivity": {
+      "group": "input"
+    },
+    "beetle_psx_hw_negcon_response": {
+      "group": "input"
+    },
+    "beetle_psx_hw_negcon_deadzone": {
+      "group": "input"
+    },
+    "beetle_psx_hw_use_mednafen_memcard0_method": {
+      "group": "system"
+    },
+    "beetle_psx_hw_enable_memcard1": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_shared_memory_cards": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_memcard_left_index": {
+      "group": "system"
+    },
+    "beetle_psx_hw_memcard_right_index": {
+      "group": "system"
+    },
+    "beetle_psx_hw_line_render": {
+      "group": "video"
+    },
+    "beetle_psx_hw_widescreen_hack": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_widescreen_hack_aspect_ratio": {
+      "group": "video"
+    },
+    "beetle_psx_hw_spu_silent_voice": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_cpu_dynarec": {
+      "group": "performance"
+    },
+    "beetle_psx_hw_dynarec_invalidate": {
+      "group": "system"
+    },
+    "beetle_psx_hw_dynarec_op_cycles": {
+      "group": "system"
+    },
+    "beetle_psx_hw_dynarec_eventcycles": {
+      "group": "system"
+    },
+    "beetle_psx_hw_dynarec_spu_samples": {
+      "group": "system"
+    },
+    "beetle_psx_hw_dynarec_spgp_opt": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_compatibility_settings": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_core_timing_fps": {
+      "group": "performance"
+    },
+    "beetle_psx_hw_deinterlacer": {
+      "group": "video"
+    },
+    "beetle_psx_hw_frame_duping": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_pal_video_timing_override": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_psx_hw_aspect_ratio": {
+      "group": "video"
+    },
+    "beetle_psx_hw_crop_overscan": {
+      "group": "video"
+    },
+    "beetle_psx_hw_image_crop": {
+      "group": "video"
+    },
+    "beetle_psx_hw_image_offset": {
+      "group": "video"
+    },
+    "beetle_psx_hw_image_offset_cycles": {
+      "group": "video"
+    },
+    "beetle_psx_hw_initial_scanline": {
+      "group": "video"
+    },
+    "beetle_psx_hw_last_scanline": {
+      "group": "video"
+    },
+    "beetle_psx_hw_initial_scanline_pal": {
+      "group": "video"
+    },
+    "beetle_psx_hw_last_scanline_pal": {
+      "group": "video"
+    }
+  }
+}

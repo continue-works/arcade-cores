@@ -1,0 +1,80 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "cat_key_system",
+    "cat_key_input",
+    "cat_key_audio",
+    "cat_key_video",
+    "cat_key_artwork",
+    "cat_key_vector"
+  ],
+  "options": {
+    "mame2003-plus_skip_disclaimer": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_skip_warnings": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_display_setup": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_mame_remapping": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_autosave_hiscore": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_core_sys_subfolder": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_core_save_subfolder": {
+      "group": "cat_key_system"
+    },
+    "mame2003-plus_xy_device": {
+      "group": "cat_key_input"
+    },
+    "mame2003-plus_input_interface": {
+      "group": "cat_key_input"
+    },
+    "mame2003-plus_input_toggle": {
+      "group": "cat_key_input"
+    },
+    "mame2003-plus_digital_joy_centering": {
+      "group": "cat_key_input"
+    },
+    "mame2003-plus_use_samples": {
+      "group": "cat_key_audio"
+    },
+    "mame2003-plus_sample_rate": {
+      "group": "cat_key_audio"
+    },
+    "mame2003-plus_brightness": {
+      "group": "cat_key_video"
+    },
+    "mame2003-plus_gamma": {
+      "group": "cat_key_video"
+    },
+    "mame2003-plus_tate_mode": {
+      "group": "cat_key_video"
+    },
+    "mame2003-plus_frameskip": {
+      "group": "cat_key_video"
+    },
+    "mame2003-plus_display_artwork": {
+      "group": "cat_key_artwork"
+    },
+    "mame2003-plus_art_resolution": {
+      "group": "cat_key_artwork"
+    },
+    "mame2003-plus_art_overlay_opacity": {
+      "group": "cat_key_artwork"
+    },
+    "mame2003-plus_neogeo_bios": {
+      "group": null
+    }
+  },
+  "excludedOptions": {
+    "mame2003-plus_mslug_cpu_clock_scale": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "mame2003-plus_mslug_cpu_clock_scale_2": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。"
+  }
+}

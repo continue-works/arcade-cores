@@ -1,0 +1,213 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统"
+    },
+    "video": {
+      "title": "画面"
+    },
+    "audio": {
+      "title": "音频"
+    },
+    "input": {
+      "title": "输入"
+    },
+    "performance": {
+      "title": "性能与时序"
+    }
+  },
+  "options": {
+    "mgba_gb_model": {
+      "title": "Game Boy 机型（重启生效）",
+      "choices": {
+        "Autodetect": "自动识别",
+        "Game Boy": "Game Boy",
+        "Super Game Boy": "Super Game Boy",
+        "Game Boy Color": "Game Boy Color",
+        "Game Boy Advance": "Game Boy Advance"
+      },
+      "description": "指定模拟的 Game Boy 机型；自动识别会按当前游戏选择合适的机型。"
+    },
+    "mgba_use_bios": {
+      "title": "找到 BIOS 时使用（重启生效）",
+      "choices": {
+        "ON": "开启",
+        "OFF": "关闭"
+      },
+      "description": "运行时系统目录中存在对应的官方 BIOS / 引导程序时使用它。"
+    },
+    "mgba_skip_bios": {
+      "title": "跳过 BIOS 开场（重启生效）",
+      "choices": {
+        "OFF": "关闭",
+        "ON": "开启"
+      },
+      "description": "使用官方 BIOS 时跳过开场标志动画；关闭使用 BIOS 后，此项无效。"
+    },
+    "mgba_gb_colors": {
+      "title": "Game Boy 默认调色板",
+      "choices": {
+        "Grayscale": "灰度",
+        "DMG Green": "DMG 绿色",
+        "GB Pocket": "Game Boy Pocket",
+        "GB Light": "Game Boy Light",
+        "GBC Brown ↑": "GBC 棕色 ↑",
+        "GBC Red ↑A": "GBC 红色 ↑A",
+        "GBC Dark Brown ↑B": "GBC 深棕色 ↑B",
+        "GBC Pale Yellow ↓": "GBC 浅黄色 ↓",
+        "GBC Orange ↓A": "GBC 橙色 ↓A",
+        "GBC Yellow ↓B": "GBC 黄色 ↓B",
+        "GBC Blue ←": "GBC 蓝色 ←",
+        "GBC Dark Blue ←A": "GBC 深蓝色 ←A",
+        "GBC Gray ←B": "GBC 灰色 ←B",
+        "GBC Green →": "GBC 绿色 →",
+        "GBC Dark Green →A": "GBC 深绿色 →A",
+        "GBC Reverse →B": "GBC 反色 →B",
+        "SGB 1-A": "SGB 1-A",
+        "SGB 1-B": "SGB 1-B",
+        "SGB 1-C": "SGB 1-C",
+        "SGB 1-D": "SGB 1-D",
+        "SGB 1-E": "SGB 1-E",
+        "SGB 1-F": "SGB 1-F",
+        "SGB 1-G": "SGB 1-G",
+        "SGB 1-H": "SGB 1-H",
+        "SGB 2-A": "SGB 2-A",
+        "SGB 2-B": "SGB 2-B",
+        "SGB 2-C": "SGB 2-C",
+        "SGB 2-D": "SGB 2-D",
+        "SGB 2-E": "SGB 2-E",
+        "SGB 2-F": "SGB 2-F",
+        "SGB 2-G": "SGB 2-G",
+        "SGB 2-H": "SGB 2-H",
+        "SGB 3-A": "SGB 3-A",
+        "SGB 3-B": "SGB 3-B",
+        "SGB 3-C": "SGB 3-C",
+        "SGB 3-D": "SGB 3-D",
+        "SGB 3-E": "SGB 3-E",
+        "SGB 3-F": "SGB 3-F",
+        "SGB 3-G": "SGB 3-G",
+        "SGB 3-H": "SGB 3-H",
+        "SGB 4-A": "SGB 4-A",
+        "SGB 4-B": "SGB 4-B",
+        "SGB 4-C": "SGB 4-C",
+        "SGB 4-D": "SGB 4-D",
+        "SGB 4-E": "SGB 4-E",
+        "SGB 4-F": "SGB 4-F",
+        "SGB 4-G": "SGB 4-G",
+        "SGB 4-H": "SGB 4-H"
+      },
+      "description": "为非 Game Boy Color / Super Game Boy 增强游戏选择调色板；强制使用 Game Boy 机型时也适用。"
+    },
+    "mgba_gb_colors_preset": {
+      "title": "Game Boy 硬件预设调色板（重启生效）",
+      "choices": {
+        "0": "Default Game Boy preset",
+        "1": "Game Boy Color presets only",
+        "2": "Super Game Boy presets only",
+        "3": "Any available presets"
+      },
+      "description": "使用 Game Boy Color 或 Super Game Boy 为 Game Boy 游戏提供的硬件预设调色板。"
+    },
+    "mgba_sgb_borders": {
+      "title": "Super Game Boy 边框（重启生效）",
+      "choices": {
+        "ON": "开启",
+        "OFF": "关闭"
+      },
+      "description": "运行支持 Super Game Boy 增强功能的游戏时显示边框。"
+    },
+    "mgba_audio_low_pass_filter": {
+      "title": "音频低通滤波",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "description": "通过低通滤波减弱声音的尖锐感。"
+    },
+    "mgba_audio_low_pass_range": {
+      "title": "音频滤波强度",
+      "choices": {
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      },
+      "description": "调整低通滤波强度；值越高，被衰减的高频范围越大。"
+    },
+    "mgba_allow_opposing_directions": {
+      "title": "允许同时输入相反方向",
+      "choices": {
+        "no": "否",
+        "yes": "是"
+      },
+      "description": "允许同时按住或快速切换左右、上下相反方向；部分游戏可能出现移动异常。"
+    },
+    "mgba_solar_sensor_level": {
+      "title": "光照传感器强度",
+      "choices": {
+        "sensor": "使用传感器",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      },
+      "description": "设置环境光照强度，供《我们的太阳》等带光照传感器的游戏使用。"
+    },
+    "mgba_force_gbp": {
+      "title": "Game Boy Player 震动（重启生效）",
+      "choices": {
+        "OFF": "关闭",
+        "ON": "开启"
+      },
+      "description": "为带 Game Boy Player 开机标志的兼容游戏启用手柄震动；部分游戏可能出现闪烁或延迟。"
+    },
+    "mgba_idle_optimization": {
+      "title": "空闲循环优化",
+      "choices": {
+        "Remove Known": "移除已知空闲循环",
+        "Detect and Remove": "检测并移除空闲循环",
+        "Don't Remove": "不移除"
+      },
+      "description": "优化 CPU 空转的空闲循环，以降低系统负载并改善性能。"
+    },
+    "mgba_frameskip": {
+      "title": "跳帧",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      },
+      "description": "每次绘制后跳过指定数量的帧，以牺牲画面流畅度换取性能；0 表示不跳帧。"
+    }
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "groups": {
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    },
+    "performance": {
+      "title": "Performance and timing",
+      "description": "CPU execution, frame skipping and timing. Change one option at a time and check stability."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    }
+  },
+  "options": {
+    "desmume_firmware_language": {
+      "title": "Firmware Language",
+      "choices": {
+        "Auto": "Auto",
+        "Japanese": "Japanese",
+        "English": "English",
+        "French": "French",
+        "German": "German",
+        "Italian": "Italian",
+        "Spanish": "Spanish"
+      },
+      "description": "Set language to use for firmware."
+    },
+    "desmume_use_external_bios": {
+      "title": "Use External BIOS/Firmware (restart)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Use official BIOS. Core needs to be restarted for changes to apply."
+    },
+    "desmume_boot_into_bios": {
+      "title": "Boot Into BIOS (interpreter and external bios only)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Boot directly into the BIOS."
+    },
+    "desmume_load_to_memory": {
+      "title": "Load Game Into Memory (restart)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Load the game into memory to reduce IO lag."
+    },
+    "desmume_num_cores": {
+      "title": "CPU Cores",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "description": "Set the amount of CPU cores to use."
+    },
+    "desmume_cpu_mode": {
+      "title": "CPU Mode (restart)",
+      "choices": {
+        "interpreter": "interpreter"
+      },
+      "description": "Enable or disable the use of the dynamic recompiler."
+    },
+    "desmume_advanced_timing": {
+      "title": "Enable Advanced Bus-Level Timing",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enables the use of Advanced Bus-Level Timing."
+    },
+    "desmume_frameskip": {
+      "title": "Frameskip",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      },
+      "description": "Sets the amount of frames to skip."
+    },
+    "desmume_internal_resolution": {
+      "title": "Internal Resolution",
+      "choices": {
+        "256x192": "1x (256x192)",
+        "512x384": "2x (512x384)",
+        "768x576": "3x (768x576)",
+        "1024x768": "4x (1024x768)",
+        "1280x960": "5x (1280x960)",
+        "1536x1152": "6x (1536x1152)",
+        "1792x1344": "7x (1792x1344)",
+        "2048x1536": "8x (2048x1536)",
+        "2304x1728": "9x (2304x1728)",
+        "2560x1920": "10x (2560x1920)"
+      },
+      "description": "Sets the internal resolution. Higher resolutions can provide better clarity for 3D scenes & objects, but will increase the performance requirements"
+    },
+    "desmume_gfx_highres_interpolate_color": {
+      "title": "Soft3D: High-res Color Interpolation",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables High-res Color Interpolation."
+    },
+    "desmume_gfx_linehack": {
+      "title": "Soft3D: Line Hack",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables Line Hack."
+    },
+    "desmume_gfx_txthack": {
+      "title": "Soft3D: Texture Hack",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables Texture Hack."
+    },
+    "desmume_gfx_edgemark": {
+      "title": "Edge Marking",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables Edge Marking."
+    },
+    "desmume_gfx_texture_scaling": {
+      "title": "Texture Scaling (xBrz)",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "4": "4"
+      },
+      "description": "Sets the multiplier for xBrz texture scaling to use."
+    },
+    "desmume_gfx_texture_deposterize": {
+      "title": "Texture Deposterization",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables Texture Deposterization."
+    },
+    "desmume_screens_layout": {
+      "title": "Screen Layout",
+      "choices": {
+        "top/bottom": "Top/Bottom",
+        "bottom/top": "Bottom/Top",
+        "left/right": "Left/Right",
+        "right/left": "Right/Left",
+        "top only": "Top only",
+        "bottom only": "Bottom only",
+        "hybrid/top": "Hybrid/Top",
+        "hybrid/bottom": "Hybrid/Bottom"
+      },
+      "description": "Select the screen layout to use."
+    },
+    "desmume_screens_gap": {
+      "title": "Screen Gap",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100"
+      },
+      "description": "Sets the amout of space between the top and bottom screens."
+    },
+    "desmume_hybrid_layout_ratio": {
+      "title": "Hybrid Layout: Ratio",
+      "choices": {
+        "3:1": "3:1",
+        "2:1": "2:1"
+      },
+      "description": "Sets the screen ratio for the hybrid screen(s) to use."
+    },
+    "desmume_hybrid_layout_scale": {
+      "title": "Hybrid Layout: Scale So Small Screen is 1:1px",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Force the small screen to render at 1:1px."
+    },
+    "desmume_hybrid_showboth_screens": {
+      "title": "Hybrid Layout: Show Both Screens",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Show both top & bottom small screens."
+    },
+    "desmume_hybrid_cursor_always_smallscreen": {
+      "title": "Hybrid Layout: Cursor Always on Small Screen",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Only display the cursor on the small bottom screen."
+    },
+    "desmume_pointer_mouse": {
+      "title": "Mouse/Pointer",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables the NDS pointer."
+    },
+    "desmume_pointer_type": {
+      "title": "Pointer Type",
+      "choices": {
+        "mouse": "Mouse",
+        "touch": "Touchscreen"
+      },
+      "description": "Select what type of input to use for the pointer."
+    },
+    "desmume_mouse_speed": {
+      "title": "Mouse Speed",
+      "choices": {
+        "1.0": "1.0",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "0.01": "0.01",
+        "0.02": "0.02",
+        "0.03": "0.03",
+        "0.04": "0.04",
+        "0.05": "0.05",
+        "0.125": "0.125",
+        "0.25": "0.25",
+        "0.5": "0.5"
+      },
+      "description": "Sets the speed multiplier to use for the mouse pointer."
+    },
+    "desmume_input_rotation": {
+      "title": "Pointer Rotation",
+      "choices": {
+        "0": "0",
+        "90": "90",
+        "180": "180",
+        "270": "270"
+      },
+      "description": "Sets the rotation of the pointer."
+    },
+    "desmume_pointer_device_l": {
+      "title": "Pointer Mode for Left Analog",
+      "choices": {
+        "none": "None",
+        "emulated": "Emulated",
+        "absolute": "Absolute",
+        "pressed": "Pressed"
+      },
+      "description": "Sets the pointer mode for the left analog stick."
+    },
+    "desmume_pointer_device_r": {
+      "title": "Pointer Mode for Right Analog",
+      "choices": {
+        "none": "None",
+        "emulated": "Emulated",
+        "absolute": "Absolute",
+        "pressed": "Pressed"
+      },
+      "description": "Sets the pointer mode for the right analog stick."
+    },
+    "desmume_pointer_device_deadzone": {
+      "title": "Emulated Pointer Deadzone Percent",
+      "choices": {
+        "0": "0",
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30",
+        "35": "35"
+      },
+      "description": "Sets the stick deadzone for the emulated pointer."
+    },
+    "desmume_pointer_device_acceleration_mod": {
+      "title": "Emulated Pointer Acceleration Modifier Percent",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100"
+      },
+      "description": "Sets the percent for the Pointer Acceleration Modifier."
+    },
+    "desmume_pointer_stylus_pressure": {
+      "title": "Emulated Stylus Pressure Modifier Percent",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100"
+      },
+      "description": "Sets the percent for the Emulated Stylus Pressure Modifier."
+    },
+    "desmume_pointer_colour": {
+      "title": "Pointer Colour",
+      "choices": {
+        "white": "White",
+        "black": "Black",
+        "red": "Red",
+        "blue": "Blue",
+        "yellow": "Yellow"
+      },
+      "description": "Sets what color to use for the pointer."
+    },
+    "desmume_mic_mode": {
+      "title": "Microphone Button Noise Type",
+      "choices": {
+        "pattern": "Pattern",
+        "random": "Random"
+      },
+      "description": "Sets what type of noise to use when pressing the microfone button."
+    }
+  }
+}

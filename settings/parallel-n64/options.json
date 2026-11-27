@@ -1,0 +1,492 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "gliden64",
+    "glide64",
+    "angrylion",
+    "parallel-rdp",
+    "audio",
+    "performance",
+    "input",
+    "vr",
+    "arcade"
+  ],
+  "options": {
+    "parallel-n64-gfxplugin": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "parallel-n64-rspplugin": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "parallel-n64-cpucore": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "parallel-n64-disable_expmem": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-64dd-hardware": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-boot-device": {
+      "group": "system"
+    },
+    "parallel-n64-sdcard": {
+      "group": "system"
+    },
+    "parallel-n64-virefresh": {
+      "group": "system"
+    },
+    "parallel-n64-allow-large-roms": {
+      "group": "system"
+    },
+    "parallel-n64-OverrideSaveType": {
+      "group": "system"
+    },
+    "parallel-n64-rtc-savestate": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-allow-unaligned-dma": {
+      "group": "system"
+    },
+    "parallel-n64-dma-timing": {
+      "group": "performance"
+    },
+    "parallel-n64-goldeneye-tlb-hack": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-upscaling": {
+      "group": "video"
+    },
+    "parallel-n64-parallel-rdp-native-texture-lod": {
+      "group": "parallel-rdp",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-screensize": {
+      "group": "video"
+    },
+    "parallel-n64-aspectratiohint": {
+      "group": "video"
+    },
+    "parallel-n64-angrylion-vioverlay": {
+      "group": "angrylion"
+    },
+    "parallel-n64-angrylion-deinterlace": {
+      "group": "angrylion"
+    },
+    "parallel-n64-dithering": {
+      "group": "angrylion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-angrylion-sync": {
+      "group": "angrylion"
+    },
+    "parallel-n64-angrylion-multithread": {
+      "group": "angrylion"
+    },
+    "parallel-n64-angrylion-overscan": {
+      "group": "angrylion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-gfxplugin-accuracy": {
+      "group": "glide64"
+    },
+    "parallel-n64-filtering": {
+      "group": "glide64"
+    },
+    "parallel-n64-polyoffset-factor": {
+      "group": "glide64"
+    },
+    "parallel-n64-polyoffset-units": {
+      "group": "glide64"
+    },
+    "parallel-n64-gliden64-viewport-hack": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableNativeResFactor": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-BilinearMode": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-MultiSampling": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-FXAA": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableLODEmulation": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableFBEmulation": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableCopyAuxToRDRAM": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableCopyColorToRDRAM": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableCopyColorFromRDRAM": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableCopyDepthToRDRAM": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-GLideN64IniBehaviour": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-BackgroundMode": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableHWLighting": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-CorrectTexrectCoords": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableInaccurateTextureCoordinates": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableNativeResTexrects": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableLegacyBlending": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableFragmentDepthWrite": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-API": {
+      "group": "gliden64"
+    },
+    "parallel-n64-glide64-API": {
+      "group": "glide64"
+    },
+    "parallel-n64-glide64-shared-shader": {
+      "group": "glide64",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-gliden64-EnableN64DepthCompare": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableShadersStorage": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableTextureCache": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableOverscan": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-OverscanTop": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-OverscanLeft": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-OverscanRight": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-OverscanBottom": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-txFilterMode": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-txEnhancementMode": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-txFilterIgnoreBG": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-txHiresEnable": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-txCacheCompression": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-txHiresFullAlphaChannel": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-EnableHiResAltCRC": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-IniBehaviour": {
+      "group": "gliden64"
+    },
+    "parallel-n64-gliden64-LegacySm64ToolsHacks": {
+      "group": "gliden64",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-gliden64-RemoveFBBlackBars": {
+      "group": "gliden64",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-send_allist_to_hle_rsp": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "parallel-n64-enhanced-hle-audio": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-enhanced-hle-audio-quality": {
+      "group": "audio"
+    },
+    "parallel-n64-pak1": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "parallel-n64-pak2": {
+      "group": "input"
+    },
+    "parallel-n64-pak3": {
+      "group": "input"
+    },
+    "parallel-n64-pak4": {
+      "group": "input"
+    },
+    "parallel-n64-alt-map": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-astick-deadzone": {
+      "group": "input"
+    },
+    "parallel-n64-astick-sensitivity": {
+      "group": "input"
+    },
+    "parallel-n64-astick-snap-angle-active": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-astick-snap-max-angle": {
+      "group": "input"
+    },
+    "parallel-n64-astick-snap-min-displacement-percent": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-mode": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-sensitivity-x": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-sensitivity-y": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-boost": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-left": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-right": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-middle": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-wheel-up": {
+      "group": "input"
+    },
+    "parallel-n64-mouse-wheel-down": {
+      "group": "input"
+    },
+    "parallel-n64-vr-mode": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-separation": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-depth-boost": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-immersive-world-scale": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-immersive-hud-scale": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-immersive-distance": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-controller": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-output": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-invert-y": {
+      "group": "vr",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "parallel-n64-vr-aim-button-threshold": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-button-up": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-button-down": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-button-left": {
+      "group": "vr"
+    },
+    "parallel-n64-vr-aim-button-right": {
+      "group": "vr"
+    },
+    "parallel-n64-aleck64-testmode": {
+      "group": "arcade",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-aleck64-coinage": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-difficulty": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-demosound": {
+      "group": "arcade",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-aleck64-language": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-players": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-joystick": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-autolevel": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-rapid": {
+      "group": "arcade",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-aleck64-extend": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-lives": {
+      "group": "arcade"
+    },
+    "parallel-n64-aleck64-freeplay": {
+      "group": "arcade",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-aleck64-continue": {
+      "group": "arcade",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "parallel-n64-aleck64-kuitan": {
+      "group": "arcade",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  }
+}

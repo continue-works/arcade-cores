@@ -69,7 +69,9 @@ def base_version(value):
 
 
 def resource_version(value):
-    base=base_version(value); commit=revision(value)
+    try: base=base_version(value)
+    except ValueError: base='0.0.0'  # 部分正式 Core 只自报 git/SVN，不虚构数值版本。
+    commit=revision(value)
     return base+'-snapshot'+('.'+commit if commit else '')
 
 

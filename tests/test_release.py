@@ -65,6 +65,15 @@ class ReleasePolicyTests(unittest.TestCase):
         self.assertEqual(core.validate_publication(existing, {'a.cart': '1'*64}), [])
 
 class ReviewRegressionTests(unittest.TestCase):
+    def test_macos_bundle_has_no_install_name_but_keeps_system_dependency_checks(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            binary=Path(directory)/'core.dylib'
+            binary.write_bytes(struct.pack('<IIII',0xfeedfacf,0x0100000c,0,8))
+            listing='core:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0)'
+            with patch.object(core,'run',side_effect=[listing,'core:']):
+                self.assertEqual(core.native_dependencies(binary,'macos-aarch64'),listing)
+
     def test_new_source_cart_version_follows_maintenance_release(self):
         self.assertTrue(hasattr(core, 'allocate_cart_version'), '未实现独立 Cart 版本分配')
         self.assertEqual(core.allocate_cart_version([{'cart_version':'0.1.0-smoke.1'}]), '0.1.0')
@@ -150,6 +159,40 @@ class PackageTests(unittest.TestCase):
     def package(self):
         return core.package(self.lock, 'macos-aarch64', self.binary, self.license,
                             self.evidence, self.root / 'out')
+
+    def test_cover_and_provenance_are_declared_packaged_and_verified(self):
+        report=self.package()
+        path=self.root/'out'/report['file']
+        with zipfile.ZipFile(path) as archive:
+            manifest=core.tomllib.loads(archive.read('cartfile.toml').decode())
+            self.assertEqual(manifest['presentation']['cover'],'media/cover.png')
+            self.assertIn('media/',manifest['include']['paths'])
+            self.assertEqual(archive.read('media/cover.png'),(core.ROOT/'media/mgba/cover.png').read_bytes())
+            provenance=json.loads(archive.read('media/provenance.json'))
+            self.assertEqual(provenance['cover_sha256'],hashlib.sha256(archive.read('media/cover.png')).hexdigest())
+            files={name:archive.read(name) for name in archive.namelist()}
+        self.assertIn('media/mgba/cover.png',core.RECIPE_FILES)
+        files['media/cover.png']+=b'tampered'
+        with zipfile.ZipFile(path,'w') as archive:
+            for name,body in files.items():archive.writestr(name,body)
+        report['sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+        report['size_bytes']=path.stat().st_size
+        with self.assertRaisesRegex(core.ReleaseError,'展示素材摘要'):
+            core.verify_package(path,report,self.lock)
+
+    def test_settings_are_bound_to_binary_and_verified_in_cart(self):
+        settings = {'schema':'continue.settings.v1','defaultLocale':'en','groups':[],
+                    'settings':[{'id':'model','group':None,'type':'choice','title':{'en':'Model'},
+                    'description':{},'default':'auto','choices':[{'value':'auto','label':{'en':'Automatic'}}]}]}
+        report = core.package(self.lock, 'macos-aarch64', self.binary, self.license,
+                              self.evidence, self.root / 'settings-out', settings=settings)
+        path = self.root / 'settings-out' / report['file']
+        core.verify_package(path, report, self.lock)
+        with zipfile.ZipFile(path) as cart:
+            resource = core.tomllib.loads(cart.read('cores/mgba/continue.toml').decode())
+            self.assertEqual(resource['core']['settings'], 'settings.json')
+            self.assertEqual(resource['core']['settings_binary_sha256'], report['binary_sha256'])
+            self.assertEqual(json.loads(cart.read('cores/mgba/settings.json')), settings)
 
     def test_package_has_independent_cart_resource_versions_and_full_provenance(self):
         report = self.package()

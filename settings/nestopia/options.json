@@ -1,0 +1,169 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "nestopia_favored_system": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "nestopia_force_system": {
+      "group": "system"
+    },
+    "nestopia_fds_auto_insert": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_fds_savefile_format": {
+      "group": "system"
+    },
+    "nestopia_blargg_ntsc_filter": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "nestopia_palette": {
+      "group": "video"
+    },
+    "nestopia_overscan_v_top": {
+      "group": "video"
+    },
+    "nestopia_overscan_v_bottom": {
+      "group": "video"
+    },
+    "nestopia_overscan_h_left": {
+      "group": "video"
+    },
+    "nestopia_overscan_h_right": {
+      "group": "video"
+    },
+    "nestopia_aspect": {
+      "group": "video"
+    },
+    "nestopia_audio_filter": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "nestopia_show_advanced_av_settings": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_audio_vol_sq1": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_sq2": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_tri": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_noise": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_dpcm": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_fds": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_mmc5": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_vrc6": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_vrc7": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_n163": {
+      "group": "audio"
+    },
+    "nestopia_audio_vol_s5b": {
+      "group": "audio"
+    },
+    "nestopia_select_adapter": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "nestopia_button_shift": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_arkanoid_device": {
+      "group": "input"
+    },
+    "nestopia_arkanoid_paddle_range": {
+      "group": "input"
+    },
+    "nestopia_zapper_device": {
+      "group": "input"
+    },
+    "nestopia_show_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_turbo_pulse": {
+      "group": "input"
+    },
+    "nestopia_nospritelimit": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_dmc_pop_reducer": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_genie_distortion": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "nestopia_ram_power_state": {
+      "group": "system"
+    }
+  }
+}

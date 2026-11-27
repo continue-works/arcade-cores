@@ -1,0 +1,375 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "input",
+    "audio",
+    "performance",
+    "network",
+    "video",
+    "system"
+  ],
+  "options": {
+    "melonds_mic_input": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "melonds_mic_input_active": {
+      "group": "input"
+    },
+    "melonds_audio_bitdepth": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "melonds_audio_interpolation": {
+      "group": "audio"
+    },
+    "melonds_jit_enable": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "melonds_jit_block_size": {
+      "group": "performance"
+    },
+    "melonds_jit_branch_optimisations": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_jit_literal_optimisations": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_mac_address_mode": {
+      "group": "network",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "melonds_network_mode": {
+      "group": "network"
+    },
+    "melonds_show_cursor": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "melonds_cursor_timeout": {
+      "group": "video"
+    },
+    "melonds_touch_mode": {
+      "group": "video"
+    },
+    "melonds_joystick_cursor_deadzone": {
+      "group": "input"
+    },
+    "melonds_joystick_cursor_maxspeed": {
+      "group": "video"
+    },
+    "melonds_joystick_cursor_response": {
+      "group": "video"
+    },
+    "melonds_joystick_cursor_speedup": {
+      "group": "video"
+    },
+    "melonds_number_of_screen_layouts": {
+      "group": "video"
+    },
+    "melonds_screen_layout1": {
+      "group": "video"
+    },
+    "melonds_screen_layout2": {
+      "group": "video"
+    },
+    "melonds_screen_layout3": {
+      "group": "video"
+    },
+    "melonds_screen_layout4": {
+      "group": "video"
+    },
+    "melonds_screen_layout5": {
+      "group": "video"
+    },
+    "melonds_screen_layout6": {
+      "group": "video"
+    },
+    "melonds_screen_layout7": {
+      "group": "video"
+    },
+    "melonds_screen_layout8": {
+      "group": "video"
+    },
+    "melonds_hybrid_ratio": {
+      "group": "video"
+    },
+    "melonds_hybrid_small_screen": {
+      "group": "video"
+    },
+    "melonds_opengl_filtering": {
+      "group": "video"
+    },
+    "melonds_screen_gap": {
+      "group": "video"
+    },
+    "melonds_secondary_screen_scale": {
+      "group": "video"
+    },
+    "melonds_secondary_screen_filtering": {
+      "group": "video"
+    },
+    "melonds_firmware_wfc_dns": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "melonds_firmware_language": {
+      "group": "system"
+    },
+    "melonds_firmware_username": {
+      "group": "system"
+    },
+    "melonds_firmware_favorite_color": {
+      "group": "video"
+    },
+    "melonds_firmware_birth_month": {
+      "group": "system"
+    },
+    "melonds_firmware_birth_day": {
+      "group": "system"
+    },
+    "melonds_firmware_enable_alarm": {
+      "group": "system"
+    },
+    "melonds_firmware_alarm_hour": {
+      "group": "system"
+    },
+    "melonds_firmware_alarm_minute": {
+      "group": "system"
+    },
+    "melonds_console_mode": {
+      "group": "system"
+    },
+    "melonds_slot2_device": {
+      "group": "system"
+    },
+    "melonds_rumble_intensity": {
+      "group": "input"
+    },
+    "melonds_rumble_type": {
+      "group": "input"
+    },
+    "melonds_solar_sensor_host_sensor": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_sysfile_mode": {
+      "group": "system"
+    },
+    "melonds_firmware_nds_path": {
+      "group": "system"
+    },
+    "melonds_firmware_dsi_path": {
+      "group": "system"
+    },
+    "melonds_dsi_nand_path": {
+      "group": "system"
+    },
+    "melonds_boot_mode": {
+      "group": "system"
+    },
+    "melonds_dsi_sdcard": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_dsi_sdcard_readonly": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_dsi_sdcard_sync_sdcard_to_host": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_homebrew_sdcard": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_homebrew_readonly": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_homebrew_sync_sdcard_to_host": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_battery_update_interval": {
+      "group": "system"
+    },
+    "melonds_ds_battery_ok_threshold": {
+      "group": "system"
+    },
+    "melonds_start_time_mode": {
+      "group": "system"
+    },
+    "melonds_start_time_relative_year_offset": {
+      "group": "system"
+    },
+    "melonds_start_time_relative_day_offset": {
+      "group": "system"
+    },
+    "melonds_start_time_relative_hour_offset": {
+      "group": "system"
+    },
+    "melonds_start_time_relative_minute_offset": {
+      "group": "system"
+    },
+    "melonds_start_time_absolute_year": {
+      "group": "system"
+    },
+    "melonds_start_time_absolute_month": {
+      "group": "system"
+    },
+    "melonds_start_time_absolute_day": {
+      "group": "system"
+    },
+    "melonds_start_time_absolute_hour": {
+      "group": "system"
+    },
+    "melonds_start_time_absolute_minute": {
+      "group": "system"
+    },
+    "melonds_start_time_absolute_second": {
+      "group": "system"
+    },
+    "melonds_render_mode": {
+      "group": "video"
+    },
+    "melonds_opengl_resolution": {
+      "group": "video"
+    },
+    "melonds_opengl_better_polygons": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_threaded_renderer": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_unsupported_features": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_bios_warnings": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_current_layout": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_mic_state": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_camera_state": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_lid_state": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "melonds_show_sensor_reading": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  },
+  "excludedOptions": {
+    "melonds_direct_network_interface": "候选值包含构建机器网卡；留待运行时发现，不随静态 Cart 分发。"
+  }
+}

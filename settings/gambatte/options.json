@@ -1,0 +1,140 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "audio",
+    "system",
+    "input",
+    "network"
+  ],
+  "options": {
+    "gambatte_gb_colorization": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "gambatte_gb_internal_palette": {
+      "group": "video"
+    },
+    "gambatte_gb_palette_twb64_1": {
+      "group": "video"
+    },
+    "gambatte_gb_palette_twb64_2": {
+      "group": "video"
+    },
+    "gambatte_gb_palette_twb64_3": {
+      "group": "video"
+    },
+    "gambatte_gb_palette_pixelshift_1": {
+      "group": "video"
+    },
+    "gambatte_gbc_color_correction": {
+      "group": "video"
+    },
+    "gambatte_gbc_color_correction_mode": {
+      "group": "video"
+    },
+    "gambatte_gbc_frontlight_position": {
+      "group": "video"
+    },
+    "gambatte_dark_filter_level": {
+      "group": "video"
+    },
+    "gambatte_mix_frames": {
+      "group": "video"
+    },
+    "gambatte_audio_resampler": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "gambatte_gb_hwmode": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "gambatte_gb_bootloader": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "gambatte_up_down_allowed": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "gambatte_turbo_period": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "gambatte_rumble_level": {
+      "group": "input"
+    },
+    "gambatte_show_gb_link_settings": {
+      "group": "network",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "gambatte_gb_link_mode": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_port": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_1": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_2": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_3": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_4": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_5": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_6": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_7": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_8": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_9": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_10": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_11": {
+      "group": "network"
+    },
+    "gambatte_gb_link_network_server_ip_12": {
+      "group": "network"
+    }
+  }
+}

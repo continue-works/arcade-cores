@@ -5,13 +5,17 @@ on:
       core:
         description: 已登记 Core
         type: choice
-        options: [mgba, mesen, bsnes, ppsspp]
+        options: [beetle-pce, beetle-psx-hw, bsnes, desmume, fbneo, fceumm, gambatte, genesis-plus-gx, mame-2003-plus, melonds-ds, mesen, mgba, mupen64plus-next, nestopia, parallel-n64, pcsx-rearmed, picodrive, ppsspp, sameboy, snes9x, swanstation]
         default: mgba
       supply:
         description: 二进制供应方式
         type: choice
         options: [auto, prebuilt, source]
         default: auto
+      cart_version:
+        description: 明确采用当前登记输入重新发行（留空只检查正式上游更新）
+        type: string
+        default: ''
   workflow_call:
     inputs:
       core:
@@ -20,6 +24,9 @@ on:
       supply:
         type: string
         default: auto
+      cart_version:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -38,7 +45,19 @@ jobs:
         env:
           CORE: ${{ inputs.core }}
           GH_TOKEN: ${{ github.token }}
-        run: mise run core-release -- check "$CORE"
+          CART_VERSION: ${{ inputs.cart_version }}
+        run: |
+          if [ -n "$CART_VERSION" ]; then
+            python - <<'PYTHON'
+          import json,os
+          from pathlib import Path
+          registry=json.loads(Path('registry',os.environ['CORE']+'.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('update=true\nversion='+registry['bootstrap']['tag']+'\ncart_version='+os.environ['CART_VERSION']+'\n')
+          PYTHON
+          else
+            mise run core-release -- check "$CORE"
+          fi
       - if: steps.check.outputs.update == 'true'
         env:
           GH_TOKEN: ${{ github.token }}

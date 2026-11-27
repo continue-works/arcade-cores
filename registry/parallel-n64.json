@@ -1,0 +1,37 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/parallel-n64",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:e854c84a175388bfb4643ff654522be8c941baf1",
+    "sha": "e854c84a175388bfb4643ff654522be8c941baf1",
+    "version": "0.0.0",
+    "cart_version": "0.2.0-batch1.1"
+  },
+  "name": "ParaLLEl N64",
+  "author": "Hacktarux|Mupen64Plus Team|TinyTiger|Libretro",
+  "license": "GPLv2",
+  "license_marker": "GNU",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "n64"
+  ],
+  "license_files": [
+    "mupen64plus-core/LICENSES",
+    "mupen64plus-rsp-cxd4/COPYING",
+    "mupen64plus-rsp-hle/LICENSES",
+    "mupen64plus-video-gln64/src/COPYING"
+  ],
+  "abi_name": "ParaLLEl N64",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "parallel_n64",
+  "prebuilt_source_url": "https://github.com/libretro/parallel-n64"
+}

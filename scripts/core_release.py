@@ -32,7 +32,7 @@ TARGETS = REGISTRY['targets']
 CART_ID = 'org.continue.core.mgba'
 RESOURCE_ID = 'org.continue.resource.core.mgba'
 STABLE = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
-RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
+RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -53,7 +53,7 @@ def select_core(name):
     CART_ID = 'org.continue.core.' + name
     RESOURCE_ID = 'org.continue.resource.core.' + name
     STABLE = re.compile(REGISTRY.get('tag_pattern', r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'))
-    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
+    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
 
 
 def source_version(tag):
@@ -244,8 +244,11 @@ def validate_lock(lock):
             and all(re.fullmatch('[0-9a-f]{64}', h) for h in lock['recipe']['files'].values()), '构建配方不符')
 
 def prepare(tag, cart_version, output, supply=None):
-    release = api(f'repos/{REGISTRY["upstream_repo"]}/releases/tags/{tag}')
-    require(not release['draft'] and not release['prerelease'] and STABLE.fullmatch(tag), '只接受上游正式 Release')
+    if REGISTRY.get('source_kind') == 'pinned-reference':
+        require(tag == REGISTRY['bootstrap']['tag'], '人工发行必须使用登记的固定源码参考')
+    else:
+        release = api(f'repos/{REGISTRY["upstream_repo"]}/releases/tags/{tag}')
+        require(not release['draft'] and not release['prerelease'] and STABLE.fullmatch(tag), '只接受上游正式 Release')
     commit = run(['git', 'rev-parse', 'HEAD'], ROOT)
     require(not run(['git', 'status', '--porcelain', '--untracked-files=no'], ROOT), '准备发布前必须提交配方改动')
     lock = make_lock(tag, resolve_tag(tag), cart_version, commit, supply)
@@ -409,14 +412,15 @@ arch = "{arch}"
 [include]
 paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "RELEASE_NOTES.md"]
 '''
-    manifest += '\n[presentation]\ncover = "media/cover.png"\n'
+    manifest += '\n[presentation]\ncover = "media/cover.png"\nicon = "media/icon.png"\n'
     cover = (ROOT/'media'/CORE/'cover.png').read_bytes()
     require(cover[:8] == b'\x89PNG\r\n\x1a\n' and len(cover) >= 24, '封面必须为 PNG')
     width, height = struct.unpack('>II', cover[16:24])
     require(width > 0 and height > 0 and width == height * 2, '封面必须为 2:1')
     provenance = (ROOT/'media'/CORE/'provenance.json').read_bytes()
     require(json.loads(provenance)['cover_sha256'] == digest(cover), '封面来源摘要不符')
-    media_files = {'media/cover.png': cover, 'media/provenance.json': provenance}
+    icon = (ROOT/'media'/CORE/'icon.png').read_bytes()
+    media_files = {'media/cover.png': cover, 'media/icon.png': icon, 'media/provenance.json': provenance}
     resource = f'''schema = "continue.resource.v1"
 type = "core"
 id = "{RESOURCE_ID}"
@@ -450,9 +454,9 @@ platforms = {json.dumps(platforms)}
         settings_body = (json.dumps(settings, ensure_ascii=False, indent=2) + '\n').encode()
         settings_files[prefix+'settings.json'] = settings_body
         platform_names = ' / '.join(p.upper() for p in platforms)
-        settings_files['README.md'] = (f'# {core_name()} 模拟核心\n\n支持 {platform_names}。安装后在 Continue Arcade 的「工坊 → 我的卡带 → 配置」选择 {core_name()}，调整选项并保存；下次使用此核心启动游戏时生效。\n\n设置仅保存到当前 ContinueSpace，不修改卡带或覆盖其他核心的设置。游戏文件与 BIOS 不随包提供；所需运行资源见 SOURCE.md。\n').encode()
+        settings_files['README.md'] = (f'# {core_name()} 模拟核心\n\n支持 {platform_names}。游戏和原机 BIOS 不随包提供，部分玩法需自行配置固件。安装后在 Continue Arcade 的「工坊 → 我的卡带 → 配置」选择 {core_name()}，调整选项并保存；下次使用此核心启动游戏时生效。\n\n设置仅保存到当前 ContinueSpace，不修改卡带或覆盖其他核心的设置。游戏文件与 BIOS 不随包提供；所需运行资源见 SOURCE.md。\n').encode()
         credit = json.loads(provenance)
-        settings_files['CREDITS.md'] = (f'# Credits\n\n{author}. Packaged by Continue.\n\n上游：https://github.com/{REGISTRY["upstream_repo"]} 。来源身份见 SOURCE.md，许可见 LICENSE.txt。\n\n封面素材：{credit["author"]}；来源：{credit["upstream_url"]}\n授权状态：{credit["license_status"]}。公开分发授权未核验，详见 media/provenance.json。\n').encode()
+        settings_files['CREDITS.md'] = (f'# Credits\n\n{author}. Packaged by Continue.\n\n上游：https://github.com/{REGISTRY["upstream_repo"]} 。来源身份见 SOURCE.md，许可见 LICENSE.txt。\n\n封面素材：{credit["author"]}；来源：{credit["upstream_url"]}\n授权状态：{credit["license_status"]}。分发授权与制作记录见 media/provenance.json。\n').encode()
         settings_files['LICENSE.txt'] = Path(license_path).read_bytes()
         settings_files['RELEASE_NOTES.md'] = '包含自动提取并合并分组与多语言资料的核心设置，保存后下次启动生效；封面与来源记录随卡带提供。\n'.encode()
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
@@ -560,7 +564,7 @@ def verify_package(path, report, lock):
             settings_files.update([settings['path'], 'README.md', 'CREDITS.md', 'LICENSE.txt', 'RELEASE_NOTES.md'])
         media=report['evidence']['presentation_files']
         require(manifest.get('presentation',{}).get('cover') == 'media/cover.png' and 'media/' in manifest['include']['paths'], '封面未声明')
-        require(set(media) == {'media/cover.png','media/provenance.json'}, '展示素材清单不符')
+        require(set(media) == {'media/cover.png','media/icon.png','media/provenance.json'}, '展示素材清单不符')
         for name,expected_digest in media.items():
             require(digest(archive.read(name)) == expected_digest, '展示素材摘要不符')
         expected={'cartfile.toml',prefix+'continue.toml',prefix+entry,'LICENSE','SOURCE.md','build-report.json'} | set(runtime) | settings_files | set(media)

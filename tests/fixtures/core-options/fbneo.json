@@ -1,0 +1,2470 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "video",
+      "title": {
+        "en": "视频设置"
+      },
+      "description": {
+        "en": "配置视频设置"
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "音频设置"
+      },
+      "description": {
+        "en": "配置音频设置"
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "输入设置"
+      },
+      "description": {
+        "en": "配置输入设置"
+      }
+    },
+    {
+      "id": "neogeo",
+      "title": {
+        "en": "Neo-Geo 设置"
+      },
+      "description": {
+        "en": "配置 Neo-Geo 设置"
+      }
+    },
+    {
+      "id": "frameskip",
+      "title": {
+        "en": "跳帧设置"
+      },
+      "description": {
+        "en": "配置跳帧设置"
+      }
+    },
+    {
+      "id": "dipswitch",
+      "title": {
+        "en": "跳线开关"
+      },
+      "description": {
+        "en": "配置跳线开关"
+      }
+    },
+    {
+      "id": "cheat",
+      "title": {
+        "en": "金手指"
+      },
+      "description": {
+        "en": "启用金手指"
+      }
+    },
+    {
+      "id": "ips",
+      "title": {
+        "en": "IPS 补丁"
+      },
+      "description": {
+        "en": "重启以启用选定的 IPS 补丁"
+      }
+    },
+    {
+      "id": "romdata",
+      "title": {
+        "en": "RomData"
+      },
+      "description": {
+        "en": "重启以启用选定的 RomData"
+      }
+    },
+    {
+      "id": "pgm2_memory_card",
+      "title": {
+        "en": "PGM2 存储卡"
+      },
+      "description": {
+        "en": "在角色选择前选择存储卡。每个槽位文件数上限120。存放位置：在 “存档文件” 路径下的 /FinalBurn Neo/fbneo/pgm2_memcards/。游戏重新加载前，“新建卡片” 选项创建的卡片不会立即加入卡片列表。每次新建的卡片会通过 “最新的新建卡片文件” 选项被应用。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "fbneo-allow-patched-romsets",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "允许修补集组"
+      },
+      "description": {
+        "en": "允许 system/fbneo/patched/ 目录中的 [修补 ROMs] 覆盖您选中的 [集组 ROMs], ROMs 的循环冗余校验 (CRC) 将被忽略, 但大小和名称仍必须匹配, 开启后同时解锁 IPS Patch 和 RomData 功能, 您需要重启游戏才能使更改生效"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-cpu-speed-adjust",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU 超频"
+      },
+      "description": {
+        "en": "增加或降低各系统模拟 CPU 的频率, 可以修复某些游戏速度下降问题, 同时可以帮助提高低端设备的性能"
+      },
+      "default": "100%",
+      "choices": [
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "26%",
+          "label": {
+            "en": "26%"
+          }
+        },
+        {
+          "value": "27%",
+          "label": {
+            "en": "27%"
+          }
+        },
+        {
+          "value": "28%",
+          "label": {
+            "en": "28%"
+          }
+        },
+        {
+          "value": "29%",
+          "label": {
+            "en": "29%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "31%",
+          "label": {
+            "en": "31%"
+          }
+        },
+        {
+          "value": "32%",
+          "label": {
+            "en": "32%"
+          }
+        },
+        {
+          "value": "33%",
+          "label": {
+            "en": "33%"
+          }
+        },
+        {
+          "value": "34%",
+          "label": {
+            "en": "34%"
+          }
+        },
+        {
+          "value": "35%",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "36%",
+          "label": {
+            "en": "36%"
+          }
+        },
+        {
+          "value": "37%",
+          "label": {
+            "en": "37%"
+          }
+        },
+        {
+          "value": "38%",
+          "label": {
+            "en": "38%"
+          }
+        },
+        {
+          "value": "39%",
+          "label": {
+            "en": "39%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "41%",
+          "label": {
+            "en": "41%"
+          }
+        },
+        {
+          "value": "42%",
+          "label": {
+            "en": "42%"
+          }
+        },
+        {
+          "value": "43%",
+          "label": {
+            "en": "43%"
+          }
+        },
+        {
+          "value": "44%",
+          "label": {
+            "en": "44%"
+          }
+        },
+        {
+          "value": "45%",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "46%",
+          "label": {
+            "en": "46%"
+          }
+        },
+        {
+          "value": "47%",
+          "label": {
+            "en": "47%"
+          }
+        },
+        {
+          "value": "48%",
+          "label": {
+            "en": "48%"
+          }
+        },
+        {
+          "value": "49%",
+          "label": {
+            "en": "49%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "51%",
+          "label": {
+            "en": "51%"
+          }
+        },
+        {
+          "value": "52%",
+          "label": {
+            "en": "52%"
+          }
+        },
+        {
+          "value": "53%",
+          "label": {
+            "en": "53%"
+          }
+        },
+        {
+          "value": "54%",
+          "label": {
+            "en": "54%"
+          }
+        },
+        {
+          "value": "55%",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "56%",
+          "label": {
+            "en": "56%"
+          }
+        },
+        {
+          "value": "57%",
+          "label": {
+            "en": "57%"
+          }
+        },
+        {
+          "value": "58%",
+          "label": {
+            "en": "58%"
+          }
+        },
+        {
+          "value": "59%",
+          "label": {
+            "en": "59%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "61%",
+          "label": {
+            "en": "61%"
+          }
+        },
+        {
+          "value": "62%",
+          "label": {
+            "en": "62%"
+          }
+        },
+        {
+          "value": "63%",
+          "label": {
+            "en": "63%"
+          }
+        },
+        {
+          "value": "64%",
+          "label": {
+            "en": "64%"
+          }
+        },
+        {
+          "value": "65%",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "66%",
+          "label": {
+            "en": "66%"
+          }
+        },
+        {
+          "value": "67%",
+          "label": {
+            "en": "67%"
+          }
+        },
+        {
+          "value": "68%",
+          "label": {
+            "en": "68%"
+          }
+        },
+        {
+          "value": "69%",
+          "label": {
+            "en": "69%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "71%",
+          "label": {
+            "en": "71%"
+          }
+        },
+        {
+          "value": "72%",
+          "label": {
+            "en": "72%"
+          }
+        },
+        {
+          "value": "73%",
+          "label": {
+            "en": "73%"
+          }
+        },
+        {
+          "value": "74%",
+          "label": {
+            "en": "74%"
+          }
+        },
+        {
+          "value": "75%",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "76%",
+          "label": {
+            "en": "76%"
+          }
+        },
+        {
+          "value": "77%",
+          "label": {
+            "en": "77%"
+          }
+        },
+        {
+          "value": "78%",
+          "label": {
+            "en": "78%"
+          }
+        },
+        {
+          "value": "79%",
+          "label": {
+            "en": "79%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "81%",
+          "label": {
+            "en": "81%"
+          }
+        },
+        {
+          "value": "82%",
+          "label": {
+            "en": "82%"
+          }
+        },
+        {
+          "value": "83%",
+          "label": {
+            "en": "83%"
+          }
+        },
+        {
+          "value": "84%",
+          "label": {
+            "en": "84%"
+          }
+        },
+        {
+          "value": "85%",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "86%",
+          "label": {
+            "en": "86%"
+          }
+        },
+        {
+          "value": "87%",
+          "label": {
+            "en": "87%"
+          }
+        },
+        {
+          "value": "88%",
+          "label": {
+            "en": "88%"
+          }
+        },
+        {
+          "value": "89%",
+          "label": {
+            "en": "89%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "91%",
+          "label": {
+            "en": "91%"
+          }
+        },
+        {
+          "value": "92%",
+          "label": {
+            "en": "92%"
+          }
+        },
+        {
+          "value": "93%",
+          "label": {
+            "en": "93%"
+          }
+        },
+        {
+          "value": "94%",
+          "label": {
+            "en": "94%"
+          }
+        },
+        {
+          "value": "95%",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "96%",
+          "label": {
+            "en": "96%"
+          }
+        },
+        {
+          "value": "97%",
+          "label": {
+            "en": "97%"
+          }
+        },
+        {
+          "value": "98%",
+          "label": {
+            "en": "98%"
+          }
+        },
+        {
+          "value": "99%",
+          "label": {
+            "en": "99%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "105%",
+          "label": {
+            "en": "105%"
+          }
+        },
+        {
+          "value": "110%",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "115%",
+          "label": {
+            "en": "115%"
+          }
+        },
+        {
+          "value": "120%",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "125%",
+          "label": {
+            "en": "125%"
+          }
+        },
+        {
+          "value": "130%",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "135%",
+          "label": {
+            "en": "135%"
+          }
+        },
+        {
+          "value": "140%",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "145%",
+          "label": {
+            "en": "145%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "155%",
+          "label": {
+            "en": "155%"
+          }
+        },
+        {
+          "value": "160%",
+          "label": {
+            "en": "160%"
+          }
+        },
+        {
+          "value": "165%",
+          "label": {
+            "en": "165%"
+          }
+        },
+        {
+          "value": "170%",
+          "label": {
+            "en": "170%"
+          }
+        },
+        {
+          "value": "175%",
+          "label": {
+            "en": "175%"
+          }
+        },
+        {
+          "value": "180%",
+          "label": {
+            "en": "180%"
+          }
+        },
+        {
+          "value": "185%",
+          "label": {
+            "en": "185%"
+          }
+        },
+        {
+          "value": "190%",
+          "label": {
+            "en": "190%"
+          }
+        },
+        {
+          "value": "195%",
+          "label": {
+            "en": "195%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        },
+        {
+          "value": "210%",
+          "label": {
+            "en": "210%"
+          }
+        },
+        {
+          "value": "220%",
+          "label": {
+            "en": "220%"
+          }
+        },
+        {
+          "value": "230%",
+          "label": {
+            "en": "230%"
+          }
+        },
+        {
+          "value": "240%",
+          "label": {
+            "en": "240%"
+          }
+        },
+        {
+          "value": "250%",
+          "label": {
+            "en": "250%"
+          }
+        },
+        {
+          "value": "260%",
+          "label": {
+            "en": "260%"
+          }
+        },
+        {
+          "value": "270%",
+          "label": {
+            "en": "270%"
+          }
+        },
+        {
+          "value": "280%",
+          "label": {
+            "en": "280%"
+          }
+        },
+        {
+          "value": "290%",
+          "label": {
+            "en": "290%"
+          }
+        },
+        {
+          "value": "300%",
+          "label": {
+            "en": "300%"
+          }
+        },
+        {
+          "value": "310%",
+          "label": {
+            "en": "310%"
+          }
+        },
+        {
+          "value": "320%",
+          "label": {
+            "en": "320%"
+          }
+        },
+        {
+          "value": "330%",
+          "label": {
+            "en": "330%"
+          }
+        },
+        {
+          "value": "340%",
+          "label": {
+            "en": "340%"
+          }
+        },
+        {
+          "value": "350%",
+          "label": {
+            "en": "350%"
+          }
+        },
+        {
+          "value": "360%",
+          "label": {
+            "en": "360%"
+          }
+        },
+        {
+          "value": "370%",
+          "label": {
+            "en": "370%"
+          }
+        },
+        {
+          "value": "380%",
+          "label": {
+            "en": "380%"
+          }
+        },
+        {
+          "value": "390%",
+          "label": {
+            "en": "390%"
+          }
+        },
+        {
+          "value": "400%",
+          "label": {
+            "en": "400%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-hiscores",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "高分"
+      },
+      "description": {
+        "en": "启用高分支持, 您还需要 system/fbneo/ 目录中的 hiscore.dat 文件"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-samplerate",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "采样率"
+      },
+      "description": {
+        "en": "设置采样率, 可能会影响性能, 需要关闭并重新开始游戏"
+      },
+      "default": "48000",
+      "choices": [
+        {
+          "value": "44100",
+          "label": {
+            "en": "44100"
+          }
+        },
+        {
+          "value": "48000",
+          "label": {
+            "en": "48000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-sample-interpolation",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "采样插补"
+      },
+      "description": {
+        "en": "设置采样插补, 可能会影响性能"
+      },
+      "default": "4 点采样插补",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2 点采样插补",
+          "label": {
+            "en": "2 点采样插补"
+          }
+        },
+        {
+          "value": "4 点采样插补",
+          "label": {
+            "en": "4 点采样插补"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-fm-interpolation",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "FM 插补"
+      },
+      "description": {
+        "en": "配置 FM 插补, 可能会影响性能"
+      },
+      "default": "4 点采样插补",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "4 点采样插补",
+          "label": {
+            "en": "4 点采样插补"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-lowpass-filter",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "低通滤波器"
+      },
+      "description": {
+        "en": "启用低通滤波器"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-analog-speed",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "手柄的摇杆灵敏度"
+      },
+      "description": {
+        "en": "降低手柄的摇杆灵敏度, 某些游戏可能需要较低的数值才能运行"
+      },
+      "default": "100%",
+      "choices": [
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "26%",
+          "label": {
+            "en": "26%"
+          }
+        },
+        {
+          "value": "27%",
+          "label": {
+            "en": "27%"
+          }
+        },
+        {
+          "value": "28%",
+          "label": {
+            "en": "28%"
+          }
+        },
+        {
+          "value": "29%",
+          "label": {
+            "en": "29%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "31%",
+          "label": {
+            "en": "31%"
+          }
+        },
+        {
+          "value": "32%",
+          "label": {
+            "en": "32%"
+          }
+        },
+        {
+          "value": "33%",
+          "label": {
+            "en": "33%"
+          }
+        },
+        {
+          "value": "34%",
+          "label": {
+            "en": "34%"
+          }
+        },
+        {
+          "value": "35%",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "36%",
+          "label": {
+            "en": "36%"
+          }
+        },
+        {
+          "value": "37%",
+          "label": {
+            "en": "37%"
+          }
+        },
+        {
+          "value": "38%",
+          "label": {
+            "en": "38%"
+          }
+        },
+        {
+          "value": "39%",
+          "label": {
+            "en": "39%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "41%",
+          "label": {
+            "en": "41%"
+          }
+        },
+        {
+          "value": "42%",
+          "label": {
+            "en": "42%"
+          }
+        },
+        {
+          "value": "43%",
+          "label": {
+            "en": "43%"
+          }
+        },
+        {
+          "value": "44%",
+          "label": {
+            "en": "44%"
+          }
+        },
+        {
+          "value": "45%",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "46%",
+          "label": {
+            "en": "46%"
+          }
+        },
+        {
+          "value": "47%",
+          "label": {
+            "en": "47%"
+          }
+        },
+        {
+          "value": "48%",
+          "label": {
+            "en": "48%"
+          }
+        },
+        {
+          "value": "49%",
+          "label": {
+            "en": "49%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "51%",
+          "label": {
+            "en": "51%"
+          }
+        },
+        {
+          "value": "52%",
+          "label": {
+            "en": "52%"
+          }
+        },
+        {
+          "value": "53%",
+          "label": {
+            "en": "53%"
+          }
+        },
+        {
+          "value": "54%",
+          "label": {
+            "en": "54%"
+          }
+        },
+        {
+          "value": "55%",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "56%",
+          "label": {
+            "en": "56%"
+          }
+        },
+        {
+          "value": "57%",
+          "label": {
+            "en": "57%"
+          }
+        },
+        {
+          "value": "58%",
+          "label": {
+            "en": "58%"
+          }
+        },
+        {
+          "value": "59%",
+          "label": {
+            "en": "59%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "61%",
+          "label": {
+            "en": "61%"
+          }
+        },
+        {
+          "value": "62%",
+          "label": {
+            "en": "62%"
+          }
+        },
+        {
+          "value": "63%",
+          "label": {
+            "en": "63%"
+          }
+        },
+        {
+          "value": "64%",
+          "label": {
+            "en": "64%"
+          }
+        },
+        {
+          "value": "65%",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "66%",
+          "label": {
+            "en": "66%"
+          }
+        },
+        {
+          "value": "67%",
+          "label": {
+            "en": "67%"
+          }
+        },
+        {
+          "value": "68%",
+          "label": {
+            "en": "68%"
+          }
+        },
+        {
+          "value": "69%",
+          "label": {
+            "en": "69%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "71%",
+          "label": {
+            "en": "71%"
+          }
+        },
+        {
+          "value": "72%",
+          "label": {
+            "en": "72%"
+          }
+        },
+        {
+          "value": "73%",
+          "label": {
+            "en": "73%"
+          }
+        },
+        {
+          "value": "74%",
+          "label": {
+            "en": "74%"
+          }
+        },
+        {
+          "value": "75%",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "76%",
+          "label": {
+            "en": "76%"
+          }
+        },
+        {
+          "value": "77%",
+          "label": {
+            "en": "77%"
+          }
+        },
+        {
+          "value": "78%",
+          "label": {
+            "en": "78%"
+          }
+        },
+        {
+          "value": "79%",
+          "label": {
+            "en": "79%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "81%",
+          "label": {
+            "en": "81%"
+          }
+        },
+        {
+          "value": "82%",
+          "label": {
+            "en": "82%"
+          }
+        },
+        {
+          "value": "83%",
+          "label": {
+            "en": "83%"
+          }
+        },
+        {
+          "value": "84%",
+          "label": {
+            "en": "84%"
+          }
+        },
+        {
+          "value": "85%",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "86%",
+          "label": {
+            "en": "86%"
+          }
+        },
+        {
+          "value": "87%",
+          "label": {
+            "en": "87%"
+          }
+        },
+        {
+          "value": "88%",
+          "label": {
+            "en": "88%"
+          }
+        },
+        {
+          "value": "89%",
+          "label": {
+            "en": "89%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "91%",
+          "label": {
+            "en": "91%"
+          }
+        },
+        {
+          "value": "92%",
+          "label": {
+            "en": "92%"
+          }
+        },
+        {
+          "value": "93%",
+          "label": {
+            "en": "93%"
+          }
+        },
+        {
+          "value": "94%",
+          "label": {
+            "en": "94%"
+          }
+        },
+        {
+          "value": "95%",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "96%",
+          "label": {
+            "en": "96%"
+          }
+        },
+        {
+          "value": "97%",
+          "label": {
+            "en": "97%"
+          }
+        },
+        {
+          "value": "98%",
+          "label": {
+            "en": "98%"
+          }
+        },
+        {
+          "value": "99%",
+          "label": {
+            "en": "99%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "105%",
+          "label": {
+            "en": "105%"
+          }
+        },
+        {
+          "value": "110%",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "115%",
+          "label": {
+            "en": "115%"
+          }
+        },
+        {
+          "value": "120%",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "125%",
+          "label": {
+            "en": "125%"
+          }
+        },
+        {
+          "value": "130%",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "135%",
+          "label": {
+            "en": "135%"
+          }
+        },
+        {
+          "value": "140%",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "145%",
+          "label": {
+            "en": "145%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "155%",
+          "label": {
+            "en": "155%"
+          }
+        },
+        {
+          "value": "160%",
+          "label": {
+            "en": "160%"
+          }
+        },
+        {
+          "value": "165%",
+          "label": {
+            "en": "165%"
+          }
+        },
+        {
+          "value": "170%",
+          "label": {
+            "en": "170%"
+          }
+        },
+        {
+          "value": "175%",
+          "label": {
+            "en": "175%"
+          }
+        },
+        {
+          "value": "180%",
+          "label": {
+            "en": "180%"
+          }
+        },
+        {
+          "value": "185%",
+          "label": {
+            "en": "185%"
+          }
+        },
+        {
+          "value": "190%",
+          "label": {
+            "en": "190%"
+          }
+        },
+        {
+          "value": "195%",
+          "label": {
+            "en": "195%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        },
+        {
+          "value": "210%",
+          "label": {
+            "en": "210%"
+          }
+        },
+        {
+          "value": "220%",
+          "label": {
+            "en": "220%"
+          }
+        },
+        {
+          "value": "230%",
+          "label": {
+            "en": "230%"
+          }
+        },
+        {
+          "value": "240%",
+          "label": {
+            "en": "240%"
+          }
+        },
+        {
+          "value": "250%",
+          "label": {
+            "en": "250%"
+          }
+        },
+        {
+          "value": "260%",
+          "label": {
+            "en": "260%"
+          }
+        },
+        {
+          "value": "270%",
+          "label": {
+            "en": "270%"
+          }
+        },
+        {
+          "value": "280%",
+          "label": {
+            "en": "280%"
+          }
+        },
+        {
+          "value": "290%",
+          "label": {
+            "en": "290%"
+          }
+        },
+        {
+          "value": "300%",
+          "label": {
+            "en": "300%"
+          }
+        },
+        {
+          "value": "310%",
+          "label": {
+            "en": "310%"
+          }
+        },
+        {
+          "value": "320%",
+          "label": {
+            "en": "320%"
+          }
+        },
+        {
+          "value": "330%",
+          "label": {
+            "en": "330%"
+          }
+        },
+        {
+          "value": "340%",
+          "label": {
+            "en": "340%"
+          }
+        },
+        {
+          "value": "350%",
+          "label": {
+            "en": "350%"
+          }
+        },
+        {
+          "value": "360%",
+          "label": {
+            "en": "360%"
+          }
+        },
+        {
+          "value": "370%",
+          "label": {
+            "en": "370%"
+          }
+        },
+        {
+          "value": "380%",
+          "label": {
+            "en": "380%"
+          }
+        },
+        {
+          "value": "390%",
+          "label": {
+            "en": "390%"
+          }
+        },
+        {
+          "value": "400%",
+          "label": {
+            "en": "400%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-socd",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "SOCD 模式"
+      },
+      "description": {
+        "en": "设置同时相反方向输入处理规则"
+      },
+      "default": "3",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "同时中立"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "最后输入优先（4方向）"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "最后输入优先（8方向）"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "初始输入优先"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "上方向优先（上覆盖下）"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "下方向优先（左右最后输入优先）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-lightgun-crosshair-emulation",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "十字准心"
+      },
+      "description": {
+        "en": "更改十字准心"
+      },
+      "default": "光枪设备时隐藏",
+      "choices": [
+        {
+          "value": "光枪设备时隐藏",
+          "label": {
+            "en": "光枪设备时隐藏"
+          }
+        },
+        {
+          "value": "始终隐藏",
+          "label": {
+            "en": "始终隐藏"
+          }
+        },
+        {
+          "value": "始终显示",
+          "label": {
+            "en": "始终显示"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-rumble",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Rumble"
+      },
+      "description": {
+        "en": "Allow games with force feedback (vibration motor, shaker...) to use controller rumble"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-force-60hz",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "强制 60Hz"
+      },
+      "description": {
+        "en": "忽略游戏的原始刷新率, 尝试以 60hz 运行, 这会导致游戏速度和帧数不正确, 如果显示器的刷新率在 59hz 和 61hz 之间, 它会尝试使用正确的刷新率, 而不是 60hz"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-resolution",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "分辨率"
+      },
+      "description": {
+        "en": "设置矢量图形游戏的分辨率"
+      },
+      "default": "640x480",
+      "choices": [
+        {
+          "value": "640x480",
+          "label": {
+            "en": "640x480"
+          }
+        },
+        {
+          "value": "800x600",
+          "label": {
+            "en": "800x600"
+          }
+        },
+        {
+          "value": "1024x768",
+          "label": {
+            "en": "1024x768"
+          }
+        },
+        {
+          "value": "1080x810",
+          "label": {
+            "en": "1080x810"
+          }
+        },
+        {
+          "value": "1280x960",
+          "label": {
+            "en": "1280x960"
+          }
+        },
+        {
+          "value": "1440x1080",
+          "label": {
+            "en": "1440x1080"
+          }
+        },
+        {
+          "value": "1600x1200",
+          "label": {
+            "en": "1600x1200"
+          }
+        },
+        {
+          "value": "1920x1440",
+          "label": {
+            "en": "1920x1440"
+          }
+        },
+        {
+          "value": "2160x1620",
+          "label": {
+            "en": "2160x1620"
+          }
+        },
+        {
+          "value": "2880x2160",
+          "label": {
+            "en": "2880x2160"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-allow-depth-32",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "尽可能使用 32 位色深"
+      },
+      "description": {
+        "en": "某些游戏需要更改像素格式才能正常渲染, 这可能会影响某些平台的性能"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-vertical-mode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "纵向模式"
+      },
+      "description": {
+        "en": "旋转显示屏以适应纵向屏幕"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "替换",
+          "label": {
+            "en": "替换"
+          }
+        },
+        {
+          "value": "TATE",
+          "label": {
+            "en": "TATE"
+          }
+        },
+        {
+          "value": "TATE 替换",
+          "label": {
+            "en": "TATE 替换"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-fixed-frameskip",
+      "group": "frameskip",
+      "type": "choice",
+      "title": {
+        "en": "固定跳帧"
+      },
+      "description": {
+        "en": "当跳帧设置为固定时, 或者前端不支持替代的跳帧模式, 则以 X+1 帧中 X 帧的固定速率跳过渲染"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "禁用跳帧"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "跳过 2 帧中 1 帧的渲染"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "跳过 3 帧中 2 帧的渲染"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "跳过 4 帧中 3 帧的渲染"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "跳过 5 帧中 4 帧的渲染"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "跳过 6 帧中 5 帧的渲染"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Flip_Screen",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Flip Screen"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "Off",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "On",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Attract_Music",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Attract Music"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "On",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "On",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Speed",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Speed"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "Normal",
+      "choices": [
+        {
+          "value": "Slow",
+          "label": {
+            "en": "Slow"
+          }
+        },
+        {
+          "value": "Normal",
+          "label": {
+            "en": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Demo_Sounds",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Demo Sounds"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "Off",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "On",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Freeze",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Freeze"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "Off",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "On",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Coin_A",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Coin A"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "1 Coin  1 Credit",
+      "choices": [
+        {
+          "value": "4 Coins 1 Credit",
+          "label": {
+            "en": "4 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "3 Coins 1 Credit",
+          "label": {
+            "en": "3 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "2 Coins 1 Credit",
+          "label": {
+            "en": "2 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "1 Coin  1 Credit",
+          "label": {
+            "en": "1 Coin  1 Credit"
+          }
+        },
+        {
+          "value": "1 Coin  2 Credits",
+          "label": {
+            "en": "1 Coin  2 Credits"
+          }
+        },
+        {
+          "value": "1 Coin  3 Credits",
+          "label": {
+            "en": "1 Coin  3 Credits"
+          }
+        },
+        {
+          "value": "1 Coin  4 Credits",
+          "label": {
+            "en": "1 Coin  4 Credits"
+          }
+        },
+        {
+          "value": "1 Coin  6 Credits",
+          "label": {
+            "en": "1 Coin  6 Credits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Coin_B",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Coin B"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "1 Coin  1 Credit",
+      "choices": [
+        {
+          "value": "4 Coins 1 Credit",
+          "label": {
+            "en": "4 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "3 Coins 1 Credit",
+          "label": {
+            "en": "3 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "2 Coins 1 Credit",
+          "label": {
+            "en": "2 Coins 1 Credit"
+          }
+        },
+        {
+          "value": "1 Coin  1 Credit",
+          "label": {
+            "en": "1 Coin  1 Credit"
+          }
+        },
+        {
+          "value": "1 Coin  2 Credits",
+          "label": {
+            "en": "1 Coin  2 Credits"
+          }
+        },
+        {
+          "value": "1 Coin  3 Credits",
+          "label": {
+            "en": "1 Coin  3 Credits"
+          }
+        },
+        {
+          "value": "1 Coin  4 Credits",
+          "label": {
+            "en": "1 Coin  4 Credits"
+          }
+        },
+        {
+          "value": "1 Coin  6 Credits",
+          "label": {
+            "en": "1 Coin  6 Credits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Buy-In_Feature",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Buy-In Feature"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "5th Stage Maximum",
+      "choices": [
+        {
+          "value": "5th Stage Maximum",
+          "label": {
+            "en": "5th Stage Maximum"
+          }
+        },
+        {
+          "value": "4th Stage Maximum",
+          "label": {
+            "en": "4th Stage Maximum"
+          }
+        },
+        {
+          "value": "3rd Stage Maximum",
+          "label": {
+            "en": "3rd Stage Maximum"
+          }
+        },
+        {
+          "value": "2nd Stage Maximum",
+          "label": {
+            "en": "2nd Stage Maximum"
+          }
+        },
+        {
+          "value": "1st Stage Maximum",
+          "label": {
+            "en": "1st Stage Maximum"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Number_of_Countries_Selected",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Number of Countries Selected"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "2",
+      "choices": [
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Game_Continuation",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Game Continuation"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "5th Stage Maximum",
+      "choices": [
+        {
+          "value": "5th Stage Maximum",
+          "label": {
+            "en": "5th Stage Maximum"
+          }
+        },
+        {
+          "value": "4th Stage Maximum",
+          "label": {
+            "en": "4th Stage Maximum"
+          }
+        },
+        {
+          "value": "3rd Stage Maximum",
+          "label": {
+            "en": "3rd Stage Maximum"
+          }
+        },
+        {
+          "value": "2nd Stage Maximum",
+          "label": {
+            "en": "2nd Stage Maximum"
+          }
+        },
+        {
+          "value": "1st Stage Maximum",
+          "label": {
+            "en": "1st Stage Maximum"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Round_Time_Count",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Round Time Count"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbneo-dipswitch-sf-Difficulty",
+      "group": "dipswitch",
+      "type": "choice",
+      "title": {
+        "en": "[Dipswitch] Difficulty"
+      },
+      "description": {
+        "en": "跳线开关设置针对运行中的集组, 某些需要重新启动才能正常工作"
+      },
+      "default": "Normal",
+      "choices": [
+        {
+          "value": "Normal",
+          "label": {
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "Easy",
+          "label": {
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "Difficult",
+          "label": {
+            "en": "Difficult"
+          }
+        },
+        {
+          "value": "Very difficult",
+          "label": {
+            "en": "Very difficult"
+          }
+        }
+      ]
+    }
+  ]
+}

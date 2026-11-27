@@ -1,0 +1,173 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "mode7",
+    "audio",
+    "performance"
+  ],
+  "options": {
+    "bsnes_entropy": {
+      "group": "system"
+    },
+    "bsnes_hotfixes": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_sgb_bios": {
+      "group": "system"
+    },
+    "bsnes_aspect_ratio": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "bsnes_blur_emulation": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_ppu_fast": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_ppu_deinterlace": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_ppu_no_sprite_limit": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_ppu_no_vram_blocking": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_ppu_show_overscan": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_mode7_scale": {
+      "group": "mode7"
+    },
+    "bsnes_mode7_perspective": {
+      "group": "mode7",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_mode7_supersample": {
+      "group": "mode7",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_mode7_mosaic": {
+      "group": "mode7",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_dsp_fast": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_dsp_cubic": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF",
+        "featured": true
+      }
+    },
+    "bsnes_dsp_echo_shadow": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_cpu_overclock": {
+      "group": "performance"
+    },
+    "bsnes_cpu_fastmath": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_sa1_overclock": {
+      "group": "performance"
+    },
+    "bsnes_sfx_overclock": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "bsnes_coprocessor_delayed_sync": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_coprocessor_prefer_hle": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "bsnes_run_ahead_frames": {
+      "group": "performance"
+    }
+  }
+}

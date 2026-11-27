@@ -1,0 +1,185 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "performance",
+    "video",
+    "input"
+  ],
+  "options": {
+    "desmume_firmware_language": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "desmume_use_external_bios": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_boot_into_bios": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_load_to_memory": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_num_cores": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "desmume_cpu_mode": {
+      "group": "performance"
+    },
+    "desmume_advanced_timing": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_frameskip": {
+      "group": "performance"
+    },
+    "desmume_internal_resolution": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "desmume_gfx_highres_interpolate_color": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_gfx_linehack": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_gfx_txthack": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_gfx_edgemark": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_gfx_texture_scaling": {
+      "group": "video"
+    },
+    "desmume_gfx_texture_deposterize": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_screens_layout": {
+      "group": "video"
+    },
+    "desmume_screens_gap": {
+      "group": "video"
+    },
+    "desmume_hybrid_layout_ratio": {
+      "group": "video"
+    },
+    "desmume_hybrid_layout_scale": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_hybrid_showboth_screens": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_hybrid_cursor_always_smallscreen": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "desmume_pointer_mouse": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "desmume_pointer_type": {
+      "group": "input"
+    },
+    "desmume_mouse_speed": {
+      "group": "input"
+    },
+    "desmume_input_rotation": {
+      "group": "input"
+    },
+    "desmume_pointer_device_l": {
+      "group": "input"
+    },
+    "desmume_pointer_device_r": {
+      "group": "input"
+    },
+    "desmume_pointer_device_deadzone": {
+      "group": "input"
+    },
+    "desmume_pointer_device_acceleration_mod": {
+      "group": "input"
+    },
+    "desmume_pointer_stylus_pressure": {
+      "group": "input"
+    },
+    "desmume_pointer_colour": {
+      "group": "input"
+    },
+    "desmume_mic_mode": {
+      "group": "input"
+    }
+  }
+}

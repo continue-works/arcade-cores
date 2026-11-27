@@ -1,0 +1,28 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "v1.7.4 099c962",
+  "binarySha256": "641f77fa25716049af259e6d33fa74d2385e23c806d7527588139ce370000d41",
+  "referenceCommit": "099c962e7374eb84cae9bba180c9e0e49e767b40",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/genesis_plus_gx_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/Genesis-Plus-GX/tree/099c962e7374eb84cae9bba180c9e0e49e767b40"
+  },
+  "editorialPolicy": "原始声明来自冻结二进制。优先保留实际导出的上游中文；自有分组及基础标题已整理。未审校的中文不填假值，沿用英文并在生成报告列出。参考源码不冒充二进制精确源码。",
+  "localizationReview": {
+    "pendingFields": [
+      "genesis_plus_gx_system_hw.choices.sg-1000",
+      "genesis_plus_gx_system_hw.choices.sg-1000 II",
+      "genesis_plus_gx_system_hw.choices.mark-III",
+      "genesis_plus_gx_system_hw.choices.master system",
+      "genesis_plus_gx_system_hw.choices.master system II",
+      "genesis_plus_gx_system_hw.choices.game gear",
+      "genesis_plus_gx_system_hw.choices.mega drive / genesis",
+      "genesis_plus_gx_add_on.choices.sega/mega cd",
+      "genesis_plus_gx_add_on.choices.megasd",
+      "genesis_plus_gx_ym2413_core.choices.mame",
+      "genesis_plus_gx_ym2413_core.choices.nuked",
+      "genesis_plus_gx_audio_filter.choices.EQ"
+    ],
+    "status": "partial"
+  }
+}

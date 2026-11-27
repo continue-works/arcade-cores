@@ -1,0 +1,1908 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Configure base hardware selection."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Configure display parameters: palette selection, colour correction, screen border."
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio"
+      },
+      "description": {
+        "en": "Configure audio emulation: highpass filter, electrical interference."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Configure input parameters: rumble support."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "sameboy_model",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Emulated Model (Requires Restart)"
+      },
+      "description": {
+        "en": "Chooses which system model the content should be started on. Certain games may activate special in-game features when ran on specific models. This option requires a content restart in order to take effect."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto Detect DMG/CGB"
+          }
+        },
+        {
+          "value": "Auto (SGB)",
+          "label": {
+            "en": "Auto Detect DMG/SGB/CGB"
+          }
+        },
+        {
+          "value": "Game Boy",
+          "label": {
+            "en": "Game Boy (DMG-CPU B)"
+          }
+        },
+        {
+          "value": "Game Boy Pocket",
+          "label": {
+            "en": "Game Boy Pocket/Light"
+          }
+        },
+        {
+          "value": "Game Boy Color 0",
+          "label": {
+            "en": "Game Boy Color (CPU CGB 0)"
+          }
+        },
+        {
+          "value": "Game Boy Color A",
+          "label": {
+            "en": "Game Boy Color (CPU CGB A)"
+          }
+        },
+        {
+          "value": "Game Boy Color B",
+          "label": {
+            "en": "Game Boy Color (CPU CGB B)"
+          }
+        },
+        {
+          "value": "Game Boy Color C",
+          "label": {
+            "en": "Game Boy Color (CPU CGB C)"
+          }
+        },
+        {
+          "value": "Game Boy Color D",
+          "label": {
+            "en": "Game Boy Color (CPU CGB D)"
+          }
+        },
+        {
+          "value": "Game Boy Color",
+          "label": {
+            "en": "Game Boy Color (CPU CGB E)"
+          }
+        },
+        {
+          "value": "Game Boy Advance",
+          "label": {
+            "en": "Game Boy Advance (CPU AGB A)"
+          }
+        },
+        {
+          "value": "Game Boy Player",
+          "label": {
+            "en": "Game Boy Player (CPU AGB A)"
+          }
+        },
+        {
+          "value": "Super Game Boy",
+          "label": {
+            "en": "Super Game Boy NTSC"
+          }
+        },
+        {
+          "value": "Super Game Boy PAL",
+          "label": {
+            "en": "Super Game Boy PAL"
+          }
+        },
+        {
+          "value": "Super Game Boy 2",
+          "label": {
+            "en": "Super Game Boy 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_auto_sgb_model",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Auto Detected SGB Model (Requires Restart)"
+      },
+      "description": {
+        "en": "Specifies which model of Super Game Boy hardware to emulate when SGB content is automatically detected. This option requires a content restart in order to take effect."
+      },
+      "default": "Super Game Boy",
+      "choices": [
+        {
+          "value": "Super Game Boy",
+          "label": {
+            "en": "Super Game Boy NTSC"
+          }
+        },
+        {
+          "value": "Super Game Boy PAL",
+          "label": {
+            "en": "Super Game Boy PAL"
+          }
+        },
+        {
+          "value": "Super Game Boy 2",
+          "label": {
+            "en": "Super Game Boy 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_mono_palette",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - GB Mono Palette"
+      },
+      "description": {
+        "en": "Selects the color palette that should be used when playing Game Boy games."
+      },
+      "default": "greyscale",
+      "choices": [
+        {
+          "value": "greyscale",
+          "label": {
+            "en": "Greyscale"
+          }
+        },
+        {
+          "value": "lime",
+          "label": {
+            "en": "Lime (Game Boy)"
+          }
+        },
+        {
+          "value": "olive",
+          "label": {
+            "en": "Olive (Game Boy Pocket)"
+          }
+        },
+        {
+          "value": "teal",
+          "label": {
+            "en": "Teal (Game Boy Light)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_color_correction_mode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - GBC Color Correction"
+      },
+      "description": {
+        "en": "Defines which type of color correction should be applied when playing Game Boy Color games."
+      },
+      "default": "emulate hardware",
+      "choices": [
+        {
+          "value": "emulate hardware",
+          "label": {
+            "en": "Modern - Balanced"
+          }
+        },
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Modern - Accurate"
+          }
+        },
+        {
+          "value": "preserve brightness",
+          "label": {
+            "en": "Modern - Boost Contrast"
+          }
+        },
+        {
+          "value": "reduce contrast",
+          "label": {
+            "en": "Reduce Contrast"
+          }
+        },
+        {
+          "value": "correct curves",
+          "label": {
+            "en": "Correct Color Curves"
+          }
+        },
+        {
+          "value": "harsh reality",
+          "label": {
+            "en": "Harsh Reality (Low Contrast)"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_light_temperature",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - Ambient Light Temperature"
+      },
+      "description": {
+        "en": "Simulates an ambient light's effect on non-backlit Game Boy screens, by setting a user-controlled color temperature. This option has no effect if the content is run on an original Game Boy (DMG) emulated model."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "1.0",
+          "label": {
+            "en": "1000K (Warmest)"
+          }
+        },
+        {
+          "value": "0.9",
+          "label": {
+            "en": "1550K"
+          }
+        },
+        {
+          "value": "0.8",
+          "label": {
+            "en": "2100K"
+          }
+        },
+        {
+          "value": "0.7",
+          "label": {
+            "en": "2650K"
+          }
+        },
+        {
+          "value": "0.6",
+          "label": {
+            "en": "3200K"
+          }
+        },
+        {
+          "value": "0.5",
+          "label": {
+            "en": "3750K"
+          }
+        },
+        {
+          "value": "0.4",
+          "label": {
+            "en": "4300K"
+          }
+        },
+        {
+          "value": "0.3",
+          "label": {
+            "en": "4850K"
+          }
+        },
+        {
+          "value": "0.2",
+          "label": {
+            "en": "5400K"
+          }
+        },
+        {
+          "value": "0.1",
+          "label": {
+            "en": "5950K"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "6500K (Neutral White)"
+          }
+        },
+        {
+          "value": "-0.1",
+          "label": {
+            "en": "7050K"
+          }
+        },
+        {
+          "value": "-0.2",
+          "label": {
+            "en": "7600K"
+          }
+        },
+        {
+          "value": "-0.3",
+          "label": {
+            "en": "8150K"
+          }
+        },
+        {
+          "value": "-0.4",
+          "label": {
+            "en": "8700K"
+          }
+        },
+        {
+          "value": "-0.5",
+          "label": {
+            "en": "9250K"
+          }
+        },
+        {
+          "value": "-0.6",
+          "label": {
+            "en": "9800K"
+          }
+        },
+        {
+          "value": "-0.7",
+          "label": {
+            "en": "10350K"
+          }
+        },
+        {
+          "value": "-0.8",
+          "label": {
+            "en": "10900K"
+          }
+        },
+        {
+          "value": "-0.9",
+          "label": {
+            "en": "11450K"
+          }
+        },
+        {
+          "value": "-1.0",
+          "label": {
+            "en": "12000K (Coolest)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_border",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - Display Border"
+      },
+      "description": {
+        "en": "Defines when to display an on-screen border around the content."
+      },
+      "default": "Super Game Boy only",
+      "choices": [
+        {
+          "value": "always",
+          "label": {
+            "en": "Always"
+          }
+        },
+        {
+          "value": "Super Game Boy only",
+          "label": {
+            "en": "Only for Super Game Boy"
+          }
+        },
+        {
+          "value": "never",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_high_pass_filter_mode",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Highpass Filter"
+      },
+      "description": {
+        "en": "Applies a filter to the audio output, removing certain pop sounds caused by the DC Offset. If disabled, the sound will be rendered as output by the Game Boy APU, but popping effects will be heard when the emulator is paused or resumed. 'Accurate' will apply a global filter, masking popping sounds while also reducing lower frequencies. 'Preserve Waveform' applies the filter only to the DC Offset."
+      },
+      "default": "accurate",
+      "choices": [
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate"
+          }
+        },
+        {
+          "value": "remove dc offset",
+          "label": {
+            "en": "Preserve Waveform"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_audio_interference",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Interference Volume"
+      },
+      "description": {
+        "en": "Controls the volume of the buzzing effect caused by the electrical interference between the Game Boy SoC and the system speakers."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_rumble",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Input - Rumble Mode"
+      },
+      "description": {
+        "en": "Defines which type of content should trigger rumble effects."
+      },
+      "default": "rumble-enabled games",
+      "choices": [
+        {
+          "value": "all games",
+          "label": {
+            "en": "Always"
+          }
+        },
+        {
+          "value": "rumble-enabled games",
+          "label": {
+            "en": "Only for rumble-enabled games"
+          }
+        },
+        {
+          "value": "never",
+          "label": {
+            "en": "Never"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_link",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Link Cable Emulation"
+      },
+      "description": {
+        "en": "Enables the emulation of the link cable, allowing communication and exchange of data between two Game Boy systems."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_model_1",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Emulated Model for Game Boy #1 (Requires Restart)"
+      },
+      "description": {
+        "en": "Chooses which system model the content should be started on for Game Boy #1. Certain games may activate special in-game features when ran on specific models. This option requires a content restart in order to take effect."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto Detect DMG/CGB"
+          }
+        },
+        {
+          "value": "Auto (SGB)",
+          "label": {
+            "en": "Auto Detect DMG/SGB/CGB"
+          }
+        },
+        {
+          "value": "Game Boy",
+          "label": {
+            "en": "Game Boy (DMG-CPU B)"
+          }
+        },
+        {
+          "value": "Game Boy Pocket",
+          "label": {
+            "en": "Game Boy Pocket/Light"
+          }
+        },
+        {
+          "value": "Game Boy Color 0",
+          "label": {
+            "en": "Game Boy Color (CPU CGB 0)"
+          }
+        },
+        {
+          "value": "Game Boy Color A",
+          "label": {
+            "en": "Game Boy Color (CPU CGB A)"
+          }
+        },
+        {
+          "value": "Game Boy Color B",
+          "label": {
+            "en": "Game Boy Color (CPU CGB B)"
+          }
+        },
+        {
+          "value": "Game Boy Color C",
+          "label": {
+            "en": "Game Boy Color (CPU CGB C)"
+          }
+        },
+        {
+          "value": "Game Boy Color D",
+          "label": {
+            "en": "Game Boy Color (CPU CGB D)"
+          }
+        },
+        {
+          "value": "Game Boy Color",
+          "label": {
+            "en": "Game Boy Color (CPU CGB E)"
+          }
+        },
+        {
+          "value": "Game Boy Advance",
+          "label": {
+            "en": "Game Boy Advance (CPU AGB A)"
+          }
+        },
+        {
+          "value": "Game Boy Player",
+          "label": {
+            "en": "Game Boy Player (CPU AGB A)"
+          }
+        },
+        {
+          "value": "Super Game Boy",
+          "label": {
+            "en": "Super Game Boy NTSC"
+          }
+        },
+        {
+          "value": "Super Game Boy PAL",
+          "label": {
+            "en": "Super Game Boy PAL"
+          }
+        },
+        {
+          "value": "Super Game Boy 2",
+          "label": {
+            "en": "Super Game Boy 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_auto_sgb_model_1",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Auto Detected SGB Model for Game Boy #1 (Requires Restart)"
+      },
+      "description": {
+        "en": "Specifies which model of Super Game Boy hardware to emulate when SGB content is automatically detected for Game Boy #1. This option requires a content restart in order to take effect."
+      },
+      "default": "Super Game Boy",
+      "choices": [
+        {
+          "value": "Super Game Boy",
+          "label": {
+            "en": "Super Game Boy NTSC"
+          }
+        },
+        {
+          "value": "Super Game Boy PAL",
+          "label": {
+            "en": "Super Game Boy PAL"
+          }
+        },
+        {
+          "value": "Super Game Boy 2",
+          "label": {
+            "en": "Super Game Boy 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_model_2",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Emulated Model for Game Boy #2 (Requires Restart)"
+      },
+      "description": {
+        "en": "Chooses which system model the content should be started on for Game Boy #2. Certain games may activate special in-game features when ran on specific models. This option requires a content restart in order to take effect."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto Detect DMG/CGB"
+          }
+        },
+        {
+          "value": "Auto (SGB)",
+          "label": {
+            "en": "Auto Detect DMG/SGB/CGB"
+          }
+        },
+        {
+          "value": "Game Boy",
+          "label": {
+            "en": "Game Boy (DMG-CPU B)"
+          }
+        },
+        {
+          "value": "Game Boy Pocket",
+          "label": {
+            "en": "Game Boy Pocket/Light"
+          }
+        },
+        {
+          "value": "Game Boy Color 0",
+          "label": {
+            "en": "Game Boy Color (CPU CGB 0)"
+          }
+        },
+        {
+          "value": "Game Boy Color A",
+          "label": {
+            "en": "Game Boy Color (CPU CGB A)"
+          }
+        },
+        {
+          "value": "Game Boy Color B",
+          "label": {
+            "en": "Game Boy Color (CPU CGB B)"
+          }
+        },
+        {
+          "value": "Game Boy Color C",
+          "label": {
+            "en": "Game Boy Color (CPU CGB C)"
+          }
+        },
+        {
+          "value": "Game Boy Color D",
+          "label": {
+            "en": "Game Boy Color (CPU CGB D)"
+          }
+        },
+        {
+          "value": "Game Boy Color",
+          "label": {
+            "en": "Game Boy Color (CPU CGB E)"
+          }
+        },
+        {
+          "value": "Game Boy Advance",
+          "label": {
+            "en": "Game Boy Advance (CPU AGB A)"
+          }
+        },
+        {
+          "value": "Game Boy Player",
+          "label": {
+            "en": "Game Boy Player (CPU AGB A)"
+          }
+        },
+        {
+          "value": "Super Game Boy",
+          "label": {
+            "en": "Super Game Boy NTSC"
+          }
+        },
+        {
+          "value": "Super Game Boy PAL",
+          "label": {
+            "en": "Super Game Boy PAL"
+          }
+        },
+        {
+          "value": "Super Game Boy 2",
+          "label": {
+            "en": "Super Game Boy 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_auto_sgb_model_2",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Auto Detected SGB Model for Game Boy #2 (Requires Restart)"
+      },
+      "description": {
+        "en": "Specifies which model of Super Game Boy hardware to emulate when SGB content is automatically detected for Game Boy #2. This option requires a content restart in order to take effect."
+      },
+      "default": "Super Game Boy",
+      "choices": [
+        {
+          "value": "Super Game Boy",
+          "label": {
+            "en": "Super Game Boy NTSC"
+          }
+        },
+        {
+          "value": "Super Game Boy PAL",
+          "label": {
+            "en": "Super Game Boy PAL"
+          }
+        },
+        {
+          "value": "Super Game Boy 2",
+          "label": {
+            "en": "Super Game Boy 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_screen_layout",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - Screen Layout"
+      },
+      "description": {
+        "en": "When emulating two systems at once, this option defines the respective position of the two screens."
+      },
+      "default": "top-down",
+      "choices": [
+        {
+          "value": "top-down",
+          "label": {
+            "en": "Top-Down"
+          }
+        },
+        {
+          "value": "left-right",
+          "label": {
+            "en": "Left-Right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_mono_palette_1",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - GB Mono Palette for Game Boy #1"
+      },
+      "description": {
+        "en": "Selects the color palette that should be used when playing Game Boy games on Game Boy #1."
+      },
+      "default": "greyscale",
+      "choices": [
+        {
+          "value": "greyscale",
+          "label": {
+            "en": "Greyscale"
+          }
+        },
+        {
+          "value": "lime",
+          "label": {
+            "en": "Lime (Game Boy)"
+          }
+        },
+        {
+          "value": "olive",
+          "label": {
+            "en": "Olive (Game Boy Pocket)"
+          }
+        },
+        {
+          "value": "teal",
+          "label": {
+            "en": "Teal (Game Boy Light)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_mono_palette_2",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - GB Mono Palette for Game Boy #2"
+      },
+      "description": {
+        "en": "Selects the color palette that should be used when playing Game Boy games on Game Boy #2."
+      },
+      "default": "greyscale",
+      "choices": [
+        {
+          "value": "greyscale",
+          "label": {
+            "en": "Greyscale"
+          }
+        },
+        {
+          "value": "lime",
+          "label": {
+            "en": "Lime (Game Boy)"
+          }
+        },
+        {
+          "value": "olive",
+          "label": {
+            "en": "Olive (Game Boy Pocket)"
+          }
+        },
+        {
+          "value": "teal",
+          "label": {
+            "en": "Teal (Game Boy Light)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_color_correction_mode_1",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - GBC Color Correction for Game Boy #1"
+      },
+      "description": {
+        "en": "Defines which type of color correction should be applied when playing Game Boy Color games on Game Boy #1."
+      },
+      "default": "emulate hardware",
+      "choices": [
+        {
+          "value": "emulate hardware",
+          "label": {
+            "en": "Modern - Balanced"
+          }
+        },
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Modern - Accurate"
+          }
+        },
+        {
+          "value": "preserve brightness",
+          "label": {
+            "en": "Modern - Boost Contrast"
+          }
+        },
+        {
+          "value": "reduce contrast",
+          "label": {
+            "en": "Reduce Contrast"
+          }
+        },
+        {
+          "value": "correct curves",
+          "label": {
+            "en": "Correct Color Curves"
+          }
+        },
+        {
+          "value": "harsh reality",
+          "label": {
+            "en": "Harsh Reality (Low Contrast)"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_color_correction_mode_2",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - GBC Color Correction for Game Boy #2"
+      },
+      "description": {
+        "en": "Defines which type of color correction should be applied when playing Game Boy Color games on Game Boy #2."
+      },
+      "default": "emulate hardware",
+      "choices": [
+        {
+          "value": "emulate hardware",
+          "label": {
+            "en": "Modern - Balanced"
+          }
+        },
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Modern - Accurate"
+          }
+        },
+        {
+          "value": "preserve brightness",
+          "label": {
+            "en": "Modern - Boost Contrast"
+          }
+        },
+        {
+          "value": "reduce contrast",
+          "label": {
+            "en": "Reduce Contrast"
+          }
+        },
+        {
+          "value": "correct curves",
+          "label": {
+            "en": "Correct Color Curves"
+          }
+        },
+        {
+          "value": "harsh reality",
+          "label": {
+            "en": "Harsh Reality (Low Contrast)"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_light_temperature_1",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - Ambient Light Temperature for Game Boy #1"
+      },
+      "description": {
+        "en": "Simulates an ambient light's effect on non-backlit Game Boy screens, by setting a user-controlled color temperature applied to the screen of Game Boy #1. This option has no effect if the content is run on an original Game Boy (DMG) emulated model."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "1.0",
+          "label": {
+            "en": "1000K (Warmest)"
+          }
+        },
+        {
+          "value": "0.9",
+          "label": {
+            "en": "1550K"
+          }
+        },
+        {
+          "value": "0.8",
+          "label": {
+            "en": "2100K"
+          }
+        },
+        {
+          "value": "0.7",
+          "label": {
+            "en": "2650K"
+          }
+        },
+        {
+          "value": "0.6",
+          "label": {
+            "en": "3200K"
+          }
+        },
+        {
+          "value": "0.5",
+          "label": {
+            "en": "3750K"
+          }
+        },
+        {
+          "value": "0.4",
+          "label": {
+            "en": "4300K"
+          }
+        },
+        {
+          "value": "0.3",
+          "label": {
+            "en": "4850K"
+          }
+        },
+        {
+          "value": "0.2",
+          "label": {
+            "en": "5400K"
+          }
+        },
+        {
+          "value": "0.1",
+          "label": {
+            "en": "5950K"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "6500K (Neutral White)"
+          }
+        },
+        {
+          "value": "-0.1",
+          "label": {
+            "en": "7050K"
+          }
+        },
+        {
+          "value": "-0.2",
+          "label": {
+            "en": "7600K"
+          }
+        },
+        {
+          "value": "-0.3",
+          "label": {
+            "en": "8150K"
+          }
+        },
+        {
+          "value": "-0.4",
+          "label": {
+            "en": "8700K"
+          }
+        },
+        {
+          "value": "-0.5",
+          "label": {
+            "en": "9250K"
+          }
+        },
+        {
+          "value": "-0.6",
+          "label": {
+            "en": "9800K"
+          }
+        },
+        {
+          "value": "-0.7",
+          "label": {
+            "en": "10350K"
+          }
+        },
+        {
+          "value": "-0.8",
+          "label": {
+            "en": "10900K"
+          }
+        },
+        {
+          "value": "-0.9",
+          "label": {
+            "en": "11450K"
+          }
+        },
+        {
+          "value": "-1.0",
+          "label": {
+            "en": "12000K (Coolest)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_light_temperature_2",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video - Ambient Light Temperature for Game Boy #2"
+      },
+      "description": {
+        "en": "Simulates an ambient light's effect on non-backlit Game Boy screens, by setting a user-controlled color temperature applied to the screen of Game Boy #2. This option has no effect if the content is run on an original Game Boy (DMG) emulated model."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "1.0",
+          "label": {
+            "en": "1000K (Warmest)"
+          }
+        },
+        {
+          "value": "0.9",
+          "label": {
+            "en": "1550K"
+          }
+        },
+        {
+          "value": "0.8",
+          "label": {
+            "en": "2100K"
+          }
+        },
+        {
+          "value": "0.7",
+          "label": {
+            "en": "2650K"
+          }
+        },
+        {
+          "value": "0.6",
+          "label": {
+            "en": "3200K"
+          }
+        },
+        {
+          "value": "0.5",
+          "label": {
+            "en": "3750K"
+          }
+        },
+        {
+          "value": "0.4",
+          "label": {
+            "en": "4300K"
+          }
+        },
+        {
+          "value": "0.3",
+          "label": {
+            "en": "4850K"
+          }
+        },
+        {
+          "value": "0.2",
+          "label": {
+            "en": "5400K"
+          }
+        },
+        {
+          "value": "0.1",
+          "label": {
+            "en": "5950K"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "6500K (Neutral White)"
+          }
+        },
+        {
+          "value": "-0.1",
+          "label": {
+            "en": "7050K"
+          }
+        },
+        {
+          "value": "-0.2",
+          "label": {
+            "en": "7600K"
+          }
+        },
+        {
+          "value": "-0.3",
+          "label": {
+            "en": "8150K"
+          }
+        },
+        {
+          "value": "-0.4",
+          "label": {
+            "en": "8700K"
+          }
+        },
+        {
+          "value": "-0.5",
+          "label": {
+            "en": "9250K"
+          }
+        },
+        {
+          "value": "-0.6",
+          "label": {
+            "en": "9800K"
+          }
+        },
+        {
+          "value": "-0.7",
+          "label": {
+            "en": "10350K"
+          }
+        },
+        {
+          "value": "-0.8",
+          "label": {
+            "en": "10900K"
+          }
+        },
+        {
+          "value": "-0.9",
+          "label": {
+            "en": "11450K"
+          }
+        },
+        {
+          "value": "-1.0",
+          "label": {
+            "en": "12000K (Coolest)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_audio_output",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Audio Output"
+      },
+      "description": {
+        "en": "Selects which of the two emulated Game Boy systems should output audio. If Mix Both is chosen, both Game Boys must have the same clock speed."
+      },
+      "default": "Game Boy #1",
+      "choices": [
+        {
+          "value": "Game Boy #1",
+          "label": {
+            "en": "Game Boy #1"
+          }
+        },
+        {
+          "value": "Game Boy #2",
+          "label": {
+            "en": "Game Boy #2"
+          }
+        },
+        {
+          "value": "Mix Both",
+          "label": {
+            "en": "Mix Both"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_high_pass_filter_mode_1",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Highpass Filter for Game Boy #1"
+      },
+      "description": {
+        "en": "Applies a filter to the audio output for Game Boy #1, removing certain pop sounds caused by the DC Offset. If disabled, the sound will be rendered as output by the Game Boy APU, but popping effects will be heard when the emulator is paused or resumed. 'Accurate' will apply a global filter, masking popping sounds while also reducing lower frequencies. 'Preserve Waveform' applies the filter only to the DC Offset."
+      },
+      "default": "accurate",
+      "choices": [
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate"
+          }
+        },
+        {
+          "value": "remove dc offset",
+          "label": {
+            "en": "Preserve Waveform"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_high_pass_filter_mode_2",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Highpass Filter for Game Boy #2"
+      },
+      "description": {
+        "en": "Applies a filter to the audio output for Game Boy #2, removing certain pop sounds caused by the DC Offset. If disabled, the sound will be rendered as output by the Game Boy APU, but popping effects will be heard when the emulator is paused or resumed. 'Accurate' will apply a global filter, masking popping sounds while also reducing lower frequencies. 'Preserve Waveform' applies the filter only to the DC Offset."
+      },
+      "default": "accurate",
+      "choices": [
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate"
+          }
+        },
+        {
+          "value": "remove dc offset",
+          "label": {
+            "en": "Preserve Waveform"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_audio_interference_1",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Interference Volume for Game Boy #1"
+      },
+      "description": {
+        "en": "Controls the volume of the buzzing effect caused by the electrical interference between the Game Boy SoC and the system speakers on Game Boy #1."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_audio_interference_2",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio - Interference Volume for Game Boy #2"
+      },
+      "description": {
+        "en": "Controls the volume of the buzzing effect caused by the electrical interference between the Game Boy SoC and the system speakers on Game Boy #2."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_rumble_1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Input - Rumble Mode for Game Boy #1"
+      },
+      "description": {
+        "en": "Defines which type of content should trigger rumble effects when played on Game Boy #1."
+      },
+      "default": "rumble-enabled games",
+      "choices": [
+        {
+          "value": "all games",
+          "label": {
+            "en": "Always"
+          }
+        },
+        {
+          "value": "rumble-enabled games",
+          "label": {
+            "en": "Only for rumble-enabled games"
+          }
+        },
+        {
+          "value": "never",
+          "label": {
+            "en": "Never"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_rumble_2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Input - Rumble Mode for Game Boy #2"
+      },
+      "description": {
+        "en": "Defines which type of content should trigger rumble effects when played on Game Boy #2."
+      },
+      "default": "rumble-enabled games",
+      "choices": [
+        {
+          "value": "all games",
+          "label": {
+            "en": "Always"
+          }
+        },
+        {
+          "value": "rumble-enabled games",
+          "label": {
+            "en": "Only for rumble-enabled games"
+          }
+        },
+        {
+          "value": "never",
+          "label": {
+            "en": "Never"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sameboy_rtc",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System - Real Time Clock Emulation"
+      },
+      "description": {
+        "en": "Specifies how the emulation of the real-time clock feature used in certain Game Boy and Game Boy Color games should function."
+      },
+      "default": "sync to system clock",
+      "choices": [
+        {
+          "value": "sync to system clock",
+          "label": {
+            "en": "Sync to System Clock"
+          }
+        },
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate"
+          }
+        }
+      ]
+    }
+  ]
+}

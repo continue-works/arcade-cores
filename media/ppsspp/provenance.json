@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "ppsspp",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/ppsspp",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "8f7d62257ac4b6fb1879c55bd949ad858531be6744787796743ab548d9e1e1dd",
+  "icon_sha256": "16b2c3d0ceb9229ff1622bd5ca95ae0e6cdc4a4537fc267aac154f40a48bb0d1",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

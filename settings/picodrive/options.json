@@ -1,0 +1,112 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "input",
+    "performance"
+  ],
+  "options": {
+    "picodrive_region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "picodrive_smstype": {
+      "group": "system"
+    },
+    "picodrive_smsmapper": {
+      "group": "system"
+    },
+    "picodrive_smstms": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "picodrive_ramcart": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "picodrive_aspect": {
+      "group": "video"
+    },
+    "picodrive_ggghost": {
+      "group": "video"
+    },
+    "picodrive_renderer": {
+      "group": "video"
+    },
+    "picodrive_sound_rate": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "picodrive_fm_filter": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "picodrive_smsfm": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "picodrive_audio_filter": {
+      "group": "audio"
+    },
+    "picodrive_lowpass_range": {
+      "group": "audio"
+    },
+    "picodrive_input1": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "picodrive_input2": {
+      "group": "input"
+    },
+    "picodrive_frameskip": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "picodrive_frameskip_threshold": {
+      "group": "performance"
+    },
+    "picodrive_sprlim": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "picodrive_overclk68k": {
+      "group": "performance"
+    }
+  },
+  "excludedOptions": {
+    "picodrive_fmchip": "上游默认值 off 不在导出的 FM 芯片候选值中；暂不提供，不猜测替换默认值。"
+  }
+}

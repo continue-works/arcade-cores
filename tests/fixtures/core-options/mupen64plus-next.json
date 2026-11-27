@@ -1,0 +1,4834 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "input",
+      "title": {
+        "en": "Pak/Controller Options"
+      },
+      "description": {
+        "en": "Configure Core Pak/Controller Options."
+      }
+    },
+    {
+      "id": "gliden64",
+      "title": {
+        "en": "GLideN64"
+      },
+      "description": {
+        "en": "Configure GLideN64 Options."
+      }
+    },
+    {
+      "id": "parallel_rdp",
+      "title": {
+        "en": "ParaLLEl-RDP"
+      },
+      "description": {
+        "en": "Configure ParaLLEl-RDP Options."
+      }
+    },
+    {
+      "id": "angrylion",
+      "title": {
+        "en": "Angrylion"
+      },
+      "description": {
+        "en": "Configure Angrylion Options."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "mupen64plus-rdp-plugin",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "RDP Plugin"
+      },
+      "description": {
+        "en": "Select a RDP Plugin, use Angrylion (if available) for best compability, GLideN64 for Performance"
+      },
+      "default": "gliden64",
+      "choices": [
+        {
+          "value": "angrylion",
+          "label": {
+            "en": "Angrylion"
+          }
+        },
+        {
+          "value": "parallel",
+          "label": {
+            "en": "ParaLLEl-RDP"
+          }
+        },
+        {
+          "value": "gliden64",
+          "label": {
+            "en": "GLideN64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-43screensize",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "4:3 Resolution"
+      },
+      "description": {
+        "en": "(GLN64) Select Render Viewport dimensions (4:3)."
+      },
+      "default": "640x480",
+      "choices": [
+        {
+          "value": "320x240",
+          "label": {
+            "en": "320x240"
+          }
+        },
+        {
+          "value": "640x480",
+          "label": {
+            "en": "640x480"
+          }
+        },
+        {
+          "value": "960x720",
+          "label": {
+            "en": "960x720"
+          }
+        },
+        {
+          "value": "1280x960",
+          "label": {
+            "en": "1280x960"
+          }
+        },
+        {
+          "value": "1440x1080",
+          "label": {
+            "en": "1440x1080"
+          }
+        },
+        {
+          "value": "1600x1200",
+          "label": {
+            "en": "1600x1200"
+          }
+        },
+        {
+          "value": "1920x1440",
+          "label": {
+            "en": "1920x1440"
+          }
+        },
+        {
+          "value": "2240x1680",
+          "label": {
+            "en": "2240x1680"
+          }
+        },
+        {
+          "value": "2560x1920",
+          "label": {
+            "en": "2560x1920"
+          }
+        },
+        {
+          "value": "2880x2160",
+          "label": {
+            "en": "2880x2160"
+          }
+        },
+        {
+          "value": "3200x2400",
+          "label": {
+            "en": "3200x2400"
+          }
+        },
+        {
+          "value": "3520x2640",
+          "label": {
+            "en": "3520x2640"
+          }
+        },
+        {
+          "value": "3840x2880",
+          "label": {
+            "en": "3840x2880"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-169screensize",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Wide Resolution"
+      },
+      "description": {
+        "en": "(GLN64) Select Render Viewport dimensions for wider resolutions."
+      },
+      "default": "960x540",
+      "choices": [
+        {
+          "value": "640x360",
+          "label": {
+            "en": "640x360 (16:9)"
+          }
+        },
+        {
+          "value": "960x540",
+          "label": {
+            "en": "960x540 (16:9)"
+          }
+        },
+        {
+          "value": "1280x720",
+          "label": {
+            "en": "1280x720 (16:9)"
+          }
+        },
+        {
+          "value": "1706x720",
+          "label": {
+            "en": "1706x720 (64:27)"
+          }
+        },
+        {
+          "value": "1366x768",
+          "label": {
+            "en": "1366x768 (16:9)"
+          }
+        },
+        {
+          "value": "1920x810",
+          "label": {
+            "en": "1920x810 (64:27)"
+          }
+        },
+        {
+          "value": "1920x1080",
+          "label": {
+            "en": "1920x1080 (16:9)"
+          }
+        },
+        {
+          "value": "2560x1080",
+          "label": {
+            "en": "2560x1080 (64:27)"
+          }
+        },
+        {
+          "value": "2560x1440",
+          "label": {
+            "en": "2560x1440 (16:9)"
+          }
+        },
+        {
+          "value": "3414x1440",
+          "label": {
+            "en": "3414x1440 (64:27)"
+          }
+        },
+        {
+          "value": "3840x2160",
+          "label": {
+            "en": "3840x2160 (16:9)"
+          }
+        },
+        {
+          "value": "4096x2160",
+          "label": {
+            "en": "4096x2160 (17:9)"
+          }
+        },
+        {
+          "value": "5120x1440",
+          "label": {
+            "en": "5120x1440 (32:9)"
+          }
+        },
+        {
+          "value": "5120x2160",
+          "label": {
+            "en": "5120x2160 (64:27)"
+          }
+        },
+        {
+          "value": "7680x3240",
+          "label": {
+            "en": "7680x3240 (64:27)"
+          }
+        },
+        {
+          "value": "7680x4320",
+          "label": {
+            "en": "7680x4320 (16:9)"
+          }
+        },
+        {
+          "value": "7680x2160",
+          "label": {
+            "en": "7680x2160 (32:9)"
+          }
+        },
+        {
+          "value": "10240x4320",
+          "label": {
+            "en": "10240x4320 (64:27)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-aspect",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio"
+      },
+      "description": {
+        "en": "(GLN64) Select the aspect ratio. 'adjusted' means essentially Widescreen hacks."
+      },
+      "default": "4:3",
+      "choices": [
+        {
+          "value": "4:3",
+          "label": {
+            "en": "Original (4:3)"
+          }
+        },
+        {
+          "value": "16:9",
+          "label": {
+            "en": "Wide (Stretched)"
+          }
+        },
+        {
+          "value": "16:9 adjusted",
+          "label": {
+            "en": "Wide (Adjusted)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableNativeResFactor",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Native Resolution Factor"
+      },
+      "description": {
+        "en": "(GLN64) Render at N times the native resolution."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5x"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6x"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7x"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-ThreadedRenderer",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Threaded Renderer"
+      },
+      "description": {
+        "en": "(GLN64) Use the Threaded Renderer, improves performance but increases input lag."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-BilinearMode",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Bilinear filtering mode"
+      },
+      "description": {
+        "en": "(GLN64) Select a Bilinear filtering method, 3point is the original system specific way."
+      },
+      "default": "standard",
+      "choices": [
+        {
+          "value": "3point",
+          "label": {
+            "en": "3point"
+          }
+        },
+        {
+          "value": "standard",
+          "label": {
+            "en": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-HybridFilter",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Hybrid Filter"
+      },
+      "description": {
+        "en": "(GLN64) Hybrid integer scaling filter, this can be slow with low-end GPUs."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-DitheringPattern",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Dithering"
+      },
+      "description": {
+        "en": "(GLN64) Applies dithering pattern to output image."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-DitheringQuantization",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Dithering Quantization"
+      },
+      "description": {
+        "en": "(GLN64) Dither with color quantization."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-RDRAMImageDitheringMode",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Image Dithering Mode"
+      },
+      "description": {
+        "en": "(GLN64) Dithering mode for image in RDRAM."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "Bayer",
+          "label": {
+            "en": "Bayer"
+          }
+        },
+        {
+          "value": "MagicSquare",
+          "label": {
+            "en": "Magic Square"
+          }
+        },
+        {
+          "value": "BlueNoise",
+          "label": {
+            "en": "Blue Noise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-MultiSampling",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "MSAA level"
+      },
+      "description": {
+        "en": "(GLN64) Anti-Aliasing level (0 = disabled)."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-FXAA",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "FXAA"
+      },
+      "description": {
+        "en": "(GLN64) Fast Approximate Anti-Aliasing shader, moderately blur textures (0 = disabled)."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableLODEmulation",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "LOD Emulation"
+      },
+      "description": {
+        "en": "(GLN64) Calculate per-pixel Level Of Details to select texture mip levels and blend them with each other using LOD fraction."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableFBEmulation",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Framebuffer Emulation"
+      },
+      "description": {
+        "en": "(GLN64) Frame/depth buffer emulation. Disabling it can shorten input lag for particular games, but also break some special effects."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableCopyAuxToRDRAM",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Copy auxiliary buffers to RDRAM"
+      },
+      "description": {
+        "en": "(GLN64) Copy auxiliary buffers to RDRAM (fixes some Game artifacts like Paper Mario Intro)."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableCopyColorToRDRAM",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Color buffer to RDRAM"
+      },
+      "description": {
+        "en": "(GLN64) Color buffer copy to RDRAM (Off will trade compatibility for Performance)."
+      },
+      "default": "Async",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "Sync",
+          "label": {
+            "en": "Sync"
+          }
+        },
+        {
+          "value": "Async",
+          "label": {
+            "en": "DoubleBuffer"
+          }
+        },
+        {
+          "value": "TripleBuffer",
+          "label": {
+            "en": "TripleBuffer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableCopyColorFromRDRAM",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Enable color buffer copy from RDRAM"
+      },
+      "description": {
+        "en": "(GLN64) Enable color buffer copy from RDRAM."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableCopyDepthToRDRAM",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Depth buffer to RDRAM"
+      },
+      "description": {
+        "en": "(GLN64) Depth buffer copy to RDRAM (Off will trade compatibility for Performance)."
+      },
+      "default": "Software",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "Software",
+          "label": {
+            "en": "Software"
+          }
+        },
+        {
+          "value": "FromMem",
+          "label": {
+            "en": "FromMem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-BackgroundMode",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Background Mode"
+      },
+      "description": {
+        "en": "(GLN64) Render backgrounds mode (HLE only). One piece (fast), Stripped (precise)."
+      },
+      "default": "OnePiece",
+      "choices": [
+        {
+          "value": "Stripped",
+          "label": {
+            "en": "Stripped"
+          }
+        },
+        {
+          "value": "OnePiece",
+          "label": {
+            "en": "OnePiece"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableHWLighting",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Hardware per-pixel lighting"
+      },
+      "description": {
+        "en": "(GLN64) Standard per-vertex lighting when disabled. Slightly different rendering."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-CorrectTexrectCoords",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Continuous texrect coords"
+      },
+      "description": {
+        "en": "(GLN64) Make texrect coordinates continuous to avoid black lines between them."
+      },
+      "default": "Off",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Force",
+          "label": {
+            "en": "Force"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableInaccurateTextureCoordinates",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Enable inaccurate texture coordinates"
+      },
+      "description": {
+        "en": "(GLN64) Enables inaccurate texture coordinate calculations. This can improve performance and texture pack compatibity at the cost of accuracy."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableTexCoordBounds",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Enable native-res boundaries for texture coordinates"
+      },
+      "description": {
+        "en": "(GLN64) Bound texture rectangle texture coordinates to the values they take in native resolutions. It prevents garbage due to fetching out of texture bounds, but can result in hard edges."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableNativeResTexrects",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Native res. 2D texrects"
+      },
+      "description": {
+        "en": "(GLN64) Render 2D texrects in native resolution to fix misalignment between parts of 2D image (example: Mario Kart driver selection portraits)."
+      },
+      "default": "Disabled",
+      "choices": [
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "Unoptimized",
+          "label": {
+            "en": "Unoptimized"
+          }
+        },
+        {
+          "value": "Optimized",
+          "label": {
+            "en": "Optimized"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableLegacyBlending",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Less accurate blending mode"
+      },
+      "description": {
+        "en": "(GLN64) Do not use shaders to emulate N64 blending modes. Works faster on slow GPU. Can cause glitches."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableFragmentDepthWrite",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "GPU shader depth write"
+      },
+      "description": {
+        "en": "(GLN64) Enable writing of fragment depth. Some mobile GPUs do not support it, thus it's optional. Leave enabled."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableN64DepthCompare",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "N64 Depth Compare"
+      },
+      "description": {
+        "en": "(GLN64) Enable N64 depth compare instead of OpenGL standard one. Experimental, Fast mode will have more glitches."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "Fast"
+          }
+        },
+        {
+          "value": "Compatible",
+          "label": {
+            "en": "Compatible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableShadersStorage",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Cache GPU Shaders"
+      },
+      "description": {
+        "en": "(GLN64) Use persistent storage for compiled shaders."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableTextureCache",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Cache Textures"
+      },
+      "description": {
+        "en": "(GLN64) Save texture cache to hard disk."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableOverscan",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Overscan"
+      },
+      "description": {
+        "en": "(GLN64) Crop black borders from the overscan region around the screen."
+      },
+      "default": "Enabled",
+      "choices": [
+        {
+          "value": "Disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "Enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-OverscanTop",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Offset (Top)"
+      },
+      "description": {
+        "en": "(GLN64) Overscan Top Offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-OverscanLeft",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Offset (Left)"
+      },
+      "description": {
+        "en": "(GLN64) Overscan Left Offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-OverscanRight",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Offset (Right)"
+      },
+      "description": {
+        "en": "(GLN64) Overscan Right Offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-OverscanBottom",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Offset (Bottom)"
+      },
+      "description": {
+        "en": "(GLN64) Overscan Bottom Offset."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-MaxHiResTxVramLimit",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Max High-Res VRAM Limit"
+      },
+      "description": {
+        "en": "(GLN64) Limit High-Res textures size in VRAM (in MB, 0 = no limit)."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500"
+          }
+        },
+        {
+          "value": "1000",
+          "label": {
+            "en": "1000"
+          }
+        },
+        {
+          "value": "1500",
+          "label": {
+            "en": "1500"
+          }
+        },
+        {
+          "value": "2000",
+          "label": {
+            "en": "2000"
+          }
+        },
+        {
+          "value": "2500",
+          "label": {
+            "en": "2500"
+          }
+        },
+        {
+          "value": "3000",
+          "label": {
+            "en": "3000"
+          }
+        },
+        {
+          "value": "3500",
+          "label": {
+            "en": "3500"
+          }
+        },
+        {
+          "value": "4000",
+          "label": {
+            "en": "4000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-MaxTxCacheSize",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Max texture cache size"
+      },
+      "description": {
+        "en": "(GLN64) Set Max texture cache size (in elements). Reduce it if you experience black textures leading to a crash."
+      },
+      "default": "8000",
+      "choices": [
+        {
+          "value": "1500",
+          "label": {
+            "en": "1500"
+          }
+        },
+        {
+          "value": "4000",
+          "label": {
+            "en": "4000"
+          }
+        },
+        {
+          "value": "8000",
+          "label": {
+            "en": "8000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-txFilterMode",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Texture filter"
+      },
+      "description": {
+        "en": "(GLN64) Select Texture Filtering mode."
+      },
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "Smooth filtering 1",
+          "label": {
+            "en": "Smooth filtering 1"
+          }
+        },
+        {
+          "value": "Smooth filtering 2",
+          "label": {
+            "en": "Smooth filtering 2"
+          }
+        },
+        {
+          "value": "Smooth filtering 3",
+          "label": {
+            "en": "Smooth filtering 3"
+          }
+        },
+        {
+          "value": "Smooth filtering 4",
+          "label": {
+            "en": "Smooth filtering 4"
+          }
+        },
+        {
+          "value": "Sharp filtering 1",
+          "label": {
+            "en": "Sharp filtering 1"
+          }
+        },
+        {
+          "value": "Sharp filtering 2",
+          "label": {
+            "en": "Sharp filtering 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-txEnhancementMode",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Texture Enhancement"
+      },
+      "description": {
+        "en": "(GLN64) Various Texture Filters ('As-Is' will just cache)."
+      },
+      "default": "None",
+      "choices": [
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "As Is",
+          "label": {
+            "en": "As Is"
+          }
+        },
+        {
+          "value": "X2",
+          "label": {
+            "en": "X2"
+          }
+        },
+        {
+          "value": "X2SAI",
+          "label": {
+            "en": "X2SAI"
+          }
+        },
+        {
+          "value": "HQ2X",
+          "label": {
+            "en": "HQ2X"
+          }
+        },
+        {
+          "value": "HQ2XS",
+          "label": {
+            "en": "HQ2XS"
+          }
+        },
+        {
+          "value": "LQ2X",
+          "label": {
+            "en": "LQ2X"
+          }
+        },
+        {
+          "value": "LQ2XS",
+          "label": {
+            "en": "LQ2XS"
+          }
+        },
+        {
+          "value": "HQ4X",
+          "label": {
+            "en": "HQ4X"
+          }
+        },
+        {
+          "value": "2xBRZ",
+          "label": {
+            "en": "2xBRZ"
+          }
+        },
+        {
+          "value": "3xBRZ",
+          "label": {
+            "en": "3xBRZ"
+          }
+        },
+        {
+          "value": "4xBRZ",
+          "label": {
+            "en": "4xBRZ"
+          }
+        },
+        {
+          "value": "5xBRZ",
+          "label": {
+            "en": "5xBRZ"
+          }
+        },
+        {
+          "value": "6xBRZ",
+          "label": {
+            "en": "6xBRZ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-txFilterIgnoreBG",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Don't filter background textures"
+      },
+      "description": {
+        "en": "(GLN64) Ignore filtering for Background Textures."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-txHiresEnable",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Use High-Res textures"
+      },
+      "description": {
+        "en": "(GLN64) Enable High-Res Texture packs if available."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-txCacheCompression",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Use High-Res Texture Cache Compression"
+      },
+      "description": {
+        "en": "(GLN64) Compress created texture caches."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-txHiresFullAlphaChannel",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Use High-Res Full Alpha Channel"
+      },
+      "description": {
+        "en": "(GLN64) This should be enabled unless it's a old RICE Texture pack."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableEnhancedTextureStorage",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Use enhanced Texture Storage"
+      },
+      "description": {
+        "en": "(GLN64) Use in addition to Texture cache, will use lazy loading and trade memory consumption against loading speeds."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableHiResAltCRC",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Use alternative method for High-Res Checksums"
+      },
+      "description": {
+        "en": "(GLN64) Use an alternative method for High-Res paletted textures CRC calculations."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-EnableEnhancedHighResStorage",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "Use enhanced Hi-Res Storage"
+      },
+      "description": {
+        "en": "(GLN64) Use in addition to High-Res textures, will use lazy loading and trade memory consumption against loading speeds."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-GLideN64IniBehaviour",
+      "group": "gliden64",
+      "type": "choice",
+      "title": {
+        "en": "INI Behaviour"
+      },
+      "description": {
+        "en": "(GLN64) Specifies INI Settings behaviour. This should really only contain essential options. Changing this can and will break ROM's, if the correct options aren't set manually. Some options may only be set via INI (fbInfoDisabled)."
+      },
+      "default": "late",
+      "choices": [
+        {
+          "value": "late",
+          "label": {
+            "en": "Prioritize INI over Core Options"
+          }
+        },
+        {
+          "value": "early",
+          "label": {
+            "en": "Prioritize Core Options over INI"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disable INI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-synchronous",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Synchronous RDP"
+      },
+      "description": {
+        "en": "Enable full accuracy for CPU accessed frame buffers."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-overscan",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Crop overscan"
+      },
+      "description": {
+        "en": "Crop pixels around edge of screen."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-divot-filter",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) VI Divot filter"
+      },
+      "description": {
+        "en": "Allow VI divot filter, cleans up stray black pixels."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-gamma-dither",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) VI Gamma dither"
+      },
+      "description": {
+        "en": "Allow VI gamma dither."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-vi-aa",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) VI anti-aliasing"
+      },
+      "description": {
+        "en": "Allow VI anti-aliased fetch filter, smooths polygon edges."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-vi-bilinear",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) VI bilinear"
+      },
+      "description": {
+        "en": "Allow VI bilinear scaling on scanout."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-dither-filter",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) VI dither filter"
+      },
+      "description": {
+        "en": "Allow VI de-dither filter, recovers significant color depth."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-upscaling",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Upscaling factor (restart)"
+      },
+      "description": {
+        "en": "Apply internal upscaling factor."
+      },
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-super-sampled-read-back",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) SSAA framebuffer effects (restart)"
+      },
+      "description": {
+        "en": "Super sample framebuffer effects. May introduce artifacts."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-super-sampled-read-back-dither",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Dither SSAA framebuffer effects (restart)"
+      },
+      "description": {
+        "en": "Dither super sampled framebuffer effects."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-downscaling",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Downsampling factor"
+      },
+      "description": {
+        "en": "Downscales output after VI, equivalent to SSAA."
+      },
+      "default": "disable",
+      "choices": [
+        {
+          "value": "disable",
+          "label": {
+            "en": "disable"
+          }
+        },
+        {
+          "value": "1/2",
+          "label": {
+            "en": "1/2"
+          }
+        },
+        {
+          "value": "1/4",
+          "label": {
+            "en": "1/4"
+          }
+        },
+        {
+          "value": "1/8",
+          "label": {
+            "en": "1/8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-native-texture-lod",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Native texture LOD"
+      },
+      "description": {
+        "en": "Use native texture LOD computation when upscaling, effectively a LOD bias."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-native-tex-rect",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Native resolution TEX_RECT"
+      },
+      "description": {
+        "en": "TEX_RECT primitives should generally be rendered at native resolution to avoid seams."
+      },
+      "default": "True",
+      "choices": [
+        {
+          "value": "True",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "False",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-parallel-rdp-deinterlace-method",
+      "group": "parallel_rdp",
+      "type": "choice",
+      "title": {
+        "en": "(ParaLLEl-RDP) Deinterlacing method"
+      },
+      "description": {
+        "en": "Weave should only be used with 1x scaling factor and special CRT shaders."
+      },
+      "default": "Bob",
+      "choices": [
+        {
+          "value": "Bob",
+          "label": {
+            "en": "Bob"
+          }
+        },
+        {
+          "value": "Weave",
+          "label": {
+            "en": "Weave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-angrylion-vioverlay",
+      "group": "angrylion",
+      "type": "choice",
+      "title": {
+        "en": "VI Overlay"
+      },
+      "description": {
+        "en": "(AL) Select VI Overlay filtering. 'Filtered' is the original system rendering."
+      },
+      "default": "Filtered",
+      "choices": [
+        {
+          "value": "Filtered",
+          "label": {
+            "en": "Filtered"
+          }
+        },
+        {
+          "value": "AA+Blur",
+          "label": {
+            "en": "AA+Blur"
+          }
+        },
+        {
+          "value": "AA+Dedither",
+          "label": {
+            "en": "AA+Dedither"
+          }
+        },
+        {
+          "value": "AA only",
+          "label": {
+            "en": "AA only"
+          }
+        },
+        {
+          "value": "Unfiltered",
+          "label": {
+            "en": "Unfiltered"
+          }
+        },
+        {
+          "value": "Depth",
+          "label": {
+            "en": "Depth"
+          }
+        },
+        {
+          "value": "Coverage",
+          "label": {
+            "en": "Coverage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-angrylion-sync",
+      "group": "angrylion",
+      "type": "choice",
+      "title": {
+        "en": "Thread sync level"
+      },
+      "description": {
+        "en": "(AL) Select Sync level (trades accuracy for performance)."
+      },
+      "default": "Low",
+      "choices": [
+        {
+          "value": "Low",
+          "label": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "High",
+          "label": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-angrylion-multithread",
+      "group": "angrylion",
+      "type": "choice",
+      "title": {
+        "en": "Multi-threading"
+      },
+      "description": {
+        "en": "(AL) Default 'all threads' is prefered to have it match your Physical CPU Core count. '1' should behave as the original angrylion, possibly fixing some bugs."
+      },
+      "default": "all threads",
+      "choices": [
+        {
+          "value": "all threads",
+          "label": {
+            "en": "all threads"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-angrylion-overscan",
+      "group": "angrylion",
+      "type": "choice",
+      "title": {
+        "en": "Hide overscan"
+      },
+      "description": {
+        "en": "(AL) Hide overscan borders."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-cpucore",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU Core"
+      },
+      "description": {
+        "en": "Select the R4300 CPU Backend, use Interpreter for best compability"
+      },
+      "default": "cached_interpreter",
+      "choices": [
+        {
+          "value": "pure_interpreter",
+          "label": {
+            "en": "Pure Interpreter"
+          }
+        },
+        {
+          "value": "cached_interpreter",
+          "label": {
+            "en": "Cached Interpreter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-rsp-plugin",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "RSP Plugin"
+      },
+      "description": {
+        "en": "Select a RSP Plugin, use HLE for best performance, ParaLLEl for best LLE Performance and CXD4 as LLE fallback"
+      },
+      "default": "hle",
+      "choices": [
+        {
+          "value": "cxd4",
+          "label": {
+            "en": "CXD4"
+          }
+        },
+        {
+          "value": "parallel",
+          "label": {
+            "en": "ParaLLEl"
+          }
+        },
+        {
+          "value": "hle",
+          "label": {
+            "en": "HLE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-FrameDuping",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Frame Duplication"
+      },
+      "description": {
+        "en": "Enable Frame duplication to improve smoothing on low-end. Different from frameskip."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-Framerate",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Framerate"
+      },
+      "description": {
+        "en": "Fullspeed will enforce Count per Op 1 and FBEmu settings, this will break some games!"
+      },
+      "default": "Original",
+      "choices": [
+        {
+          "value": "Original",
+          "label": {
+            "en": "Original"
+          }
+        },
+        {
+          "value": "Fullspeed",
+          "label": {
+            "en": "Fullspeed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-virefresh",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "VI Refresh (Overclock)"
+      },
+      "description": {
+        "en": "Select a VI Refresh clock, Auto does not impact behaviour, other values override CountPerScanline."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "1500",
+          "label": {
+            "en": "1500"
+          }
+        },
+        {
+          "value": "2200",
+          "label": {
+            "en": "2200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-ForceDisableExtraMem",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Disable Expansion Pak"
+      },
+      "description": {
+        "en": "Force disable Expansion Pak (might improve performance for some games while reducing emulation accuracy, will break games that require it)."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-IgnoreTLBExceptions",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Ignore emulated TLB Exceptions"
+      },
+      "description": {
+        "en": "(HACK) Ignore emulated TLB Exceptions, this might fix some broken romhacks. This option might be removed in the future."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "Don't Ignore"
+          }
+        },
+        {
+          "value": "OnlyNotEnabled",
+          "label": {
+            "en": "Ignore TLB Exceptions if not using TLB"
+          }
+        },
+        {
+          "value": "AlwaysIgnoreTLB",
+          "label": {
+            "en": "Always Ignore TLB Exceptions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-CountPerOp",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Count Per Op"
+      },
+      "description": {
+        "en": "Count per Op is used to approximate the Counter reg, 0 will use the embedded Database (or default to 2). Changing this will break stuff!"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-CountPerOpDenomPot",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Count Per Op Divider (Overclock)"
+      },
+      "description": {
+        "en": "Denominator for Count per Op (allowing sub-1 Count per Op in practice). Changing this can break stuff!"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-astick-deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Deadzone (percent)"
+      },
+      "description": {
+        "en": "Size of the non responsive area around an analog stick."
+      },
+      "default": "15",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-astick-sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Sensitivity (percent)"
+      },
+      "description": {
+        "en": "Adjust how far the stick needs to be moved to reach its max value."
+      },
+      "default": "100",
+      "choices": [
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "105",
+          "label": {
+            "en": "105"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110"
+          }
+        },
+        {
+          "value": "115",
+          "label": {
+            "en": "115"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "125",
+          "label": {
+            "en": "125"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130"
+          }
+        },
+        {
+          "value": "135",
+          "label": {
+            "en": "135"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140"
+          }
+        },
+        {
+          "value": "145",
+          "label": {
+            "en": "145"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-r-cbutton",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Right C Button"
+      },
+      "description": {
+        "en": "Select Right C Button mapping."
+      },
+      "default": "C1",
+      "choices": [
+        {
+          "value": "C1",
+          "label": {
+            "en": "C1"
+          }
+        },
+        {
+          "value": "C2",
+          "label": {
+            "en": "C2"
+          }
+        },
+        {
+          "value": "C3",
+          "label": {
+            "en": "C3"
+          }
+        },
+        {
+          "value": "C4",
+          "label": {
+            "en": "C4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-l-cbutton",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Left C Button"
+      },
+      "description": {
+        "en": "Select Left C Button mapping."
+      },
+      "default": "C2",
+      "choices": [
+        {
+          "value": "C1",
+          "label": {
+            "en": "C1"
+          }
+        },
+        {
+          "value": "C2",
+          "label": {
+            "en": "C2"
+          }
+        },
+        {
+          "value": "C3",
+          "label": {
+            "en": "C3"
+          }
+        },
+        {
+          "value": "C4",
+          "label": {
+            "en": "C4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-d-cbutton",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Down C Button"
+      },
+      "description": {
+        "en": "Select Down C Button mapping."
+      },
+      "default": "C3",
+      "choices": [
+        {
+          "value": "C1",
+          "label": {
+            "en": "C1"
+          }
+        },
+        {
+          "value": "C2",
+          "label": {
+            "en": "C2"
+          }
+        },
+        {
+          "value": "C3",
+          "label": {
+            "en": "C3"
+          }
+        },
+        {
+          "value": "C4",
+          "label": {
+            "en": "C4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-u-cbutton",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Up C Button"
+      },
+      "description": {
+        "en": "Select Up C Button mapping."
+      },
+      "default": "C4",
+      "choices": [
+        {
+          "value": "C1",
+          "label": {
+            "en": "C1"
+          }
+        },
+        {
+          "value": "C2",
+          "label": {
+            "en": "C2"
+          }
+        },
+        {
+          "value": "C3",
+          "label": {
+            "en": "C3"
+          }
+        },
+        {
+          "value": "C4",
+          "label": {
+            "en": "C4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-alt-map",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Independent C-button Controls"
+      },
+      "description": {
+        "en": "Use an alternate control scheme, useful for some 3rdparty controllers."
+      },
+      "default": "False",
+      "choices": [
+        {
+          "value": "False",
+          "label": {
+            "en": "False"
+          }
+        },
+        {
+          "value": "True",
+          "label": {
+            "en": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-pak1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 1 Pak"
+      },
+      "description": {
+        "en": "Select Player 1 Controller Pak."
+      },
+      "default": "memory",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "none"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "rumble"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-pak2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 2 Pak"
+      },
+      "description": {
+        "en": "Select Player 2 Controller Pak."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "none"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "rumble"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-pak3",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 3 Pak"
+      },
+      "description": {
+        "en": "Select Player 3 Controller Pak."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "none"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "rumble"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "transfer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mupen64plus-pak4",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Player 4 Pak"
+      },
+      "description": {
+        "en": "Select Player 4 Controller Pak."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "none"
+          }
+        },
+        {
+          "value": "memory",
+          "label": {
+            "en": "memory"
+          }
+        },
+        {
+          "value": "rumble",
+          "label": {
+            "en": "rumble"
+          }
+        },
+        {
+          "value": "transfer",
+          "label": {
+            "en": "transfer"
+          }
+        }
+      ]
+    }
+  ]
+}

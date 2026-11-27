@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "mgba",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/mgba",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "0024eb83679918fa01cba46df55d18d1f67b101b8a7cbe9aefe46a6b03fa1de4",
+  "icon_sha256": "0f86e9f0a0414dd5f99b391a2f3c03c005aab6ddc464d329aba294dccfad07f2",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

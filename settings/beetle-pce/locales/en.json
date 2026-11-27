@@ -1,0 +1,543 @@
+{
+  "groups": {
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Sound synthesis, filters and channel levels. Some settings trade accuracy for performance."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    },
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    },
+    "performance": {
+      "title": "Performance and timing",
+      "description": "CPU execution, frame skipping and timing. Change one option at a time and check stability."
+    }
+  },
+  "options": {
+    "pce_palette": {
+      "title": "Color Palette",
+      "choices": {
+        "RGB": "RGB",
+        "Composite": "Composite"
+      },
+      "description": "Composite tries to recreate the original console output and can show more details in some games."
+    },
+    "pce_aspect_ratio": {
+      "title": "Aspect Ratio",
+      "choices": {
+        "auto": "Auto",
+        "6:5": "6:5",
+        "4:3": "4:3",
+        "uncorrected": "Uncorrected"
+      },
+      "description": "Choose the preferred content aspect ratio. This will only apply when RetroArch's aspect ratio is set to 'Core provided' in the Video settings."
+    },
+    "pce_scaling": {
+      "title": "Resolution Scaling",
+      "choices": {
+        "auto": "Auto",
+        "lores": "Low Resolution",
+        "hires": "High Resolution"
+      },
+      "description": "'Auto' will allow the resolution to change. 'Low Resolution' can crush pixels. 'High Resolution' will stay on the maximum width."
+    },
+    "pce_hires_blend": {
+      "title": "High Resolution Blending Strength",
+      "choices": {
+        "disabled": "disabled",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8"
+      },
+      "description": "Blend pixels together when in High Resolution mode. Higher values will blur the picture more."
+    },
+    "pce_h_overscan": {
+      "title": "Show Horizontal Overscan",
+      "choices": {
+        "auto": "Auto",
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "'Auto' will try to adapt to games, cropping empty areas."
+    },
+    "pce_initial_scanline": {
+      "title": "Initial Scanline",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3 (Default)",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40"
+      },
+      "description": "First rendered scanline. Higher values will crop the top of the image."
+    },
+    "pce_last_scanline": {
+      "title": "Last Scanline",
+      "choices": {
+        "208": "208",
+        "209": "209",
+        "210": "210",
+        "211": "211",
+        "212": "212",
+        "213": "213",
+        "214": "214",
+        "215": "215",
+        "216": "216",
+        "217": "217",
+        "218": "218",
+        "219": "219",
+        "220": "220",
+        "221": "221",
+        "222": "222",
+        "223": "223",
+        "224": "224",
+        "225": "225",
+        "226": "226",
+        "227": "227",
+        "228": "228",
+        "229": "229",
+        "230": "230",
+        "231": "231",
+        "232": "232",
+        "233": "233",
+        "234": "234",
+        "235": "235",
+        "236": "236",
+        "237": "237",
+        "238": "238",
+        "239": "239",
+        "240": "240",
+        "241": "241",
+        "242": "242 (Default)"
+      },
+      "description": "Last rendered scanline. Lower values will crop the bottom of the image."
+    },
+    "pce_psgrevision": {
+      "title": "PSG Audio Chip (Restart Required)",
+      "choices": {
+        "HuC6280": "HuC6280",
+        "HuC6280A": "HuC6280A",
+        "auto": "Auto"
+      },
+      "description": "HuC6280 represents the original PC Engine, HuC6280A the SuperGrafx and CoreGrafx I."
+    },
+    "pce_resamp_quality": {
+      "title": "Owl Resampler Quality",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3 (Default)",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      },
+      "description": "Higher values give better signal-to-noise ratio and preservation of higher frequencies but increase the computation cost and may cause higher latency and clipping if the volume is set too high."
+    },
+    "pce_mouse_sensitivity": {
+      "title": "Mouse Sensitivity",
+      "choices": {
+        "0.125": "0.125",
+        "0.250": "0.250",
+        "0.375": "0.375",
+        "0.500": "0.500",
+        "0.625": "0.625",
+        "0.750": "0.750",
+        "0.875": "0.875",
+        "1.000": "1.000",
+        "1.125": "1.125",
+        "1.25": "1.25",
+        "1.50": "1.50",
+        "1.75": "1.75",
+        "2.00": "2.00",
+        "2.25": "2.25",
+        "2.50": "2.50",
+        "2.75": "2.75",
+        "3.00": "3.00",
+        "3.25": "3.25",
+        "3.50": "3.50",
+        "3.75": "3.75",
+        "4.00": "4.00",
+        "4.25": "4.25",
+        "4.50": "4.50",
+        "4.75": "4.75",
+        "5.00": "5.00"
+      },
+      "description": "Higher values will make the mouse cursor move faster."
+    },
+    "pce_up_down_allowed": {
+      "title": "Allow Opposing Directions",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enabling this will allow pressing / quickly alternating / holding both left and right (or up and down) directions at the same time. This may cause movement-based glitches."
+    },
+    "pce_disable_softreset": {
+      "title": "Disable Soft Reset (RUN+SELECT)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "When RUN and SELECT are pressed simultaneously, disable both buttons temporarily instead of resetting."
+    },
+    "pce_multitap": {
+      "title": "Multitap 5-port Controller",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Enable up to 5-player multitap emulation. Disabling this is only needed in some cases (e.g. Cho Aniki)."
+    },
+    "pce_default_joypad_type_p1": {
+      "title": "P1 Default Joypad Type",
+      "choices": {
+        "2 Buttons": "2 Buttons",
+        "6 Buttons": "6 Buttons"
+      },
+      "description": "Choose if port 1 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games."
+    },
+    "pce_default_joypad_type_p2": {
+      "title": "P2 Default Joypad Type",
+      "choices": {
+        "2 Buttons": "2 Buttons",
+        "6 Buttons": "6 Buttons"
+      },
+      "description": "Choose if port 2 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games."
+    },
+    "pce_default_joypad_type_p3": {
+      "title": "P3 Default Joypad Type",
+      "choices": {
+        "2 Buttons": "2 Buttons",
+        "6 Buttons": "6 Buttons"
+      },
+      "description": "Choose if port 3 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games."
+    },
+    "pce_default_joypad_type_p4": {
+      "title": "P4 Default Joypad Type",
+      "choices": {
+        "2 Buttons": "2 Buttons",
+        "6 Buttons": "6 Buttons"
+      },
+      "description": "Choose if port 4 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games."
+    },
+    "pce_default_joypad_type_p5": {
+      "title": "P5 Default Joypad Type",
+      "choices": {
+        "2 Buttons": "2 Buttons",
+        "6 Buttons": "6 Buttons"
+      },
+      "description": "Choose if port 5 joypad should be 2 or 6 buttons by default. This option is only applied when the core starts, if you want to switch while content is running, use the 'Mode Switch' button. NOTE: 6 buttons joypad can have weird behaviors in non compatible games."
+    },
+    "pce_Turbo_Toggling": {
+      "title": "Turbo Hotkey Mode",
+      "choices": {
+        "disabled": "disabled",
+        "toggle": "Toggle",
+        "always": "Dedicated"
+      },
+      "description": "Enable turbo buttons. Hotkeys (buttons III and IV) can behave as either toggle switches or dedicated (hold to use) turbo buttons."
+    },
+    "pce_turbo_toggle_hotkey": {
+      "title": "Alternate Turbo Hotkey",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Assign RetroPad's L3/R3 buttons as turbo hotkeys instead of buttons III and IV. Works only in 'Toggle' mode and only as long as nothing is assigned to the L3/R3 buttons. You can avoid remapping buttons III and IV when switching to 6-button controller mode with this."
+    },
+    "pce_Turbo_Delay": {
+      "title": "Turbo Speed",
+      "choices": {
+        "Fast": "Fast",
+        "Medium": "Medium",
+        "Slow": "Slow"
+      },
+      "description": "Choose how fast button presses are repeated."
+    },
+    "pce_p0_turbo_I_enable": {
+      "title": "P1 Turbo I",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p0_turbo_II_enable": {
+      "title": "P1 Turbo II",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p1_turbo_I_enable": {
+      "title": "P2 Turbo I",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p1_turbo_II_enable": {
+      "title": "P2 Turbo II",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p2_turbo_I_enable": {
+      "title": "P3 Turbo I",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p2_turbo_II_enable": {
+      "title": "P3 Turbo II",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p3_turbo_I_enable": {
+      "title": "P4 Turbo I",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p3_turbo_II_enable": {
+      "title": "P4 Turbo II",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p4_turbo_I_enable": {
+      "title": "P5 Turbo I",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_p4_turbo_II_enable": {
+      "title": "P5 Turbo II",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables repeated presses for this player and button. Frontend input mapping is still required."
+    },
+    "pce_cdimagecache": {
+      "title": "CD Image Cache (Restart Required)",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Load the complete image into memory at startup. Can potentially decrease loading times at the cost of an increased startup time."
+    },
+    "pce_cdbios": {
+      "title": "CD Bios (Restart Required)",
+      "choices": {
+        "Games Express": "Games Express",
+        "System Card 1": "System Card 1",
+        "System Card 2": "System Card 2",
+        "System Card 3": "System Card 3",
+        "System Card 2 US": "System Card 2 US",
+        "System Card 3 US": "System Card 3 US"
+      },
+      "description": "Most games can run on 'System Card 3'. 'Games Express' is needed for several unlicensed games."
+    },
+    "pce_arcadecard": {
+      "title": "Arcade Card (Restart Required)",
+      "choices": {
+        "enabled": "enabled",
+        "disabled": "disabled"
+      },
+      "description": "Leave this option enabled to allow enhanced modes of ACD-enhanced SCD games."
+    },
+    "pce_cdspeed": {
+      "title": "(CD) CD Speed",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "4": "4",
+        "8": "8"
+      },
+      "description": "Higher values enable faster loading times but can cause issues with a couple of games."
+    },
+    "pce_adpcmextraprec": {
+      "title": "(CD) ADPCM precision",
+      "choices": {
+        "10-bit": "10-bit",
+        "12-bit": "12-bit"
+      },
+      "description": "Full precision of 12-bits for the MSM5205 ADPCM predictor can reduce whining noise during ADPCM playback."
+    },
+    "pce_adpcmvolume": {
+      "title": "(CD) ADPCM Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100",
+        "110": "110",
+        "120": "120",
+        "130": "130",
+        "140": "140",
+        "150": "150",
+        "160": "160",
+        "170": "170",
+        "180": "180",
+        "190": "190",
+        "200": "200"
+      },
+      "description": "CD game only. Setting this volume control too high may cause sample clipping."
+    },
+    "pce_cddavolume": {
+      "title": "(CD) CDDA Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100",
+        "110": "110",
+        "120": "120",
+        "130": "130",
+        "140": "140",
+        "150": "150",
+        "160": "160",
+        "170": "170",
+        "180": "180",
+        "190": "190",
+        "200": "200"
+      },
+      "description": "CD game only. Setting this volume control too high may cause sample clipping."
+    },
+    "pce_cdpsgvolume": {
+      "title": "(CD) CD PSG Volume %",
+      "choices": {
+        "0": "0",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "70": "70",
+        "80": "80",
+        "90": "90",
+        "100": "100",
+        "110": "110",
+        "120": "120",
+        "130": "130",
+        "140": "140",
+        "150": "150",
+        "160": "160",
+        "170": "170",
+        "180": "180",
+        "190": "190",
+        "200": "200"
+      },
+      "description": "CD game only. Setting this volume control too high may cause sample clipping."
+    },
+    "pce_nospritelimit": {
+      "title": "No Sprite Limit",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Remove 16-sprites-per-scanline hardware limit. WARNING: May cause graphics glitching on some games (such as Bloody Wolf)."
+    },
+    "pce_ocmultiplier": {
+      "title": "CPU Overclock Multiplier",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "20": "20",
+        "30": "30",
+        "40": "40",
+        "50": "50"
+      },
+      "description": "Higher values can reduce slowdowns in games. WARNING: Can cause glitches and crashes."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/gambatte-libretro",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:138bcbbf311300a271896bf93a76370c72cab339",
+    "sha": "138bcbbf311300a271896bf93a76370c72cab339",
+    "version": "0.0.0",
+    "cart_version": "0.2.0-batch1.1"
+  },
+  "name": "Gambatte",
+  "author": "Sinamas",
+  "license": "GPLv2",
+  "license_marker": "Copyright",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "gb",
+    "gbc"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "Gambatte",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "gambatte",
+  "prebuilt_source_url": "https://github.com/libretro/gambatte-libretro"
+}

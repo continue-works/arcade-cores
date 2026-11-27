@@ -1,0 +1,2976 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Configure system options."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Graphics"
+      },
+      "description": {
+        "en": "Configure graphics options."
+      }
+    },
+    {
+      "id": "screen",
+      "title": {
+        "en": "Screen"
+      },
+      "description": {
+        "en": "Configure screen options."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Configure input options."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "desmume_firmware_language",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Firmware Language"
+      },
+      "description": {
+        "en": "Set language to use for firmware."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Japanese",
+          "label": {
+            "en": "Japanese"
+          }
+        },
+        {
+          "value": "English",
+          "label": {
+            "en": "English"
+          }
+        },
+        {
+          "value": "French",
+          "label": {
+            "en": "French"
+          }
+        },
+        {
+          "value": "German",
+          "label": {
+            "en": "German"
+          }
+        },
+        {
+          "value": "Italian",
+          "label": {
+            "en": "Italian"
+          }
+        },
+        {
+          "value": "Spanish",
+          "label": {
+            "en": "Spanish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_use_external_bios",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Use External BIOS/Firmware (restart)"
+      },
+      "description": {
+        "en": "Use official BIOS. Core needs to be restarted for changes to apply."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_boot_into_bios",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Boot Into BIOS (interpreter and external bios only)"
+      },
+      "description": {
+        "en": "Boot directly into the BIOS."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_load_to_memory",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Load Game Into Memory (restart)"
+      },
+      "description": {
+        "en": "Load the game into memory to reduce IO lag."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_num_cores",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CPU Cores"
+      },
+      "description": {
+        "en": "Set the amount of CPU cores to use."
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_cpu_mode",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CPU Mode (restart)"
+      },
+      "description": {
+        "en": "Enable or disable the use of the dynamic recompiler."
+      },
+      "default": "interpreter",
+      "choices": [
+        {
+          "value": "interpreter",
+          "label": {
+            "en": "interpreter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_advanced_timing",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Enable Advanced Bus-Level Timing"
+      },
+      "description": {
+        "en": "Enables the use of Advanced Bus-Level Timing."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_frameskip",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Frameskip"
+      },
+      "description": {
+        "en": "Sets the amount of frames to skip."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_internal_resolution",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Internal Resolution"
+      },
+      "description": {
+        "en": "Sets the internal resolution. Higher resolutions can provide better clarity for 3D scenes & objects, but will increase the performance requirements"
+      },
+      "default": "256x192",
+      "choices": [
+        {
+          "value": "256x192",
+          "label": {
+            "en": "1x (256x192)"
+          }
+        },
+        {
+          "value": "512x384",
+          "label": {
+            "en": "2x (512x384)"
+          }
+        },
+        {
+          "value": "768x576",
+          "label": {
+            "en": "3x (768x576)"
+          }
+        },
+        {
+          "value": "1024x768",
+          "label": {
+            "en": "4x (1024x768)"
+          }
+        },
+        {
+          "value": "1280x960",
+          "label": {
+            "en": "5x (1280x960)"
+          }
+        },
+        {
+          "value": "1536x1152",
+          "label": {
+            "en": "6x (1536x1152)"
+          }
+        },
+        {
+          "value": "1792x1344",
+          "label": {
+            "en": "7x (1792x1344)"
+          }
+        },
+        {
+          "value": "2048x1536",
+          "label": {
+            "en": "8x (2048x1536)"
+          }
+        },
+        {
+          "value": "2304x1728",
+          "label": {
+            "en": "9x (2304x1728)"
+          }
+        },
+        {
+          "value": "2560x1920",
+          "label": {
+            "en": "10x (2560x1920)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_gfx_highres_interpolate_color",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Soft3D: High-res Color Interpolation"
+      },
+      "description": {
+        "en": "Enables High-res Color Interpolation."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_gfx_linehack",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Soft3D: Line Hack"
+      },
+      "description": {
+        "en": "Enables Line Hack."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_gfx_txthack",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Soft3D: Texture Hack"
+      },
+      "description": {
+        "en": "Enables Texture Hack."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_gfx_edgemark",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Edge Marking"
+      },
+      "description": {
+        "en": "Enables Edge Marking."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_gfx_texture_scaling",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Scaling (xBrz)"
+      },
+      "description": {
+        "en": "Sets the multiplier for xBrz texture scaling to use."
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_gfx_texture_deposterize",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Deposterization"
+      },
+      "description": {
+        "en": "Enables Texture Deposterization."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_screens_layout",
+      "group": "screen",
+      "type": "choice",
+      "title": {
+        "en": "Screen Layout"
+      },
+      "description": {
+        "en": "Select the screen layout to use."
+      },
+      "default": "top/bottom",
+      "choices": [
+        {
+          "value": "top/bottom",
+          "label": {
+            "en": "Top/Bottom"
+          }
+        },
+        {
+          "value": "bottom/top",
+          "label": {
+            "en": "Bottom/Top"
+          }
+        },
+        {
+          "value": "left/right",
+          "label": {
+            "en": "Left/Right"
+          }
+        },
+        {
+          "value": "right/left",
+          "label": {
+            "en": "Right/Left"
+          }
+        },
+        {
+          "value": "top only",
+          "label": {
+            "en": "Top only"
+          }
+        },
+        {
+          "value": "bottom only",
+          "label": {
+            "en": "Bottom only"
+          }
+        },
+        {
+          "value": "hybrid/top",
+          "label": {
+            "en": "Hybrid/Top"
+          }
+        },
+        {
+          "value": "hybrid/bottom",
+          "label": {
+            "en": "Hybrid/Bottom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_screens_gap",
+      "group": "screen",
+      "type": "choice",
+      "title": {
+        "en": "Screen Gap"
+      },
+      "description": {
+        "en": "Sets the amout of space between the top and bottom screens."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "66",
+          "label": {
+            "en": "66"
+          }
+        },
+        {
+          "value": "67",
+          "label": {
+            "en": "67"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "69",
+          "label": {
+            "en": "69"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "71",
+          "label": {
+            "en": "71"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "73",
+          "label": {
+            "en": "73"
+          }
+        },
+        {
+          "value": "74",
+          "label": {
+            "en": "74"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "77",
+          "label": {
+            "en": "77"
+          }
+        },
+        {
+          "value": "78",
+          "label": {
+            "en": "78"
+          }
+        },
+        {
+          "value": "79",
+          "label": {
+            "en": "79"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "81",
+          "label": {
+            "en": "81"
+          }
+        },
+        {
+          "value": "82",
+          "label": {
+            "en": "82"
+          }
+        },
+        {
+          "value": "83",
+          "label": {
+            "en": "83"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "86",
+          "label": {
+            "en": "86"
+          }
+        },
+        {
+          "value": "87",
+          "label": {
+            "en": "87"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "89",
+          "label": {
+            "en": "89"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "91",
+          "label": {
+            "en": "91"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "93",
+          "label": {
+            "en": "93"
+          }
+        },
+        {
+          "value": "94",
+          "label": {
+            "en": "94"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "97",
+          "label": {
+            "en": "97"
+          }
+        },
+        {
+          "value": "98",
+          "label": {
+            "en": "98"
+          }
+        },
+        {
+          "value": "99",
+          "label": {
+            "en": "99"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_hybrid_layout_ratio",
+      "group": "screen",
+      "type": "choice",
+      "title": {
+        "en": "Hybrid Layout: Ratio"
+      },
+      "description": {
+        "en": "Sets the screen ratio for the hybrid screen(s) to use."
+      },
+      "default": "3:1",
+      "choices": [
+        {
+          "value": "3:1",
+          "label": {
+            "en": "3:1"
+          }
+        },
+        {
+          "value": "2:1",
+          "label": {
+            "en": "2:1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_hybrid_layout_scale",
+      "group": "screen",
+      "type": "choice",
+      "title": {
+        "en": "Hybrid Layout: Scale So Small Screen is 1:1px"
+      },
+      "description": {
+        "en": "Force the small screen to render at 1:1px."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_hybrid_showboth_screens",
+      "group": "screen",
+      "type": "choice",
+      "title": {
+        "en": "Hybrid Layout: Show Both Screens"
+      },
+      "description": {
+        "en": "Show both top & bottom small screens."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_hybrid_cursor_always_smallscreen",
+      "group": "screen",
+      "type": "choice",
+      "title": {
+        "en": "Hybrid Layout: Cursor Always on Small Screen"
+      },
+      "description": {
+        "en": "Only display the cursor on the small bottom screen."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_mouse",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse/Pointer"
+      },
+      "description": {
+        "en": "Enables the NDS pointer."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_type",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Pointer Type"
+      },
+      "description": {
+        "en": "Select what type of input to use for the pointer."
+      },
+      "default": "mouse",
+      "choices": [
+        {
+          "value": "mouse",
+          "label": {
+            "en": "Mouse"
+          }
+        },
+        {
+          "value": "touch",
+          "label": {
+            "en": "Touchscreen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_mouse_speed",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Speed"
+      },
+      "description": {
+        "en": "Sets the speed multiplier to use for the mouse pointer."
+      },
+      "default": "1.0",
+      "choices": [
+        {
+          "value": "1.0",
+          "label": {
+            "en": "1.0"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "1.5"
+          }
+        },
+        {
+          "value": "2.0",
+          "label": {
+            "en": "2.0"
+          }
+        },
+        {
+          "value": "0.01",
+          "label": {
+            "en": "0.01"
+          }
+        },
+        {
+          "value": "0.02",
+          "label": {
+            "en": "0.02"
+          }
+        },
+        {
+          "value": "0.03",
+          "label": {
+            "en": "0.03"
+          }
+        },
+        {
+          "value": "0.04",
+          "label": {
+            "en": "0.04"
+          }
+        },
+        {
+          "value": "0.05",
+          "label": {
+            "en": "0.05"
+          }
+        },
+        {
+          "value": "0.125",
+          "label": {
+            "en": "0.125"
+          }
+        },
+        {
+          "value": "0.25",
+          "label": {
+            "en": "0.25"
+          }
+        },
+        {
+          "value": "0.5",
+          "label": {
+            "en": "0.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_input_rotation",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Pointer Rotation"
+      },
+      "description": {
+        "en": "Sets the rotation of the pointer."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_device_l",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Pointer Mode for Left Analog"
+      },
+      "description": {
+        "en": "Sets the pointer mode for the left analog stick."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "emulated",
+          "label": {
+            "en": "Emulated"
+          }
+        },
+        {
+          "value": "absolute",
+          "label": {
+            "en": "Absolute"
+          }
+        },
+        {
+          "value": "pressed",
+          "label": {
+            "en": "Pressed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_device_r",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Pointer Mode for Right Analog"
+      },
+      "description": {
+        "en": "Sets the pointer mode for the right analog stick."
+      },
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "emulated",
+          "label": {
+            "en": "Emulated"
+          }
+        },
+        {
+          "value": "absolute",
+          "label": {
+            "en": "Absolute"
+          }
+        },
+        {
+          "value": "pressed",
+          "label": {
+            "en": "Pressed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_device_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Emulated Pointer Deadzone Percent"
+      },
+      "description": {
+        "en": "Sets the stick deadzone for the emulated pointer."
+      },
+      "default": "15",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_device_acceleration_mod",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Emulated Pointer Acceleration Modifier Percent"
+      },
+      "description": {
+        "en": "Sets the percent for the Pointer Acceleration Modifier."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "66",
+          "label": {
+            "en": "66"
+          }
+        },
+        {
+          "value": "67",
+          "label": {
+            "en": "67"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "69",
+          "label": {
+            "en": "69"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "71",
+          "label": {
+            "en": "71"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "73",
+          "label": {
+            "en": "73"
+          }
+        },
+        {
+          "value": "74",
+          "label": {
+            "en": "74"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "77",
+          "label": {
+            "en": "77"
+          }
+        },
+        {
+          "value": "78",
+          "label": {
+            "en": "78"
+          }
+        },
+        {
+          "value": "79",
+          "label": {
+            "en": "79"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "81",
+          "label": {
+            "en": "81"
+          }
+        },
+        {
+          "value": "82",
+          "label": {
+            "en": "82"
+          }
+        },
+        {
+          "value": "83",
+          "label": {
+            "en": "83"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "86",
+          "label": {
+            "en": "86"
+          }
+        },
+        {
+          "value": "87",
+          "label": {
+            "en": "87"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "89",
+          "label": {
+            "en": "89"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "91",
+          "label": {
+            "en": "91"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "93",
+          "label": {
+            "en": "93"
+          }
+        },
+        {
+          "value": "94",
+          "label": {
+            "en": "94"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "97",
+          "label": {
+            "en": "97"
+          }
+        },
+        {
+          "value": "98",
+          "label": {
+            "en": "98"
+          }
+        },
+        {
+          "value": "99",
+          "label": {
+            "en": "99"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_stylus_pressure",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Emulated Stylus Pressure Modifier Percent"
+      },
+      "description": {
+        "en": "Sets the percent for the Emulated Stylus Pressure Modifier."
+      },
+      "default": "50",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "66",
+          "label": {
+            "en": "66"
+          }
+        },
+        {
+          "value": "67",
+          "label": {
+            "en": "67"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "69",
+          "label": {
+            "en": "69"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "71",
+          "label": {
+            "en": "71"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "73",
+          "label": {
+            "en": "73"
+          }
+        },
+        {
+          "value": "74",
+          "label": {
+            "en": "74"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "77",
+          "label": {
+            "en": "77"
+          }
+        },
+        {
+          "value": "78",
+          "label": {
+            "en": "78"
+          }
+        },
+        {
+          "value": "79",
+          "label": {
+            "en": "79"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "81",
+          "label": {
+            "en": "81"
+          }
+        },
+        {
+          "value": "82",
+          "label": {
+            "en": "82"
+          }
+        },
+        {
+          "value": "83",
+          "label": {
+            "en": "83"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "86",
+          "label": {
+            "en": "86"
+          }
+        },
+        {
+          "value": "87",
+          "label": {
+            "en": "87"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "89",
+          "label": {
+            "en": "89"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "91",
+          "label": {
+            "en": "91"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "93",
+          "label": {
+            "en": "93"
+          }
+        },
+        {
+          "value": "94",
+          "label": {
+            "en": "94"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "97",
+          "label": {
+            "en": "97"
+          }
+        },
+        {
+          "value": "98",
+          "label": {
+            "en": "98"
+          }
+        },
+        {
+          "value": "99",
+          "label": {
+            "en": "99"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_pointer_colour",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Pointer Colour"
+      },
+      "description": {
+        "en": "Sets what color to use for the pointer."
+      },
+      "default": "white",
+      "choices": [
+        {
+          "value": "white",
+          "label": {
+            "en": "White"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desmume_mic_mode",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Microphone Button Noise Type"
+      },
+      "description": {
+        "en": "Sets what type of noise to use when pressing the microfone button."
+      },
+      "default": "pattern",
+      "choices": [
+        {
+          "value": "pattern",
+          "label": {
+            "en": "Pattern"
+          }
+        },
+        {
+          "value": "random",
+          "label": {
+            "en": "Random"
+          }
+        }
+      ]
+    }
+  ]
+}

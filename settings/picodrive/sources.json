@@ -1,0 +1,48 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "2.05-1890c29",
+  "binarySha256": "0646e8d7896e27ee65073851bbd1daf713fb95fb63b7684103ed008518e84512",
+  "referenceCommit": "1890c2932234c9d30f4cd3851d02228baae8f09e",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/picodrive_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/picodrive/tree/1890c2932234c9d30f4cd3851d02228baae8f09e"
+  },
+  "editorialPolicy": "原始声明来自冻结二进制。优先保留实际导出的上游中文；自有分组及基础标题已整理。未审校的中文不填假值，沿用英文并在生成报告列出。参考源码不冒充二进制精确源码。 常用机型、时序、音视频和输入说明已按冻结原始说明人工整理中文；未完成的高级译项仍保留英文。",
+  "localizationReview": {
+    "pendingFields": [
+      "picodrive_region.choices.Japan NTSC",
+      "picodrive_region.choices.Japan PAL",
+      "picodrive_region.choices.US",
+      "picodrive_region.choices.Europe",
+      "picodrive_smstype.choices.Game Gear",
+      "picodrive_smstype.choices.Master System",
+      "picodrive_smstype.choices.SG-1000",
+      "picodrive_smstype.choices.SC-3000",
+      "picodrive_smsmapper.choices.Sega",
+      "picodrive_smsmapper.choices.Codemasters",
+      "picodrive_smsmapper.choices.Korea",
+      "picodrive_smsmapper.choices.Korea MSX",
+      "picodrive_smsmapper.choices.Korea X-in-1",
+      "picodrive_smsmapper.choices.Korea 4-Pak",
+      "picodrive_smsmapper.choices.Korea Janggun",
+      "picodrive_smsmapper.choices.Korea Nemesis",
+      "picodrive_smsmapper.choices.Taiwan 8K RAM",
+      "picodrive_smstms.choices.SMS",
+      "picodrive_smstms.choices.SG-1000",
+      "picodrive_aspect.choices.PAR",
+      "picodrive_aspect.choices.CRT",
+      "picodrive_ggghost.choices.weak",
+      "picodrive_renderer.choices.good",
+      "picodrive_sound_rate.choices.native",
+      "picodrive_audio_filter.choices.low-pass",
+      "picodrive_input1.choices.3 button pad",
+      "picodrive_input1.choices.6 button pad",
+      "picodrive_input1.choices.team player",
+      "picodrive_input1.choices.4way play",
+      "picodrive_input2.choices.3 button pad",
+      "picodrive_input2.choices.6 button pad",
+      "picodrive_frameskip.choices.manual"
+    ],
+    "status": "partial"
+  }
+}

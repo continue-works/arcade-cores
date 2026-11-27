@@ -1,0 +1,7568 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System",
+        "zh-CN": "系统"
+      },
+      "description": {
+        "en": "Change system and overclocking options.",
+        "zh-CN": "更改系统与超频选项。"
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video",
+        "zh-CN": "视频"
+      },
+      "description": {
+        "en": "Change aspect ratio, display cropping, video filter and frame skipping settings.",
+        "zh-CN": "更改长宽比、显示裁剪、视频过滤和帧跳过设置。"
+      }
+    },
+    {
+      "id": "pgxp",
+      "title": {
+        "en": "PGXP (Precision Geometry Transform Pipeline)",
+        "zh-CN": "PGXP（精确几何变换管线）"
+      },
+      "description": {
+        "en": "These options control enhancements which can improve graphics compared to the original console. PGXP can get rid of warping textures and Z-fighting issues.",
+        "zh-CN": "这些选项控制可提升图形效果的增强功能（相比原版主机）。PGXP 可以消除纹理扭曲和 Z-冲突问题。"
+      }
+    },
+    {
+      "id": "osd",
+      "title": {
+        "en": "On-Screen Display",
+        "zh-CN": "屏幕显示"
+      },
+      "description": {
+        "en": "Change notifications being shown on-screen.",
+        "zh-CN": "更改屏幕上显示的通知。"
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input",
+        "zh-CN": "输入"
+      },
+      "description": {
+        "en": "Change light gun, mouse and neGcon settings.",
+        "zh-CN": "更改光枪、鼠标和 neGcon 设置。"
+      }
+    },
+    {
+      "id": "memcards",
+      "title": {
+        "en": "Memory Card",
+        "zh-CN": "记忆卡"
+      },
+      "description": {
+        "en": "Change virtual memory card related settings.",
+        "zh-CN": "更改虚拟记忆卡相关设置。"
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks",
+        "zh-CN": "模拟破解"
+      },
+      "description": {
+        "en": "Change emulation accuracy settings affecting low-level performance and compatibility.",
+        "zh-CN": "更改影响底层性能和兼容性的模拟精确度设置。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "beetle_psx_hw_cpu_freq_scale",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CPU Frequency Scaling (Overclock)",
+        "zh-CN": "CPU 频率缩放（超频）"
+      },
+      "description": {
+        "en": "Overclock (or underclock) the emulated PSX CPU. Overclocking can eliminate slowdown and improve frame rates in certain games at the expense of increased performance requirements. Note that some games have an internal frame rate limiter and may not benefit from overclocking. May cause certain effects to animate faster than intended in some titles when overclocked.",
+        "zh-CN": "对模拟的 PSX CPU 进行超频（或降频）。超频可以在某些游戏中消除卡顿并提高帧率，但会增加性能需求。请注意，某些游戏内置帧率限制器，可能无法从超频中受益。超频可能导致某些特效在某些游戏中动画速度比预期更快。"
+      },
+      "default": "100%",
+      "choices": [
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100% (Native)",
+            "zh-CN": "100%（原生）"
+          }
+        },
+        {
+          "value": "110%",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "120%",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "130%",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "140%",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "160%",
+          "label": {
+            "en": "160%"
+          }
+        },
+        {
+          "value": "170%",
+          "label": {
+            "en": "170%"
+          }
+        },
+        {
+          "value": "180%",
+          "label": {
+            "en": "180%"
+          }
+        },
+        {
+          "value": "190%",
+          "label": {
+            "en": "190%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        },
+        {
+          "value": "210%",
+          "label": {
+            "en": "210%"
+          }
+        },
+        {
+          "value": "220%",
+          "label": {
+            "en": "220%"
+          }
+        },
+        {
+          "value": "230%",
+          "label": {
+            "en": "230%"
+          }
+        },
+        {
+          "value": "240%",
+          "label": {
+            "en": "240%"
+          }
+        },
+        {
+          "value": "250%",
+          "label": {
+            "en": "250%"
+          }
+        },
+        {
+          "value": "260%",
+          "label": {
+            "en": "260%"
+          }
+        },
+        {
+          "value": "270%",
+          "label": {
+            "en": "270%"
+          }
+        },
+        {
+          "value": "280%",
+          "label": {
+            "en": "280%"
+          }
+        },
+        {
+          "value": "290%",
+          "label": {
+            "en": "290%"
+          }
+        },
+        {
+          "value": "300%",
+          "label": {
+            "en": "300%"
+          }
+        },
+        {
+          "value": "310%",
+          "label": {
+            "en": "310%"
+          }
+        },
+        {
+          "value": "320%",
+          "label": {
+            "en": "320%"
+          }
+        },
+        {
+          "value": "330%",
+          "label": {
+            "en": "330%"
+          }
+        },
+        {
+          "value": "340%",
+          "label": {
+            "en": "340%"
+          }
+        },
+        {
+          "value": "350%",
+          "label": {
+            "en": "350%"
+          }
+        },
+        {
+          "value": "360%",
+          "label": {
+            "en": "360%"
+          }
+        },
+        {
+          "value": "370%",
+          "label": {
+            "en": "370%"
+          }
+        },
+        {
+          "value": "380%",
+          "label": {
+            "en": "380%"
+          }
+        },
+        {
+          "value": "390%",
+          "label": {
+            "en": "390%"
+          }
+        },
+        {
+          "value": "400%",
+          "label": {
+            "en": "400%"
+          }
+        },
+        {
+          "value": "410%",
+          "label": {
+            "en": "410%"
+          }
+        },
+        {
+          "value": "420%",
+          "label": {
+            "en": "420%"
+          }
+        },
+        {
+          "value": "430%",
+          "label": {
+            "en": "430%"
+          }
+        },
+        {
+          "value": "440%",
+          "label": {
+            "en": "440%"
+          }
+        },
+        {
+          "value": "450%",
+          "label": {
+            "en": "450%"
+          }
+        },
+        {
+          "value": "460%",
+          "label": {
+            "en": "460%"
+          }
+        },
+        {
+          "value": "470%",
+          "label": {
+            "en": "470%"
+          }
+        },
+        {
+          "value": "480%",
+          "label": {
+            "en": "480%"
+          }
+        },
+        {
+          "value": "490%",
+          "label": {
+            "en": "490%"
+          }
+        },
+        {
+          "value": "500%",
+          "label": {
+            "en": "500%"
+          }
+        },
+        {
+          "value": "510%",
+          "label": {
+            "en": "510%"
+          }
+        },
+        {
+          "value": "520%",
+          "label": {
+            "en": "520%"
+          }
+        },
+        {
+          "value": "530%",
+          "label": {
+            "en": "530%"
+          }
+        },
+        {
+          "value": "540%",
+          "label": {
+            "en": "540%"
+          }
+        },
+        {
+          "value": "550%",
+          "label": {
+            "en": "550%"
+          }
+        },
+        {
+          "value": "560%",
+          "label": {
+            "en": "560%"
+          }
+        },
+        {
+          "value": "570%",
+          "label": {
+            "en": "570%"
+          }
+        },
+        {
+          "value": "580%",
+          "label": {
+            "en": "580%"
+          }
+        },
+        {
+          "value": "590%",
+          "label": {
+            "en": "590%"
+          }
+        },
+        {
+          "value": "600%",
+          "label": {
+            "en": "600%"
+          }
+        },
+        {
+          "value": "610%",
+          "label": {
+            "en": "610%"
+          }
+        },
+        {
+          "value": "620%",
+          "label": {
+            "en": "620%"
+          }
+        },
+        {
+          "value": "630%",
+          "label": {
+            "en": "630%"
+          }
+        },
+        {
+          "value": "640%",
+          "label": {
+            "en": "640%"
+          }
+        },
+        {
+          "value": "650%",
+          "label": {
+            "en": "650%"
+          }
+        },
+        {
+          "value": "660%",
+          "label": {
+            "en": "660%"
+          }
+        },
+        {
+          "value": "670%",
+          "label": {
+            "en": "670%"
+          }
+        },
+        {
+          "value": "680%",
+          "label": {
+            "en": "680%"
+          }
+        },
+        {
+          "value": "690%",
+          "label": {
+            "en": "690%"
+          }
+        },
+        {
+          "value": "700%",
+          "label": {
+            "en": "700%"
+          }
+        },
+        {
+          "value": "710%",
+          "label": {
+            "en": "710%"
+          }
+        },
+        {
+          "value": "720%",
+          "label": {
+            "en": "720%"
+          }
+        },
+        {
+          "value": "730%",
+          "label": {
+            "en": "730%"
+          }
+        },
+        {
+          "value": "740%",
+          "label": {
+            "en": "740%"
+          }
+        },
+        {
+          "value": "750%",
+          "label": {
+            "en": "750%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_gpu_overclock",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "GPU Rasterizer Overclock",
+        "zh-CN": "GPU 光栅器超频"
+      },
+      "description": {
+        "en": "Enable overclocking of the 2D rasterizer contained within the emulated PSX's GPU. Does not improve 3D rendering, and in general has little effect.",
+        "zh-CN": "启用对模拟 PSX GPU 内置的 2D 光栅化器进行超频。此选项不会提升 3D 渲染效果，通常影响甚微。32x"
+      },
+      "default": "1x(native)",
+      "choices": [
+        {
+          "value": "1x(native)",
+          "label": {
+            "en": "1x (Native)",
+            "zh-CN": "1x（原生）"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "16x",
+          "label": {
+            "en": "16x"
+          }
+        },
+        {
+          "value": "32x",
+          "label": {
+            "en": "32x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_gte_overclock",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "GTE Overclock",
+        "zh-CN": "GTE 超频"
+      },
+      "description": {
+        "en": "Lower all emulated GTE (CPU coprocessor for 3D graphics) operations to a constant one-cycle latency. For games that make heavy use of the GTE, this can greatly improve frame rate and frame time stability.",
+        "zh-CN": "将所有模拟的 GTE（用于 3D 图形的 CPU 协处理器）操作降低至恒定的单周期延迟。对于重度使用 GTE 的游戏，这可以显著提升帧率和帧时间稳定性。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_cd_access_method",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD Access Method",
+        "zh-CN": "CD 读取方式"
+      },
+      "description": {
+        "en": "'Synchronous' mimics original hardware. 'Asynchronous' can reduce stuttering on devices with slow storage. 'Pre-Cache' loads the entire disk image into memory when launching content, which may improve in-game loading times at the cost of an initial delay at startup. 'Pre-Cache' may cause issues on systems with low RAM, and will fall back to 'Synchronous' for physical media. Restart required.",
+        "zh-CN": "“Synchronous（同步）”模拟原始硬件。“Asynchronous（异步）”可以减少存储设备较慢时的卡顿。“Pre-Cache（预缓存）”在启动内容时将整个光盘镜像加载至内存中，可以缩短游戏内加载时间，但代价是启动时会有初始延迟。在内存较小的系统上，“Pre-Cache”可能会引发问题；对于物理光盘介质，系统将自动退回到“Synchronous”模式。需要重新启动。"
+      },
+      "default": "sync",
+      "choices": [
+        {
+          "value": "sync",
+          "label": {
+            "en": "Synchronous",
+            "zh-CN": "同步"
+          }
+        },
+        {
+          "value": "async",
+          "label": {
+            "en": "Asynchronous",
+            "zh-CN": "异步"
+          }
+        },
+        {
+          "value": "precache",
+          "label": {
+            "en": "Pre-Cache",
+            "zh-CN": "预缓存"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_cd_fastload",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD Loading Speed",
+        "zh-CN": "CD 加载速度"
+      },
+      "description": {
+        "en": "Values higher than '2x (Native)' can greatly reduce in-game loading times, but may introduce timing errors. Some games may not function properly above a certain value.",
+        "zh-CN": "高于“2x (Native)”的数值可以大幅缩短游戏内加载时间，但可能会引入时序错误。部分游戏在超过一定数值后可能无法正常运行。"
+      },
+      "default": "2x(native)",
+      "choices": [
+        {
+          "value": "2x(native)",
+          "label": {
+            "en": "2x (Native)",
+            "zh-CN": "2x（原生）"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "6x",
+          "label": {
+            "en": "6x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "10x",
+          "label": {
+            "en": "10x"
+          }
+        },
+        {
+          "value": "12x",
+          "label": {
+            "en": "12x"
+          }
+        },
+        {
+          "value": "14x",
+          "label": {
+            "en": "14x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_skip_bios",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Skip BIOS",
+        "zh-CN": "跳过 BIOS"
+      },
+      "description": {
+        "en": "Skip the PlayStation BIOS boot animation normally displayed when loading content. Note: Enabling this causes compatibility issues with a number of games (PAL copy protected games, Saga Frontier, etc.).",
+        "zh-CN": "跳过加载内容时通常显示的 PlayStation BIOS 启动动画。注意：启用此选项会导致与一些游戏（如 PAL 版复制保护游戏、Saga Frontier 等）出现兼容性问题。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_override_bios",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Override BIOS",
+        "zh-CN": "覆盖 BIOS"
+      },
+      "description": {
+        "en": "Override the standard region specific BIOS with a region-free one if found. Restart required.",
+        "zh-CN": "如果找到了无区域限制的 BIOS，则覆盖标准的特定区域 BIOS。需要重新启动。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "psxonpsp",
+          "label": {
+            "en": "PSP PS1 BIOS"
+          }
+        },
+        {
+          "value": "ps1_rom",
+          "label": {
+            "en": "PS3 PS1 BIOS"
+          }
+        },
+        {
+          "value": "openbios",
+          "label": {
+            "en": "OpenBIOS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System Region",
+        "zh-CN": "系统区域"
+      },
+      "description": {
+        "en": "Sets the fallback region used when content cannot be auto-detected (e.g. raw PS-X EXE files). Disc-based games still use the region embedded on the disc. Restart required.",
+        "zh-CN": "设置无法自动检测内容（例如纯 PS-X EXE 文件）时使用的回退区域。光盘游戏仍将使用光盘中嵌入的区域信息。需要重新启动。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto",
+            "zh-CN": "自动"
+          }
+        },
+        {
+          "value": "ntsc-j",
+          "label": {
+            "en": "NTSC-J (Japan)",
+            "zh-CN": "NTSC-J（日本）"
+          }
+        },
+        {
+          "value": "ntsc-u",
+          "label": {
+            "en": "NTSC-U (North America)",
+            "zh-CN": "NTSC-U（北美）"
+          }
+        },
+        {
+          "value": "pal",
+          "label": {
+            "en": "PAL (Europe)",
+            "zh-CN": "PAL（欧洲）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_internal_resolution",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Internal GPU Resolution",
+        "zh-CN": "内部 GPU 分辨率"
+      },
+      "description": {
+        "en": "Resolutions higher than '1x (Native)' improve fidelity of 3D models at the expense of increased performance requirements. 2D elements are generally unaffected by this setting.",
+        "zh-CN": "高于“1x (Native)”的分辨率可以提高 3D 模型的精细度，但代价是性能要求增加。2D 元素通常不受此设置影响。"
+      },
+      "default": "1x(native)",
+      "choices": [
+        {
+          "value": "1x(native)",
+          "label": {
+            "en": "1x (Native)",
+            "zh-CN": "1x（原生）"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "16x",
+          "label": {
+            "en": "16x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_renderer",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Renderer",
+        "zh-CN": "渲染器"
+      },
+      "description": {
+        "en": "The software renderer is the most accurate but has steep performance requirements when running at increased internal GPU resolutions. The hardware renderers, while less accurate, improve performance over the software renderer at increased internal resolutions and enable various graphical enhancements. 'Hardware (Auto)' automatically selects the Vulkan or OpenGL renderer, depending upon the current libretro frontend video driver. If the provided video driver is not Vulkan or OpenGL 3.3-compatible, then the core will fall back to the software renderer. Restart required.",
+        "zh-CN": "软渲染器最为精确，但在调高 GPU 内部分辨率运行时对性能要求极高。硬渲染器虽然精确度略低，但在高分辨率下比软渲染器性能更好，并能开启各种画面增强功能。“Hardware (Auto)”会根据当前的 libretro 前端视频驱动自动选择 Vulkan 或 OpenGL 渲染器。如果提供的视频驱动不兼容 Vulkan 或 OpenGL 3.3，核心将退回到软渲染器。需要重新启动。"
+      },
+      "default": "hardware",
+      "choices": [
+        {
+          "value": "hardware",
+          "label": {
+            "en": "Hardware (Auto)",
+            "zh-CN": "硬件（自动）"
+          }
+        },
+        {
+          "value": "hardware_gl",
+          "label": {
+            "en": "Hardware (OpenGL)",
+            "zh-CN": "硬件（OpenGL）"
+          }
+        },
+        {
+          "value": "hardware_vk",
+          "label": {
+            "en": "Hardware (Vulkan)",
+            "zh-CN": "硬件（Vulkan）"
+          }
+        },
+        {
+          "value": "software",
+          "label": {
+            "en": "Software",
+            "zh-CN": "软件"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_renderer_software_fb",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Software Framebuffer",
+        "zh-CN": "软件帧缓冲区"
+      },
+      "description": {
+        "en": "Keeps a native-resolution copy of VRAM drawn by the software renderer alongside the hardware renderer, on the GPU Thread where it can run. The game's reads of VRAM and savestates then come from that copy, exactly as the hardware would give them. Disabled, they are read back from the GPU, which stalls emulation and, at an upscaled internal resolution, gives the game downscaled pixels that can show as graphical errors. Disabling only saves time where the GPU Thread does not run: on a single fast core, with a light gun connected, or where the CPU's cores are not reported, unless a lane count is chosen. Leave enabled if unsure.",
+        "zh-CN": "在硬件渲染器运行的同时，在条件允许时通过 GPU 线程维护一份由软件渲染器绘制的原生分辨率显存 (VRAM) 副本。随后游戏对 VRAM 的读取以及即时存档 (savestate) 均来自该副本，与真实硬件的输出完全一致。禁用此项时，将从 GPU 回读数据，这会阻塞模拟进程，并在提升内部分辨率的情况下向游戏返回缩小后的像素，从而可能引发画面错误。仅在 GPU 线程不运行的场景下禁用才有意义（例如单颗高频核心、连接了光枪，或 CPU 核心数未上报且未指定通道数时）。若不确定，请保持启用。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_gpu_thread",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GPU Thread",
+        "zh-CN": "GPU 线程"
+      },
+      "description": {
+        "en": "Draws the software renderer's picture, and the Software Framebuffer under the hardware renderers, on a thread of its own when the CPU has two or more fast cores. 'Enabled' also splits upscaled pictures across the fast cores left over, in bands of rows; a number of lanes splits every picture across that many threads. With a light gun connected, or where the CPU's cores are not reported, 'Enabled' keeps drawing on the emulation thread; a number of lanes starts the threads anyway. The picture and the emulated timing are the same either way.",
+        "zh-CN": "当 CPU 拥有两颗或更多高频核心时，在独立线程上绘制软件渲染器画面，以及硬件渲染器模式下的软件帧缓冲 (Software Framebuffer)。“启用”还会按行分条带，将放大后的画面分配给剩余的高频核心处理；指定具体通道数（lanes）则会按对应线程数拆分每一帧画面。连接光枪或 CPU 核心数未上报时，“启用”会继续在模拟线程上绘制，而指定通道数仍会照常启动线程。无论哪种方式，画面表现与模拟时序均保持一致。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1 Lane",
+            "zh-CN": "1路"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2 Lanes",
+            "zh-CN": "2路"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 Lanes",
+            "zh-CN": "3路"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4 Lanes",
+            "zh-CN": "4路"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6 Lanes",
+            "zh-CN": "6路"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8 Lanes",
+            "zh-CN": "8路"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_color_format",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Color Format",
+        "zh-CN": "色彩格式"
+      },
+      "description": {
+        "en": "Selects the output color depth. '24-bit (Standard)' is the historical 8-bit-per-channel output. '30-bit Color (HDR)' outputs 10-bit-per-channel, PQ-encoded Rec.2020 (HDR10) for display on an HDR-capable screen: the renderer already carries more than 8 bits of internal precision, so this both reduces banding on upscaled gradients and lets emissive content sit above SDR white. '64-bit Color (HDR, scRGB)' outputs 16-bit floating point, linear Rec.709 (scRGB): the same picture as 30-bit HDR without the 10-bit PQ quantisation, and colours outside Rec.709 carried as negative values rather than through a Rec.2020 container; it falls back to 30-bit HDR when the frontend does not offer scRGB input. Takes effect with the Vulkan and OpenGL hardware renderers and requires frontend HDR support; it falls back to 24-bit on the Software renderer or when the frontend cannot present HDR. Restart required.",
+        "zh-CN": "选择输出色彩深度。“24位（标准）”是历史上的每通道 8 位输出。“30位色彩 (HDR)”输出每通道 10 位、采用 PQ 编码的 Rec.2020 (HDR10)，用于在支持 HDR 的屏幕上显示：渲染器在内部已经具有高于 8 位的精度，因此这既减少了放大渐变中的色带，又允许自发光内容超越 SDR 白色。“64位色彩 (HDR, scRGB)”输出 16 位浮点、线性 Rec.709 (sRGB)：它呈现与 30 位 HDR 相同的画面，但没有 10 位 PQ 量化，超出 Rec.709 的色彩作为负值传输，而不是通过 Rec.2020 容器；当前端不支持 scRGB 输入时，它会回退至 30 位 HDR。在 Vulkan 和 OpenGL 硬件渲染器下生效，且需要前端提供 HDR 支持；在软件渲染器上或前端无法呈现 HDR 时，会自动回退至 24 位。需要重新启动。"
+      },
+      "default": "24bit",
+      "choices": [
+        {
+          "value": "24bit",
+          "label": {
+            "en": "24-bit (Standard)",
+            "zh-CN": "24 位（标准）"
+          }
+        },
+        {
+          "value": "30bit_hdr",
+          "label": {
+            "en": "30-bit Color (HDR)",
+            "zh-CN": "30 位色彩（HDR）"
+          }
+        },
+        {
+          "value": "64bit_scrgb",
+          "label": {
+            "en": "64-bit Color (HDR, scRGB)",
+            "zh-CN": "64位色彩 (HDR, scRGB)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_display_transform",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Display Transform (Tone Curve)",
+        "zh-CN": "显示转换 (色调曲线)"
+      },
+      "description": {
+        "en": "How the picture is mapped onto the HDR display, and how highlights use the headroom between paper white and the display's peak. 'Reinhard (Soft Knee)' is the reference: everything up to paper white matches 24-bit output exactly and only over-white highlights ease toward the peak. 'Exponential Knee' is the same knee with a faster shoulder. The filmic curves reshape the whole range: ACES, Hejl and Unreal lift mid-tones (mid grey from 0.18 to about 0.33) for a brighter filmic look, GT and Hable stay close to the reference, and Lottes is far darker and contrastier in exchange for the longest highlight range. Each is pinned so paper white stays paper white and is carried to the display peak by a shoulder. 'ACES 2.0 Tone Scale' is that curve alone, per channel; 'ACES 2.0 (Full Output Transform)' is the whole transform - appearance model, chroma compression and gamut compression - which desaturates bright colours toward white instead of letting one channel clip, and decides luminance itself from the display's peak. AgX and Khronos PBR Neutral likewise work on the whole colour. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode.",
+        "zh-CN": "图像映射到 HDR 显示器上的方式，以及高光如何利用纸白与显示器峰值之间的余量。橡胶参考标准是“Reinhard (Soft Knee)”：纸白以下的所有内容与 24 位输出完全匹配，只有超白高光平缓地向峰值过渡。“Exponential Knee”是具有更快拐角特征的同类曲线。胶片曲线重塑了整个动态范围：ACES、Hejl 和 Unreal 提升了中间调（将中灰色从 0.18 提升至约 0.33）以获得更明亮的胶片质感，GT 和 Hable 保持接近参考标准，而 Lottes 则明显更暗、对比度更高，以此换取最长的高光范围。每条曲线都经过固定，确保纸白保持为纸白，并通过肩部延伸至显示器峰值。“ACES 2.0 Tone Scale”仅为按通道计算的该曲线本身；“ACES 2.0 (Full Output Transform)”则是完整的转换——包含外观模型、色度压缩和色域压缩——它会使亮色向白色方向去饱和度，而不是让某个通道发生溢出截断，并根据显示器的峰值自行决定亮度。AgX 和 Khronos PBR Neutral 同样作用于整个色彩空间。仅在硬件渲染器的 HDR 输出（“色彩格式”设置为 30 位或 scRGB）时生效；对软件渲染器或 24 位模式无影响。"
+      },
+      "default": "reinhard",
+      "choices": [
+        {
+          "value": "reinhard",
+          "label": {
+            "en": "Reinhard (Soft Knee)",
+            "zh-CN": "Reinhard（平滑转折）"
+          }
+        },
+        {
+          "value": "knee_exp",
+          "label": {
+            "en": "Exponential Knee",
+            "zh-CN": "指数拐点 (Exponential Knee)"
+          }
+        },
+        {
+          "value": "rplain",
+          "label": {
+            "en": "Reinhard (Plain)",
+            "zh-CN": "雷恩哈德标准 (Reinhard Plain)"
+          }
+        },
+        {
+          "value": "rext",
+          "label": {
+            "en": "Reinhard (Extended, White 4)",
+            "zh-CN": "雷恩哈德扩展 (白点 4)"
+          }
+        },
+        {
+          "value": "jodie",
+          "label": {
+            "en": "Reinhard-Jodie (Hue-Preserving)",
+            "zh-CN": "雷恩哈德-乔迪 (保色)"
+          }
+        },
+        {
+          "value": "devlin",
+          "label": {
+            "en": "Reinhard-Devlin (Classic)",
+            "zh-CN": "雷恩哈德-德夫林 (经典)"
+          }
+        },
+        {
+          "value": "aces",
+          "label": {
+            "en": "ACES (Narkowicz)",
+            "zh-CN": "ACES (纳科维奇版)"
+          }
+        },
+        {
+          "value": "acesfit",
+          "label": {
+            "en": "ACES Fitted (Hill)",
+            "zh-CN": "ACES 拟合版 (希尔)"
+          }
+        },
+        {
+          "value": "aces2",
+          "label": {
+            "en": "ACES 2.0 Tone Scale",
+            "zh-CN": "ACES 2.0 色调曲线"
+          }
+        },
+        {
+          "value": "aces2full",
+          "label": {
+            "en": "ACES 2.0 (Full Output Transform)",
+            "zh-CN": "ACES 2.0 (完整输出转换)"
+          }
+        },
+        {
+          "value": "hejl",
+          "label": {
+            "en": "Hejl (Filmic)",
+            "zh-CN": "Hejl 胶片曲线"
+          }
+        },
+        {
+          "value": "filmicalu",
+          "label": {
+            "en": "Filmic ALU (Hejl 2015)"
+          }
+        },
+        {
+          "value": "filmiclog",
+          "label": {
+            "en": "Filmic (Sobotka)",
+            "zh-CN": "Filmic (索博特卡)"
+          }
+        },
+        {
+          "value": "hable",
+          "label": {
+            "en": "Hable (Uncharted 2)",
+            "zh-CN": "Hable (《神秘海域 2》)"
+          }
+        },
+        {
+          "value": "hable2017",
+          "label": {
+            "en": "Hable (2017 Piecewise)",
+            "zh-CN": "Hable (2017 分段曲线)"
+          }
+        },
+        {
+          "value": "lottes",
+          "label": {
+            "en": "Lottes (AMD)"
+          }
+        },
+        {
+          "value": "gt",
+          "label": {
+            "en": "GT (Uchimura)",
+            "zh-CN": "GT (内村)"
+          }
+        },
+        {
+          "value": "unreal",
+          "label": {
+            "en": "Unreal",
+            "zh-CN": "虚幻引擎 (Unreal)"
+          }
+        },
+        {
+          "value": "neutral",
+          "label": {
+            "en": "Khronos PBR Neutral",
+            "zh-CN": "Khronos PBR 中性色调"
+          }
+        },
+        {
+          "value": "agx",
+          "label": {
+            "en": "AgX",
+            "zh-CN": "AgX 色调映射"
+          }
+        },
+        {
+          "value": "drago",
+          "label": {
+            "en": "Drago (Logarithmic)",
+            "zh-CN": "Drago (对数色调映射)"
+          }
+        },
+        {
+          "value": "expo",
+          "label": {
+            "en": "Exponential",
+            "zh-CN": "指数色调映射"
+          }
+        },
+        {
+          "value": "tumblin",
+          "label": {
+            "en": "Tumblin-Rushmeier (Classic)",
+            "zh-CN": "Tumblin-Rushmeier (经典)   "
+          }
+        },
+        {
+          "value": "ward",
+          "label": {
+            "en": "Ward (Classic, Linear)",
+            "zh-CN": "Ward (经典线性)"
+          }
+        },
+        {
+          "value": "schlick",
+          "label": {
+            "en": "Schlick (Classic)",
+            "zh-CN": "Schlick (经典)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_peak",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Display Peak Luminance",
+        "zh-CN": "HDR 显示器峰值亮度"
+      },
+      "description": {
+        "en": "Overrides the peak brightness the frontend reports, which every Display Transform curve carries highlights up to. 'Display' takes the peak the panel itself reports, when the frontend knows it. ACES 2.0 (Full) is parameterised by this single number and re-solves its tables when it moves, so it retargets the whole transform rather than just scaling the output. Leave on Auto unless the frontend reports nothing or your display's real peak differs from what it claims. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode.",
+        "zh-CN": "覆盖前端报告的峰值亮度，所有显示转换曲线的高光都会延伸至该亮度。“显示器”选项会直接采用面板自身报告的峰值（当前端已知时）。ACES 2.0 (Full) 核心由这个单一数值进行参数化，并在数值变动时重新解析其查找表，从而重定向整个转换过程而不仅仅是缩放输出。除非前端未报告任何数据或您的显示器实际峰值与其标称值不符，否则请保持默认的“自动”。仅在硬件渲染器的 HDR 输出（“色彩格式”设置为 30 位或 scRGB）时生效；对软件渲染器或 24 位模式无影响。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (ask the frontend)",
+            "zh-CN": "自动 (询问前端)"
+          }
+        },
+        {
+          "value": "display",
+          "label": {
+            "en": "Display (the panel's reported peak)",
+            "zh-CN": "显示器 (面板报告的峰值)"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400 nits"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "600 nits"
+          }
+        },
+        {
+          "value": "1000",
+          "label": {
+            "en": "1000 nits"
+          }
+        },
+        {
+          "value": "1500",
+          "label": {
+            "en": "1500 nits"
+          }
+        },
+        {
+          "value": "2000",
+          "label": {
+            "en": "2000 nits"
+          }
+        },
+        {
+          "value": "4000",
+          "label": {
+            "en": "4000 nits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_expansion",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Expansion",
+        "zh-CN": "HDR 扩展"
+      },
+      "description": {
+        "en": "PlayStation content is standard range, so without expansion only additive blending ever rises above paper white. Expansion lifts the top of the range into the HDR headroom so bright areas read brighter than white; mid-tones below the knee never move. 'Inverse Tonemap' expands each channel on its own and over-saturates bright colours; 'Hue-Preserving' expands the brightest channel and scales the others with it, so a highlight brightens along its own colour. Applies with every Display Transform curve except the Soft and Exponential Knees. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode.",
+        "zh-CN": "PlayStation 内容属于标准动态范围，因此若不进行扩展，仅靠加法混合永远无法超越纸白。动态范围扩展将高光上限提升到 HDR 余量中，使亮部区域呈现出比白色更亮的视觉效果；拐点以下的中间调保持不变。“反向色调映射 (Inverse Tonemap)”会单独扩展每个通道并使亮色过度饱和；“保色扩展 (Hue-Preserving)”则扩展最亮的通道并同步缩放其他通道，使高光能够沿其自身的色彩方向增亮。适用于除 Soft 和 Exponential Knees 之外的所有显示转换曲线。仅在硬件渲染器的 HDR 输出（“色彩格式”设置为 30 位或 scRGB）时生效；对软件渲染器或 24 位模式无影响。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        },
+        {
+          "value": "inverse",
+          "label": {
+            "en": "Inverse Tonemap (Basic Expansion)",
+            "zh-CN": "反向色调映射 (基础扩展)"
+          }
+        },
+        {
+          "value": "hue",
+          "label": {
+            "en": "Hue-Preserving Expansion",
+            "zh-CN": "保色扩展"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_highlight_hue",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Highlight Hue Preservation",
+        "zh-CN": "高光色相保留"
+      },
+      "description": {
+        "en": "Keeps the hue of saturated highlights under the per-channel Display Transform curves. Without it a bright colour clips one channel at a time and its hue slides toward whichever channel survives - a hot orange goes yellow, then white. With it the colour is mixed toward an achromatic peak by however much that peak was compressed, so it desaturates along its own hue. ACES 2.0 (Full), AgX and Khronos PBR Neutral already do this. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode.",
+        "zh-CN": "在各通道的显示转换曲线下保持饱和高光的色相。如果没有此功能，明亮的色彩会逐个通道发生截断，其色相会向幸存的通道偏移——例如炽热的橙色会先变黄，然后变白。启用后，色彩会根据该峰值被压缩的程度向消色差峰值混合，从而沿其自身的色相进行去饱和处理。ACES 2.0 (Full)、AgX 和 Khronos PBR Neutral 已经默认具备此功能。仅在硬件渲染器的 HDR 输出（“色彩格式”设置为 30 位或 scRGB）时生效；对软件渲染器或 24 位模式无影响。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_aces2_surround",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "ACES 2.0: Surround",
+        "zh-CN": "ACES 2.0: 环境环绕度"
+      },
+      "description": {
+        "en": "The viewing-environment compensation of the full ACES 2.0 transform: dim is the reference assumption, dark suits a lights-off room, average a bright one. Changing it re-solves the transform tables. Only affects 'ACES 2.0 (Full Output Transform)'.",
+        "zh-CN": "完整 ACES 2.0 转换的观看环境补偿：dim（暗室）为参考默认值，dark（全黑）适合无光房间，average（平均）适合明亮房间。更改此项会重新解析转换查找表。仅对“ACES 2.0 (Full Output Transform)”生效。"
+      },
+      "default": "dim",
+      "choices": [
+        {
+          "value": "dark",
+          "label": {
+            "en": "dark",
+            "zh-CN": "暗室 (dark)"
+          }
+        },
+        {
+          "value": "dim",
+          "label": {
+            "en": "dim",
+            "zh-CN": "微暗 (dim)"
+          }
+        },
+        {
+          "value": "average",
+          "label": {
+            "en": "average",
+            "zh-CN": "平均/明亮 (average)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_aces2_gamut",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "ACES 2.0: Limiting Gamut",
+        "zh-CN": "ACES 2.0: 限制色域"
+      },
+      "description": {
+        "en": "Which gamut the full ACES 2.0 transform compresses colour toward. Its gamut compression pulls out-of-range colour onto a boundary, so the boundary should be the one the display actually has. 'Auto' takes the display's own primaries when the frontend reports them, else P3-D65, which most HDR displays are close to. Leaving this at Rec.2020 on a P3 panel means the compression stops short and the panel clips the difference itself. Only affects 'ACES 2.0 (Full Output Transform)'.",
+        "zh-CN": "完整 ACES 2.0 转换将色彩向其进行压缩的目标色域。其色域压缩会将超出范围的色彩拉回到边界上，因此该边界应当与显示器实际具备的色域相符。“自动”会在前端报告时采用显示器自身的原色，否则默认使用 P3-D65（大多数 HDR 显示器都与之接近）。如果在 P3 面板上将其保留为 Rec.2020，意味着压缩会提前停止，从而导致面板自行对超出部分进行截断。仅对“ACES 2.0 (Full Output Transform)”生效。"
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (the display's, else P3-D65)",
+            "zh-CN": "自动 (显示器色域，否则为 P3-D65)"
+          }
+        },
+        {
+          "value": "rec2020",
+          "label": {
+            "en": "Rec.2020 (widest)",
+            "zh-CN": "Rec.2020 (最广色域)"
+          }
+        },
+        {
+          "value": "p3",
+          "label": {
+            "en": "P3-D65 (most HDR displays)",
+            "zh-CN": "P3-D65 (适用于大多数 HDR 显示器)"
+          }
+        },
+        {
+          "value": "rec709",
+          "label": {
+            "en": "Rec.709 (SDR gamut)",
+            "zh-CN": "Rec.709 (SDR 色域)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_agx_look",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "AgX: Look",
+        "zh-CN": "AgX: 风格外观"
+      },
+      "description": {
+        "en": "A grade applied only under the AgX Display Transform. Punchy is the official higher-contrast, higher-saturation look - contrast 1.35 and saturation 1.4 - applied to the transform's output.",
+        "zh-CN": "仅在 AgX 显示转换下应用的调色风格。“Punchy”是官方提供的更高对比度、更高饱和度的外观（对比度 1.35，饱和度 1.4），应用在转换的输出结果上。"
+      },
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": {
+            "en": "default",
+            "zh-CN": "默认"
+          }
+        },
+        {
+          "value": "punchy",
+          "label": {
+            "en": "punchy",
+            "zh-CN": "强对比鲜艳 (punchy)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_gt_toe",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GT: Toe",
+        "zh-CN": "GT 曲线: 趾部 (Toe)"
+      },
+      "description": {
+        "en": "Where the GT (Uchimura) curve's linear section starts. Everything below is the toe, so a larger value gives a longer, softer approach out of black and slightly darker mid-tones. Only affects the GT Display Transform.",
+        "zh-CN": "GT (内村) 曲线的线性段开始的位置。该位置以下的所有部分均为趾部，因此较大的数值会带来更长、更柔和的暗部过渡，以及稍暗一些的中间调。仅对 GT 显示转换生效。"
+      },
+      "default": "0.22",
+      "choices": [
+        {
+          "value": "0.10",
+          "label": {
+            "en": "0.10 (short toe)",
+            "zh-CN": "0.10 (短趾部)"
+          }
+        },
+        {
+          "value": "0.16",
+          "label": {
+            "en": "0.16"
+          }
+        },
+        {
+          "value": "0.22",
+          "label": {
+            "en": "0.22 (default)",
+            "zh-CN": "0.22 (默认)"
+          }
+        },
+        {
+          "value": "0.30",
+          "label": {
+            "en": "0.30"
+          }
+        },
+        {
+          "value": "0.40",
+          "label": {
+            "en": "0.40 (long toe)",
+            "zh-CN": "0.40 (长趾部)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_gt_linear",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "GT: Linear Length",
+        "zh-CN": "GT 曲线: 线性段长度"
+      },
+      "description": {
+        "en": "How long the GT (Uchimura) curve's straight middle section runs before its shoulder begins. A shorter section starts compressing highlights earlier. Only affects the GT Display Transform.",
+        "zh-CN": "GT (内村) 曲线的直线中间段在其肩部开始之前延伸的长度。较短的线性段会更早开始压缩高光。仅对 GT 显示转换生效。"
+      },
+      "default": "0.40",
+      "choices": [
+        {
+          "value": "0.20",
+          "label": {
+            "en": "0.20 (early shoulder)",
+            "zh-CN": "0.20 (较早的肩部起伏)"
+          }
+        },
+        {
+          "value": "0.30",
+          "label": {
+            "en": "0.30"
+          }
+        },
+        {
+          "value": "0.40",
+          "label": {
+            "en": "0.40 (default)",
+            "zh-CN": "0.40 (默认)"
+          }
+        },
+        {
+          "value": "0.50",
+          "label": {
+            "en": "0.50"
+          }
+        },
+        {
+          "value": "0.70",
+          "label": {
+            "en": "0.70 (late shoulder)",
+            "zh-CN": "0.70 (较晚的肩部起伏)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_filmiclog_contrast",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Filmic: Contrast",
+        "zh-CN": "胶片曲线: 对比度"
+      },
+      "description": {
+        "en": "Which of Troy Sobotka's seven Filmic contrast curves the 'Filmic (Sobotka)' Display Transform uses, from lifted shadows to crushed ones. Each is its own authored lookup. Only affects the Filmic (Sobotka) Display Transform.",
+        "zh-CN": "“Filmic (Sobotka)”显示转换所使用的特洛伊·索博特卡 (Troy Sobotka) 七条胶片对比度曲线中的哪一条，涵盖从提亮阴影到压暗阴影的范围。每条曲线均有其专门设计的查找表。仅对 Filmic (Sobotka) 显示转换生效。"
+      },
+      "default": "base",
+      "choices": [
+        {
+          "value": "verylow",
+          "label": {
+            "en": "Very Low (most shadow detail)",
+            "zh-CN": "极低（保留最多阴影细节）"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "en": "Low",
+            "zh-CN": "低"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "en": "Medium",
+            "zh-CN": "中等"
+          }
+        },
+        {
+          "value": "base",
+          "label": {
+            "en": "Base (default)",
+            "zh-CN": "基础 (默认)"
+          }
+        },
+        {
+          "value": "medhigh",
+          "label": {
+            "en": "Medium High",
+            "zh-CN": "中高"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "en": "High",
+            "zh-CN": "高"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "en": "Very High (most crushed)",
+            "zh-CN": "极高（阴影压得最死）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_filmiclog_range",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Filmic: Highlight Range",
+        "zh-CN": "胶片曲线: 高光范围"
+      },
+      "description": {
+        "en": "How many stops above mid grey the 'Filmic (Sobotka)' Display Transform's log encode reaches before it saturates. More stops keep very bright content separable at the cost of a flatter image. Only affects the Filmic (Sobotka) Display Transform.",
+        "zh-CN": "在达到饱和之前，“Filmic (Sobotka)”显示转换的对数编码能够覆盖中灰色上方多少档的动态范围。更多的档数能够让极高亮度的内容保持可分辨，代价是画面整体会显得更平缓（低对比）。仅对 Filmic (Sobotka) 显示转换生效。"
+      },
+      "default": "4",
+      "choices": [
+        {
+          "value": "4",
+          "label": {
+            "en": "4 stops (Blender default)",
+            "zh-CN": "4 档 (Blender 默认)"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6 stops (saturates at 64)",
+            "zh-CN": "6 档 (在 64 处饱和)"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8 stops (saturates at 256)",
+            "zh-CN": "8 档 (在 256 处饱和)"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10 stops (saturates at 1024)",
+            "zh-CN": "10 档 (在 1024 处饱和)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_bloom",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Bloom",
+        "zh-CN": "HDR 泛光 (Bloom)   "
+      },
+      "description": {
+        "en": "Multi-band bloom for the HDR outputs (Hardware renderers, 30-bit HDR or 16-bit scRGB colour format). Bright content is extracted in linear light, blurred at two scales - a tight core and a wide haze - and added before the Display Transform, so the glow genuinely exceeds paper white and lands in the HDR headroom. Firefly-compressed at extraction so a single bright texel cannot make the halo flicker. 'Disabled' (default) leaves the picture as before.",
+        "zh-CN": "针对 HDR 输出（硬件渲染器、30 位 HDR 或 16 位 scRGB 色彩格式）的多频段泛光效果。高亮内容在线性光下提取，采用两种尺度进行模糊——紧凑的核心与宽广的光晕——并在显示转换之前添加，因此发光效果能够真正超越纸白并落入 HDR 动态余量中。在提取时经过萤火虫压缩处理，确保单个高亮纹理像素不会导致光晕闪烁。“禁用”（默认）则保持画面不变。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "subtle",
+          "label": {
+            "en": "Subtle",
+            "zh-CN": "微妙 (Subtle)   "
+          }
+        },
+        {
+          "value": "standard",
+          "label": {
+            "en": "Standard",
+            "zh-CN": "标准 (Standard)"
+          }
+        },
+        {
+          "value": "intense",
+          "label": {
+            "en": "Intense",
+            "zh-CN": "强烈 (Intense)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_bloom_select",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Bloom: Selection",
+        "zh-CN": "HDR 泛光: 提取选择"
+      },
+      "description": {
+        "en": "What counts as a highlight for 'HDR Bloom'. 'Classic' keeps the 0.70 threshold the bloom was tuned against. 'Curve Knee' derives it from the active Display Transform: Neutral's 0.76 start of compression, or GT's solved shoulder start, so the bloom picks exactly the pixels the curve will compress. Other curves keep 0.70.",
+        "zh-CN": "确定“HDR 泛光”中何种内容算作高光。“经典 (Classic)”保持泛光调试时所依据的 0.70 阈值。“曲线拐点 (Curve Knee)”则根据当前激活的显示转换来推导：如 Neutral 压缩开始的 0.76，或 GT 计算出的肩部起点，从而使泛光精准捕捉曲线将要压缩的像素。其他曲线保持 0.70 不变。"
+      },
+      "default": "classic",
+      "choices": [
+        {
+          "value": "classic",
+          "label": {
+            "en": "Classic",
+            "zh-CN": "经典"
+          }
+        },
+        {
+          "value": "knee",
+          "label": {
+            "en": "Curve Knee",
+            "zh-CN": "曲线拐点 (Curve Knee)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_bloom_range",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Bloom: Range",
+        "zh-CN": "HDR 泛光: 亮度范围"
+      },
+      "description": {
+        "en": "How much brightness the bloom extraction may carry. The bright pass limits what it extracts so one hot texel cannot flicker the halo; 'Standard' caps every extraction below 1.0, so very bright and moderately bright sources bloom alike. 'Wide' and 'Widest' keep the anti-flicker property but let a brighter source bloom brighter. Shows most with Additive Overbright and a curve with headroom, such as ACES 2.0 or Filmic.",
+        "zh-CN": "泛光提取所能承载的亮度上限。高光通道限制了其提取的内容，以防止单个过热的纹理像素导致光晕闪烁；“标准 (Standard)”将每次提取均限制在 1.0 以下，因此非常亮和中等亮度的光源产生的泛光效果相似。“宽 (Wide)”和“最宽 (Widest)”保留了抗闪烁特性，但允许更亮的光源产生更强的泛光。在使用加法过曝 (Additive Overbright) 以及具有动态余量的曲线（如 ACES 2.0 或 Filmic）时效果最为明显。"
+      },
+      "default": "standard",
+      "choices": [
+        {
+          "value": "standard",
+          "label": {
+            "en": "Standard (clamped)",
+            "zh-CN": "标准 (截断限制)   "
+          }
+        },
+        {
+          "value": "wide",
+          "label": {
+            "en": "Wide (4x)",
+            "zh-CN": "宽(4x)"
+          }
+        },
+        {
+          "value": "widest",
+          "label": {
+            "en": "Widest (16x)",
+            "zh-CN": "最宽 (16x)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_bloom_convolution",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Bloom: Convolution",
+        "zh-CN": "HDR 泛光: 卷积模糊"
+      },
+      "description": {
+        "en": "Replaces the bloom's two fixed blur scales with a six-octave pyramid accumulated back up with a tent filter - an approximation of one wide, heavy-tailed point spread. Glow carries much further and fades out smoothly instead of stopping at the blur kernel's edge. Total bloom energy is the same, so cores are softer and spill wider. Needs 'HDR Bloom'.",
+        "zh-CN": "_0\t用通过帐篷滤镜（tent filter）向上累加的六倍频程金字塔替换泛光原有的两个固定模糊尺度——这近似于一种宽广、具长尾特征的点扩散函数。发光范围能够延伸得更远，并平滑地自然消散，而不是在模糊核的边缘戛然而止。总泛光能量保持不变，因此核心更柔和且向外溢出更广。需开启“HDR 泛光”。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_halation",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Halation",
+        "zh-CN": "HDR 光晕晕染 (Halation)"
+      },
+      "description": {
+        "en": "Warms the bloom around bright areas toward red-orange, the way film does: light passing through the emulsion scatters off the base and comes back reddened. Tints the existing bloom rather than adding a pass, so it needs 'HDR Bloom'. Pairs naturally with the Filmic Display Transform but is not tied to it.",
+        "zh-CN": "像胶片那样，将高光区域周围的泛光渲染为偏向红橙色的暖色调：光线穿过乳剂层在底片基底上散射并反射回来，从而带有红色调。它通过给现有的泛光染色而非增加额外的渲染通道来实现，因此需要配合“HDR 泛光”使用。与胶片显示转换 (Filmic Display Transform) 天生契合，但并不与其绑定。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "subtle",
+          "label": {
+            "en": "Subtle",
+            "zh-CN": "微妙 (Subtle)   "
+          }
+        },
+        {
+          "value": "strong",
+          "label": {
+            "en": "Strong",
+            "zh-CN": "强 (Strong)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_chromatic",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Chromatic Aberration",
+        "zh-CN": "HDR 色差 (Chromatic Aberration)"
+      },
+      "description": {
+        "en": "Splits red and blue slightly apart toward the edges of the frame, as a lens does when it focuses different wavelengths at different magnifications. Grows with the square of the distance from the centre, so the middle stays clean and only the corners fringe. The offset is a fixed fraction of the frame, so it looks the same at every internal resolution. Applies to the HDR outputs.",
+        "zh-CN": "在画面边缘将红色和蓝色轻微分离，模拟镜头在不同放大倍率下聚焦不同波时光的效果。其效果随距中心距离的平方而增大，因此画面中间保持干净，仅在四个角落出现色边。偏移量是画面的固定分数，因此在任何内部分辨率下看起来都一样。仅适用于 HDR 输出。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "subtle",
+          "label": {
+            "en": "Subtle",
+            "zh-CN": "微妙 (Subtle)   "
+          }
+        },
+        {
+          "value": "strong",
+          "label": {
+            "en": "Strong",
+            "zh-CN": "强 (Strong)"
+          }
+        },
+        {
+          "value": "heavy",
+          "label": {
+            "en": "Heavy",
+            "zh-CN": "重度 (Heavy)   "
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_post_compact",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Post: Compact Intermediates",
+        "zh-CN": "HDR 后期处理: 紧凑中间缓存"
+      },
+      "description": {
+        "en": "Stores the images the HDR post effects work on - the full-size scene and the bloom chain - as packed 32-bit floats (11/11/10 bits) instead of 64-bit half floats, halving the memory traffic of the effects. Worth it on integrated and mobile GPUs, where that traffic is a real share of the frame. The picture changes slightly: a few 10-bit HDR output steps at most, up to about six in blue in dim bloom glow. Only matters while HDR Bloom or HDR Chromatic Aberration is on, on the HDR outputs.",
+        "zh-CN": "将 HDR 后期特效所处理的图像（全尺寸场景与泛光链）存储为打包的 32 位浮点数（11/11/10 位），而非 64 位半精度浮点数，从而将特效的内存带宽占用减半。这对于核显和移动端 GPU 效果显著，因为这些设备的内存带宽开销在每帧中占比较高。画面会有轻微变化：最多产生几个 10 位 HDR 输出阶跃，在微弱泛光中的蓝色部分最多约为六个阶跃。仅在 HDR 输出且开启了“HDR 泛光”或“HDR 色差”时才起作用。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_src_primaries",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Source Colour Primaries",
+        "zh-CN": "源色彩原色"
+      },
+      "description": {
+        "en": "Selects the chromaticities the game's colours are interpreted against. PSX content was not authored on a modern Rec.709 display, and which real colours a given RGB value stands for depends on the monitor it was made on. This is independent of 'Analog Video Cable' - primaries belong to the authoring display, not the wire - so it applies to RGB output as well. 'Rec.709' (default) leaves the picture matching the 24-bit path. 'SMPTE-C' is the NTSC-era studio standard and shifts colour by around 6%. 'EBU' is the PAL equivalent and differs from Rec.709 in green alone, by about 4%. 'NTSC 1953' is the original FCC standard, dramatically wider - its green sits 40% outside Rec.709 and is only representable at all on a wide-gamut HDR display. 'Auto' picks SMPTE-C or EBU from the disc region. Works in 24-bit mode too, though every option maps some colours outside Rec.709 and a standard display clips those - 'NTSC 1953' in particular only shows properly on a wide-gamut HDR screen.",
+        "zh-CN": "选择解释游戏色彩时所参照的色度标准。PSX 内容并非基于现代 Rec.709 显示器制作，给定的 RGB 数值代表什么实际色彩取决于当年制作时使用的监视器。这与“模拟视频线缆”无关——原色属于制作时使用的显示设备，而非线缆本身——因此也适用于 RGB 输出。“Rec.709 (default)”保持图像与 24 位路径一致。“SMPTE-C”是 NTSC 时代的录音室标准，色彩偏移约 6%。“EBU”是对应的 PAL 标准，仅在绿色上与 Rec.709 相差约 4%。“NTSC 1953”是原始的 FCC 标准，色域要宽得多——其绿色位于 Rec.709 之外 40%，只有在广色域 HDR 显示器上才能完整呈现。“Auto”会根据光盘区域自动选择 SMPTE-C 或 EBU。该选项在 24 位模式下同样有效，不过每个选项都会将部分色彩映射到 Rec.709 之外，而标准显示器会裁剪这些色彩——尤其是“NTSC 1953”，只有在广色域 HDR 屏幕上才能正常显示。"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Rec.709 (Match 24-bit)",
+            "zh-CN": "Rec.709（匹配 24 位）"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (By Region)",
+            "zh-CN": "自动（按区域）"
+          }
+        },
+        {
+          "value": "smptec",
+          "label": {
+            "en": "SMPTE-C (NTSC Studio)",
+            "zh-CN": "SMPTE-C（NTSC Studio）"
+          }
+        },
+        {
+          "value": "ebu",
+          "label": {
+            "en": "EBU (PAL)",
+            "zh-CN": "EBU（PAL）"
+          }
+        },
+        {
+          "value": "ntsc1953",
+          "label": {
+            "en": "NTSC 1953 (Wide)",
+            "zh-CN": "NTSC 1953（广色域）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_black_setup",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "NTSC Black Setup",
+        "zh-CN": "NTSC 黑阶设置（Pedestal/Setup）"
+      },
+      "description": {
+        "en": "Simulates a mismatch in where black sits in the signal. NTSC-M, as used in North America, places black 7.5 IRE above blanking; NTSC-J in Japan and PAL everywhere else place it at 0. A console and television from the same market cancel out and look correct, so this does nothing by default - it only matters when a disc crossed between them, which is the better documented difference between NTSC-J and NTSC-M hardware. 'Lifted' reads a North American signal without the compensation, raising black to about 7.5% so the picture looks washed out. 'Crushed' reads a Japanese signal as though it carried the pedestal, clipping everything below 7.5% to black and raising contrast. Only affects 'Analog Video Cable' modes other than RGB, which carries no pedestal, and has no effect on PAL discs.",
+        "zh-CN": "模拟信号中黑阶位置不匹配的情况。北美使用的 NTSC-M 将黑阶设在高于消隐电平 7.5 IRE 的位置；日本的 NTSC-J 以及其他地区的 PAL 则设为 0。来自相同市场的主机和电视机互相抵消后画面显示正常，因此默认情况下此设置不起作用——只有当光盘跨区域运行（即 NTSC-J 与 NTSC-M 硬件之间记载较多的差异）时才有影响。“Lifted”在不进行补偿的情况下读取北美信号，将黑阶提升约 7.5%，使画面看起来偏白发灰（褪色）。“Crushed”将日本信号当作带有 7.5 IRE 底座电平处理，将低于 7.5% 的内容全部裁剪为纯黑并提高对比度。仅影响除 RGB（RGB 不带底座电平）之外的“模拟视频线缆”模式，对 PAL 光盘无影响。"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Matched (No Shift)",
+            "zh-CN": "匹配（无偏移）"
+          }
+        },
+        {
+          "value": "lifted",
+          "label": {
+            "en": "Lifted (NTSC-M Signal, 0 IRE Display)",
+            "zh-CN": "抬升黑阶（NTSC-M 信号，0 IRE 显示设备）"
+          }
+        },
+        {
+          "value": "crushed",
+          "label": {
+            "en": "Crushed (NTSC-J Signal, 7.5 IRE Display)",
+            "zh-CN": "压暗黑阶（NTSC-J 信号，7.5 IRE 显示设备）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_phase_error",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Analog Carrier Phase Error",
+        "zh-CN": "模拟载波相位误差"
+      },
+      "description": {
+        "en": "Misaligns the decoder's colour carrier by the given number of degrees, as a mistuned or drifting television would be. Zero on a direct cable; a real effect over RF, where the modulator and channel introduce it. The two systems fail very differently, which is the point: on NTSC the whole picture shifts hue and stays shifted, while on PAL the error lands opposite on alternate lines and the decoder's delay line averages most of it back out, trading a little saturation for it. Only affects 'Analog Video Cable' modes other than RGB.",
+        "zh-CN": "将解码器的色彩载波错开指定的角度，就像调谐不准或漂移的电视机一样。直连线缆上为零；但在射频（RF）连接中这是真实存在的效应，由调制器和频道引入。两种制式出现故障的方式截然不同，这正是关键所在：在 NTSC 上，整个画面的色调会发生偏移并保持偏移；而在 PAL 上，误差落在交替的行上，解码器的延迟线会将大部分误差平均化抵消掉，代价是牺牲少许饱和度。仅影响除 RGB 之外的“模拟视频线缆”模式。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "Off",
+            "zh-CN": "Off"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5 degrees",
+            "zh-CN": "5 度"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10 degrees",
+            "zh-CN": "10 度"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25 degrees",
+            "zh-CN": "25 度"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45 degrees",
+            "zh-CN": "45 度"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_video_cable",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Analog Video Cable",
+        "zh-CN": "模拟视频线缆"
+      },
+      "description": {
+        "en": "Simulates the cable between the console and the television, including the colour encoding and the television's decoder. 'No Simulation' switches the chain off entirely and hands the framebuffer straight to the display (default). 'RGB (SCART)' is the sharpest output the PSX could produce: the multi-out carries analog RGB, so nothing is modulated and none of the encoding artifacts below can occur - but it is still an analog wire, so it is band-limited by the console's video amplifier and the set's input stage rather than being infinitely sharp. 'S-Video' band-limits colour heavily but keeps luma and colour on separate wires, so fine detail stays clean. 'Composite' sums them onto one wire, which the decoder then has to pull apart again, costing luma detail and adding colour smearing and rainbow fringing on fine patterns. 'RF' models an external modulator - the console itself has none, only a DC jack to power one - narrowing luma further and adding the beat pattern the sound carrier makes against the colour subcarrier, which is strongest on saturated colour. Works at any internal resolution: the extra samples are resolved down before the signal is generated, so higher settings act as supersampling into the cable rather than a wider signal, and the output still carries the sub-pixel detail the decoder produces. Supported by the Vulkan and OpenGL renderers, and ignored by the Software renderer. On OpenGL the filter that removes 'hanging dots' - the fine dotted pattern along horizontal colour edges - needs GL 4.3 or GLES 3.1; on an older driver the simulation still runs, but 'Composite' and 'RF' will show those dots. Applies immediately; no restart needed.",
+        "zh-CN": "模拟主机与电视机之间的连接线缆，包括色彩编码和电视机的解码器。“No Simulation（无模拟）”会完全关闭此链条，将帧缓冲区直接交付给显示设备（默认）。“RGB (SCART)”是 PSX 所能输出的最清晰画面：多功能输出口传输模拟 RGB，因此没有经过调制，也不会出现下面提到的编码伪影——但它仍是模拟导线，因此受到主机视频放大器和电视输入级的带宽限制，而非无限清晰。“S-Video（S 端子）”大幅限制色彩带宽，但将亮度与色彩放在独立的导线上，因此微小细节保持干净。“Composite（复合视频/AV线）”将它们混合到一条导线上，解码器随后必须将其重新分离，这会损失亮度细节，并在细密图案上产生色彩抹糊和彩虹纹。“RF（射频）”模拟外置调制器（主机本身没有内置，只有一个供电用的 DC 插孔），进一步收窄亮度带宽，并添加声音载波与色彩副载波产生的拍频纹理，这在饱和色彩上最为明显。适用于任何内部分辨率：在生成信号之前会先对多余采样进行向下归一化，因此较高的分辨率设置相当于对线缆输入进行超采样而非扩大信号，输出依然保留解码器产生的亚像素细节。由 Vulkan 和 OpenGL 渲染器支持，软渲染器会忽略此选项。在 OpenGL 上，用于消除“悬挂点（hanging dots，即沿水平色彩边缘的细小点状图案）”的滤镜需要 GL 4.3 或 GLES 3.1；在较旧的驱动程序上模拟仍会运行，但“Composite”和“RF”会显示这些点。立即生效，无需重启。"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "No Simulation",
+            "zh-CN": "无模拟"
+          }
+        },
+        {
+          "value": "rgb",
+          "label": {
+            "en": "RGB (SCART)"
+          }
+        },
+        {
+          "value": "svideo",
+          "label": {
+            "en": "S-Video",
+            "zh-CN": "S-视频"
+          }
+        },
+        {
+          "value": "composite",
+          "label": {
+            "en": "Composite",
+            "zh-CN": "复合"
+          }
+        },
+        {
+          "value": "rf",
+          "label": {
+            "en": "RF",
+            "zh-CN": "RF（射频）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_sdr_gamma",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Reference Display Gamma",
+        "zh-CN": "参考显示设备 Gamma（伽马）"
+      },
+      "description": {
+        "en": "Selects the display gamma the console's output is assumed to be viewed through. Used in two places: to linearise the picture before re-encoding it for HDR, and to decide what 'average' means when supersampled or multisampled samples are combined - those estimate how much light a pixel emits, so they are averaged as light rather than as stored values. This decides whether HDR lands at the same brightness the standard path did on your screen - it does not change accuracy, only the match between the two. 'BT.1886 (Gamma 2.4)' is the default and matches the frontend's own SDR-to-HDR conversion and a TV-like reference. 'Gamma 2.2' suits a PC monitor tracking sRGB's nominal gamma. 'sRGB (Piecewise)' matches how Windows composites standard content onto an HDR desktop and lifts shadow detail. If HDR looks dimmer or more contrasty than 24-bit on the same display, try 'Gamma 2.2' or 'sRGB (Piecewise)'. Has no effect on the Software renderer.",
+        "zh-CN": "选择假定用于观看主机输出的显示设备 Gamma 值。应用于两个地方：在为 HDR 重新编码之前将图像线性化，以及在合并超采样或多重采样样本时决定“平均值”的定义——这些采样用于估计像素发射的光量，因此它们是作为光量而非存储数值来进行平均的。这决定了 HDR 在屏幕上的亮度是否与标准路径一致——它不会改变精确度，只影响两者之间的匹配程度。“BT.1886 (Gamma 2.4)”为默认值，匹配前端自身的 SDR 到 HDR 转换以及类似于电视的参考基准。“Gamma 2.2”适合追踪 sRGB 标称 Gamma 的 PC 显示器。“sRGB (Piecewise)”匹配 Windows 将标准内容合成到 HDR 桌面上的方式，并能提升阴影细节。如果在同一显示器上 HDR 看起来比 24 位更暗或对比度更高，请尝试“Gamma 2.2”或“sRGB (Piecewise)”。对软渲染器无影响。"
+      },
+      "default": "bt1886",
+      "choices": [
+        {
+          "value": "bt1886",
+          "label": {
+            "en": "BT.1886 (Gamma 2.4)",
+            "zh-CN": "BT.1886 (伽玛 2.4)"
+          }
+        },
+        {
+          "value": "gamma22",
+          "label": {
+            "en": "Gamma 2.2",
+            "zh-CN": "伽玛 2.2"
+          }
+        },
+        {
+          "value": "srgb",
+          "label": {
+            "en": "sRGB (Piecewise)",
+            "zh-CN": "sRGB (分段曲线)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_overbright",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR Additive Overbright",
+        "zh-CN": "HDR 叠加超亮强度"
+      },
+      "description": {
+        "en": "Controls whether additive and subtractive blend sources may exceed reference white on the hardware-renderer HDR path, when 'Color Format' is set to '30-bit Color (HDR)'. On the OpenGL renderer this affects additive sources only. 'Off' clamps each source to reference white before blending (matching real hardware), so highlights only rise above white where translucent layers stack - accurate and controlled. 'On' lets bright modulated sources push additive/subtractive effects roughly twice as hard for punchier single-layer glow (lasers, lightning, flames), at the cost of accuracy. Opaque surfaces are clamped either way. No effect on the Software renderer or in 24-bit mode.",
+        "zh-CN": "控制当“颜色格式”设置为“30 位颜色 (HDR)”时，硬件渲染器 HDR 路径上的加色与减色混合源是否可以超出参考白光。在 OpenGL 渲染器上，此选项仅影响加色源。“关闭”会在混合前将每个颜色源限制在参考白光以内（还原真实硬件表现），因此高光仅在半透明图层叠加时才会突破白光上限，准确且可控。“开启”则允许明亮的调制源将加色/减色效果推至约两倍强度，从而带来更具冲击力的单层辉光效果（如激光、闪电、火焰），代价是牺牲一定准确度。无论如何，不透明表面都会被限制。对软件渲染器或 24 位模式无效。"
+      },
+      "default": "clamped",
+      "choices": [
+        {
+          "value": "clamped",
+          "label": {
+            "en": "Off (Reference White Sources)",
+            "zh-CN": "关闭 (参考白光源)"
+          }
+        },
+        {
+          "value": "hot",
+          "label": {
+            "en": "On (Boosted Sources)",
+            "zh-CN": "开启 (增强光源)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hdr_multipass",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HDR True Multi-Pass Blending",
+        "zh-CN": "HDR 真实多通道混合"
+      },
+      "description": {
+        "en": "Selects how subtractive semi-transparency is blended on the Vulkan HDR path, when 'Color Format' is set to '30-bit Color (HDR)'. Both settings floor the result at zero exactly as real hardware does. 'Off' uses fixed-function blending followed by a single cheap floor pass per batch - hardware-accurate at almost no cost. 'On' instead routes every subtractive primitive through the same per-primitive programmable blend path used for mask-tested draws; this additionally lets 'HDR Additive Overbright' boost subtractive sources (deeper single-layer cuts), at a per-primitive synchronisation cost that can add up in subtractive-heavy scenes such as drop shadows and screen fades. No effect on the OpenGL/Software renderers or in 24-bit mode.",
+        "zh-CN": "选择当“颜色格式”设置为“30 位颜色 (HDR)”时，在 Vulkan HDR 路径上如何混合减色半透明效果。两种设置都会像真实硬件一样将结果下限截断为零。“关闭”使用固定功能混合，并在每批次后进行单次低开销的下限截断——几乎零成本实现硬件级准确度。“开启”则将每个减色图元通过与遮罩测试绘制相同的逐图元可编程混合路径进行处理；这额外允许“HDR 叠加超亮强度”增强减色源（更深的单层裁切），但付出的逐图元同步开销可能会在减色密集的场景（如投射阴影和画面淡入淡出）中累积。对 OpenGL/软件渲染器或 24 位模式无效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_depth",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Internal Color Depth",
+        "zh-CN": "内部颜色深度"
+      },
+      "description": {
+        "en": "'Native (Unexpanded)' uses PS1 color limits. '16 bpp' expands the color range to full white and preserves extra shades from enhancements. '32 bpp' uses more color shades for smoother gradients. Active HDR overrides this setting.",
+        "zh-CN": "“原生（未扩展）”使用 PS1 的色彩限制。“16 bpp”将色彩范围扩展到全白，并保留来自画面增强的额外色阶。“32 bpp”使用更多色阶以获得更平滑的渐变。当 HDR 激活时会覆盖此设置。"
+      },
+      "default": "16bpp(native)",
+      "choices": [
+        {
+          "value": "native",
+          "label": {
+            "en": "Native (Unexpanded)",
+            "zh-CN": "原生 (未扩展)"
+          }
+        },
+        {
+          "value": "16bpp(native)",
+          "label": {
+            "en": "16 bpp"
+          }
+        },
+        {
+          "value": "32bpp",
+          "label": {
+            "en": "32 bpp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dither_mode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Dithering Pattern",
+        "zh-CN": "抖动模式"
+      },
+      "description": {
+        "en": "'1x (Native)' keeps PS1 dither resolution; 'Internal Resolution' uses internal-resolution dithering. Disabled in HDR.",
+        "zh-CN": "“1x (原生)”保持 PS1 的抖动分辨率；“内部分辨率”使用与内部分辨率相匹配的抖动。在 HDR 模式下禁用。"
+      },
+      "default": "1x(native)",
+      "choices": [
+        {
+          "value": "1x(native)",
+          "label": {
+            "en": "1x (Native)",
+            "zh-CN": "1x（原生）"
+          }
+        },
+        {
+          "value": "internal resolution",
+          "label": {
+            "en": "Internal Resolution",
+            "zh-CN": "内部分辨率"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_scaled_uv_offset",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture UV Offset",
+        "zh-CN": "纹理 UV 偏移"
+      },
+      "description": {
+        "en": "Sample textures for 3D polygons at an offset for higher than 1x internal resolution. Reduces texture seams but may cause unintended graphical glitches.",
+        "zh-CN": "对 3D 多边形的纹理进行偏移采样，用于高于 1x 的内部分辨率。可减少纹理接缝，但可能导致意外的图形故障。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_filter",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Filtering",
+        "zh-CN": "纹理过滤"
+      },
+      "description": {
+        "en": "'Nearest' emulates original hardware. 'Bilinear' and '3-Point' are smoothing filters, which reduce pixelation via blurring. 'SABR', 'xBR', and 'JINC2' are upscaling filters that may improve texture fidelity/sharpness at the expense of increased performance requirements. Only supported by the hardware renderers.",
+        "zh-CN": "“最近邻 (Nearest)”用于模拟原始硬件。“双线性 (Bilinear)”和“三点 (3-Point)”为平滑滤镜，通过模糊来减少像素感。“SABR”、“xBR”和“JINC2”为放缩提升滤镜，可能会以增加性能开销为代价提高纹理清晰度与保真度。仅硬件渲染器支持。"
+      },
+      "default": "nearest",
+      "choices": [
+        {
+          "value": "nearest",
+          "label": {
+            "en": "Nearest",
+            "zh-CN": "最近邻"
+          }
+        },
+        {
+          "value": "SABR",
+          "label": {
+            "en": "SABR"
+          }
+        },
+        {
+          "value": "xBR",
+          "label": {
+            "en": "xBR"
+          }
+        },
+        {
+          "value": "bilinear",
+          "label": {
+            "en": "Bilinear",
+            "zh-CN": "双线性"
+          }
+        },
+        {
+          "value": "3-point",
+          "label": {
+            "en": "3-Point",
+            "zh-CN": "三线性"
+          }
+        },
+        {
+          "value": "JINC2",
+          "label": {
+            "en": "JINC2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_filter_exclude_sprite",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Exclude Sprites from Filtering",
+        "zh-CN": "排除精灵图过滤"
+      },
+      "description": {
+        "en": "Do not apply texture filtering to sprites. Prevents seams in various games with 2D sprite-rendered backgrounds. Use together with Adaptive Smoothing or another post-processing filter for best effect.",
+        "zh-CN": "不对精灵图应用纹理过滤。可防止各种带有 2D 精灵图背景的游戏出现接缝。与自适应平滑或其他后处理滤镜配合使用效果最佳。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "opaque",
+          "label": {
+            "en": "Opaque Only",
+            "zh-CN": "仅不透明"
+          }
+        },
+        {
+          "value": "all",
+          "label": {
+            "en": "Opaque and Semi-Transparent",
+            "zh-CN": "不透明和半透明"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_filter_exclude_2d_polygon",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Exclude 2D Polygons from Filtering",
+        "zh-CN": "排除 2D 多边形过滤"
+      },
+      "description": {
+        "en": "Do not apply texture filtering to 2D polygons. 2D polygons are detected with a heuristic and there may be glitches. Use together with Adaptive Smoothing or another post-processing filter for best effect.",
+        "zh-CN": "不对 2D 多边形应用纹理过滤。2D 多边形通过启发式算法检测，可能会出现故障。与自适应平滑或其他后处理滤镜配合使用效果最佳。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "opaque",
+          "label": {
+            "en": "Opaque Only",
+            "zh-CN": "仅不透明"
+          }
+        },
+        {
+          "value": "all",
+          "label": {
+            "en": "Opaque and Semi-Transparent",
+            "zh-CN": "不透明和半透明"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_adaptive_smoothing",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Adaptive Smoothing",
+        "zh-CN": "自适应平滑"
+      },
+      "description": {
+        "en": "Smooth out 2D artwork and UI elements without blurring 3D rendered objects. Only supported by the Vulkan renderer.",
+        "zh-CN": "平滑 2D 图像和 UI 元素，同时不模糊 3D 渲染对象。仅由 Vulkan 渲染器支持。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_super_sampling",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Supersampling (Downsample to Native Resolution)",
+        "zh-CN": "超采样（降采样至原生分辨率）"
+      },
+      "description": {
+        "en": "Downsample rendered content from upscaled internal resolution down to native resolution. Combining this with higher internal resolution multipliers allows for games to be displayed with anti-aliased 3D objects at native low resolution. Produces best results when applied to titles that mix 2D and 3D elements (e.g. 3D characters on pre-rendered backgrounds), and works well in conjunction with CRT shaders. Only supported by the Vulkan renderer. Note: 'Dithering Pattern' is recommended to be disabled when enabling this option.",
+        "zh-CN": "将从升高的内部分辨率渲染的内容降采样至原生分辨率。结合更高的内部分辨率倍数，允许游戏以抗锯齿的 3D 对象在原生低分辨率下显示。在混合 2D 和 3D 元素（例如预渲染背景上的 3D 角色）的游戏上效果最佳，并且与 CRT 着色器配合使用效果良好。仅由 Vulkan 渲染器支持。注意：启用此选项时，建议禁用“抖动模式”。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_msaa",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Multi-Sampled Anti Aliasing",
+        "zh-CN": "多重采样抗锯齿"
+      },
+      "description": {
+        "en": "MSAA improves the appearance of 3D objects. Only supported by the Vulkan renderer.",
+        "zh-CN": "MSAA（多重采样抗锯齿）可改善 3D 对象的边缘外观。仅 Vulkan 渲染器支持。"
+      },
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8x",
+          "label": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "16x",
+          "label": {
+            "en": "16x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_mdec_yuv",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "MDEC YUV Chroma Filter",
+        "zh-CN": "MDEC YUV 色度滤波器"
+      },
+      "description": {
+        "en": "Improve the quality of FMV playback by reducing 'macroblocking' artifacts (squares/jagged edges). Only supported by the Vulkan renderer.",
+        "zh-CN": "通过减少“宏块”伪影（方块/锯齿边缘）来提升 FMV 播放质量。仅由 Vulkan 渲染器支持。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_track_textures",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Track Textures",
+        "zh-CN": "追踪纹理"
+      },
+      "description": {
+        "en": "Prerequisite for texture dumping and replacement. Will probably crash in most games.",
+        "zh-CN": "纹理转储（Dumping）与替换的前置前提条件。可能会导致大多数游戏崩溃。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dump_textures",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Dump Textures",
+        "zh-CN": "导出纹理"
+      },
+      "description": {
+        "en": "Dump used textures to <cd>-texture-dump/",
+        "zh-CN": "将使用的纹理导出到 <cd>-texture-dump/ 目录。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hd_dump_mode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Dump Mode",
+        "zh-CN": "高清纹理转储模式"
+      },
+      "description": {
+        "en": "How dumped textures are laid out (experimental). 'Upload-rect' (default) dumps each tracked upload to <cd>-texture-dump/ (matches stock Beetle). 'Page-aligned' dumps whole VRAM texture pages to <cd>-texture-dump-pages/ for cleaner tiles. 'Both' dumps to both folders simultaneously, so a single playthrough collects both pack types (folders stay separate; pick which to edit afterwards). Page packs are NOT interchangeable with upload-rect packs (the hash covers a different region).",
+        "zh-CN": "转储纹理的排列布局方式（实验性功能）。“上传区域 (Upload-rect)”（默认）将每次追踪到的上传转储至 <cd>-texture-dump/ 目录（与原版 Beetle 一致）。“页面对齐 (Page-aligned)”将整个 VRAM 纹理页面转储至 <cd>-texture-dump-pages/ 目录，以获得更整洁的图块。“两者皆有 (Both)”会同时转储到这两个文件夹，因此单次通关即可收集两种包类型（文件夹保持独立，事后选择编辑哪种）。页面包与上传区域包不可互换（哈希值涵盖的区域不同）。"
+      },
+      "default": "upload_rect",
+      "choices": [
+        {
+          "value": "upload_rect",
+          "label": {
+            "en": "Upload-rect (match master)",
+            "zh-CN": "上传区域 (匹配主分支/默认)"
+          }
+        },
+        {
+          "value": "page_aligned",
+          "label": {
+            "en": "Page-aligned (experimental)",
+            "zh-CN": "页面对齐 (实验性)"
+          }
+        },
+        {
+          "value": "both",
+          "label": {
+            "en": "Both (dump to both folders)",
+            "zh-CN": "两者皆有 (转储至两个文件夹)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_replace_textures",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Replace Textures",
+        "zh-CN": "替换纹理"
+      },
+      "description": {
+        "en": "Replace textures using HD versions from <cd>-texture-replacements/",
+        "zh-CN": "使用 <cd>-texture-replacements/ 目录中的高清版本替换纹理。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_texture_directory",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Texture Folder",
+        "zh-CN": "高清纹理文件夹"
+      },
+      "description": {
+        "en": "Where texture dump and replacement folders are kept. 'Content directory' (default) keeps them next to the game image (current behaviour). 'System directory' / 'Save directory' put them under RetroArch's configured System or Save folder instead - one central location for every game's packs (set those paths in Settings > Directory). Each game still gets its own '<name>-texture-dump' / '-replacements' subfolder, so games never collide. Changing this re-scans replacements from the new folder.",
+        "zh-CN": "存放纹理转储和替换文件夹的位置。“游戏内容目录”（默认）将它们放在游戏镜像文件旁边（当前行为）。“系统目录”/“存档目录”则将它们统一存放在 RetroArch 配置的 System 或 Save 文件夹下——便于集中管理所有游戏的包（请在“设置 > 目录”中设置这些路径）。每个游戏仍会拥有各自的 '<名称>-texture-dump' 和 '-replacements' 子文件夹，因此游戏间绝不会冲突。更改此设置将从新文件夹中重新扫描替换纹理。"
+      },
+      "default": "content",
+      "choices": [
+        {
+          "value": "content",
+          "label": {
+            "en": "Content directory (default)",
+            "zh-CN": "游戏内容目录 (默认)"
+          }
+        },
+        {
+          "value": "system",
+          "label": {
+            "en": "System directory",
+            "zh-CN": "系统目录"
+          }
+        },
+        {
+          "value": "save",
+          "label": {
+            "en": "Save directory",
+            "zh-CN": "存档目录"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hd_replacement_mode",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Replacement Mode",
+        "zh-CN": "高清纹理替换模式"
+      },
+      "description": {
+        "en": "Where replacement textures are looked up (experimental). 'Upload-rect' (default) matches per-upload textures from <cd>-texture-replacements/ (matches stock Beetle). 'Page-aligned' matches whole VRAM pages from <cd>-texture-replacements-pages/. Independent of HD Dump Mode; page packs are NOT interchangeable with upload-rect packs.",
+        "zh-CN": "替换纹理的检索匹配方式（实验性功能）。“上传区域 (Upload-rect)”（默认）从 <cd>-texture-replacements/ 中匹配按次上传的纹理（与原版 Beetle 一致）。“页面对齐 (Page-aligned)”从 <cd>-texture-replacements-pages/ 中匹配完整的 VRAM 页面。此选项独立于高清转储模式；页面包与上传区域包不可互换。"
+      },
+      "default": "upload_rect",
+      "choices": [
+        {
+          "value": "upload_rect",
+          "label": {
+            "en": "Upload-rect (match master)",
+            "zh-CN": "上传区域 (匹配主分支/默认)"
+          }
+        },
+        {
+          "value": "page_aligned",
+          "label": {
+            "en": "Page-aligned (experimental)",
+            "zh-CN": "页面对齐 (实验性)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hd_replacement_fallback",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Replacement Cross-Mode Fallback",
+        "zh-CN": "高清替换跨模式回退"
+      },
+      "description": {
+        "en": "On an HD texture miss in the active HD Replacement Mode, also check the OTHER mode's folder before falling back to native. Works both ways: an upload-rect pack can fill gaps from a page-aligned pack and vice-versa, without converting packs. Best with the Lazy caching method.",
+        "zh-CN": "当在当前启用的“高清替换模式”中未命中高清纹理时，在回退至原生纹理之前，还会额外检查另一种模式的文件夹。支持双向互补：上传区域包可以填补页面对齐包的缺失，反之亦然，无需转换纹理包。与“延迟加载 (Lazy)”缓存方式配合使用效果最佳。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_reduce_palette_range",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Reduce Palette Range",
+        "zh-CN": "高清纹理缩减调色板范围"
+      },
+      "description": {
+        "en": "Opt-in. When dumping/replacing HD textures, hash only the palette (CLUT) entries the texture actually uses instead of the whole CLUT. This makes a texture's hash ignore unused palette entries that games often leave as garbage or rewrite over time, so one replacement keeps matching across those variations - fewer dumps and far better match coverage (most useful for 8bpp textures). Filenames are unchanged in format and remain loadable; old full-palette packs still match with this enabled (the matcher falls back to the full-palette hash when no reduced file is present). Applies to both the upload-rect and page-aligned paths. Re-dump a game to benefit.",
+        "zh-CN": "选择性启用功能。在转储/替换高清纹理时，仅对纹理实际使用的调色板 (CLUT) 条目进行哈希计算，而非计算整个 CLUT。这使得纹理哈希能够忽略游戏经常留下的无用调色板垃圾条目或随时间重写的条目，从而使单个替换纹理在这些变体中持续保持匹配——减少重复转储并大幅提高匹配覆盖率（对 8bpp 纹理最为实用）。文件名格式保持不变且可正常加载；开启此项后旧的全调色板纹理包依然兼容（当不存在缩减版文件时，匹配器会自动回退至全调色板哈希）。同时适用于上传区域和页面对齐路径。需重新转储游戏方可生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hd_caching_method",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Texture Caching Method",
+        "zh-CN": "高清纹理缓存方式"
+      },
+      "description": {
+        "en": "How HD replacement textures are loaded. 'Eager' prefetches all palette variants of a texture when it is uploaded (matches stock Beetle). 'Lazy' loads each texture+palette only when first drawn, in the background (leaner; brief pop-in possible on first use). 'Lazy (synchronous)' also loads on first use but blocks the renderer until ready (no pop-in, but may briefly stutter when many new textures appear at once). Both use the VRAM/RAM caches and budgets below.",
+        "zh-CN": "高清替换纹理的加载方式。“预先加载 (Eager)”会在纹理上传时预先读取其所有调色板变体（与原版 Beetle 一致）。“延迟加载 (Lazy)”仅在纹理首次绘制时才在后台加载对应的纹理+调色板（资源占用更低；首次使用时可能会有短暂的纹理弹出感）。“延迟加载 (同步)”同样在首次使用时加载，但会阻塞渲染器直至准备就绪（无纹理弹出感，但当一次性出现大量新纹理时可能会导致短暂卡顿）。两者均会使用下方的 VRAM/RAM 缓存与预算限制。"
+      },
+      "default": "eager",
+      "choices": [
+        {
+          "value": "eager",
+          "label": {
+            "en": "Eager (match master)",
+            "zh-CN": "预先加载 (匹配主分支/默认)"
+          }
+        },
+        {
+          "value": "lazy",
+          "label": {
+            "en": "Lazy (async, on demand)",
+            "zh-CN": "延迟加载 (异步，按需)"
+          }
+        },
+        {
+          "value": "lazy_sync",
+          "label": {
+            "en": "Lazy (synchronous, no pop-in)",
+            "zh-CN": "延迟加载 (同步，无弹出感)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hd_cache_vram_budget",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Texture VRAM Cache Budget",
+        "zh-CN": "高清纹理 VRAM 缓存预算"
+      },
+      "description": {
+        "en": "Maximum VRAM used to keep uploaded HD replacement textures resident. Higher keeps more textures ready (smoother) but can exhaust VRAM on smaller GPUs and cause slowdown; lower it if you see stutter. Only used with Replace Textures.",
+        "zh-CN": "用于常驻已上传高清替换纹理的最大显存 (VRAM) 用量。较高的设置能保持更多纹理处于就绪状态（更流畅），但在小显存 GPU 上可能会耗尽显存并导致卡顿/掉帧；如果遇到卡顿请调低此项。仅在启用“替换纹理”时生效。"
+      },
+      "default": "3072",
+      "choices": [
+        {
+          "value": "256",
+          "label": {
+            "en": "256 MB"
+          }
+        },
+        {
+          "value": "512",
+          "label": {
+            "en": "512 MB"
+          }
+        },
+        {
+          "value": "1024",
+          "label": {
+            "en": "1 GB"
+          }
+        },
+        {
+          "value": "1536",
+          "label": {
+            "en": "1.5 GB"
+          }
+        },
+        {
+          "value": "2048",
+          "label": {
+            "en": "2 GB"
+          }
+        },
+        {
+          "value": "3072",
+          "label": {
+            "en": "3 GB"
+          }
+        },
+        {
+          "value": "4096",
+          "label": {
+            "en": "4 GB"
+          }
+        },
+        {
+          "value": "6144",
+          "label": {
+            "en": "6 GB"
+          }
+        },
+        {
+          "value": "8192",
+          "label": {
+            "en": "8 GB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_hd_cache_ram_budget",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "HD Texture RAM Cache Budget",
+        "zh-CN": "高清纹理 RAM 缓存预算"
+      },
+      "description": {
+        "en": "Maximum system RAM used to keep decoded HD replacement textures, so they don't have to be re-read from disk. Only used with Replace Textures.",
+        "zh-CN": "用于保留已解码高清替换纹理的最大系统内存 (RAM) 用量，以免每次都需从磁盘重新读取。仅在启用“替换纹理”时生效。"
+      },
+      "default": "2048",
+      "choices": [
+        {
+          "value": "256",
+          "label": {
+            "en": "256 MB"
+          }
+        },
+        {
+          "value": "512",
+          "label": {
+            "en": "512 MB"
+          }
+        },
+        {
+          "value": "1024",
+          "label": {
+            "en": "1 GB"
+          }
+        },
+        {
+          "value": "2048",
+          "label": {
+            "en": "2 GB"
+          }
+        },
+        {
+          "value": "4096",
+          "label": {
+            "en": "4 GB"
+          }
+        },
+        {
+          "value": "8192",
+          "label": {
+            "en": "8 GB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_pgxp_mode",
+      "group": "pgxp",
+      "type": "choice",
+      "title": {
+        "en": "PGXP Operation Mode",
+        "zh-CN": "PGXP 运行模式"
+      },
+      "description": {
+        "en": "Render 3D objects with subpixel precision, minimizing distortion and jitter of 3D objects seen on original hardware due to the usage of fixed point vertex coordinates. 'Memory Only' mode has minimal compatibility issues and is recommended for general use. 'Memory + CPU (Buggy)' mode can reduce jitter even further but has high performance requirements and may cause various geometry errors.",
+        "zh-CN": "以亚像素精度渲染 3D 对象，最大限度地减少原始硬件因使用定点顶点坐标而产生的 3D 物体扭曲和抖动现象。“仅内存 (Memory Only)”模式兼容性问题最少，推荐日常通用。“内存 + CPU (有 Bug)”模式可以进一步减少抖动，但性能要求很高，且可能导致各种几何图形错误。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "memory only",
+          "label": {
+            "en": "Memory Only",
+            "zh-CN": "仅内存"
+          }
+        },
+        {
+          "value": "memory + CPU",
+          "label": {
+            "en": "Memory + CPU (Buggy)",
+            "zh-CN": "内存 + CPU（有缺陷）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_pgxp_2d_tol",
+      "group": "pgxp",
+      "type": "choice",
+      "title": {
+        "en": "PGXP 2D Geometry Tolerance",
+        "zh-CN": "PGXP 2D 几何容差"
+      },
+      "description": {
+        "en": "Hide more glaring errors in PGXP operations: the value specifies the tolerance in which PGXP values will be kept in case of geometries without proper depth information.",
+        "zh-CN": "隐藏 PGXP 操作中更明显的错误：该值指定了在没有正确深度信息的情况下，PGXP 值将保留的容差。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "0px",
+          "label": {
+            "en": "0px"
+          }
+        },
+        {
+          "value": "1px",
+          "label": {
+            "en": "1px"
+          }
+        },
+        {
+          "value": "2px",
+          "label": {
+            "en": "2px"
+          }
+        },
+        {
+          "value": "3px",
+          "label": {
+            "en": "3px"
+          }
+        },
+        {
+          "value": "4px",
+          "label": {
+            "en": "4px"
+          }
+        },
+        {
+          "value": "5px",
+          "label": {
+            "en": "5px"
+          }
+        },
+        {
+          "value": "6px",
+          "label": {
+            "en": "6px"
+          }
+        },
+        {
+          "value": "7px",
+          "label": {
+            "en": "7px"
+          }
+        },
+        {
+          "value": "8px",
+          "label": {
+            "en": "8px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_pgxp_nclip",
+      "group": "pgxp",
+      "type": "choice",
+      "title": {
+        "en": "PGXP Primitive Culling",
+        "zh-CN": "PGXP 图元剔除"
+      },
+      "description": {
+        "en": "Use PGXP's NCLIP implementation. Improves appearance by reducing holes in geometries with PGXP coordinates. Known to cause some games to lock up in various circumstances.",
+        "zh-CN": "使用 PGXP 的 NCLIP 实现。通过减少带有 PGXP 坐标的几何体中的孔洞来改善外观。已知在某些情况下会导致一些游戏卡死。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_pgxp_vertex",
+      "group": "pgxp",
+      "type": "choice",
+      "title": {
+        "en": "PGXP Vertex Cache",
+        "zh-CN": "PGXP 顶点缓存"
+      },
+      "description": {
+        "en": "Cache PGXP-enhanced vertex positions for re-use across polygon draws. Can potentially improve object alignment and reduce visible seams when rendering textures, but false positives when querying the cache may produce graphical glitches. It is currently recommended to leave this option disabled. This option is applied only when PGXP Operation Mode is enabled. Only supported by the hardware renderers.",
+        "zh-CN": "缓存 PGXP 增强的顶点位置，以便在多边形绘制中重复使用。在渲染纹理时可能改善物体对齐并减少可见接缝，但在查询缓存时可能产生误报导致图形故障。目前建议保持此选项禁用。仅由硬件渲染器支持。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_pgxp_texture",
+      "group": "pgxp",
+      "type": "choice",
+      "title": {
+        "en": "PGXP Perspective Correct Texturing",
+        "zh-CN": "PGXP 透视校正纹理映射"
+      },
+      "description": {
+        "en": "Replace native PSX affine texture mapping with perspective correct texture mapping. Eliminates position-dependent distortion and warping of textures, resulting in properly aligned textures. This option is applied only when PGXP Operation Mode is enabled. Supported by the hardware renderers and the software renderer.",
+        "zh-CN": "将 PSX 原生的仿射纹理映射替换为透视修正纹理映射。消除随位置变化的纹理扭曲与变形，使纹理正确对齐。此选项仅在启用 PGXP 运行模式时生效。硬件渲染器和软件渲染器均支持。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_display_internal_fps",
+      "group": "osd",
+      "type": "choice",
+      "title": {
+        "en": "Display Internal FPS",
+        "zh-CN": "显示内部 FPS"
+      },
+      "description": {
+        "en": "Display the internal frame rate at which the emulated PlayStation system is rendering content. Note: Requires onscreen notifications to be enabled in the libretro frontend.",
+        "zh-CN": "显示模拟的 PlayStation 系统渲染内容时的内部帧率。注意：需要在 libretro 前端中启用屏幕通知。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_display_osd",
+      "group": "osd",
+      "type": "choice",
+      "title": {
+        "en": "Display OSD Messages",
+        "zh-CN": "显示 OSD 消息"
+      },
+      "description": {
+        "en": "Display OSD messages generated by the core.",
+        "zh-CN": "显示由核心生成的 OSD 消息。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_display_vram",
+      "group": "osd",
+      "type": "choice",
+      "title": {
+        "en": "Display Full VRAM (Debug)",
+        "zh-CN": "显示完整 VRAM（调试）"
+      },
+      "description": {
+        "en": "Visualize the entire emulated console's VRAM. Only supported by the OpenGL and Vulkan hardware renderers. Note: This is for debugging purposes, and should normally be disabled.",
+        "zh-CN": "可视化整个模拟主机的 VRAM。仅由 OpenGL 和 Vulkan 硬件渲染器支持。注意：此功能用于调试目的，通常应禁用。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_analog_calibration",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Self-Calibration",
+        "zh-CN": "模拟摇杆自动校准"
+      },
+      "description": {
+        "en": "Enable dynamic calibration of analog inputs when the device is set to DualShock, Analog Controller, Analog Joystick, or neGcon. Maximum registered input values are monitored in real time and used to scale analog coordinates passed to the emulator. This should be used for games such as Mega Man Legends 2 that expect larger values than what modern controllers provide. For best results, analog sticks should be rotated at full extent to tune the calibration algorithm each time content is loaded.",
+        "zh-CN": "当设备设置为 DualShock、模拟手柄 (Analog Controller)、模拟摇杆 (Analog Joystick) 或 neGcon 时，启用模拟输入的动态校准。系统会实时监控最大注册输入值，并用于缩放传递给模拟器的模拟坐标。此功能适用于像《洛克人 DASH 2》（Mega Man Legends 2）这样需要比现代手柄提供更大输入数值的游戏。为了获得最佳效果，每次加载内容后应将模拟摇杆全幅度旋转一圈，以微调校准算法。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_analog_toggle",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "DualShock Analog Mode Toggle",
+        "zh-CN": "DualShock 模拟模式切换"
+      },
+      "description": {
+        "en": "When the input device type is DualShock, this option allows the emulated DualShock to be toggled between DIGITAL and ANALOG mode like original hardware. Mode can also be toggled by using the selected button combination.",
+        "zh-CN": "当输入设备类型为 DualShock 时，此选项允许模拟的 DualShock 在 DIGITAL 和 ANALOG 模式之间切换，如同原始硬件一样。模式也可以通过选择的按钮组合进行切换。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "enabled-analog",
+          "label": {
+            "en": "Default-Analog",
+            "zh-CN": "默认模拟"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_analog_toggle_combo",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "DualShock Analog Mode Combo",
+        "zh-CN": "DualShock 模拟模式切换组合键"
+      },
+      "description": {
+        "en": "The button combination that will be used to toggle between DIGITAL and ANALOG mode for the emulated DualShock.",
+        "zh-CN": "用于在模拟的 DualShock 手柄“数字（DIGITAL）”和“模拟（ANALOG）”模式之间进行切换的组合键。"
+      },
+      "default": "l1+r1+select",
+      "choices": [
+        {
+          "value": "l1+l2+r1+r2+start+select",
+          "label": {
+            "en": "L1 + L2 + R1 + R2 + Start + Select",
+            "zh-CN": "L1 + L2 + R1 + R2 + 开始键 + 选择键"
+          }
+        },
+        {
+          "value": "l1+r1+select",
+          "label": {
+            "en": "L1 + R1 + Select",
+            "zh-CN": "L1 + R1 + 选择键"
+          }
+        },
+        {
+          "value": "l1+r1+start",
+          "label": {
+            "en": "L1 + R1 + Start",
+            "zh-CN": "L1 + R1 + 开始键"
+          }
+        },
+        {
+          "value": "l1+r1+l3",
+          "label": {
+            "en": "L1 + R1 + L3"
+          }
+        },
+        {
+          "value": "l1+r1+r3",
+          "label": {
+            "en": "L1 + R1 + R3"
+          }
+        },
+        {
+          "value": "l2+r2+select",
+          "label": {
+            "en": "L2 + R2 + Select",
+            "zh-CN": "L2 + R2 + 选择键"
+          }
+        },
+        {
+          "value": "l2+r2+start",
+          "label": {
+            "en": "L2 + R2 + Start",
+            "zh-CN": "L2 + R2 + 开始键"
+          }
+        },
+        {
+          "value": "l2+r2+l3",
+          "label": {
+            "en": "L2 + R2 + L3"
+          }
+        },
+        {
+          "value": "l2+r2+r3",
+          "label": {
+            "en": "L2 + R2 + R3"
+          }
+        },
+        {
+          "value": "l3+r3",
+          "label": {
+            "en": "L3 + R3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_analog_toggle_hold",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "DualShock Analog Mode Combo Hold Delay",
+        "zh-CN": "DualShock 模拟模式组合按键保持时长"
+      },
+      "description": {
+        "en": "Hold time for the analog mode combo buttons.",
+        "zh-CN": "切换模拟模式组合键的按住（长按）时间。"
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0 Second Delay",
+            "zh-CN": "0 秒延迟"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1 Second Delay",
+            "zh-CN": "1 秒延迟"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2 Second Delay",
+            "zh-CN": "2 秒延迟"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 Second Delay",
+            "zh-CN": "3 秒延迟"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4 Second Delay",
+            "zh-CN": "4 秒延迟"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5 Second Delay",
+            "zh-CN": "5 秒延迟"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_enable_multitap_port1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Multitap on Port 1",
+        "zh-CN": "端口 1 多人联机分接器 (Multitap)"
+      },
+      "description": {
+        "en": "Enable multitap functionality on port 1.",
+        "zh-CN": "启用端口 1 的多击功能。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_enable_multitap_port2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Multitap on Port 2",
+        "zh-CN": "端口 2 多人联机分接器 (Multitap)"
+      },
+      "description": {
+        "en": "Enable multitap functionality on port 2.",
+        "zh-CN": "启用端口 1 的多击功能。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_gun_input_mode",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Input Mode",
+        "zh-CN": "光枪输入模式"
+      },
+      "description": {
+        "en": "Use mouse-controlled 'Light Gun' or 'Touchscreen' input when device type is set to 'Guncon/G-Con 45' or 'Justifier'.",
+        "zh-CN": "当设备类型设置为“Guncon/G-Con 45”或“Justifier”时，使用鼠标控制的“光枪”或“触摸屏”输入。"
+      },
+      "default": "lightgun",
+      "choices": [
+        {
+          "value": "lightgun",
+          "label": {
+            "en": "Light Gun",
+            "zh-CN": "光枪"
+          }
+        },
+        {
+          "value": "touchscreen",
+          "label": {
+            "en": "Touchscreen",
+            "zh-CN": "触摸屏"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_gun_cursor",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Cursor",
+        "zh-CN": "光枪准星"
+      },
+      "description": {
+        "en": "Draw a cursor on screen while using the 'Guncon/G-Con 45' and 'Justifier' input device types.",
+        "zh-CN": "使用“Guncon/G-Con 45”和“Justifier”输入设备类型时在屏幕上绘制准星/光标。"
+      },
+      "default": "cross",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled",
+            "zh-CN": "disabled"
+          }
+        },
+        {
+          "value": "cross",
+          "label": {
+            "en": "Cross",
+            "zh-CN": "十字准星"
+          }
+        },
+        {
+          "value": "dot",
+          "label": {
+            "en": "Dot",
+            "zh-CN": "点"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_crosshair_color_p1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair Color: Port 1",
+        "zh-CN": "光枪准星颜色：端口 1"
+      },
+      "description": {
+        "en": "Light gun crosshair color for port 1.",
+        "zh-CN": "端口 1 的光枪准星颜色。"
+      },
+      "default": "red",
+      "choices": [
+        {
+          "value": "red",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "cyan",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "pink",
+          "label": {
+            "en": "Pink",
+            "zh-CN": "粉"
+          }
+        },
+        {
+          "value": "purple",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_crosshair_color_p2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair Color: Port 2",
+        "zh-CN": "光枪准星颜色：端口 2"
+      },
+      "description": {
+        "en": "Light gun crosshair color for port 2.",
+        "zh-CN": "端口 2 的光枪准星颜色。"
+      },
+      "default": "blue",
+      "choices": [
+        {
+          "value": "blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "red",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "cyan",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "pink",
+          "label": {
+            "en": "Pink",
+            "zh-CN": "粉"
+          }
+        },
+        {
+          "value": "purple",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_mouse_sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Sensitivity",
+        "zh-CN": "鼠标灵敏度"
+      },
+      "description": {
+        "en": "Responsiveness of the 'Mouse' input device type.",
+        "zh-CN": "“鼠标”输入设备类型的灵敏度/响应度。"
+      },
+      "default": "100%",
+      "choices": [
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35%",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45%",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55%",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65%",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75%",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85%",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95%",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "105%",
+          "label": {
+            "en": "105%"
+          }
+        },
+        {
+          "value": "110%",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "115%",
+          "label": {
+            "en": "115%"
+          }
+        },
+        {
+          "value": "120%",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "125%",
+          "label": {
+            "en": "125%"
+          }
+        },
+        {
+          "value": "130%",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "135%",
+          "label": {
+            "en": "135%"
+          }
+        },
+        {
+          "value": "140%",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "145%",
+          "label": {
+            "en": "145%",
+            "zh-CN": "145%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "155%",
+          "label": {
+            "en": "155%"
+          }
+        },
+        {
+          "value": "160%",
+          "label": {
+            "en": "160%"
+          }
+        },
+        {
+          "value": "165%",
+          "label": {
+            "en": "165%"
+          }
+        },
+        {
+          "value": "170%",
+          "label": {
+            "en": "170%"
+          }
+        },
+        {
+          "value": "175%",
+          "label": {
+            "en": "175%"
+          }
+        },
+        {
+          "value": "180%",
+          "label": {
+            "en": "180%"
+          }
+        },
+        {
+          "value": "185%",
+          "label": {
+            "en": "185%"
+          }
+        },
+        {
+          "value": "190%",
+          "label": {
+            "en": "190%"
+          }
+        },
+        {
+          "value": "195%",
+          "label": {
+            "en": "195%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_negcon_response",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "neGcon Twist Response",
+        "zh-CN": "neGcon 扭转响应"
+      },
+      "description": {
+        "en": "Left analog stick response type when simulating the 'twist' action of emulated 'neGcon' input devices. Analog stick displacement may be mapped to neGcon rotation angle either linearly, quadratically or cubically. 'Quadratic' allows for greater precision than 'Linear' when making small movements. 'Cubic' further increases small movement precision, but 'exaggerates' larger movements. Note: 'Linear' is only recommended when using racing wheel peripherals. Conventional controllers implement analog input in a manner fundamentally different from the neGcon 'twist' mechanism, such that linear mapping over-amplifies small movements, impairing fine control. In most cases, 'Quadratic' provides the closest approximation of real hardware.",
+        "zh-CN": "模拟“neGcon”输入设备的“扭转”动作时，左模拟摇杆的响应曲线类型。摇杆偏移量可以按线性（Linear）、二次方（Quadratic）或三次方（Cubic）映射到 neGcon 的旋转角度。“二次方”在微调移动时比“线性”具有更高的精度；“三次方”会进一步提高微调精度，但会放大大幅度移动的响应。注意：“线性”仅推荐在使用赛车方向盘外设时使用。常规手柄的模拟输入实现机制与 neGcon 的“扭转”机制有本质不同，线性映射会导致微小移动被过度放大，从而破坏精细控制。在大多数情况下，“二次方”能提供最接近真实硬件的体验。"
+      },
+      "default": "linear",
+      "choices": [
+        {
+          "value": "linear",
+          "label": {
+            "en": "Linear",
+            "zh-CN": "线性"
+          }
+        },
+        {
+          "value": "quadratic",
+          "label": {
+            "en": "Quadratic",
+            "zh-CN": "二次方"
+          }
+        },
+        {
+          "value": "cubic",
+          "label": {
+            "en": "Cubic",
+            "zh-CN": "三次方"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_negcon_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "neGcon Twist Deadzone",
+        "zh-CN": "neGcon 扭转死区"
+      },
+      "description": {
+        "en": "Left analog stick deadzone when simulating the 'twist' action of emulated 'neGcon' input devices. Used to eliminate controller drift. Note: Most neGcon-compatible titles provide in-game options for setting a 'twist' deadzone value. To avoid loss of precision, the in-game deadzone should *always* be set to zero. Any required adjustments should *only* be applied via this core option. This is particularly important when 'neGcon Twist Response' is set to 'Quadratic' or 'Cubic'.",
+        "zh-CN": "模拟“neGcon”输入设备的“扭转”动作时，左模拟摇杆的死区大小。用于消除手柄漂移。注意：大多数兼容 neGcon 的游戏本身都提供了设置“扭转死区”的内置选项。为避免精度损失，游戏内的死区务必保持为零，所有需要的调整都应仅通过此核心选项来进行。当“neGcon 扭转响应曲线”设置为“二次方”或“三次方”时，这一点尤为重要。"
+      },
+      "default": "0%",
+      "choices": [
+        {
+          "value": "0%",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_use_mednafen_memcard0_method",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Memory Card Method",
+        "zh-CN": "记忆卡存储方式"
+      },
+      "description": {
+        "en": "Save data format used for the left memory card slot. 'Mednafen' may be used for compatibility with the stand-alone version of Mednafen. When used with Beetle PSX, Libretro (.srm) and Mednafen (.mcr) saves have internally identical formats and can be converted between one another via renaming. Restart required.",
+        "zh-CN": "用于左侧记忆卡插槽的存档数据格式。选择“Mednafen”可保持与 Mednafen 独立版模拟器的兼容性。在 Beetle PSX 中，Libretro (.srm) 和 Mednafen (.mcr) 存档的内部格式完全一致，只需修改文件名后缀即可相互转换。需要重新启动核心生效。"
+      },
+      "default": "libretro",
+      "choices": [
+        {
+          "value": "libretro",
+          "label": {
+            "en": "Libretro"
+          }
+        },
+        {
+          "value": "mednafen",
+          "label": {
+            "en": "Mednafen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_enable_memcard1",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Memory Card Slot 2",
+        "zh-CN": "记忆卡插槽 2"
+      },
+      "description": {
+        "en": "Emulate a second memory card in the right memory card slot. Note: Some games require this option to be disabled for correct operation (e.g. Codename Tenka). Note: Memory Card Slot 2 uses the Mednafen (.mcr) save format. Restart required.",
+        "zh-CN": "在右侧记忆卡插槽中模拟第二张记忆卡。注意：某些游戏需要禁用此选项才能正常运行（例如《代号天下/Codename Tenka》）。注意：记忆卡插槽 2 使用 Mednafen (.mcr) 存档格式。需要重新启动核心生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_shared_memory_cards",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Shared Memory Cards",
+        "zh-CN": "共享记忆卡"
+      },
+      "description": {
+        "en": "Use shared memory cards instead of separate cards for each content. Note: if 'Memory Card Method' is set to 'Libretro', only memory card slot 2 will be affected. Restart required.",
+        "zh-CN": "使用通用/共享记忆卡，而非为每个游戏单独创建记忆卡。注意：如果“记忆卡存储格式”设置为“Libretro”，则只有记忆卡插槽 2 会受影响。需要重新启动核心生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_memcard_left_index",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Memory Card Slot 1 Index",
+        "zh-CN": "记忆卡插槽 1 索引"
+      },
+      "description": {
+        "en": "Memory card currently loaded in the left slot. This option will only work if Memory Card Method is set to Mednafen.",
+        "zh-CN": "当前加载到左侧插槽中的记忆卡编号。此选项仅在“记忆卡存储格式”设置为 Mednafen 时生效。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0 (Default)",
+            "zh-CN": "0 (默认)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_memcard_right_index",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Memory Card Slot 2 Index",
+        "zh-CN": "记忆卡插槽 2 索引"
+      },
+      "description": {
+        "en": "Memory card currently loaded in the right slot. This option will only work if Memory Card Slot 2 is enabled.",
+        "zh-CN": "当前加载到右侧插槽中的记忆卡编号。此选项仅在启用“记忆卡插槽 2”时生效。"
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1 (Default)",
+            "zh-CN": "1（默认）"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "61",
+          "label": {
+            "en": "61"
+          }
+        },
+        {
+          "value": "62",
+          "label": {
+            "en": "62"
+          }
+        },
+        {
+          "value": "63",
+          "label": {
+            "en": "63"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_line_render",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Line-to-Quad Hack",
+        "zh-CN": "线转四边形破解"
+      },
+      "description": {
+        "en": "Some games (e.g. Doom, Hexen, Soul Blade, etc.) draw horizontal lines by stretching single-pixel-high triangles across the screen, which are rasterized as a row of pixels on original hardware. This hack detects these small triangles and converts them to quads as required, allowing them to be displayed properly on the hardware renderers and at upscaled internal resolutions. 'Aggressive' is required for some titles (e.g. Dark Forces, Duke Nukem) but may otherwise introduce graphical glitches. Leave at 'Default' if unsure.",
+        "zh-CN": "某些游戏（例如《毁灭战士》、《巫启邪神》、《魂之利刃》等）通过拉伸单像素高的三角形穿过屏幕来绘制水平线，这在实机硬件上会被光栅化为一行像素。此 Hack 修复会检测这些小三角形并根据需要将其转换为四边形，使其能在硬件渲染器以及高内部分辨率下正常显示。某些游戏（如《星际大战：黑暗力量》、《毁灭公爵》）需要设置为“激进 (Aggressive)”，但在其他游戏中可能会引入图形修复瑕疵。如果不确定，请保持为“默认”。"
+      },
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": {
+            "en": "Default",
+            "zh-CN": "默认"
+          }
+        },
+        {
+          "value": "aggressive",
+          "label": {
+            "en": "Aggressive",
+            "zh-CN": "激进"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_widescreen_hack",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Widescreen Mode Hack",
+        "zh-CN": "宽屏模式增强"
+      },
+      "description": {
+        "en": "Render 3D content anamorphically and output the emulated framebuffer at a widescreen aspect ratio. Produces best results with fully 3D games. 2D elements will be horizontally stretched and may be misaligned.",
+        "zh-CN": "以变形方式渲染 3D 内容，并以宽屏宽高比输出模拟的帧缓冲区。在纯 3D 游戏上效果最佳。2D 元素将被水平拉伸，可能导致错位。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_widescreen_hack_aspect_ratio",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Widescreen Mode Hack Aspect Ratio",
+        "zh-CN": "宽屏模式破解宽高比"
+      },
+      "description": {
+        "en": "Aspect ratio to be used by the Widescreen Mode Hack.",
+        "zh-CN": "宽屏模式 Hack 修复所使用的宽高比。"
+      },
+      "default": "16:9",
+      "choices": [
+        {
+          "value": "16:9",
+          "label": {
+            "en": "16:9"
+          }
+        },
+        {
+          "value": "16:10",
+          "label": {
+            "en": "16:10"
+          }
+        },
+        {
+          "value": "18:9",
+          "label": {
+            "en": "18:9"
+          }
+        },
+        {
+          "value": "19:9",
+          "label": {
+            "en": "19:9"
+          }
+        },
+        {
+          "value": "20:9",
+          "label": {
+            "en": "20:9"
+          }
+        },
+        {
+          "value": "21:9",
+          "label": {
+            "en": "21:9"
+          }
+        },
+        {
+          "value": "32:9",
+          "label": {
+            "en": "32:9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_spu_silent_voice",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "SPU Silent Voice Optimization",
+        "zh-CN": "SPU 静音通道/声音优化"
+      },
+      "description": {
+        "en": "Skip the per-sample processing of voices whose envelope has fully released. Audio output is identical; the optimization automatically disables itself while the SPU IRQ is in use. Saves roughly 5-10% of frame time. Disable for fully accurate SPU register state.",
+        "zh-CN": "跳过对包络线已完全释放（静音）的声音通道进行逐采样处理。音频输出效果完全一致；在使用 SPU IRQ 时该优化会自动禁用。可节省约 5-10% 的帧渲染时间。如需完全准确的 SPU 寄存器状态请禁用此项。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_cpu_dynarec",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "CPU Dynarec"
+      },
+      "description": {
+        "en": "Dynamically recompile CPU instructions to native instructions. Much faster than interpreter, but CPU timing is less accurate, and may have bugs.",
+        "zh-CN": "将 CPU 指令动态重新编译为原生指令。比解释器快得多，但 CPU 计时不够精确，且可能存在 Bug。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled (Beetle Interpreter)",
+            "zh-CN": "已禁用（Beetle 解释器）"
+          }
+        },
+        {
+          "value": "execute",
+          "label": {
+            "en": "Max Performance",
+            "zh-CN": "最大性能"
+          }
+        },
+        {
+          "value": "run_interpreter",
+          "label": {
+            "en": "Lightrec Interpreter",
+            "zh-CN": "轻量级解释器"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dynarec_invalidate",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dynarec Code Invalidation",
+        "zh-CN": "Dynarec 代码失效模式"
+      },
+      "description": {
+        "en": "Some games require 'Full' invalidation, some require 'DMA Only'.",
+        "zh-CN": "某些游戏需要“完整”失效，有些则需要“仅 DMA”。"
+      },
+      "default": "full",
+      "choices": [
+        {
+          "value": "full",
+          "label": {
+            "en": "Full",
+            "zh-CN": "全双工"
+          }
+        },
+        {
+          "value": "dma",
+          "label": {
+            "en": "DMA Only (Slightly Faster)",
+            "zh-CN": "仅 DMA（稍快）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dynarec_op_cycles",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dynarec Cycles Per Instruction",
+        "zh-CN": "动态重编译 (Dynarec) 每条指令周期数"
+      },
+      "description": {
+        "en": "Cycles the dynarec charges per CPU instruction. '2' is faster, but the emulated CPU appears half-speed to games that pace themselves against it - set '1' for games whose CD streaming stalls or hangs under the dynarec (e.g. Parasite Eve 2). The '1' setting charges memory accesses two cycles and everything else one, close to the real CPU.",
+        "zh-CN": "动态重编译对每条 CPU 指令扣除的时钟周期。设置为“2”速度更快，但对于依赖 CPU 时钟节拍的游戏来说模拟 CPU 速度相当于减半——如果游戏在动态重编译下出现 CD 数据流卡顿或死机（例如《寄生前夜2》），请设置为“1”。“1”设置将内存访问计为 2 个周期、其他操作计为 1 个周期，最接近真实的 CPU。"
+      },
+      "default": "2",
+      "choices": [
+        {
+          "value": "2",
+          "label": {
+            "en": "2 (Default)",
+            "zh-CN": "2（默认）"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1 (Accurate, Fixes Parasite Eve 2 etc.)",
+            "zh-CN": "1 (精确，修复《寄生前夜 2》等游戏)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dynarec_eventcycles",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dynarec DMA/GPU/MDEC/Timer Event Cycles",
+        "zh-CN": "Dynarec DMA/GPU/MDEC/定时器事件周期"
+      },
+      "description": {
+        "en": "Max cycles run by CPU before a GPU/DMA/MDEC/Timer Update is checked, higher number will be faster, has much less impact on beetle interpreter than dynarec.",
+        "zh-CN": "CPU 在检查 GPU/DMA/MDEC/定时器更新前运行的最大周期数。数值越高速度越快，但对 beetle 解释器的影响远小于 dynarec。"
+      },
+      "default": "128",
+      "choices": [
+        {
+          "value": "128",
+          "label": {
+            "en": "128 (Default)",
+            "zh-CN": "128（默认）"
+          }
+        },
+        {
+          "value": "256",
+          "label": {
+            "en": "256"
+          }
+        },
+        {
+          "value": "384",
+          "label": {
+            "en": "384"
+          }
+        },
+        {
+          "value": "512",
+          "label": {
+            "en": "512"
+          }
+        },
+        {
+          "value": "640",
+          "label": {
+            "en": "640"
+          }
+        },
+        {
+          "value": "768",
+          "label": {
+            "en": "768"
+          }
+        },
+        {
+          "value": "896",
+          "label": {
+            "en": "896"
+          }
+        },
+        {
+          "value": "1024",
+          "label": {
+            "en": "1024"
+          }
+        },
+        {
+          "value": "1152",
+          "label": {
+            "en": "1152"
+          }
+        },
+        {
+          "value": "1280",
+          "label": {
+            "en": "1280"
+          }
+        },
+        {
+          "value": "1408",
+          "label": {
+            "en": "1408"
+          }
+        },
+        {
+          "value": "1536",
+          "label": {
+            "en": "1536"
+          }
+        },
+        {
+          "value": "1664",
+          "label": {
+            "en": "1664"
+          }
+        },
+        {
+          "value": "1792",
+          "label": {
+            "en": "1792"
+          }
+        },
+        {
+          "value": "1920",
+          "label": {
+            "en": "1920"
+          }
+        },
+        {
+          "value": "2048",
+          "label": {
+            "en": "2048"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dynarec_spu_samples",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dynarec SPU Samples",
+        "zh-CN": "Dynarec SPU 采样数"
+      },
+      "description": {
+        "en": "Max SPU samples to run before a SPU Update is checked, higher number will be faster, but will cause sound glitches in some games with anything other than 1.",
+        "zh-CN": "SPU 更新前运行的最大采样数。数值越高速度越快，但在除 1 以外的游戏上会导致声音故障。"
+      },
+      "default": "1",
+      "choices": [
+        {
+          "value": "1",
+          "label": {
+            "en": "1 (Default)",
+            "zh-CN": "1（默认）"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_dynarec_spgp_opt",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dynarec SP GP Hit RAM Optimization",
+        "zh-CN": "动态重编译 SP/GP 命中 RAM 优化"
+      },
+      "description": {
+        "en": "Enabled will generate faster code, but potentially crash, by assuming sp and gp registers always point to ram, disabled is more widely compatible",
+        "zh-CN": "启用此项会假定 sp 和 gp 寄存器始终指向 RAM，从而生成更快的代码，但可能会导致崩溃；禁用此项兼顾更广泛的兼容性。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_compatibility_settings",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Compatibility Settings",
+        "zh-CN": "游戏兼容性设置"
+      },
+      "description": {
+        "en": "Apply compatibility settings per game and per setting. Disable to allow user-selected settings to override them.",
+        "zh-CN": "按游戏或具体设置应用预设的兼容性设置。禁用后将允许用户自行选择的设置覆盖预设。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled (Recommended)",
+            "zh-CN": "开启（推荐）"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled (Allow Overrides)",
+            "zh-CN": "已禁用（允许覆盖）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_core_timing_fps",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Core-Reported FPS Timing",
+        "zh-CN": "核心报告的 FPS 计时"
+      },
+      "description": {
+        "en": "Automatic Toggling allows the core to switch between progressive and interlaced rates.",
+        "zh-CN": "自动切换：允许核心在逐行（Progressive）和隔行（Interlaced）刷新率之间自动切换。"
+      },
+      "default": "auto_toggle",
+      "choices": [
+        {
+          "value": "auto_toggle",
+          "label": {
+            "en": "Automatic Toggling",
+            "zh-CN": "自动切换"
+          }
+        },
+        {
+          "value": "force_progressive",
+          "label": {
+            "en": "Force Progressive Rate",
+            "zh-CN": "强制逐行刷新率"
+          }
+        },
+        {
+          "value": "force_interlaced",
+          "label": {
+            "en": "Force Interlaced Rate",
+            "zh-CN": "强制隔行速率"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_deinterlacer",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Deinterlace Method",
+        "zh-CN": "去隔行方法"
+      },
+      "description": {
+        "en": "'Weave' shows both fields on the same frame for full high resolution still image, 'Bob' sacrificies resolution clarity for motion clarity. 'Bob (Offset)' is Bob with the current field doubled into the full surface height with a one-line offset between fields, preserving the libretro output resolution while keeping Bob-style smooth motion. 'FastMAD (Motion Adaptive)' weaves still pixels and vertically-interpolates moving pixels per-pixel, full output height with neither weave's comb on motion nor bob's halved resolution. 'Off' makes the software renderer match the hardware (Vulkan/OpenGL) renderer behaviour by rasterising to all VRAM lines every frame and deferring scanout to the end of the frame, eliminating comb-on-motion in interlaced games. Note: programs that DMA to VRAM during scanout (some demos using >512-line PAL framebuffer-wrap tricks), or that update moving sprites via CPU-to-VRAM image transfers tied to the displayed field (e.g. Pro Pinball), may show stale rows or sprite ghosting under 'Off'; use 'Weave', 'Bob', 'Bob (Offset)', or 'FastMAD' for those.",
+        "zh-CN": "“编织 (Weave)”在同一帧中显示两个场，以获得高分辨率静止图像；“波普 (Bob)”牺牲分辨率清晰度来换取动态清晰度。“波普偏移 (Bob Offset)”是将当前场放大两倍填充至全屏高度，并在场与场之间加上单行偏移，在保持 Libretro 输出分辨率的同时维持 Bob 式的平滑动态。“FastMAD 运动自适应 (Motion Adaptive)”会对静止像素进行编织，对运动像素按像素进行垂直插值，既没有 Weave 的运动交错拉丝（梳状纹），也没有 Bob 的分辨率减半。“关闭 (Off)”通过每一帧光栅化所有 VRAM 扫描线并将扫描输出延迟到帧末尾，使软件渲染器的行为与硬件渲染器（Vulkan/OpenGL）保持一致，从而消除隔行扫描游戏中的运动拉丝。注意：在扫描输出期间进行 DMA 到 VRAM 操作程序（某些使用超过 512 行 PAL 帧缓冲绕回技巧的 Demo），或者通过与当前显示场绑定的 CPU 到 VRAM 传输更新运动图块的游戏（例如《弹珠台/Pro Pinball》），在设置为“关闭”时可能会出现残留行或精灵重影；遇到此类游戏请使用“Weave”、“Bob”、“Bob (Offset)”或“FastMAD”。"
+      },
+      "default": "weave",
+      "choices": [
+        {
+          "value": "weave",
+          "label": {
+            "en": "Weave",
+            "zh-CN": "交织"
+          }
+        },
+        {
+          "value": "bob",
+          "label": {
+            "en": "Bob"
+          }
+        },
+        {
+          "value": "bob_offset",
+          "label": {
+            "en": "Bob (Offset)",
+            "zh-CN": "Bob (带行偏移)"
+          }
+        },
+        {
+          "value": "fastmad",
+          "label": {
+            "en": "FastMAD (Motion Adaptive)",
+            "zh-CN": "FastMAD（运动自适应）"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "Off",
+            "zh-CN": "Off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_frame_duping",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Frame Duping",
+        "zh-CN": "帧复制"
+      },
+      "description": {
+        "en": "Let the frontend repeat the previous frame when the game has nothing new to display, instead of the core sending it again. With the frontend's 'Skip Duplicate Frames', those repeats are not presented, so the display receives the game's own frame rate (for frame generation and interpolation tools).",
+        "zh-CN": "当游戏没有新画面需要显示时，由前端重复上一帧，而不是由核心重新发送。配合前端的“跳过重复帧”使用时，这些重复帧不会被呈现，从而使显示器接收游戏自身的实际帧率（适用于补帧与插值工具）。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_pal_video_timing_override",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "PAL Video Timing Override",
+        "zh-CN": "覆盖 PAL 视频时序"
+      },
+      "description": {
+        "en": "Due to different standards, PAL games often appear slowed down compared to the American or Japanese NTSC releases. This option can be used to override PAL timings in order to attempt to run these games with the NTSC framerate.",
+        "zh-CN": "由于标准不同，PAL 制式游戏通常比美版或日版的 NTSC 游戏运行得更慢。此选项可用于覆盖 PAL 时序，尝试以 NTSC 的帧率运行这些游戏。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_aspect_ratio",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Core Aspect Ratio",
+        "zh-CN": "核心宽高比"
+      },
+      "description": {
+        "en": "This setting is ignored when the Widescreen Mode Hack or Display Full VRAM options are enabled.",
+        "zh-CN": "启用“宽屏模式 Hack”或“显示完整 VRAM”选项时，此设置将被忽略。"
+      },
+      "default": "corrected",
+      "choices": [
+        {
+          "value": "corrected",
+          "label": {
+            "en": "Corrected",
+            "zh-CN": "已校正"
+          }
+        },
+        {
+          "value": "uncorrected",
+          "label": {
+            "en": "Uncorrected",
+            "zh-CN": "未校正"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "Force 4:3",
+            "zh-CN": "强制 4:3"
+          }
+        },
+        {
+          "value": "ntsc",
+          "label": {
+            "en": "Force NTSC",
+            "zh-CN": "强制 NTSC"
+          }
+        },
+        {
+          "value": "16:9",
+          "label": {
+            "en": "Force 16:9",
+            "zh-CN": "强制 16:9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_crop_overscan",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Crop Overscan",
+        "zh-CN": "裁剪过扫描"
+      },
+      "description": {
+        "en": "Full native image or no borders.",
+        "zh-CN": "完整原始画面或无黑边。"
+      },
+      "default": "smart",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled",
+            "zh-CN": "Disabled"
+          }
+        },
+        {
+          "value": "static",
+          "label": {
+            "en": "Horizontal",
+            "zh-CN": "水平"
+          }
+        },
+        {
+          "value": "smart",
+          "label": {
+            "en": "Horizontal + Vertical",
+            "zh-CN": "水平 + 垂直"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_image_crop",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Additional Cropping",
+        "zh-CN": "额外裁剪"
+      },
+      "description": {
+        "en": "Reduce the width of the cropped image by the specified number of pixels.",
+        "zh-CN": "将裁剪后的画面宽度减少指定的像素值。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "0",
+            "zh-CN": "0"
+          }
+        },
+        {
+          "value": "1px",
+          "label": {
+            "en": "1px"
+          }
+        },
+        {
+          "value": "2px",
+          "label": {
+            "en": "2px"
+          }
+        },
+        {
+          "value": "3px",
+          "label": {
+            "en": "3px"
+          }
+        },
+        {
+          "value": "4px",
+          "label": {
+            "en": "4px"
+          }
+        },
+        {
+          "value": "5px",
+          "label": {
+            "en": "5px"
+          }
+        },
+        {
+          "value": "6px",
+          "label": {
+            "en": "6px"
+          }
+        },
+        {
+          "value": "7px",
+          "label": {
+            "en": "7px"
+          }
+        },
+        {
+          "value": "8px",
+          "label": {
+            "en": "8px"
+          }
+        },
+        {
+          "value": "9px",
+          "label": {
+            "en": "9px"
+          }
+        },
+        {
+          "value": "10px",
+          "label": {
+            "en": "10px"
+          }
+        },
+        {
+          "value": "11px",
+          "label": {
+            "en": "11px"
+          }
+        },
+        {
+          "value": "12px",
+          "label": {
+            "en": "12px"
+          }
+        },
+        {
+          "value": "13px",
+          "label": {
+            "en": "13px"
+          }
+        },
+        {
+          "value": "14px",
+          "label": {
+            "en": "14px"
+          }
+        },
+        {
+          "value": "15px",
+          "label": {
+            "en": "15px"
+          }
+        },
+        {
+          "value": "16px",
+          "label": {
+            "en": "16px"
+          }
+        },
+        {
+          "value": "17px",
+          "label": {
+            "en": "17px"
+          }
+        },
+        {
+          "value": "18px",
+          "label": {
+            "en": "18px"
+          }
+        },
+        {
+          "value": "19px",
+          "label": {
+            "en": "19px"
+          }
+        },
+        {
+          "value": "20px",
+          "label": {
+            "en": "20px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_image_offset",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Offset Cropped Image",
+        "zh-CN": "偏移裁剪图像"
+      },
+      "description": {
+        "en": "Offset horizontally to the right (positive) or left (negative) by the specified number of pixels. May be used to correct alignment issues. Only supported by the software renderer.",
+        "zh-CN": "按指定像素值向右（正值）或向左（负值）进行水平偏移。可用于修正画面对齐问题。仅软化渲染器支持。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "-12px",
+          "label": {
+            "en": "-12px"
+          }
+        },
+        {
+          "value": "-11px",
+          "label": {
+            "en": "-11px"
+          }
+        },
+        {
+          "value": "-10px",
+          "label": {
+            "en": "-10px"
+          }
+        },
+        {
+          "value": "-9px",
+          "label": {
+            "en": "-9px"
+          }
+        },
+        {
+          "value": "-8px",
+          "label": {
+            "en": "-8px"
+          }
+        },
+        {
+          "value": "-7px",
+          "label": {
+            "en": "-7px"
+          }
+        },
+        {
+          "value": "-6px",
+          "label": {
+            "en": "-6px"
+          }
+        },
+        {
+          "value": "-5px",
+          "label": {
+            "en": "-5px"
+          }
+        },
+        {
+          "value": "-4px",
+          "label": {
+            "en": "-4px"
+          }
+        },
+        {
+          "value": "-3px",
+          "label": {
+            "en": "-3px"
+          }
+        },
+        {
+          "value": "-2px",
+          "label": {
+            "en": "-2px"
+          }
+        },
+        {
+          "value": "-1px",
+          "label": {
+            "en": "-1px"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "0",
+            "zh-CN": "0"
+          }
+        },
+        {
+          "value": "+1px",
+          "label": {
+            "en": "+1px"
+          }
+        },
+        {
+          "value": "+2px",
+          "label": {
+            "en": "+2px"
+          }
+        },
+        {
+          "value": "+3px",
+          "label": {
+            "en": "+3px"
+          }
+        },
+        {
+          "value": "+4px",
+          "label": {
+            "en": "+4px"
+          }
+        },
+        {
+          "value": "+5px",
+          "label": {
+            "en": "+5px"
+          }
+        },
+        {
+          "value": "+6px",
+          "label": {
+            "en": "+6px"
+          }
+        },
+        {
+          "value": "+7px",
+          "label": {
+            "en": "+7px"
+          }
+        },
+        {
+          "value": "+8px",
+          "label": {
+            "en": "+8px"
+          }
+        },
+        {
+          "value": "+9px",
+          "label": {
+            "en": "+9px"
+          }
+        },
+        {
+          "value": "+10px",
+          "label": {
+            "en": "+10px"
+          }
+        },
+        {
+          "value": "+11px",
+          "label": {
+            "en": "+11px"
+          }
+        },
+        {
+          "value": "+12px",
+          "label": {
+            "en": "+12px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_image_offset_cycles",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Horizontal Image Offset (GPU Cycles)",
+        "zh-CN": "水平图像偏移（GPU 周期）"
+      },
+      "description": {
+        "en": "Positive values move image to the right, negative values move image to the left. Only supported by the hardware renderers.",
+        "zh-CN": "正值将画面向右移动，负值将画面向左移动。仅硬件渲染器支持。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "-40",
+          "label": {
+            "en": "-40"
+          }
+        },
+        {
+          "value": "-39",
+          "label": {
+            "en": "-39"
+          }
+        },
+        {
+          "value": "-38",
+          "label": {
+            "en": "-38"
+          }
+        },
+        {
+          "value": "-37",
+          "label": {
+            "en": "-37"
+          }
+        },
+        {
+          "value": "-36",
+          "label": {
+            "en": "-36"
+          }
+        },
+        {
+          "value": "-35",
+          "label": {
+            "en": "-35"
+          }
+        },
+        {
+          "value": "-34",
+          "label": {
+            "en": "-34"
+          }
+        },
+        {
+          "value": "-33",
+          "label": {
+            "en": "-33"
+          }
+        },
+        {
+          "value": "-32",
+          "label": {
+            "en": "-32"
+          }
+        },
+        {
+          "value": "-31",
+          "label": {
+            "en": "-31"
+          }
+        },
+        {
+          "value": "-30",
+          "label": {
+            "en": "-30"
+          }
+        },
+        {
+          "value": "-29",
+          "label": {
+            "en": "-29"
+          }
+        },
+        {
+          "value": "-28",
+          "label": {
+            "en": "-28"
+          }
+        },
+        {
+          "value": "-27",
+          "label": {
+            "en": "-27"
+          }
+        },
+        {
+          "value": "-26",
+          "label": {
+            "en": "-26"
+          }
+        },
+        {
+          "value": "-25",
+          "label": {
+            "en": "-25"
+          }
+        },
+        {
+          "value": "-24",
+          "label": {
+            "en": "-24"
+          }
+        },
+        {
+          "value": "-23",
+          "label": {
+            "en": "-23"
+          }
+        },
+        {
+          "value": "-22",
+          "label": {
+            "en": "-22"
+          }
+        },
+        {
+          "value": "-21",
+          "label": {
+            "en": "-21"
+          }
+        },
+        {
+          "value": "-20",
+          "label": {
+            "en": "-20"
+          }
+        },
+        {
+          "value": "-19",
+          "label": {
+            "en": "-19"
+          }
+        },
+        {
+          "value": "-18",
+          "label": {
+            "en": "-18"
+          }
+        },
+        {
+          "value": "-17",
+          "label": {
+            "en": "-17"
+          }
+        },
+        {
+          "value": "-16",
+          "label": {
+            "en": "-16"
+          }
+        },
+        {
+          "value": "-15",
+          "label": {
+            "en": "-15"
+          }
+        },
+        {
+          "value": "-14",
+          "label": {
+            "en": "-14"
+          }
+        },
+        {
+          "value": "-13",
+          "label": {
+            "en": "-13"
+          }
+        },
+        {
+          "value": "-12",
+          "label": {
+            "en": "-12"
+          }
+        },
+        {
+          "value": "-11",
+          "label": {
+            "en": "-11"
+          }
+        },
+        {
+          "value": "-10",
+          "label": {
+            "en": "-10"
+          }
+        },
+        {
+          "value": "-9",
+          "label": {
+            "en": "-9"
+          }
+        },
+        {
+          "value": "-8",
+          "label": {
+            "en": "-8"
+          }
+        },
+        {
+          "value": "-7",
+          "label": {
+            "en": "-7"
+          }
+        },
+        {
+          "value": "-6",
+          "label": {
+            "en": "-6"
+          }
+        },
+        {
+          "value": "-5",
+          "label": {
+            "en": "-5"
+          }
+        },
+        {
+          "value": "-4",
+          "label": {
+            "en": "-4"
+          }
+        },
+        {
+          "value": "-3",
+          "label": {
+            "en": "-3"
+          }
+        },
+        {
+          "value": "-2",
+          "label": {
+            "en": "-2"
+          }
+        },
+        {
+          "value": "-1",
+          "label": {
+            "en": "-1"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0",
+            "zh-CN": "0"
+          }
+        },
+        {
+          "value": "+1",
+          "label": {
+            "en": "+1"
+          }
+        },
+        {
+          "value": "+2",
+          "label": {
+            "en": "+2"
+          }
+        },
+        {
+          "value": "+3",
+          "label": {
+            "en": "+3"
+          }
+        },
+        {
+          "value": "+4",
+          "label": {
+            "en": "+4"
+          }
+        },
+        {
+          "value": "+5",
+          "label": {
+            "en": "+5"
+          }
+        },
+        {
+          "value": "+6",
+          "label": {
+            "en": "+6"
+          }
+        },
+        {
+          "value": "+7",
+          "label": {
+            "en": "+7"
+          }
+        },
+        {
+          "value": "+8",
+          "label": {
+            "en": "+8"
+          }
+        },
+        {
+          "value": "+9",
+          "label": {
+            "en": "+9"
+          }
+        },
+        {
+          "value": "+10",
+          "label": {
+            "en": "+10"
+          }
+        },
+        {
+          "value": "+11",
+          "label": {
+            "en": "+11"
+          }
+        },
+        {
+          "value": "+12",
+          "label": {
+            "en": "+12"
+          }
+        },
+        {
+          "value": "+13",
+          "label": {
+            "en": "+13"
+          }
+        },
+        {
+          "value": "+14",
+          "label": {
+            "en": "+14"
+          }
+        },
+        {
+          "value": "+15",
+          "label": {
+            "en": "+15"
+          }
+        },
+        {
+          "value": "+16",
+          "label": {
+            "en": "+16"
+          }
+        },
+        {
+          "value": "+17",
+          "label": {
+            "en": "+17"
+          }
+        },
+        {
+          "value": "+18",
+          "label": {
+            "en": "+18"
+          }
+        },
+        {
+          "value": "+19",
+          "label": {
+            "en": "+19"
+          }
+        },
+        {
+          "value": "+20",
+          "label": {
+            "en": "+20"
+          }
+        },
+        {
+          "value": "+21",
+          "label": {
+            "en": "+21"
+          }
+        },
+        {
+          "value": "+22",
+          "label": {
+            "en": "+22"
+          }
+        },
+        {
+          "value": "+23",
+          "label": {
+            "en": "+23"
+          }
+        },
+        {
+          "value": "+24",
+          "label": {
+            "en": "+24"
+          }
+        },
+        {
+          "value": "+25",
+          "label": {
+            "en": "+25"
+          }
+        },
+        {
+          "value": "+26",
+          "label": {
+            "en": "+26"
+          }
+        },
+        {
+          "value": "+27",
+          "label": {
+            "en": "+27"
+          }
+        },
+        {
+          "value": "+28",
+          "label": {
+            "en": "+28"
+          }
+        },
+        {
+          "value": "+29",
+          "label": {
+            "en": "+29"
+          }
+        },
+        {
+          "value": "+30",
+          "label": {
+            "en": "+30"
+          }
+        },
+        {
+          "value": "+31",
+          "label": {
+            "en": "+31"
+          }
+        },
+        {
+          "value": "+32",
+          "label": {
+            "en": "+32"
+          }
+        },
+        {
+          "value": "+33",
+          "label": {
+            "en": "+33"
+          }
+        },
+        {
+          "value": "+34",
+          "label": {
+            "en": "+34"
+          }
+        },
+        {
+          "value": "+35",
+          "label": {
+            "en": "+35"
+          }
+        },
+        {
+          "value": "+36",
+          "label": {
+            "en": "+36"
+          }
+        },
+        {
+          "value": "+37",
+          "label": {
+            "en": "+37"
+          }
+        },
+        {
+          "value": "+38",
+          "label": {
+            "en": "+38"
+          }
+        },
+        {
+          "value": "+39",
+          "label": {
+            "en": "+39"
+          }
+        },
+        {
+          "value": "+40",
+          "label": {
+            "en": "+40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_initial_scanline",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Initial Scan Line - NTSC",
+        "zh-CN": "NTSC 初始扫描线"
+      },
+      "description": {
+        "en": "First displayed scan line when running NTSC content. Values greater than zero will reduce the height of output images by cropping pixels from the topmost edge. May be used to counteract letterboxing.",
+        "zh-CN": "运行 NTSC 内容时显示的起始扫描线。大于 0 的值会通过裁剪顶部边缘像素来降低输出画面高度。可用于消除上下黑边。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0 (Default)",
+            "zh-CN": "0 (默认)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_last_scanline",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Last Scan Line - NTSC",
+        "zh-CN": "最后扫描线 - NTSC"
+      },
+      "description": {
+        "en": "Last displayed scan line when running NTSC content. Values less than 239 will reduce the height of output images by cropping pixels from the bottommost edge. May be used to counteract letterboxing.",
+        "zh-CN": "运行 NTSC 内容时显示的终止扫描线。小于 239 的值会通过裁剪底部边缘像素来降低输出画面高度。可用于消除上下黑边。"
+      },
+      "default": "239",
+      "choices": [
+        {
+          "value": "210",
+          "label": {
+            "en": "210"
+          }
+        },
+        {
+          "value": "211",
+          "label": {
+            "en": "211"
+          }
+        },
+        {
+          "value": "212",
+          "label": {
+            "en": "212"
+          }
+        },
+        {
+          "value": "213",
+          "label": {
+            "en": "213"
+          }
+        },
+        {
+          "value": "214",
+          "label": {
+            "en": "214"
+          }
+        },
+        {
+          "value": "215",
+          "label": {
+            "en": "215"
+          }
+        },
+        {
+          "value": "216",
+          "label": {
+            "en": "216"
+          }
+        },
+        {
+          "value": "217",
+          "label": {
+            "en": "217"
+          }
+        },
+        {
+          "value": "218",
+          "label": {
+            "en": "218"
+          }
+        },
+        {
+          "value": "219",
+          "label": {
+            "en": "219"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220"
+          }
+        },
+        {
+          "value": "221",
+          "label": {
+            "en": "221"
+          }
+        },
+        {
+          "value": "222",
+          "label": {
+            "en": "222"
+          }
+        },
+        {
+          "value": "223",
+          "label": {
+            "en": "223"
+          }
+        },
+        {
+          "value": "224",
+          "label": {
+            "en": "224"
+          }
+        },
+        {
+          "value": "225",
+          "label": {
+            "en": "225"
+          }
+        },
+        {
+          "value": "226",
+          "label": {
+            "en": "226"
+          }
+        },
+        {
+          "value": "227",
+          "label": {
+            "en": "227"
+          }
+        },
+        {
+          "value": "228",
+          "label": {
+            "en": "228"
+          }
+        },
+        {
+          "value": "229",
+          "label": {
+            "en": "229"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "231",
+          "label": {
+            "en": "231"
+          }
+        },
+        {
+          "value": "232",
+          "label": {
+            "en": "232"
+          }
+        },
+        {
+          "value": "233",
+          "label": {
+            "en": "233"
+          }
+        },
+        {
+          "value": "234",
+          "label": {
+            "en": "234"
+          }
+        },
+        {
+          "value": "235",
+          "label": {
+            "en": "235"
+          }
+        },
+        {
+          "value": "236",
+          "label": {
+            "en": "236"
+          }
+        },
+        {
+          "value": "237",
+          "label": {
+            "en": "237"
+          }
+        },
+        {
+          "value": "238",
+          "label": {
+            "en": "238"
+          }
+        },
+        {
+          "value": "239",
+          "label": {
+            "en": "239 (Default)",
+            "zh-CN": "239（默认）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_initial_scanline_pal",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Initial Scan Line - PAL",
+        "zh-CN": "初始扫描线 - PAL"
+      },
+      "description": {
+        "en": "First displayed scan line when running PAL content. Values greater than zero will reduce the height of output images by cropping pixels from the topmost edge. May be used to counteract letterboxing.",
+        "zh-CN": "运行 PAL 内容时显示的起始扫描线。大于 0 的值会通过裁剪顶部边缘像素来降低输出画面高度。可用于消除上下黑边。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0 (Default)",
+            "zh-CN": "0 (默认)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_psx_hw_last_scanline_pal",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Last Scan Line - PAL",
+        "zh-CN": "最后扫描线 - PAL"
+      },
+      "description": {
+        "en": "Last displayed scan line when running PAL content. Values below 287 will reduce the height of output images by cropping pixels from the bottommost edge. May be used to counteract letterboxing.",
+        "zh-CN": "运行 PAL 内容时显示的终止扫描线。小于 287 的值会通过裁剪底部边缘像素来降低输出画面高度。可用于消除上下黑边。"
+      },
+      "default": "287",
+      "choices": [
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "231",
+          "label": {
+            "en": "231"
+          }
+        },
+        {
+          "value": "232",
+          "label": {
+            "en": "232"
+          }
+        },
+        {
+          "value": "233",
+          "label": {
+            "en": "233"
+          }
+        },
+        {
+          "value": "234",
+          "label": {
+            "en": "234"
+          }
+        },
+        {
+          "value": "235",
+          "label": {
+            "en": "235"
+          }
+        },
+        {
+          "value": "236",
+          "label": {
+            "en": "236"
+          }
+        },
+        {
+          "value": "237",
+          "label": {
+            "en": "237"
+          }
+        },
+        {
+          "value": "238",
+          "label": {
+            "en": "238"
+          }
+        },
+        {
+          "value": "239",
+          "label": {
+            "en": "239"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "241",
+          "label": {
+            "en": "241"
+          }
+        },
+        {
+          "value": "242",
+          "label": {
+            "en": "242"
+          }
+        },
+        {
+          "value": "243",
+          "label": {
+            "en": "243"
+          }
+        },
+        {
+          "value": "244",
+          "label": {
+            "en": "244"
+          }
+        },
+        {
+          "value": "245",
+          "label": {
+            "en": "245"
+          }
+        },
+        {
+          "value": "246",
+          "label": {
+            "en": "246"
+          }
+        },
+        {
+          "value": "247",
+          "label": {
+            "en": "247"
+          }
+        },
+        {
+          "value": "248",
+          "label": {
+            "en": "248"
+          }
+        },
+        {
+          "value": "249",
+          "label": {
+            "en": "249"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "251",
+          "label": {
+            "en": "251"
+          }
+        },
+        {
+          "value": "252",
+          "label": {
+            "en": "252"
+          }
+        },
+        {
+          "value": "253",
+          "label": {
+            "en": "253"
+          }
+        },
+        {
+          "value": "254",
+          "label": {
+            "en": "254"
+          }
+        },
+        {
+          "value": "255",
+          "label": {
+            "en": "255"
+          }
+        },
+        {
+          "value": "256",
+          "label": {
+            "en": "256"
+          }
+        },
+        {
+          "value": "257",
+          "label": {
+            "en": "257"
+          }
+        },
+        {
+          "value": "258",
+          "label": {
+            "en": "258"
+          }
+        },
+        {
+          "value": "259",
+          "label": {
+            "en": "259"
+          }
+        },
+        {
+          "value": "260",
+          "label": {
+            "en": "260"
+          }
+        },
+        {
+          "value": "261",
+          "label": {
+            "en": "261"
+          }
+        },
+        {
+          "value": "262",
+          "label": {
+            "en": "262"
+          }
+        },
+        {
+          "value": "263",
+          "label": {
+            "en": "263"
+          }
+        },
+        {
+          "value": "264",
+          "label": {
+            "en": "264"
+          }
+        },
+        {
+          "value": "265",
+          "label": {
+            "en": "265"
+          }
+        },
+        {
+          "value": "266",
+          "label": {
+            "en": "266"
+          }
+        },
+        {
+          "value": "267",
+          "label": {
+            "en": "267"
+          }
+        },
+        {
+          "value": "268",
+          "label": {
+            "en": "268"
+          }
+        },
+        {
+          "value": "269",
+          "label": {
+            "en": "269"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270"
+          }
+        },
+        {
+          "value": "271",
+          "label": {
+            "en": "271"
+          }
+        },
+        {
+          "value": "272",
+          "label": {
+            "en": "272"
+          }
+        },
+        {
+          "value": "273",
+          "label": {
+            "en": "273"
+          }
+        },
+        {
+          "value": "274",
+          "label": {
+            "en": "274"
+          }
+        },
+        {
+          "value": "275",
+          "label": {
+            "en": "275"
+          }
+        },
+        {
+          "value": "276",
+          "label": {
+            "en": "276"
+          }
+        },
+        {
+          "value": "277",
+          "label": {
+            "en": "277"
+          }
+        },
+        {
+          "value": "278",
+          "label": {
+            "en": "278"
+          }
+        },
+        {
+          "value": "279",
+          "label": {
+            "en": "279"
+          }
+        },
+        {
+          "value": "280",
+          "label": {
+            "en": "280"
+          }
+        },
+        {
+          "value": "281",
+          "label": {
+            "en": "281"
+          }
+        },
+        {
+          "value": "282",
+          "label": {
+            "en": "282"
+          }
+        },
+        {
+          "value": "283",
+          "label": {
+            "en": "283"
+          }
+        },
+        {
+          "value": "284",
+          "label": {
+            "en": "284"
+          }
+        },
+        {
+          "value": "285",
+          "label": {
+            "en": "285"
+          }
+        },
+        {
+          "value": "286",
+          "label": {
+            "en": "286"
+          }
+        },
+        {
+          "value": "287",
+          "label": {
+            "en": "287 (Default)",
+            "zh-CN": "287（默认）"
+          }
+        }
+      ]
+    }
+  ]
+}

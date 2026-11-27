@@ -1,0 +1,1144 @@
+{
+  "groups": {
+    "system": {
+      "title": "System and compatibility",
+      "description": "Console model, firmware and compatibility behavior. Keep the default unless the content needs a specific mode."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Rendering, scaling, colors and display layout. Higher quality settings may cost performance."
+    },
+    "performance": {
+      "title": "Performance and timing",
+      "description": "CPU execution, frame skipping and timing. Change one option at a time and check stability."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Controllers, pointers and button behavior. Use settings matching the game and connected device."
+    },
+    "gliden64": {
+      "title": "GLideN64 renderer",
+      "description": "Hardware rendering, texture filters and framebuffer effects. These settings only apply when GLideN64 is selected and the host supports its graphics interface."
+    },
+    "parallel-rdp": {
+      "title": "ParaLLEl-RDP renderer",
+      "description": "Low-level graphics rendering and the VI display stage. Requires a compatible graphics interface; internal scaling and VI filters change clarity and cost."
+    },
+    "angrylion": {
+      "title": "Angrylion renderer",
+      "description": "CPU-based rendering focused on accurate N64 output. Filters and threading trade speed against the original display behavior."
+    }
+  },
+  "options": {
+    "mupen64plus-rdp-plugin": {
+      "title": "RDP Plugin",
+      "choices": {
+        "angrylion": "Angrylion",
+        "parallel": "ParaLLEl-RDP",
+        "gliden64": "GLideN64"
+      },
+      "description": "Select a RDP Plugin, use Angrylion (if available) for best compability, GLideN64 for Performance"
+    },
+    "mupen64plus-43screensize": {
+      "title": "4:3 Resolution",
+      "choices": {
+        "320x240": "320x240",
+        "640x480": "640x480",
+        "960x720": "960x720",
+        "1280x960": "1280x960",
+        "1440x1080": "1440x1080",
+        "1600x1200": "1600x1200",
+        "1920x1440": "1920x1440",
+        "2240x1680": "2240x1680",
+        "2560x1920": "2560x1920",
+        "2880x2160": "2880x2160",
+        "3200x2400": "3200x2400",
+        "3520x2640": "3520x2640",
+        "3840x2880": "3840x2880"
+      },
+      "description": "(GLN64) Select Render Viewport dimensions (4:3)."
+    },
+    "mupen64plus-169screensize": {
+      "title": "Wide Resolution",
+      "choices": {
+        "640x360": "640x360 (16:9)",
+        "960x540": "960x540 (16:9)",
+        "1280x720": "1280x720 (16:9)",
+        "1706x720": "1706x720 (64:27)",
+        "1366x768": "1366x768 (16:9)",
+        "1920x810": "1920x810 (64:27)",
+        "1920x1080": "1920x1080 (16:9)",
+        "2560x1080": "2560x1080 (64:27)",
+        "2560x1440": "2560x1440 (16:9)",
+        "3414x1440": "3414x1440 (64:27)",
+        "3840x2160": "3840x2160 (16:9)",
+        "4096x2160": "4096x2160 (17:9)",
+        "5120x1440": "5120x1440 (32:9)",
+        "5120x2160": "5120x2160 (64:27)",
+        "7680x3240": "7680x3240 (64:27)",
+        "7680x4320": "7680x4320 (16:9)",
+        "7680x2160": "7680x2160 (32:9)",
+        "10240x4320": "10240x4320 (64:27)"
+      },
+      "description": "(GLN64) Select Render Viewport dimensions for wider resolutions."
+    },
+    "mupen64plus-aspect": {
+      "title": "Aspect Ratio",
+      "choices": {
+        "4:3": "Original (4:3)",
+        "16:9": "Wide (Stretched)",
+        "16:9 adjusted": "Wide (Adjusted)"
+      },
+      "description": "(GLN64) Select the aspect ratio. 'adjusted' means essentially Widescreen hacks."
+    },
+    "mupen64plus-EnableNativeResFactor": {
+      "title": "Native Resolution Factor",
+      "choices": {
+        "0": "Disabled",
+        "1": "1x",
+        "2": "2x",
+        "3": "3x",
+        "4": "4x",
+        "5": "5x",
+        "6": "6x",
+        "7": "7x",
+        "8": "8x"
+      },
+      "description": "(GLN64) Render at N times the native resolution."
+    },
+    "mupen64plus-ThreadedRenderer": {
+      "title": "Threaded Renderer",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "(GLN64) Use the Threaded Renderer, improves performance but increases input lag."
+    },
+    "mupen64plus-BilinearMode": {
+      "title": "Bilinear filtering mode",
+      "choices": {
+        "3point": "3point",
+        "standard": "standard"
+      },
+      "description": "(GLN64) Select a Bilinear filtering method, 3point is the original system specific way."
+    },
+    "mupen64plus-HybridFilter": {
+      "title": "Hybrid Filter",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "(GLN64) Hybrid integer scaling filter, this can be slow with low-end GPUs."
+    },
+    "mupen64plus-DitheringPattern": {
+      "title": "Dithering",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "(GLN64) Applies dithering pattern to output image."
+    },
+    "mupen64plus-DitheringQuantization": {
+      "title": "Dithering Quantization",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "(GLN64) Dither with color quantization."
+    },
+    "mupen64plus-RDRAMImageDitheringMode": {
+      "title": "Image Dithering Mode",
+      "choices": {
+        "False": "Disabled",
+        "Bayer": "Bayer",
+        "MagicSquare": "Magic Square",
+        "BlueNoise": "Blue Noise"
+      },
+      "description": "(GLN64) Dithering mode for image in RDRAM."
+    },
+    "mupen64plus-MultiSampling": {
+      "title": "MSAA level",
+      "choices": {
+        "0": "0",
+        "2": "2",
+        "4": "4",
+        "8": "8",
+        "16": "16"
+      },
+      "description": "(GLN64) Anti-Aliasing level (0 = disabled)."
+    },
+    "mupen64plus-FXAA": {
+      "title": "FXAA",
+      "choices": {
+        "0": "0",
+        "1": "1"
+      },
+      "description": "(GLN64) Fast Approximate Anti-Aliasing shader, moderately blur textures (0 = disabled)."
+    },
+    "mupen64plus-EnableLODEmulation": {
+      "title": "LOD Emulation",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Calculate per-pixel Level Of Details to select texture mip levels and blend them with each other using LOD fraction."
+    },
+    "mupen64plus-EnableFBEmulation": {
+      "title": "Framebuffer Emulation",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Frame/depth buffer emulation. Disabling it can shorten input lag for particular games, but also break some special effects."
+    },
+    "mupen64plus-EnableCopyAuxToRDRAM": {
+      "title": "Copy auxiliary buffers to RDRAM",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Copy auxiliary buffers to RDRAM (fixes some Game artifacts like Paper Mario Intro)."
+    },
+    "mupen64plus-EnableCopyColorToRDRAM": {
+      "title": "Color buffer to RDRAM",
+      "choices": {
+        "Off": "Off",
+        "Sync": "Sync",
+        "Async": "DoubleBuffer",
+        "TripleBuffer": "TripleBuffer"
+      },
+      "description": "(GLN64) Color buffer copy to RDRAM (Off will trade compatibility for Performance)."
+    },
+    "mupen64plus-EnableCopyColorFromRDRAM": {
+      "title": "Enable color buffer copy from RDRAM",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Enable color buffer copy from RDRAM."
+    },
+    "mupen64plus-EnableCopyDepthToRDRAM": {
+      "title": "Depth buffer to RDRAM",
+      "choices": {
+        "Off": "Off",
+        "Software": "Software",
+        "FromMem": "FromMem"
+      },
+      "description": "(GLN64) Depth buffer copy to RDRAM (Off will trade compatibility for Performance)."
+    },
+    "mupen64plus-BackgroundMode": {
+      "title": "Background Mode",
+      "choices": {
+        "Stripped": "Stripped",
+        "OnePiece": "OnePiece"
+      },
+      "description": "(GLN64) Render backgrounds mode (HLE only). One piece (fast), Stripped (precise)."
+    },
+    "mupen64plus-EnableHWLighting": {
+      "title": "Hardware per-pixel lighting",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Standard per-vertex lighting when disabled. Slightly different rendering."
+    },
+    "mupen64plus-CorrectTexrectCoords": {
+      "title": "Continuous texrect coords",
+      "choices": {
+        "Off": "Off",
+        "Auto": "Auto",
+        "Force": "Force"
+      },
+      "description": "(GLN64) Make texrect coordinates continuous to avoid black lines between them."
+    },
+    "mupen64plus-EnableInaccurateTextureCoordinates": {
+      "title": "Enable inaccurate texture coordinates",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Enables inaccurate texture coordinate calculations. This can improve performance and texture pack compatibity at the cost of accuracy."
+    },
+    "mupen64plus-EnableTexCoordBounds": {
+      "title": "Enable native-res boundaries for texture coordinates",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Bound texture rectangle texture coordinates to the values they take in native resolutions. It prevents garbage due to fetching out of texture bounds, but can result in hard edges."
+    },
+    "mupen64plus-EnableNativeResTexrects": {
+      "title": "Native res. 2D texrects",
+      "choices": {
+        "Disabled": "Disabled",
+        "Unoptimized": "Unoptimized",
+        "Optimized": "Optimized"
+      },
+      "description": "(GLN64) Render 2D texrects in native resolution to fix misalignment between parts of 2D image (example: Mario Kart driver selection portraits)."
+    },
+    "mupen64plus-EnableLegacyBlending": {
+      "title": "Less accurate blending mode",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Do not use shaders to emulate N64 blending modes. Works faster on slow GPU. Can cause glitches."
+    },
+    "mupen64plus-EnableFragmentDepthWrite": {
+      "title": "GPU shader depth write",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Enable writing of fragment depth. Some mobile GPUs do not support it, thus it's optional. Leave enabled."
+    },
+    "mupen64plus-EnableN64DepthCompare": {
+      "title": "N64 Depth Compare",
+      "choices": {
+        "False": "Off",
+        "True": "Fast",
+        "Compatible": "Compatible"
+      },
+      "description": "(GLN64) Enable N64 depth compare instead of OpenGL standard one. Experimental, Fast mode will have more glitches."
+    },
+    "mupen64plus-EnableShadersStorage": {
+      "title": "Cache GPU Shaders",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Use persistent storage for compiled shaders."
+    },
+    "mupen64plus-EnableTextureCache": {
+      "title": "Cache Textures",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Save texture cache to hard disk."
+    },
+    "mupen64plus-EnableOverscan": {
+      "title": "Overscan",
+      "choices": {
+        "Disabled": "Disabled",
+        "Enabled": "Enabled"
+      },
+      "description": "(GLN64) Crop black borders from the overscan region around the screen."
+    },
+    "mupen64plus-OverscanTop": {
+      "title": "Overscan Offset (Top)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "(GLN64) Overscan Top Offset."
+    },
+    "mupen64plus-OverscanLeft": {
+      "title": "Overscan Offset (Left)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "(GLN64) Overscan Left Offset."
+    },
+    "mupen64plus-OverscanRight": {
+      "title": "Overscan Offset (Right)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "(GLN64) Overscan Right Offset."
+    },
+    "mupen64plus-OverscanBottom": {
+      "title": "Overscan Offset (Bottom)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      },
+      "description": "(GLN64) Overscan Bottom Offset."
+    },
+    "mupen64plus-MaxHiResTxVramLimit": {
+      "title": "Max High-Res VRAM Limit",
+      "choices": {
+        "0": "0",
+        "500": "500",
+        "1000": "1000",
+        "1500": "1500",
+        "2000": "2000",
+        "2500": "2500",
+        "3000": "3000",
+        "3500": "3500",
+        "4000": "4000"
+      },
+      "description": "(GLN64) Limit High-Res textures size in VRAM (in MB, 0 = no limit)."
+    },
+    "mupen64plus-MaxTxCacheSize": {
+      "title": "Max texture cache size",
+      "choices": {
+        "1500": "1500",
+        "4000": "4000",
+        "8000": "8000"
+      },
+      "description": "(GLN64) Set Max texture cache size (in elements). Reduce it if you experience black textures leading to a crash."
+    },
+    "mupen64plus-txFilterMode": {
+      "title": "Texture filter",
+      "choices": {
+        "None": "None",
+        "Smooth filtering 1": "Smooth filtering 1",
+        "Smooth filtering 2": "Smooth filtering 2",
+        "Smooth filtering 3": "Smooth filtering 3",
+        "Smooth filtering 4": "Smooth filtering 4",
+        "Sharp filtering 1": "Sharp filtering 1",
+        "Sharp filtering 2": "Sharp filtering 2"
+      },
+      "description": "(GLN64) Select Texture Filtering mode."
+    },
+    "mupen64plus-txEnhancementMode": {
+      "title": "Texture Enhancement",
+      "choices": {
+        "None": "None",
+        "As Is": "As Is",
+        "X2": "X2",
+        "X2SAI": "X2SAI",
+        "HQ2X": "HQ2X",
+        "HQ2XS": "HQ2XS",
+        "LQ2X": "LQ2X",
+        "LQ2XS": "LQ2XS",
+        "HQ4X": "HQ4X",
+        "2xBRZ": "2xBRZ",
+        "3xBRZ": "3xBRZ",
+        "4xBRZ": "4xBRZ",
+        "5xBRZ": "5xBRZ",
+        "6xBRZ": "6xBRZ"
+      },
+      "description": "(GLN64) Various Texture Filters ('As-Is' will just cache)."
+    },
+    "mupen64plus-txFilterIgnoreBG": {
+      "title": "Don't filter background textures",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Ignore filtering for Background Textures."
+    },
+    "mupen64plus-txHiresEnable": {
+      "title": "Use High-Res textures",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Enable High-Res Texture packs if available."
+    },
+    "mupen64plus-txCacheCompression": {
+      "title": "Use High-Res Texture Cache Compression",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Compress created texture caches."
+    },
+    "mupen64plus-txHiresFullAlphaChannel": {
+      "title": "Use High-Res Full Alpha Channel",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) This should be enabled unless it's a old RICE Texture pack."
+    },
+    "mupen64plus-EnableEnhancedTextureStorage": {
+      "title": "Use enhanced Texture Storage",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Use in addition to Texture cache, will use lazy loading and trade memory consumption against loading speeds."
+    },
+    "mupen64plus-EnableHiResAltCRC": {
+      "title": "Use alternative method for High-Res Checksums",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Use an alternative method for High-Res paletted textures CRC calculations."
+    },
+    "mupen64plus-EnableEnhancedHighResStorage": {
+      "title": "Use enhanced Hi-Res Storage",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "(GLN64) Use in addition to High-Res textures, will use lazy loading and trade memory consumption against loading speeds."
+    },
+    "mupen64plus-GLideN64IniBehaviour": {
+      "title": "INI Behaviour",
+      "choices": {
+        "late": "Prioritize INI over Core Options",
+        "early": "Prioritize Core Options over INI",
+        "disabled": "Disable INI"
+      },
+      "description": "(GLN64) Specifies INI Settings behaviour. This should really only contain essential options. Changing this can and will break ROM's, if the correct options aren't set manually. Some options may only be set via INI (fbInfoDisabled)."
+    },
+    "mupen64plus-parallel-rdp-synchronous": {
+      "title": "(ParaLLEl-RDP) Synchronous RDP",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Enable full accuracy for CPU accessed frame buffers."
+    },
+    "mupen64plus-parallel-rdp-overscan": {
+      "title": "(ParaLLEl-RDP) Crop overscan",
+      "choices": {
+        "0": "0",
+        "2": "2",
+        "4": "4",
+        "6": "6",
+        "8": "8",
+        "10": "10",
+        "12": "12",
+        "14": "14",
+        "16": "16",
+        "18": "18",
+        "20": "20",
+        "22": "22",
+        "24": "24",
+        "26": "26",
+        "28": "28",
+        "30": "30",
+        "32": "32",
+        "34": "34",
+        "36": "36",
+        "38": "38",
+        "40": "40",
+        "42": "42",
+        "44": "44",
+        "46": "46",
+        "48": "48",
+        "50": "50",
+        "52": "52",
+        "54": "54",
+        "56": "56",
+        "58": "58",
+        "60": "60",
+        "62": "62",
+        "64": "64"
+      },
+      "description": "Crop pixels around edge of screen."
+    },
+    "mupen64plus-parallel-rdp-divot-filter": {
+      "title": "(ParaLLEl-RDP) VI Divot filter",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Allow VI divot filter, cleans up stray black pixels."
+    },
+    "mupen64plus-parallel-rdp-gamma-dither": {
+      "title": "(ParaLLEl-RDP) VI Gamma dither",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Allow VI gamma dither."
+    },
+    "mupen64plus-parallel-rdp-vi-aa": {
+      "title": "(ParaLLEl-RDP) VI anti-aliasing",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Allow VI anti-aliased fetch filter, smooths polygon edges."
+    },
+    "mupen64plus-parallel-rdp-vi-bilinear": {
+      "title": "(ParaLLEl-RDP) VI bilinear",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Allow VI bilinear scaling on scanout."
+    },
+    "mupen64plus-parallel-rdp-dither-filter": {
+      "title": "(ParaLLEl-RDP) VI dither filter",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Allow VI de-dither filter, recovers significant color depth."
+    },
+    "mupen64plus-parallel-rdp-upscaling": {
+      "title": "(ParaLLEl-RDP) Upscaling factor (restart)",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x"
+      },
+      "description": "Apply internal upscaling factor."
+    },
+    "mupen64plus-parallel-rdp-super-sampled-read-back": {
+      "title": "(ParaLLEl-RDP) SSAA framebuffer effects (restart)",
+      "choices": {
+        "False": "Disabled",
+        "True": "Enabled"
+      },
+      "description": "Super sample framebuffer effects. May introduce artifacts."
+    },
+    "mupen64plus-parallel-rdp-super-sampled-read-back-dither": {
+      "title": "(ParaLLEl-RDP) Dither SSAA framebuffer effects (restart)",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "Dither super sampled framebuffer effects."
+    },
+    "mupen64plus-parallel-rdp-downscaling": {
+      "title": "(ParaLLEl-RDP) Downsampling factor",
+      "choices": {
+        "disable": "disable",
+        "1/2": "1/2",
+        "1/4": "1/4",
+        "1/8": "1/8"
+      },
+      "description": "Downscales output after VI, equivalent to SSAA."
+    },
+    "mupen64plus-parallel-rdp-native-texture-lod": {
+      "title": "(ParaLLEl-RDP) Native texture LOD",
+      "choices": {
+        "False": "Disabled",
+        "True": "Enabled"
+      },
+      "description": "Use native texture LOD computation when upscaling, effectively a LOD bias."
+    },
+    "mupen64plus-parallel-rdp-native-tex-rect": {
+      "title": "(ParaLLEl-RDP) Native resolution TEX_RECT",
+      "choices": {
+        "True": "Enabled",
+        "False": "Disabled"
+      },
+      "description": "TEX_RECT primitives should generally be rendered at native resolution to avoid seams."
+    },
+    "mupen64plus-parallel-rdp-deinterlace-method": {
+      "title": "(ParaLLEl-RDP) Deinterlacing method",
+      "choices": {
+        "Bob": "Bob",
+        "Weave": "Weave"
+      },
+      "description": "Weave should only be used with 1x scaling factor and special CRT shaders."
+    },
+    "mupen64plus-angrylion-vioverlay": {
+      "title": "VI Overlay",
+      "choices": {
+        "Filtered": "Filtered",
+        "AA+Blur": "AA+Blur",
+        "AA+Dedither": "AA+Dedither",
+        "AA only": "AA only",
+        "Unfiltered": "Unfiltered",
+        "Depth": "Depth",
+        "Coverage": "Coverage"
+      },
+      "description": "(AL) Select VI Overlay filtering. 'Filtered' is the original system rendering."
+    },
+    "mupen64plus-angrylion-sync": {
+      "title": "Thread sync level",
+      "choices": {
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High"
+      },
+      "description": "(AL) Select Sync level (trades accuracy for performance)."
+    },
+    "mupen64plus-angrylion-multithread": {
+      "title": "Multi-threading",
+      "choices": {
+        "all threads": "all threads",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "75": "75"
+      },
+      "description": "(AL) Default 'all threads' is prefered to have it match your Physical CPU Core count. '1' should behave as the original angrylion, possibly fixing some bugs."
+    },
+    "mupen64plus-angrylion-overscan": {
+      "title": "Hide overscan",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "(AL) Hide overscan borders."
+    },
+    "mupen64plus-cpucore": {
+      "title": "CPU Core",
+      "choices": {
+        "pure_interpreter": "Pure Interpreter",
+        "cached_interpreter": "Cached Interpreter"
+      },
+      "description": "Select the R4300 CPU Backend, use Interpreter for best compability"
+    },
+    "mupen64plus-rsp-plugin": {
+      "title": "RSP Plugin",
+      "choices": {
+        "cxd4": "CXD4",
+        "parallel": "ParaLLEl",
+        "hle": "HLE"
+      },
+      "description": "Select a RSP Plugin, use HLE for best performance, ParaLLEl for best LLE Performance and CXD4 as LLE fallback"
+    },
+    "mupen64plus-FrameDuping": {
+      "title": "Frame Duplication",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "Enable Frame duplication to improve smoothing on low-end. Different from frameskip."
+    },
+    "mupen64plus-Framerate": {
+      "title": "Framerate",
+      "choices": {
+        "Original": "Original",
+        "Fullspeed": "Fullspeed"
+      },
+      "description": "Fullspeed will enforce Count per Op 1 and FBEmu settings, this will break some games!"
+    },
+    "mupen64plus-virefresh": {
+      "title": "VI Refresh (Overclock)",
+      "choices": {
+        "Auto": "Auto",
+        "1500": "1500",
+        "2200": "2200"
+      },
+      "description": "Select a VI Refresh clock, Auto does not impact behaviour, other values override CountPerScanline."
+    },
+    "mupen64plus-ForceDisableExtraMem": {
+      "title": "Disable Expansion Pak",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "Force disable Expansion Pak (might improve performance for some games while reducing emulation accuracy, will break games that require it)."
+    },
+    "mupen64plus-IgnoreTLBExceptions": {
+      "title": "Ignore emulated TLB Exceptions",
+      "choices": {
+        "False": "Don't Ignore",
+        "OnlyNotEnabled": "Ignore TLB Exceptions if not using TLB",
+        "AlwaysIgnoreTLB": "Always Ignore TLB Exceptions"
+      },
+      "description": "(HACK) Ignore emulated TLB Exceptions, this might fix some broken romhacks. This option might be removed in the future."
+    },
+    "mupen64plus-CountPerOp": {
+      "title": "Count Per Op",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5"
+      },
+      "description": "Count per Op is used to approximate the Counter reg, 0 will use the embedded Database (or default to 2). Changing this will break stuff!"
+    },
+    "mupen64plus-CountPerOpDenomPot": {
+      "title": "Count Per Op Divider (Overclock)",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11"
+      },
+      "description": "Denominator for Count per Op (allowing sub-1 Count per Op in practice). Changing this can break stuff!"
+    },
+    "mupen64plus-astick-deadzone": {
+      "title": "Analog Deadzone (percent)",
+      "choices": {
+        "0": "0",
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30"
+      },
+      "description": "Size of the non responsive area around an analog stick."
+    },
+    "mupen64plus-astick-sensitivity": {
+      "title": "Analog Sensitivity (percent)",
+      "choices": {
+        "50": "50",
+        "55": "55",
+        "60": "60",
+        "65": "65",
+        "70": "70",
+        "75": "75",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95",
+        "100": "100",
+        "105": "105",
+        "110": "110",
+        "115": "115",
+        "120": "120",
+        "125": "125",
+        "130": "130",
+        "135": "135",
+        "140": "140",
+        "145": "145",
+        "150": "150"
+      },
+      "description": "Adjust how far the stick needs to be moved to reach its max value."
+    },
+    "mupen64plus-r-cbutton": {
+      "title": "Right C Button",
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "description": "Select Right C Button mapping."
+    },
+    "mupen64plus-l-cbutton": {
+      "title": "Left C Button",
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "description": "Select Left C Button mapping."
+    },
+    "mupen64plus-d-cbutton": {
+      "title": "Down C Button",
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "description": "Select Down C Button mapping."
+    },
+    "mupen64plus-u-cbutton": {
+      "title": "Up C Button",
+      "choices": {
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4"
+      },
+      "description": "Select Up C Button mapping."
+    },
+    "mupen64plus-alt-map": {
+      "title": "Independent C-button Controls",
+      "choices": {
+        "False": "False",
+        "True": "True"
+      },
+      "description": "Use an alternate control scheme, useful for some 3rdparty controllers."
+    },
+    "mupen64plus-pak1": {
+      "title": "Player 1 Pak",
+      "choices": {
+        "none": "none",
+        "memory": "memory",
+        "rumble": "rumble",
+        "transfer": "transfer"
+      },
+      "description": "Select Player 1 Controller Pak."
+    },
+    "mupen64plus-pak2": {
+      "title": "Player 2 Pak",
+      "choices": {
+        "none": "none",
+        "memory": "memory",
+        "rumble": "rumble",
+        "transfer": "transfer"
+      },
+      "description": "Select Player 2 Controller Pak."
+    },
+    "mupen64plus-pak3": {
+      "title": "Player 3 Pak",
+      "choices": {
+        "none": "none",
+        "memory": "memory",
+        "rumble": "rumble",
+        "transfer": "transfer"
+      },
+      "description": "Select Player 3 Controller Pak."
+    },
+    "mupen64plus-pak4": {
+      "title": "Player 4 Pak",
+      "choices": {
+        "none": "none",
+        "memory": "memory",
+        "rumble": "rumble",
+        "transfer": "transfer"
+      },
+      "description": "Select Player 4 Controller Pak."
+    }
+  }
+}

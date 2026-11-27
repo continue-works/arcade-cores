@@ -1,0 +1,922 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Configure region / base hardware selection / ROM mapping / Sega CD RAM cart."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Configure aspect ratio / LCD filter / video renderer."
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio"
+      },
+      "description": {
+        "en": "Configure sample rate / emulated audio devices / low pass filter / FM chip type."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Configure input devices."
+      }
+    },
+    {
+      "id": "performance",
+      "title": {
+        "en": "Performance"
+      },
+      "description": {
+        "en": "Configure frameskipping parameters."
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks"
+      },
+      "description": {
+        "en": "Configure sprite limit removal / processor overclocking."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "picodrive_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System Region"
+      },
+      "description": {
+        "en": "Specify which region the system is from. 'PAL'/'Europe' is 50hz while 'NTSC'/'US' is 60hz. Games may run faster or slower than normal (or produce errors) if the incorrect region is selected."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Japan NTSC",
+          "label": {
+            "en": "Japan NTSC"
+          }
+        },
+        {
+          "value": "Japan PAL",
+          "label": {
+            "en": "Japan PAL"
+          }
+        },
+        {
+          "value": "US",
+          "label": {
+            "en": "US"
+          }
+        },
+        {
+          "value": "Europe",
+          "label": {
+            "en": "Europe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_smstype",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Master System Type"
+      },
+      "description": {
+        "en": "Choose which type of hardware (SMS or Game Gear) the core should emulate when running Master System content."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Game Gear",
+          "label": {
+            "en": "Game Gear"
+          }
+        },
+        {
+          "value": "Master System",
+          "label": {
+            "en": "Master System"
+          }
+        },
+        {
+          "value": "SG-1000",
+          "label": {
+            "en": "SG-1000"
+          }
+        },
+        {
+          "value": "SC-3000",
+          "label": {
+            "en": "SC-3000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_smsmapper",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Master System ROM Mapping"
+      },
+      "description": {
+        "en": "Choose which ROM mapper the core should apply. 'Auto' will work for a wide range of content, but in some cases automatic detection fails."
+      },
+      "default": "Auto",
+      "choices": [
+        {
+          "value": "Auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "Sega",
+          "label": {
+            "en": "Sega"
+          }
+        },
+        {
+          "value": "Codemasters",
+          "label": {
+            "en": "Codemasters"
+          }
+        },
+        {
+          "value": "Korea",
+          "label": {
+            "en": "Korea"
+          }
+        },
+        {
+          "value": "Korea MSX",
+          "label": {
+            "en": "Korea MSX"
+          }
+        },
+        {
+          "value": "Korea X-in-1",
+          "label": {
+            "en": "Korea X-in-1"
+          }
+        },
+        {
+          "value": "Korea 4-Pak",
+          "label": {
+            "en": "Korea 4-Pak"
+          }
+        },
+        {
+          "value": "Korea Janggun",
+          "label": {
+            "en": "Korea Janggun"
+          }
+        },
+        {
+          "value": "Korea Nemesis",
+          "label": {
+            "en": "Korea Nemesis"
+          }
+        },
+        {
+          "value": "Taiwan 8K RAM",
+          "label": {
+            "en": "Taiwan 8K RAM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_smstms",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Master System Palette in TMS modes"
+      },
+      "description": {
+        "en": "Choose which colour palette should be used when an SMS game runs in one of the SG-1000 graphics modes."
+      },
+      "default": "SMS",
+      "choices": [
+        {
+          "value": "SMS",
+          "label": {
+            "en": "SMS"
+          }
+        },
+        {
+          "value": "SG-1000",
+          "label": {
+            "en": "SG-1000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_ramcart",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Sega CD RAM Cart"
+      },
+      "description": {
+        "en": "Emulate a Sega CD RAM cart, used for save game data. WARNING: When enabled, internal save data (BRAM) will be discarded."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_aspect",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Core-Provided Aspect Ratio"
+      },
+      "description": {
+        "en": "Choose the preferred content aspect ratio. This will only apply when RetroArch's aspect ratio is set to 'Core Provided' in the Video settings."
+      },
+      "default": "PAR",
+      "choices": [
+        {
+          "value": "PAR",
+          "label": {
+            "en": "PAR"
+          }
+        },
+        {
+          "value": "4/3",
+          "label": {
+            "en": "4:3"
+          }
+        },
+        {
+          "value": "CRT",
+          "label": {
+            "en": "CRT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_ggghost",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "LCD Ghosting Filter"
+      },
+      "description": {
+        "en": "Apply an image 'ghosting' filter to mimic the display characteristics of the Game Gear and 'Genesis Nomad' LCD panels."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "weak",
+          "label": {
+            "en": "Weak"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "en": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_renderer",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Video Renderer"
+      },
+      "description": {
+        "en": "Specify video rendering method. 'Accurate' is slowest, but most exact. 'Good' is faster, but fails if colors change mid-frame too often. 'Fast' renders the complete frame in one pass, and is incompatible with games that rely on mid-frame palette/sprite table updates."
+      },
+      "default": "accurate",
+      "choices": [
+        {
+          "value": "accurate",
+          "label": {
+            "en": "Accurate"
+          }
+        },
+        {
+          "value": "good",
+          "label": {
+            "en": "Good"
+          }
+        },
+        {
+          "value": "fast",
+          "label": {
+            "en": "Fast"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_sound_rate",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Sample Rate (Hz)"
+      },
+      "description": {
+        "en": "Higher values increase sound quality. Lower values may increase performance. Native is the Mega Drive sound chip rate (~53000). Select this if you want the most accurate audio."
+      },
+      "default": "44100",
+      "choices": [
+        {
+          "value": "16000",
+          "label": {
+            "en": "16000"
+          }
+        },
+        {
+          "value": "22050",
+          "label": {
+            "en": "22050"
+          }
+        },
+        {
+          "value": "32000",
+          "label": {
+            "en": "32000"
+          }
+        },
+        {
+          "value": "44100",
+          "label": {
+            "en": "44100"
+          }
+        },
+        {
+          "value": "native",
+          "label": {
+            "en": "native"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_fm_filter",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "FM filtering"
+      },
+      "description": {
+        "en": "Enable filtering for Mega Drive FM sound at non-native bitrates. Sound output will improve, at the price of being noticeably slower"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_smsfm",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Master System FM Sound Unit"
+      },
+      "description": {
+        "en": "Enable emulation of the SMS FM Sound Unit. This produces higher quality audio in some games, but non-Japanese titles may fail to run."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_audio_filter",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Audio Filter"
+      },
+      "description": {
+        "en": "Enable a low pass audio filter to better simulate the characteristic sound of a Model 1 Mega Drive/Genesis. Note that only Model 1 and its add-ons (Sega CD, 32X) employed a physical low pass filter."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "low-pass",
+          "label": {
+            "en": "Low-Pass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_lowpass_range",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Low-Pass Filter %"
+      },
+      "description": {
+        "en": "Specify the cut-off frequency of the low pass audio filter. A higher value increases the perceived 'strength' of the filter, since a wider range of the high frequency spectrum is attenuated."
+      },
+      "default": "60",
+      "choices": [
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_input1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Input Device 1"
+      },
+      "description": {
+        "en": "Choose which type of controller is plugged into slot 1. Note that a multiplayer adaptor uses both slots."
+      },
+      "default": "3 button pad",
+      "choices": [
+        {
+          "value": "3 button pad",
+          "label": {
+            "en": "3 Button Pad"
+          }
+        },
+        {
+          "value": "6 button pad",
+          "label": {
+            "en": "6 Button Pad"
+          }
+        },
+        {
+          "value": "team player",
+          "label": {
+            "en": "Sega 4 Player Adaptor"
+          }
+        },
+        {
+          "value": "4way play",
+          "label": {
+            "en": "EA 4way Play Adaptor"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_input2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Input Device 2"
+      },
+      "description": {
+        "en": "Choose which type of controller is plugged into slot 2. This setting is ignored when a multiplayer adaptor is plugged into slot 1."
+      },
+      "default": "3 button pad",
+      "choices": [
+        {
+          "value": "3 button pad",
+          "label": {
+            "en": "3 Button Pad"
+          }
+        },
+        {
+          "value": "6 button pad",
+          "label": {
+            "en": "6 Button Pad"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_frameskip",
+      "group": "performance",
+      "type": "choice",
+      "title": {
+        "en": "Frameskip"
+      },
+      "description": {
+        "en": "Skip frames to avoid audio buffer under-run (crackling). Improves performance at the expense of visual smoothness. 'Auto' skips frames when advised by the frontend. 'Manual' utilises the 'Frameskip Threshold (%)' setting."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "manual",
+          "label": {
+            "en": "Manual"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_frameskip_threshold",
+      "group": "performance",
+      "type": "choice",
+      "title": {
+        "en": "Frameskip Threshold (%)"
+      },
+      "description": {
+        "en": "When 'Frameskip' is set to 'Manual', specifies the audio buffer occupancy threshold (percentage) below which frames will be skipped. Higher values reduce the risk of crackling by causing frames to be dropped more frequently."
+      },
+      "default": "33",
+      "choices": [
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_sprlim",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "No Sprite Limit"
+      },
+      "description": {
+        "en": "Removes the original sprite-per-scanline hardware limit. This reduces flickering but can cause visual glitches, as some games exploit the hardware limit to generate special effects."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picodrive_overclk68k",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "68K Overclock"
+      },
+      "description": {
+        "en": "Overclock the emulated 68K chip. Can reduce slowdown, but may cause glitches."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "+25%",
+          "label": {
+            "en": "+25%"
+          }
+        },
+        {
+          "value": "+50%",
+          "label": {
+            "en": "+50%"
+          }
+        },
+        {
+          "value": "+75%",
+          "label": {
+            "en": "+75%"
+          }
+        },
+        {
+          "value": "+100%",
+          "label": {
+            "en": "+100%"
+          }
+        },
+        {
+          "value": "+200%",
+          "label": {
+            "en": "+200%"
+          }
+        },
+        {
+          "value": "+400%",
+          "label": {
+            "en": "+400%"
+          }
+        }
+      ]
+    }
+  ]
+}

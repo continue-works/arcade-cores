@@ -1,0 +1,213 @@
+{
+  "groups": {
+    "system": {
+      "title": "System"
+    },
+    "video": {
+      "title": "Video"
+    },
+    "audio": {
+      "title": "Audio"
+    },
+    "input": {
+      "title": "Input"
+    },
+    "performance": {
+      "title": "Performance and timing"
+    }
+  },
+  "options": {
+    "mgba_gb_model": {
+      "title": "Game Boy Model (Restart)",
+      "choices": {
+        "Autodetect": "Autodetect",
+        "Game Boy": "Game Boy",
+        "Super Game Boy": "Super Game Boy",
+        "Game Boy Color": "Game Boy Color",
+        "Game Boy Advance": "Game Boy Advance"
+      },
+      "description": "Runs loaded content with a specific Game Boy model. 'Autodetect' will select the most appropriate model for the current game."
+    },
+    "mgba_use_bios": {
+      "title": "Use BIOS File if Found (Restart)",
+      "choices": {
+        "ON": "enabled",
+        "OFF": "disabled"
+      },
+      "description": "Use official BIOS/bootloader for emulated hardware, if present in RetroArch's system directory."
+    },
+    "mgba_skip_bios": {
+      "title": "Skip BIOS Intro (Restart)",
+      "choices": {
+        "OFF": "disabled",
+        "ON": "enabled"
+      },
+      "description": "When using an official BIOS/bootloader, skip the start-up logo animation. This setting is ignored when 'Use BIOS File if Found' is disabled."
+    },
+    "mgba_gb_colors": {
+      "title": "Default Game Boy Palette",
+      "choices": {
+        "Grayscale": "Grayscale",
+        "DMG Green": "DMG Green",
+        "GB Pocket": "GB Pocket",
+        "GB Light": "GB Light",
+        "GBC Brown ↑": "GBC Brown ↑",
+        "GBC Red ↑A": "GBC Red ↑A",
+        "GBC Dark Brown ↑B": "GBC Dark Brown ↑B",
+        "GBC Pale Yellow ↓": "GBC Pale Yellow ↓",
+        "GBC Orange ↓A": "GBC Orange ↓A",
+        "GBC Yellow ↓B": "GBC Yellow ↓B",
+        "GBC Blue ←": "GBC Blue ←",
+        "GBC Dark Blue ←A": "GBC Dark Blue ←A",
+        "GBC Gray ←B": "GBC Gray ←B",
+        "GBC Green →": "GBC Green →",
+        "GBC Dark Green →A": "GBC Dark Green →A",
+        "GBC Reverse →B": "GBC Reverse →B",
+        "SGB 1-A": "SGB 1-A",
+        "SGB 1-B": "SGB 1-B",
+        "SGB 1-C": "SGB 1-C",
+        "SGB 1-D": "SGB 1-D",
+        "SGB 1-E": "SGB 1-E",
+        "SGB 1-F": "SGB 1-F",
+        "SGB 1-G": "SGB 1-G",
+        "SGB 1-H": "SGB 1-H",
+        "SGB 2-A": "SGB 2-A",
+        "SGB 2-B": "SGB 2-B",
+        "SGB 2-C": "SGB 2-C",
+        "SGB 2-D": "SGB 2-D",
+        "SGB 2-E": "SGB 2-E",
+        "SGB 2-F": "SGB 2-F",
+        "SGB 2-G": "SGB 2-G",
+        "SGB 2-H": "SGB 2-H",
+        "SGB 3-A": "SGB 3-A",
+        "SGB 3-B": "SGB 3-B",
+        "SGB 3-C": "SGB 3-C",
+        "SGB 3-D": "SGB 3-D",
+        "SGB 3-E": "SGB 3-E",
+        "SGB 3-F": "SGB 3-F",
+        "SGB 3-G": "SGB 3-G",
+        "SGB 3-H": "SGB 3-H",
+        "SGB 4-A": "SGB 4-A",
+        "SGB 4-B": "SGB 4-B",
+        "SGB 4-C": "SGB 4-C",
+        "SGB 4-D": "SGB 4-D",
+        "SGB 4-E": "SGB 4-E",
+        "SGB 4-F": "SGB 4-F",
+        "SGB 4-G": "SGB 4-G",
+        "SGB 4-H": "SGB 4-H"
+      },
+      "description": "Selects which palette is used for Game Boy games that are not Game Boy Color or Super Game Boy compatible, or if the model is forced to Game Boy."
+    },
+    "mgba_gb_colors_preset": {
+      "title": "Hardware Preset Game Boy Palettes (Restart)",
+      "choices": {
+        "0": "Default Game Boy preset",
+        "1": "Game Boy Color presets only",
+        "2": "Super Game Boy presets only",
+        "3": "Any available presets"
+      },
+      "description": "Use the palettes for Game Boy games that have presets on the Game Boy Color or Super Game Boy."
+    },
+    "mgba_sgb_borders": {
+      "title": "Use Super Game Boy Borders (Restart)",
+      "choices": {
+        "ON": "enabled",
+        "OFF": "disabled"
+      },
+      "description": "Display Super Game Boy borders when running Super Game Boy enhanced games."
+    },
+    "mgba_audio_low_pass_filter": {
+      "title": "Audio Filter",
+      "choices": {
+        "disabled": "disabled",
+        "enabled": "enabled"
+      },
+      "description": "Enables a low pass audio filter to reduce the 'harshness' of generated audio."
+    },
+    "mgba_audio_low_pass_range": {
+      "title": "Audio Filter Level",
+      "choices": {
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      },
+      "description": "Specifies the cut-off frequency of the low pass audio filter. A higher value increases the perceived 'strength' of the filter, since a wider range of the high frequency spectrum is attenuated."
+    },
+    "mgba_allow_opposing_directions": {
+      "title": "Allow Opposing Directional Input",
+      "choices": {
+        "no": "disabled",
+        "yes": "enabled"
+      },
+      "description": "Enabling this will allow pressing / quickly alternating / holding both left and right (or up and down) directions at the same time. This may cause movement-based glitches."
+    },
+    "mgba_solar_sensor_level": {
+      "title": "Solar Sensor Level",
+      "choices": {
+        "sensor": "Use device sensor if available",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      },
+      "description": "Sets ambient sunlight intensity. Can be used by games that included a solar sensor in their cartridges, e.g: the Boktai series."
+    },
+    "mgba_force_gbp": {
+      "title": "Game Boy Player Rumble (Restart)",
+      "choices": {
+        "OFF": "disabled",
+        "ON": "enabled"
+      },
+      "description": "Enabling this will allow compatible games with the Game Boy Player boot logo to make the controller rumble. Due to how Nintendo decided this feature should work, it may cause glitches such as flickering or lag in some of these games."
+    },
+    "mgba_idle_optimization": {
+      "title": "Idle Loop Removal",
+      "choices": {
+        "Remove Known": "Remove Known",
+        "Detect and Remove": "Detect and Remove",
+        "Don't Remove": "Don't Remove"
+      },
+      "description": "Reduce system load by optimizing so-called 'idle-loops' - sections in the code where nothing happens, but the CPU runs at full speed (like a car revving in neutral). Improves performance, and should be enabled on low-end hardware."
+    },
+    "mgba_frameskip": {
+      "title": "Frameskip",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      },
+      "description": "Skip frames to improve performance at the expense of visual smoothness. The value set here is the number of frames omitted after a frame is rendered - i.e. '0' = 60fps, '1' = 30fps, '2' = 15fps, etc."
+    }
+  }
+}

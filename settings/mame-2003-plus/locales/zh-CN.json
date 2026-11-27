@@ -1,0 +1,75 @@
+{
+  "groups": {
+    "cat_key_system": {},
+    "cat_key_input": {},
+    "cat_key_audio": {},
+    "cat_key_video": {},
+    "cat_key_artwork": {},
+    "cat_key_vector": {}
+  },
+  "options": {
+    "mame2003-plus_skip_disclaimer": {
+      "choices": {}
+    },
+    "mame2003-plus_skip_warnings": {
+      "choices": {}
+    },
+    "mame2003-plus_display_setup": {
+      "choices": {}
+    },
+    "mame2003-plus_mame_remapping": {
+      "choices": {}
+    },
+    "mame2003-plus_autosave_hiscore": {
+      "choices": {}
+    },
+    "mame2003-plus_core_sys_subfolder": {
+      "choices": {}
+    },
+    "mame2003-plus_core_save_subfolder": {
+      "choices": {}
+    },
+    "mame2003-plus_xy_device": {
+      "choices": {}
+    },
+    "mame2003-plus_input_interface": {
+      "choices": {}
+    },
+    "mame2003-plus_input_toggle": {
+      "choices": {}
+    },
+    "mame2003-plus_digital_joy_centering": {
+      "choices": {}
+    },
+    "mame2003-plus_use_samples": {
+      "choices": {}
+    },
+    "mame2003-plus_sample_rate": {
+      "choices": {}
+    },
+    "mame2003-plus_brightness": {
+      "choices": {}
+    },
+    "mame2003-plus_gamma": {
+      "choices": {}
+    },
+    "mame2003-plus_tate_mode": {
+      "choices": {}
+    },
+    "mame2003-plus_frameskip": {
+      "choices": {}
+    },
+    "mame2003-plus_display_artwork": {
+      "choices": {}
+    },
+    "mame2003-plus_art_resolution": {
+      "choices": {}
+    },
+    "mame2003-plus_art_overlay_opacity": {
+      "choices": {}
+    },
+    "mame2003-plus_neogeo_bios": {
+      "choices": {}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "fbneo",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/fbneo",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "efb32aeff6bc3a98bfcc4aa3464512a5183bb3c599263ef6ae18b0d27e117d01",
+  "icon_sha256": "6e299d840b584a0e063e04912701ba8402ec7d55650bb6912bbdd365e836d66b",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

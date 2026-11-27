@@ -1,0 +1,79 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "audio",
+    "input",
+    "neogeo",
+    "frameskip",
+    "dipswitch",
+    "cheat",
+    "ips",
+    "romdata",
+    "pgm2_memory_card"
+  ],
+  "options": {
+    "fbneo-allow-patched-romsets": {
+      "group": null
+    },
+    "fbneo-cpu-speed-adjust": {
+      "group": null
+    },
+    "fbneo-hiscores": {
+      "group": null
+    },
+    "fbneo-samplerate": {
+      "group": "audio"
+    },
+    "fbneo-sample-interpolation": {
+      "group": "audio"
+    },
+    "fbneo-fm-interpolation": {
+      "group": "audio"
+    },
+    "fbneo-lowpass-filter": {
+      "group": "audio"
+    },
+    "fbneo-analog-speed": {
+      "group": "input"
+    },
+    "fbneo-socd": {
+      "group": "input"
+    },
+    "fbneo-lightgun-crosshair-emulation": {
+      "group": "input"
+    },
+    "fbneo-rumble": {
+      "group": "input"
+    },
+    "fbneo-force-60hz": {
+      "group": "video"
+    },
+    "fbneo-resolution": {
+      "group": "video"
+    },
+    "fbneo-allow-depth-32": {
+      "group": "video"
+    },
+    "fbneo-vertical-mode": {
+      "group": "video"
+    },
+    "fbneo-fixed-frameskip": {
+      "group": "frameskip"
+    }
+  },
+  "excludedOptions": {
+    "fbneo-dipswitch-sf-Flip_Screen": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Attract_Music": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Speed": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Demo_Sounds": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Freeze": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Coin_A": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Coin_B": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Buy-In_Feature": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Number_of_Countries_Selected": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Game_Continuation": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Round_Time_Count": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。",
+    "fbneo-dipswitch-sf-Difficulty": "随当前游戏注册的设置，不作为全局 Core 选项随 Cart 固定；会话设置另行接入。"
+  }
+}

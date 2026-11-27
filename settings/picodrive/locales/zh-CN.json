@@ -1,0 +1,206 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统与兼容性",
+      "description": "调整主机机型、固件和兼容行为；通常保持默认，遇到特定游戏需求时再修改。"
+    },
+    "video": {
+      "title": "画面",
+      "description": "调整渲染、清晰度、颜色和画面布局；提高画质可能增加性能开销。"
+    },
+    "audio": {
+      "title": "音频",
+      "description": "调整声音合成、滤波和通道音量；部分选项在准确性与性能之间取舍。"
+    },
+    "input": {
+      "title": "输入",
+      "description": "调整手柄、指针和按键行为，按游戏需求和实际设备选择。"
+    },
+    "performance": {
+      "title": "性能与时序",
+      "description": "调整处理器执行、跳帧和时序；建议每次只改一项，并检查游戏是否正常。"
+    }
+  },
+  "options": {
+    "picodrive_region": {
+      "choices": {
+        "Auto": "自动"
+      },
+      "title": "区域制式",
+      "description": "选择 50 Hz 或 60 Hz 的主机时序，选择不匹配的制式可能改变游戏速度。"
+    },
+    "picodrive_smstype": {
+      "choices": {
+        "Auto": "自动"
+      },
+      "title": "Master System 机型",
+      "description": "选择运行 Master System 内容时模拟的硬件机型。"
+    },
+    "picodrive_smsmapper": {
+      "choices": {
+        "Auto": "自动"
+      },
+      "title": "Master System ROM 映射方式",
+      "description": "通常使用自动识别，仅在内容识别错误时指定映射器。"
+    },
+    "picodrive_smstms": {
+      "choices": {},
+      "title": "TMS 模式调色板",
+      "description": "调整 Master System 在 SG-1000 图形模式下使用的颜色。"
+    },
+    "picodrive_ramcart": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "Sega CD RAM 扩展卡",
+      "description": "使用扩展卡保存数据；上游提示启用后会放弃内部 BRAM 保存方式，切换前应备份存档。"
+    },
+    "picodrive_aspect": {
+      "choices": {
+        "4/3": "4:3"
+      },
+      "title": "画面比例",
+      "description": "选择核心提供的宽高比例，最终显示还取决于前端设置。"
+    },
+    "picodrive_ggghost": {
+      "choices": {
+        "off": "关闭",
+        "normal": "正常"
+      },
+      "title": "LCD 拖影滤镜",
+      "description": "模拟 Game Gear 或 Nomad 液晶屏的残影效果。"
+    },
+    "picodrive_renderer": {
+      "choices": {
+        "accurate": "精确",
+        "fast": "快速"
+      },
+      "title": "画面渲染方式",
+      "description": "精确模式更接近硬件；较快模式可减轻负载，但可能损失画面准确性。"
+    },
+    "picodrive_sound_rate": {
+      "choices": {
+        "16000": "16000",
+        "22050": "22050",
+        "32000": "32000",
+        "44100": "44100"
+      },
+      "title": "音频采样率（Hz）",
+      "description": "较高采样率可保留更多声音细节，较低值可能改善性能。"
+    },
+    "picodrive_fm_filter": {
+      "choices": {
+        "off": "关闭",
+        "on": "开启"
+      },
+      "title": "FM 音频过滤",
+      "description": "在非原始采样率下改善 FM 声音处理，可能增加性能开销。"
+    },
+    "picodrive_smsfm": {
+      "choices": {
+        "off": "关闭",
+        "on": "开启"
+      },
+      "title": "Master System FM 音源",
+      "description": "为支持的游戏启用 FM 音源，部分非日版游戏可能不兼容。"
+    },
+    "picodrive_audio_filter": {
+      "choices": {
+        "disabled": "关闭"
+      },
+      "title": "音频低通滤波",
+      "description": "模拟初代 Mega Drive 较柔和的声音特征。"
+    },
+    "picodrive_lowpass_range": {
+      "choices": {
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30",
+        "35": "35",
+        "40": "40",
+        "45": "45",
+        "50": "50",
+        "55": "55",
+        "60": "60",
+        "65": "65",
+        "70": "70",
+        "75": "75",
+        "80": "80",
+        "85": "85",
+        "90": "90",
+        "95": "95"
+      },
+      "title": "低通滤波强度",
+      "description": "值越高，衰减的高频范围越大，听感越柔和。"
+    },
+    "picodrive_input1": {
+      "choices": {
+        "None": "无"
+      },
+      "title": "手柄插槽 1",
+      "description": "选择第一插槽的设备，部分多人适配器会同时占用两个插槽。"
+    },
+    "picodrive_input2": {
+      "choices": {
+        "None": "无"
+      },
+      "title": "手柄插槽 2",
+      "description": "选择第二插槽的设备；启用特定多人适配器时此项可能被忽略。"
+    },
+    "picodrive_frameskip": {
+      "choices": {
+        "disabled": "关闭",
+        "auto": "自动"
+      },
+      "title": "跳帧方式",
+      "description": "减少画面绘制来缓解声音断续，以牺牲画面流畅度换取性能。"
+    },
+    "picodrive_frameskip_threshold": {
+      "choices": {
+        "15": "15",
+        "18": "18",
+        "21": "21",
+        "24": "24",
+        "27": "27",
+        "30": "30",
+        "33": "33",
+        "36": "36",
+        "39": "39",
+        "42": "42",
+        "45": "45",
+        "48": "48",
+        "51": "51",
+        "54": "54",
+        "57": "57",
+        "60": "60"
+      },
+      "title": "跳帧触发阈值（%）",
+      "description": "手动跳帧模式下，音频缓冲低于此阈值时触发跳帧。"
+    },
+    "picodrive_sprlim": {
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      },
+      "title": "移除精灵数量限制",
+      "description": "减少部分画面闪烁，但可能破坏依赖原机限制的效果。"
+    },
+    "picodrive_overclk68k": {
+      "choices": {
+        "disabled": "关闭",
+        "+25%": "+25%",
+        "+50%": "+50%",
+        "+75%": "+75%",
+        "+100%": "+100%",
+        "+200%": "+200%",
+        "+400%": "+400%"
+      },
+      "title": "68K 超频",
+      "description": "可能减少游戏内部掉速，也可能引起时序或兼容问题。"
+    }
+  }
+}
