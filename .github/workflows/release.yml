@@ -27,6 +27,8 @@ on:
       cart_version:
         type: string
         default: ''
+env:
+  PYTHONUTF8: "1"
 permissions:
   contents: read
 jobs:
@@ -62,6 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CORE: ${{ inputs.core }}
+          CONTINUE_CORE_FROZEN_INPUTS: frozen-inputs
           SUPPLY: ${{ inputs.supply }}
           CORE_VERSION: ${{ steps.check.outputs.version }}
           CART_VERSION: ${{ steps.check.outputs.cart_version }}
@@ -70,7 +73,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: input-lock-${{ inputs.core }}
-          path: input-lock.json
+          path: |
+            input-lock.json
+            frozen-inputs/
           if-no-files-found: error
   build:
     needs: check
@@ -110,7 +115,7 @@ jobs:
             "$name=$([Environment]::GetEnvironmentVariable($name))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           }
       - name: GNU make and MinGW for upstream Make recipes
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && inputs.supply != 'prebuilt'
         shell: pwsh
         run: |
           & C:/msys64/usr/bin/bash.exe -lc 'pacman -S --noconfirm --needed make mingw-w64-x86_64-gcc mingw-w64-x86_64-libgomp'
@@ -118,6 +123,7 @@ jobs:
       - name: Build and native ABI verification
         env:
           GH_TOKEN: ${{ github.token }}
+          CONTINUE_CORE_FROZEN_INPUTS: frozen-inputs
           CORE_TARGET: ${{ matrix.target }}
           CORE: ${{ inputs.core }}
         shell: bash

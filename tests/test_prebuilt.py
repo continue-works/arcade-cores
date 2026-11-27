@@ -16,6 +16,17 @@ class HybridTests(unittest.TestCase):
  def test_non_numeric_upstream_version_is_marked_unknown_snapshot(self):
   self.assertEqual(module.resource_version('git 95b4d79'),'0.0.0-snapshot.95b4d79')
 
+ def test_frozen_ci_input_is_used_without_refetching_mutable_latest(self):
+  import os
+  buffer=io.BytesIO()
+  with zipfile.ZipFile(buffer,'w') as archive:archive.writestr('demo_libretro.so',b'core')
+  with tempfile.TemporaryDirectory() as temporary, patch.dict(os.environ,{'CONTINUE_CORE_FROZEN_INPUTS':temporary}):
+   with patch.object(module,'fetch',return_value=buffer.getvalue()):description=module.describe('https://buildbot.libretro.com/demo.zip','demo_libretro.so')
+   with patch.object(module,'fetch',side_effect=AssertionError('must use frozen input')):
+    self.assertEqual(module.retrieve(description),b'core')
+   path=Path(temporary)/(description['archive_sha256']+'.zip');path.write_bytes(path.read_bytes()+b'changed')
+   with self.assertRaises(module.PinnedArchiveChanged):module.retrieve(description)
+
  def setUp(self): self.assertIsNotNone(module,'尚未实现预编译供应路径')
  def test_update_uses_version_or_revision_instead_of_zip_or_payload_rebuild(self):
   old={'version':'1.20.4','revision':'abcdef1234','payload_sha256':'a'}

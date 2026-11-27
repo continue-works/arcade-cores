@@ -1,6 +1,8 @@
 """官方预编译包的固定输入与更新身份；不把 nightly 时间当作版本。"""
 import hashlib
 import io
+import os
+from pathlib import Path
 import re
 import stat
 import urllib.parse
@@ -92,25 +94,41 @@ def classify(previous, observed):
     return 'candidate'
 
 
+def seal(data):
+    directory=os.environ.get('CONTINUE_CORE_FROZEN_INPUTS')
+    if directory:
+        path=Path(directory)/(hashlib.sha256(data).hexdigest()+'.zip')
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(data)
+    return data
+
+
+def input_bytes(description, hosts=OFFICIAL_HOSTS):
+    directory=os.environ.get('CONTINUE_CORE_FROZEN_INPUTS')
+    if directory:
+        return (Path(directory)/(description['archive_sha256']+'.zip')).read_bytes()
+    return fetch(description['url'],hosts)
+
+
 def describe(url, member):
-    value=inspect_zip(fetch(url),member)
+    value=inspect_zip(seal(fetch(url)),member)
     return {k:v for k,v in value.items() if k!='payload'} | {'url':url,'member':member}
 
 
 def retrieve(description):
-    result=inspect_zip(fetch(description['url']),description['member'])
+    result=inspect_zip(input_bytes(description),description['member'])
     if any(result[key]!=description[key] for key in ['archive_sha256','payload_sha256']):
         raise PinnedArchiveChanged('上游包在准备后已变化，请重新生成输入锁')
     return result['payload']
 
 
 def file_description(url, hosts=OFFICIAL_HOSTS):
-    data=fetch(url,hosts)
+    data=seal(fetch(url,hosts))
     return {'url':url,'archive_sha256':hashlib.sha256(data).hexdigest()}
 
 
 def retrieve_file(description,hosts=OFFICIAL_HOSTS):
-    data=fetch(description['url'],hosts)
+    data=input_bytes(description,hosts)
     if hashlib.sha256(data).hexdigest()!=description['archive_sha256']:
         raise PinnedArchiveChanged('上游包在准备后已变化，请重新生成输入锁')
     return data

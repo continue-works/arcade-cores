@@ -232,7 +232,7 @@ def curate(raw, profile, locales):
 
 def generate(binary, core, content=None):
     directory = Path(__file__).resolve().parents[1] / 'settings' / core
-    registry = json.loads((directory.parents[1]/'registry'/f'{core}.json').read_text())
+    registry = json.loads((directory.parents[1]/'registry'/f'{core}.json').read_text(encoding='utf-8'))
     if content is None and registry.get('settings_probe_driver'):
         # 仅触发已登记驱动的设置声明；空 ZIP 不包含游戏或 BIOS，不执行任何帧。
         with tempfile.TemporaryDirectory(prefix='continue-option-probe-') as temporary:
@@ -242,8 +242,8 @@ def generate(binary, core, content=None):
             return generate(binary, core, content=content)
     if registry.get('settings_probe_content_required') and content is None:
         raise ValueError(f'{core} 的选项随内容延迟注册，需要通过 --content 提供已授权测试内容；不生成假空设置')
-    profile = json.loads((directory / 'options.json').read_text())
-    locales = {path.stem: json.loads(path.read_text()) for path in sorted((directory / 'locales').glob('*.json'))}
+    profile = json.loads((directory / 'options.json').read_text(encoding='utf-8'))
+    locales = {path.stem: json.loads(path.read_text(encoding='utf-8')) for path in sorted((directory / 'locales').glob('*.json'))}
     return curate(probe(binary, stage=registry.get('settings_probe_stage','retro_set_environment'),content=content), profile, locales)
 
 
@@ -340,6 +340,6 @@ if __name__ == '__main__':
     parser.add_argument('--content',type=Path)
     args = parser.parse_args()
     result, report = generate(args.binary, args.core,content=args.content) if args.core else (probe(args.binary, stage=args.stage,content=args.content), None)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if args.report:
-        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

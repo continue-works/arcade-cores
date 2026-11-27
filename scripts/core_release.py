@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import prebuilt
 CORE = 'mgba'
-REGISTRY = json.loads((ROOT / 'registry/mgba.json').read_text())
+REGISTRY = json.loads((ROOT / 'registry/mgba.json').read_text(encoding='utf-8'))
 TARGETS = REGISTRY['targets']
 CART_ID = 'org.continue.core.mgba'
 RESOURCE_ID = 'org.continue.resource.core.mgba'
@@ -48,7 +48,7 @@ def select_core(name):
     path = ROOT / 'registry' / (name + '.json')
     require(path.is_file(), 'Core 未登记')
     CORE = name
-    REGISTRY = json.loads(path.read_text())
+    REGISTRY = json.loads(path.read_text(encoding='utf-8'))
     TARGETS = REGISTRY['targets']
     CART_ID = 'org.continue.core.' + name
     RESOURCE_ID = 'org.continue.resource.core.' + name
@@ -291,8 +291,8 @@ def extract_settings(binary, evidence=None):
         subprocess.run(command,
                        check=True, timeout=30)
         if evidence is not None:
-            evidence['settings_curation'] = json.loads(report.read_text())
-        return json.loads(path.read_text())
+            evidence['settings_curation'] = json.loads(report.read_text(encoding='utf-8'))
+        return json.loads(path.read_text(encoding='utf-8'))
 
 
 def build_prebuilt(lock,target,output):
@@ -607,9 +607,9 @@ def verify_source_archive(archive_path, lock, reports):
 
 def verify_release(directory):
     directory = Path(directory)
-    lock = json.loads((directory / 'input-lock.json').read_text())
+    lock = json.loads((directory / 'input-lock.json').read_text(encoding='utf-8'))
     validate_lock(lock)
-    reports = [json.loads(p.read_text()) for p in sorted(directory.glob('*.report.json'))]
+    reports = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(directory.glob('*.report.json'))]
     require(len(reports) == len(TARGETS) and {r['target'] for r in reports} == set(TARGETS), '发布目标集合不完整或重复')
     for report in reports:
         verify_package(directory / report['file'], report, lock)
@@ -629,7 +629,7 @@ def verify_release(directory):
                'source_archive': source_archive}
     existing = directory / 'release-report.json'
     if existing.exists():
-        require(json.loads(existing.read_text()) == summary, '已有全发布报告与当前输入不符')
+        require(json.loads(existing.read_text(encoding='utf-8')) == summary, '已有全发布报告与当前输入不符')
     write_json(existing, summary)
     names = sorted([r['file'] for r in reports] + ([archive.name] if source_archive else []) + ['input-lock.json', 'release-report.json']
                    + [p.name for p in directory.glob('*.report.json')])
@@ -675,9 +675,9 @@ def native_dependencies(binary, target):
         return listing
     if target.startswith('linux'):
         listing = run(['ldd', binary])
-        require('not found' not in listing, 'Linux 动态依赖缺失')
+        require('not found' not in listing, 'Linux 动态依赖缺失: '+listing)
         names = [line.strip().split()[0] for line in listing.splitlines() if line.strip()]
-        allowed = re.compile(r'^(linux-vdso|lib(c|m|z|pthread|dl|rt|gcc_s|gomp|stdc\+\+|GL|GLX|GLdispatch|OpenGL|X11|Xext|xcb|Xau|Xdmcp|bsd|md)\.so|/lib\S*/ld-linux)')
+        allowed = re.compile(r'^(linux-vdso|ld-linux|lib(c|m|mvec|z|pthread|dl|rt|gcc_s|gomp|stdc\+\+|GL|GLX|GLdispatch|OpenGL|X11|Xext|xcb|Xau|Xdmcp|bsd|md)\.so|/lib\S*/ld-linux)')
         require(all(allowed.match(n) for n in names), 'Linux 非预期动态依赖: ' + listing)
         return listing
     listing = run(['dumpbin', '/dependents', binary])
@@ -712,7 +712,7 @@ def archive_source(source, output):
 
 
 def build(lock_path,target,output):
-    lock=json.loads(Path(lock_path).read_text()); validate_lock(lock)
+    lock=json.loads(Path(lock_path).read_text(encoding='utf-8')); validate_lock(lock)
     require(native_target()==target,f'必须在对应原生目标构建: 本机 {native_target()}, 请求 {target}')
     require_recipe_checkout(lock)
     require(resolve_tag(lock['source']['tag'])==lock['source']['sha'],'准备后来源 tag 移动')
@@ -874,7 +874,7 @@ def main():
             select_core(args.core)
         else:
             path=Path(args.input_lock) if args.command=='build' else Path(args.directory)/'input-lock.json'
-            activate_lock(json.loads(path.read_text()),args.core)
+            activate_lock(json.loads(path.read_text(encoding='utf-8')),args.core)
         if args.command == 'inspect-prebuilt':
             target=native_target();url,member=prebuilt_location(target)
             description=prebuilt.describe(url,member)
@@ -883,7 +883,7 @@ def main():
                 require(binary_target(binary.read_bytes())==target,'预编译架构不符')
                 abi=abi_probe(binary)
             observation={'version':abi['library_version'],'revision':prebuilt.revision(abi['library_version']),'payload_sha256':description['payload_sha256']}
-            previous=json.loads(args.previous.read_text()).get('identity') if args.previous else None
+            previous=json.loads(args.previous.read_text(encoding='utf-8')).get('identity') if args.previous else None
             result={'core':CORE,'target':target,'identity':observation,'change':prebuilt.classify(previous,observation),'origin':description,'abi':abi}
             write_json(args.output,result)
         elif args.command == 'check':
