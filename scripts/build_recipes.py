@@ -10,7 +10,7 @@ def build_native(core, registry, lock, target, source, build_dir, run):
     compiler = 'cl' if target.startswith('windows') else ('clang++' if target.startswith('macos') else os.environ.get('CXX','g++'))
     logs = {'compiler': run([compiler, '--version']) if compiler != 'cl' else os.environ.get('VCToolsInstallDir','MSVC'),
             'configure_log':'', 'cmake_cache':''}
-    if core == 'mgba' or (core == 'ppsspp' and not target.startswith('windows')):
+    if core in ('mgba','swanstation') or (core == 'ppsspp' and not target.startswith('windows')):
         options = [f'-D{k}={v}' for k,v in registry['cmake_options'].items()]
         if core == 'mgba':
             options += ['-DSKIP_GIT=ON',f'-DGIT_TAG={lock["source"]["tag"]}',f'-DGIT_COMMIT={lock["source"]["sha"]}']

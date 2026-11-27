@@ -57,6 +57,7 @@ def inspect_zip(data, member):
 
 
 def revision(version):
+    if re.fullmatch(r'[0-9a-f]{7,40}',version,re.I): return version.lower()
     found=re.search(r'(?:\bg|git[- ]?)([0-9a-f]{7,40})(?:\b|$)',version,re.I)
     if not found:
         # mGBA 的版本描述省略 git describe 默认的 g 前缀。

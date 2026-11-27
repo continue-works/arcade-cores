@@ -6,6 +6,10 @@ on:
         type: string
         required: true
         default: 0.3.0-preview.1
+      cores:
+        type: string
+        required: true
+        default: '["beetle-pce","beetle-psx-hw","bsnes","desmume","fbneo","fceumm","gambatte","genesis-plus-gx","mame-2003-plus","melonds-ds","mesen","mgba","mupen64plus-next","nestopia","parallel-n64","pcsx-rearmed","picodrive","ppsspp","sameboy","snes9x","swanstation"]'
 permissions:
   contents: read
 jobs:
@@ -25,7 +29,7 @@ jobs:
       fail-fast: false
       max-parallel: 7
       matrix:
-        core: [beetle-pce, beetle-psx-hw, bsnes, desmume, fbneo, fceumm, gambatte, genesis-plus-gx, mame-2003-plus, melonds-ds, mesen, mgba, mupen64plus-next, nestopia, parallel-n64, pcsx-rearmed, picodrive, ppsspp, sameboy, snes9x, swanstation]
+        core: ${{ fromJSON(inputs.cores) }}
     uses: ./.github/workflows/release.yml
     with:
       core: ${{ matrix.core }}

@@ -270,6 +270,9 @@ def prebuilt_location(target):
 def freeze_prebuilt(lock):
     descriptions={}
     for target in TARGETS:
+        if target in REGISTRY.get('source_only_targets',[]):
+            descriptions[target]={'source':'registered-static-runtime-build'}
+            continue
         url,member=prebuilt_location(target)
         try: descriptions[target]=prebuilt.describe(url,member)
         except urllib.error.HTTPError as error:
@@ -313,8 +316,9 @@ def build_prebuilt(lock,target,output):
     version=prebuilt.resource_version(abi['library_version'])
     if REGISTRY.get('source_kind') != 'pinned-reference':
         baseline=tuple(map(int,lock['source']['version'].split('.')))
-        observed=tuple(map(int,prebuilt.base_version(abi['library_version']).split('.')))
-        require(observed>=baseline,'预编译版本低于已选择基线')
+        observed=tuple(map(int,prebuilt.base_version(version).split('.')))
+        if observed != (0,0,0):
+            require(observed>=baseline,'预编译版本低于已选择基线')
     source=lock['source'];hosts={'raw.githubusercontent.com'}
     paths=REGISTRY.get('license_files',['LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt'])
     license_file=work/'LICENSE'
@@ -623,7 +627,7 @@ def verify_release(directory):
     elif archive.exists():
         raise ReleaseError('纯预编译发布目录含未登记源码归档')
     if any(r['evidence'].get('binary_origin') for r in reports):
-        versions={prebuilt.base_version(r['evidence']['abi']['library_version']) for r in reports}
+        versions={prebuilt.base_version(r['evidence'].get('resource_version',lock['source']['version'])) for r in reports}
         require(len(versions)==1,'各平台 Core 基础版本不同；保留候选，选择匹配包或使用源码模式')
     summary = {'schema': 'continue.core-release-report.v1', 'lock': lock, 'artifacts': reports,
                'source_archive': source_archive}
@@ -682,7 +686,7 @@ def native_dependencies(binary, target):
         return listing
     listing = run(['dumpbin', '/dependents', binary])
     dlls = re.findall(r'^\s+([\w.-]+\.dll)\s*$', listing, re.M | re.I)
-    require(all(re.fullmatch(r'(kernel32|user32|advapi32|shell32|ole32|oleaut32|ws2_32|shlwapi|winmm|iphlpapi|comdlg32|gdi32|opengl32|d3dcompiler_47|d3d11|dxgi|dinput8|xinput1_4|hid|version|setupapi|dwmapi|imm32|bcrypt|ntdll|msvcrt|ucrtbase|api-ms-win-[\w-]+)\.dll', d, re.I) for d in dlls), 'Windows 非系统动态依赖: ' + listing)
+    require(all(re.fullmatch(r'(kernel32|user32|advapi32|shell32|ole32|oleaut32|ws2_32|shlwapi|winmm|iphlpapi|netapi32|comdlg32|gdi32|opengl32|d3dcompiler_47|d3d11|dxgi|dinput8|xinput1_4|hid|version|setupapi|dwmapi|imm32|bcrypt|ntdll|msvcrt|ucrtbase|api-ms-win-[\w-]+)\.dll', d, re.I) for d in dlls), 'Windows 非系统动态依赖: ' + listing)
     return listing
 
 def archive_source(source, output):
@@ -717,7 +721,7 @@ def build(lock_path,target,output):
     require_recipe_checkout(lock)
     require(resolve_tag(lock['source']['tag'])==lock['source']['sha'],'准备后来源 tag 移动')
     fallback_reason=None
-    if lock.get('supply_policy','source')!='source':
+    if lock.get('supply_policy','source')!='source' and target not in REGISTRY.get('source_only_targets',[]):
         try:
             result=build_prebuilt(lock,target,output)
             if result is not None: return result
@@ -754,11 +758,13 @@ def build(lock_path,target,output):
     dependencies=native_dependencies(binary,target)
     abi=abi_probe(binary)
     expected_name=REGISTRY.get('abi_name','mGBA').lower()
-    require(abi['library_name'].lower()==expected_name and abi['library_version'].removeprefix('v').startswith(lock['source']['tag'].removeprefix('v')),'原生 Core 版本不符')
+    require(abi['library_name'].lower()==expected_name and (REGISTRY.get('source_kind')=='pinned-reference' or abi['library_version'].removeprefix('v').startswith(lock['source']['tag'].removeprefix('v'))),'原生 Core 版本不符')
     evidence={'platform':platform.platform(),'machine':platform.machine(),'runner_image':os.environ.get('ImageVersion','local'),
               'python':sys.version,'cmake':run(['cmake','--version']),'dependencies':dependencies,'abi':abi,
               'compiler':logs.get('compiler',''),'cmake_cache':logs.get('cmake_cache',''),'build_log':logs['build_log'],
               'configure_log':logs.get('configure_log',''),'submodules':submodules,'supply_kind':'source','prebuilt_fallback_reason':fallback_reason}
+    if REGISTRY.get('source_kind')=='pinned-reference':
+        evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
     if target.startswith('macos'):
         evidence['sdk']=run(['xcrun','--show-sdk-version']);evidence['binary_load_commands']=run(['otool','-l',binary])
     if target.startswith('linux'): evidence['symbol_versions']=run(['readelf','--version-info',binary])

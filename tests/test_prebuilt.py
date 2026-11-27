@@ -27,6 +27,9 @@ class HybridTests(unittest.TestCase):
    path=Path(temporary)/(description['archive_sha256']+'.zip');path.write_bytes(path.read_bytes()+b'changed')
    with self.assertRaises(module.PinnedArchiveChanged):module.retrieve(description)
 
+ def test_bare_git_revision_keeps_explicit_snapshot_identity(self):
+  self.assertEqual(module.resource_version('f731603c'),'0.0.0-snapshot.f731603c')
+
  def setUp(self): self.assertIsNotNone(module,'尚未实现预编译供应路径')
  def test_update_uses_version_or_revision_instead_of_zip_or_payload_rebuild(self):
   old={'version':'1.20.4','revision':'abcdef1234','payload_sha256':'a'}

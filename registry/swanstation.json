@@ -6,7 +6,9 @@
     "linux-x86_64"
   ],
   "recipe_revision": 1,
-  "cmake_options": {},
+  "cmake_options": {
+    "CMAKE_BUILD_TYPE": "Release"
+  },
   "upstream_repo": "libretro/swanstation",
   "source_kind": "pinned-reference",
   "bootstrap": {
@@ -36,5 +38,13 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "source_only_targets": [
+    "windows-x86_64"
+  ],
+  "required_source_files": [
+    "CMakeLists.txt",
+    "LICENSE",
+    "src/libretro/CMakeLists.txt"
+  ]
 }

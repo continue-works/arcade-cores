@@ -31,3 +31,16 @@ class FirstBatchReleaseTests(unittest.TestCase):
         with patch.object(settings,'probe',side_effect=inspect):
             description,_=settings.generate('unused.dylib','fbneo')
         self.assertEqual(len(description['settings']),16)
+
+    def test_git_only_abi_versions_keep_unknown_snapshot_identity_in_release(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)
+            lock={'source':{'sha':'a'*40,'version':'0.0.0'}}
+            (directory/'input-lock.json').write_text(json.dumps(lock))
+            for target in release.TARGETS:
+                report={'target':target,'file':target+'.cart','evidence':{'supply_kind':'prebuilt','binary_origin':{'kind':'snapshot'},'abi':{'library_version':'git abcdef1'},'resource_version':'0.0.0-snapshot.abcdef1'}}
+                (directory/(target+'.report.json')).write_text(json.dumps(report))
+                (directory/report['file']).write_bytes(b'fixture')
+            with patch.object(release,'validate_lock'),patch.object(release,'verify_package'):
+                report=release.verify_release(directory)
+            self.assertEqual(report['artifacts'][0]['evidence']['abi']['library_version'],'git abcdef1')
