@@ -160,3 +160,10 @@ mise exec -- python3 scripts/core_settings.py /absolute/path/mgba.dylib --core m
 新增 15 个已有设置与封面的本机草稿；FBNeo、MAME 2003 Plus 等匹配内容后再提取，不产出假空设置。详情见 `settings/README.md` 和各 Core 的 `sources.json` / `pending.json`。正式发布仍要求三目标、许可及验包齐全。Actions 的手动选择已列出新 Core，但固定源码参考不参与正式版本自动追更；`check` 会明确返回该政策，不能把下拉项存在当作已发布。
 
 2026-11-24 续作：本机草稿升为 `0.2.0-batch1.6`，五个复杂 Core 的 450 项中文已齐，15 包共 891 项、81 组。数据与脚本仍在此独立仓库维护；本地资料更新不代表 GitHub 已采用或 Release 已发布。原机固件继续独立于 Core，未来社区系统资源包另行制作。
+
+
+## 2026-11-28 三平台发行
+
+第一批 21 个 Core 通过 `first-batch.yml` 人工采用固定输入，原生目标为 macOS arm64、Windows x64 和 Linux x64。已发布版本保持不可变；每个目标保留实际 ABI、设置、依赖和二进制来源。Windows SwanStation 和 PPSSPP 使用固定源码静态运行库配方，其他目标默认采用固定官方预编译。部分上游只自报 Git/SVN；资源保留明确的未知版本快照标识，不虚构正式版本。
+
+设置探测使用登记的无游戏内容 ZIP 触发街机驱动声明，不运行帧。随游戏注册的 DIP/超频选项不固定为全局设置。原机 BIOS、NAND 和游戏文件均不进入发行输入；缺少固件与玩法验收边界在 Continue Atlas 逐 Core 记录。
