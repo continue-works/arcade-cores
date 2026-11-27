@@ -151,6 +151,19 @@ class PackageTests(unittest.TestCase):
         return core.package(self.lock, 'macos-aarch64', self.binary, self.license,
                             self.evidence, self.root / 'out')
 
+    def test_player_guide_and_credits_are_packaged_separately(self):
+        report = self.package()
+        with zipfile.ZipFile(self.root / 'out' / report['file']) as archive:
+            readme = archive.read('README.md').decode()
+            credits = archive.read('CREDITS.md').decode()
+            self.assertIn('BIOS', readme)
+            self.assertNotIn('https://github.com/', readme)
+            self.assertNotIn('LICENSE', readme)
+            self.assertIn(core.REGISTRY['author'], credits)
+            self.assertIn('SOURCE.md', credits)
+            self.assertIn('LICENSE', credits)
+            self.assertEqual(archive.read('LICENSE'), self.license.read_bytes())
+
     def test_package_has_independent_cart_resource_versions_and_full_provenance(self):
         report = self.package()
         path = self.root / 'out' / report['file']
