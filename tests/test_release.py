@@ -159,7 +159,7 @@ class PackageTests(unittest.TestCase):
             self.assertIn('BIOS', readme)
             self.assertNotIn('https://github.com/', readme)
             self.assertNotIn('LICENSE', readme)
-            self.assertIn(core.REGISTRY['author'], credits)
+            self.assertIn('由 Continue 封装', credits)
             self.assertIn('SOURCE.md', credits)
             self.assertIn('LICENSE', credits)
             self.assertEqual(archive.read('LICENSE'), self.license.read_bytes())
