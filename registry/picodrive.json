@@ -31,5 +31,11 @@
   "supply_policy": "prebuilt",
   "allow_prebuilt_snapshots": true,
   "prebuilt_binary_name": "picodrive",
-  "prebuilt_source_url": "https://github.com/libretro/picodrive"
+  "prebuilt_source_url": "https://github.com/libretro/picodrive",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#8D91A3",
+    "inscription": "love-by-author"
+  }
 }

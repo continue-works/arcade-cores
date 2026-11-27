@@ -45,5 +45,11 @@
   },
   "supply_policy": "auto",
   "allow_prebuilt_snapshots": true,
-  "prebuilt_source_url": "https://github.com/libretro/mgba"
+  "prebuilt_source_url": "https://github.com/libretro/mgba",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#75658C",
+    "inscription": "love-by-author"
+  }
 }

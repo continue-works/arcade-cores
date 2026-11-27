@@ -33,5 +33,11 @@
   "abi_name": "Mesen",
   "supply_policy": "auto",
   "allow_prebuilt_snapshots": true,
-  "prebuilt_source_url": "https://github.com/libretro/Mesen"
+  "prebuilt_source_url": "https://github.com/libretro/Mesen",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#BD7770",
+    "inscription": "love-by-author"
+  }
 }

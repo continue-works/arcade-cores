@@ -30,5 +30,11 @@
   "supply_policy": "prebuilt",
   "allow_prebuilt_snapshots": true,
   "prebuilt_binary_name": "snes9x",
-  "prebuilt_source_url": "https://github.com/libretro/snes9x"
+  "prebuilt_source_url": "https://github.com/libretro/snes9x",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#AAA5BC",
+    "inscription": "love-by-author"
+  }
 }

@@ -413,6 +413,9 @@ arch = "{arch}"
 paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "RELEASE_NOTES.md"]
 '''
     manifest += '\n[presentation]\ncover = "media/cover.png"\nicon = "media/icon.png"\n'
+    manifest += 'label = "media/cover.png"\n'
+    for key,value in REGISTRY.get('presentation',{}).items():
+        manifest += key+' = '+json.dumps(value,ensure_ascii=False)+'\n'
     cover = (ROOT/'media'/CORE/'cover.png').read_bytes()
     require(cover[:8] == b'\x89PNG\r\n\x1a\n' and len(cover) >= 24, '封面必须为 PNG')
     width, height = struct.unpack('>II', cover[16:24])

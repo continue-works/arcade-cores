@@ -35,5 +35,11 @@
   "prebuilt_source_url": "https://github.com/libretro/FBNeo",
   "settings_probe_stage": "retro_load_game",
   "settings_probe_content_required": true,
-  "settings_probe_driver": "sf"
+  "settings_probe_driver": "sf",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#8D91A3",
+    "inscription": "love-by-author"
+  }
 }

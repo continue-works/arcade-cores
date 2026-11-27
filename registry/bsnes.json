@@ -35,5 +35,11 @@
   "abi_name": "bsnes",
   "supply_policy": "auto",
   "allow_prebuilt_snapshots": true,
-  "prebuilt_source_url": "https://github.com/libretro/bsnes"
+  "prebuilt_source_url": "https://github.com/libretro/bsnes",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#8A9F88",
+    "inscription": "love-by-author"
+  }
 }
