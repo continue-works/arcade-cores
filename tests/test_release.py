@@ -194,6 +194,19 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(resource['core']['settings_binary_sha256'], report['binary_sha256'])
             self.assertEqual(json.loads(cart.read('cores/mgba/settings.json')), settings)
 
+    def test_player_guide_and_credits_are_packaged_separately(self):
+        report = self.package()
+        with zipfile.ZipFile(self.root / 'out' / report['file']) as archive:
+            readme = archive.read('README.md').decode()
+            credits = archive.read('CREDITS.md').decode()
+            self.assertIn('BIOS', readme)
+            self.assertNotIn('https://github.com/', readme)
+            self.assertNotIn('LICENSE', readme)
+            self.assertIn('由 Continue 封装', credits)
+            self.assertIn('SOURCE.md', credits)
+            self.assertIn('LICENSE', credits)
+            self.assertEqual(archive.read('LICENSE'), self.license.read_bytes())
+
     def test_package_has_independent_cart_resource_versions_and_full_provenance(self):
         report = self.package()
         path = self.root / 'out' / report['file']

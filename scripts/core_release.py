@@ -387,7 +387,7 @@ format = "cart.zip.v1"
 os = "{system}"
 arch = "{arch}"
 [include]
-paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json"]
+paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "README.md", "CREDITS.md"]
 '''
     if settings is not None:
         manifest = f'''schema = "continue.cartfile.v2"
@@ -457,9 +457,7 @@ platforms = {json.dumps(platforms)}
         settings_body = (json.dumps(settings, ensure_ascii=False, indent=2) + '\n').encode()
         settings_files[prefix+'settings.json'] = settings_body
         platform_names = ' / '.join(p.upper() for p in platforms)
-        settings_files['README.md'] = (f'# {core_name()} 模拟核心\n\n支持 {platform_names}。游戏和原机 BIOS 不随包提供，部分玩法需自行配置固件。安装后在 Continue Arcade 的「工坊 → 我的卡带 → 配置」选择 {core_name()}，调整选项并保存；下次使用此核心启动游戏时生效。\n\n设置仅保存到当前 ContinueSpace，不修改卡带或覆盖其他核心的设置。游戏文件与 BIOS 不随包提供；所需运行资源见 SOURCE.md。\n').encode()
         credit = json.loads(provenance)
-        settings_files['CREDITS.md'] = (f'# Credits\n\n{author}. Packaged by Continue.\n\n上游：https://github.com/{REGISTRY["upstream_repo"]} 。来源身份见 SOURCE.md，许可见 LICENSE.txt。\n\n封面素材：{credit["author"]}；来源：{credit["upstream_url"]}\n授权状态：{credit["license_status"]}。分发授权与制作记录见 media/provenance.json。\n').encode()
         settings_files['LICENSE.txt'] = Path(license_path).read_bytes()
         settings_files['RELEASE_NOTES.md'] = '包含自动提取并合并分组与多语言资料的核心设置，保存后下次启动生效；封面与来源记录随卡带提供。\n'.encode()
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
@@ -502,6 +500,11 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
              'LICENSE':Path(license_path).read_bytes(), 'SOURCE.md':source_text.encode(),
              'build-report.json':(json.dumps(build_report,indent=2,ensure_ascii=False)+'\n').encode(), **runtime_files, **settings_files, **media_files}
+    platform_names = ' / '.join(p.upper() for p in platforms)
+    usage = '安装后在「我的卡带 → 配置」调整选项并保存，下次启动生效。' if settings is not None else '选择支持的游戏并使用此核心启动。'
+    files['README.md'] = (f'# {core_name()}\n\n支持 {platform_names}。{usage}\n\n游戏文件与原机 BIOS 不随包提供；部分玩法需自行配置固件。\n').encode()
+    credit = json.loads(provenance)
+    files['CREDITS.md'] = (f'# 来源与署名\n\n{author}。由 Continue 封装。\n\n上游：https://github.com/{source["repo"]} 。精确来源与修改记录见 SOURCE.md，许可全文及第三方声明见 LICENSE。\n\n封面与图标：{credit["author"]}；来源：{credit["upstream_url"]}。{credit["license_status"]}\n').encode()
     path = output / filename
     require(not path.exists(), '拒绝覆盖本地已有 Cart；请使用新的输出目录')
     with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
@@ -570,7 +573,7 @@ def verify_package(path, report, lock):
         require(set(media) == {'media/cover.png','media/icon.png','media/provenance.json'}, '展示素材清单不符')
         for name,expected_digest in media.items():
             require(digest(archive.read(name)) == expected_digest, '展示素材摘要不符')
-        expected={'cartfile.toml',prefix+'continue.toml',prefix+entry,'LICENSE','SOURCE.md','build-report.json'} | set(runtime) | settings_files | set(media)
+        expected={'cartfile.toml',prefix+'continue.toml',prefix+entry,'LICENSE','SOURCE.md','build-report.json','README.md','CREDITS.md'} | set(runtime) | settings_files | set(media)
         require(set(names)==expected,'包内出现未登记文件')
     return report
 
