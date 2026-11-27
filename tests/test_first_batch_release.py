@@ -44,3 +44,13 @@ class FirstBatchReleaseTests(unittest.TestCase):
             with patch.object(release,'validate_lock'),patch.object(release,'verify_package'):
                 report=release.verify_release(directory)
             self.assertEqual(report['artifacts'][0]['evidence']['abi']['library_version'],'git abcdef1')
+
+    def test_historical_mac_ledger_is_audited_without_mutating_old_release(self):
+        import io,hashlib,zipfile
+        release.select_core('mgba')
+        source={'repo':release.REGISTRY['upstream_repo'],'tag':release.REGISTRY['bootstrap']['tag'],'sha':release.REGISTRY['bootstrap']['sha'],'version':'0.10.5'}
+        output=io.BytesIO()
+        with zipfile.ZipFile(output,'w') as archive:archive.writestr('build-report.json',json.dumps({'lock':{'source':source},'binary_sha256':'b'*64}))
+        body=output.getvalue();metadata={'cart_id':release.CART_ID,'kind':'core','version':'0.3.0','bundle_sha256':hashlib.sha256(body).hexdigest(),'bundle_byte_size':len(body),'binary_sha256':'b'*64}
+        self.assertEqual(release.historical_source(metadata,body)['sha'],source['sha'])
+        with self.assertRaises(release.ReleaseError):release.historical_source(metadata,body+b'tampered')

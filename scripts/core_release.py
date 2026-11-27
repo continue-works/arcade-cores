@@ -154,23 +154,51 @@ def select_candidate(releases, adopted, resolver):
     tag = max(candidates, key=lambda r: version_tuple(r['tag_name']))['tag_name']
     return {'tag': tag, 'sha': resolver(tag)}
 
+def historical_source(metadata, body):
+    # 仅审计现存 macOS 单目标发布台账；新发行仍只写 release-report.json。
+    require(metadata['cart_id']==CART_ID and metadata['kind']=='core','历史台账身份不符')
+    require(len(body)==metadata['bundle_byte_size'] and digest(body)==metadata['bundle_sha256'],'历史制品摘要不符')
+    with zipfile.ZipFile(io.BytesIO(body)) as archive:
+        if 'build-report.json' in archive.namelist():
+            report=json.loads(archive.read('build-report.json'))
+            require(report['binary_sha256']==metadata['binary_sha256'],'历史二进制台账不符')
+            source=report['lock']['source']
+        else:
+            reference=REGISTRY['bootstrap']
+            text=archive.read('SOURCE.md').decode('utf-8')
+            require(reference['sha'] in text and REGISTRY['upstream_repo'] in text,'历史来源参考未被制品声明')
+            source={'repo':REGISTRY['upstream_repo'],'tag':reference['tag'],'sha':reference['sha'],'version':source_version(reference['tag'])}
+    require(source['repo']==REGISTRY['upstream_repo'],'历史上游来源不符')
+    return source
+
+
 def published_sources():
     sources = []
     repo = REGISTRY['release_repo']
     for release in pages(f'repos/{repo}/releases'):
         if release['draft'] or not release['tag_name'].startswith(CORE + '/v'):
             continue
-        assets = [a for a in release['assets'] if a['name'] == 'release-report.json']
-        require(len(assets) == 1, f'发布缺失持久来源账本: {release["tag_name"]}')
-        # 只读本仓固定资产地址，不采用可由上游描述注入的 URL。
-        url = f'https://github.com/{repo}/releases/download/{release["tag_name"]}/release-report.json'
+        assets = {a['name']:a for a in release['assets']}
+        canonical = 'release-report.json' in assets
+        ledger = 'release-report.json' if canonical else 'release.json'
+        require(ledger in assets, f'发布缺失持久来源账本: {release["tag_name"]}')
+        url = f'https://github.com/{repo}/releases/download/{release["tag_name"]}/'+ledger
         try:
-            with urllib.request.urlopen(url, timeout=60) as response:
-                report = json.load(response)
-        except (OSError, ValueError) as error:
+            with urllib.request.urlopen(url,timeout=60) as response:report=json.load(response)
+            if canonical:
+                source=report['lock']['source'];cart_version=report['lock']['cart_version']
+            else:
+                cart_version=report['version']
+                require(release['tag_name']==CORE+'/v'+cart_version,'历史版本台账不符')
+                target=report['target'];require(target in [{'os':'macos','arch':'aarch64'},{'os':'windows','arch':'x86_64'},{'os':'linux','arch':'x86_64'}],'历史目标不符')
+                name=f'{CORE}-{cart_version}-{target["os"]}-{target["arch"]}.cart'
+                require(name in assets,'历史台账缺少制品')
+                with urllib.request.urlopen(f'https://github.com/{repo}/releases/download/{release["tag_name"]}/'+name,timeout=120) as response:body=response.read(256*1024*1024+1)
+                source=historical_source(report,body)
+        except (OSError,ValueError) as error:
             raise ReleaseError('持久发布账本读取失败') from error
-        require(report['lock']['source']['repo'] == REGISTRY['upstream_repo'], '账本来源不符')
-        sources.append({**report['lock']['source'], 'cart_version':report['lock']['cart_version']})
+        require(source['repo']==REGISTRY['upstream_repo'],'账本来源不符')
+        sources.append({**source,'cart_version':cart_version})
     return sources
 
 def cart_version_key(value):
@@ -471,7 +499,7 @@ platforms = {json.dumps(platforms)}
     source_text = f'''# {core_name()} 对应源码与许可
 
 上游：https://github.com/{source['repo']}
-正式 tag：{source['tag']}
+固定源码参考：{source['tag']}
 完整 commit：{source['sha']}
 对应源码：https://github.com/{source['repo']}/tree/{source['sha']}
 本次 Release 另附 {CORE}-source-{source['sha']}.tar.gz，包含固定子模块的对应源码与原始许可。
