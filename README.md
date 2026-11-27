@@ -87,8 +87,8 @@ macOS/aarch64 实测仅依赖 **Foundation.framework** 和 **libSystem.B.dylib**
 仓库首次设置必须启用 GitHub immutable releases，再启用正式发布：
 
 ```sh
-gh api --method PUT repos/continue-arcade/cores/immutable-releases
-gh api repos/continue-arcade/cores/immutable-releases
+gh api --method PUT repos/continue-works/arcade-cores/immutable-releases
+gh api repos/continue-works/arcade-cores/immutable-releases
 ```
 
 发布从 Draft 开始，全部包、逐包报告、全发布报告、需要的对应源码和 SHA256SUMS 收齐后才公开。
@@ -99,9 +99,9 @@ GitHub immutable 功能锁定公开 tag 和资产，脚本还检查发布响应�
 
 ## 首轮已发布
 
-[试发布 Cart 0.1.0-smoke.1](https://github.com/continue-arcade/cores/releases/tag/mgba/v0.1.0-smoke.1) 已公开，prerelease=true、immutable=true，共 10 个资产。
-[三平台成功工作流](https://github.com/continue-arcade/cores/actions/runs/40929193047)，构建配方 commit `7f119ec`。
-发布后本地检测返回 `update:false`，[CI 再次运行](https://github.com/continue-arcade/cores/actions/runs/40929847081) 确认 check 成功、build/publish 均 skipped；完整实际构建差异与验证范围见 [验证记录](docs/verification-20261030.md)。
+[试发布 Cart 0.1.0-smoke.1](https://github.com/continue-works/arcade-cores/releases/tag/mgba/v0.1.0-smoke.1) 已公开，prerelease=true、immutable=true，共 10 个资产。
+[三平台成功工作流](https://github.com/continue-works/arcade-cores/actions/runs/40929193047)，构建配方 commit `7f119ec`。
+发布后本地检测返回 `update:false`，[CI 再次运行](https://github.com/continue-works/arcade-cores/actions/runs/40929847081) 确认 check 成功、build/publish 均 skipped；完整实际构建差异与验证范围见 [验证记录](docs/verification-20261030.md)。
 
 
 ## 新增 NES / SNES / PSP
@@ -113,14 +113,14 @@ GitHub immutable 功能锁定公开 tag 和资产，脚本还检查发布响应�
 | PSP | PPSSPP | hrydgard/ppsspp v1.20.4 | 固定递归子模块，完整 assets 随包放入 system/PPSSPP |
 
 三个 Core 初次 Cart 都已完成三平台源码构建并发布各自的 `0.1.0-smoke.1`：
-[Mesen](https://github.com/continue-arcade/cores/releases/tag/mesen/v0.1.0-smoke.1)、[bsnes](https://github.com/continue-arcade/cores/releases/tag/bsnes/v0.1.0-smoke.1)、[PPSSPP](https://github.com/continue-arcade/cores/releases/tag/ppsspp/v0.1.0-smoke.1)。均为不可变 prerelease，既有发布不因混合供应策略调整而重打或覆盖。
+[Mesen](https://github.com/continue-works/arcade-cores/releases/tag/mesen/v0.1.0-smoke.1)、[bsnes](https://github.com/continue-works/arcade-cores/releases/tag/bsnes/v0.1.0-smoke.1)、[PPSSPP](https://github.com/continue-works/arcade-cores/releases/tag/ppsspp/v0.1.0-smoke.1)。均为不可变 prerelease，既有发布不因混合供应策略调整而重打或覆盖。
 
 ```sh
 mise run core-release -- check mesen
 mise run core-release -- check bsnes
 mise run core-release -- check ppsspp
-gh workflow run release.yml --repo continue-arcade/cores -f core=ppsspp
-gh workflow run all-releases.yml --repo continue-arcade/cores
+gh workflow run release.yml --repo continue-works/arcade-cores -f core=ppsspp
+gh workflow run all-releases.yml --repo continue-works/arcade-cores
 ```
 
 每个 Core 各自维护 tag 前缀、来源账本和 Cart 版本，不以多个 Core 共用一次版本号。其他来源的 tag 不进入当前 Core 账本。
