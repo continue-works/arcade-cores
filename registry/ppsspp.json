@@ -74,5 +74,10 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#779DAE",
     "inscription": "love-by-author"
-  }
+  },
+  "source_only_targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ]
 }

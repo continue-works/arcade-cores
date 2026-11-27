@@ -741,7 +741,8 @@ def build(lock_path,target,output):
     run(['git','-C',source,'config','core.autocrlf','false']);run(['git','-C',source,'config','core.eol','lf'])
     run(['git','-C',source,'checkout','--detach','FETCH_HEAD'])
     # annotated tag 的对象身份也保留，PPSSPP 用它生成准确版本字符串。
-    run(['git','-C',source,'fetch','--depth=1','origin','refs/tags/'+lock['source']['tag']+':refs/tags/'+lock['source']['tag']])
+    if REGISTRY.get('source_kind') != 'pinned-reference':
+        run(['git','-C',source,'fetch','--depth=1','origin','refs/tags/'+lock['source']['tag']+':refs/tags/'+lock['source']['tag']])
     require(run(['git','-C',source,'rev-parse','HEAD'])==lock['source']['sha'],'实际源码 SHA 不符')
     submodules=''
     if REGISTRY.get('submodules'):
