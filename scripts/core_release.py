@@ -32,7 +32,7 @@ TARGETS = REGISTRY['targets']
 CART_ID = 'org.continue.core.mgba'
 RESOURCE_ID = 'org.continue.resource.core.mgba'
 STABLE = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
-RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml')
+RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -53,10 +53,13 @@ def select_core(name):
     CART_ID = 'org.continue.core.' + name
     RESOURCE_ID = 'org.continue.resource.core.' + name
     STABLE = re.compile(REGISTRY.get('tag_pattern', r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'))
-    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml')
+    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
 
 
 def source_version(tag):
+    if REGISTRY.get('source_kind') == 'pinned-reference':
+        require(tag == REGISTRY['bootstrap']['tag'], '源码参考与登记不符')
+        return REGISTRY['bootstrap']['version']
     require(STABLE.fullmatch(tag), '正式版本格式错误')
     parts = tag.removeprefix('v').split('.')
     return '.'.join(parts + ['0'] * (3 - len(parts)))
@@ -121,6 +124,9 @@ def pages(path):
     raise ReleaseError('GitHub 分页超过安全限制')
 
 def resolve_tag(tag):
+    if REGISTRY.get('source_kind') == 'pinned-reference':
+        require(tag == REGISTRY['bootstrap']['tag'], '源码参考与登记不符')
+        return REGISTRY['bootstrap']['sha']
     repo = REGISTRY['upstream_repo']
     ref = api(f'repos/{repo}/git/ref/tags/{urllib.parse.quote(tag, safe="")}')['object']
     for _ in range(8):
@@ -222,7 +228,8 @@ def make_lock(tag, sha, cart_version, recipe_commit, supply=None):
 def validate_lock(lock):
     require(lock['cart_id'] == CART_ID and lock['resource_id'] == RESOURCE_ID, '锁定身份不符')
     source = lock['source']
-    require(source['repo'] == REGISTRY['upstream_repo'] and STABLE.fullmatch(source['tag'])
+    reference_matches = source['tag'] == REGISTRY['bootstrap']['tag'] if REGISTRY.get('source_kind') == 'pinned-reference' else STABLE.fullmatch(source['tag'])
+    require(source['repo'] == REGISTRY['upstream_repo'] and reference_matches
             and source['version'] == source_version(source['tag']) and re.fullmatch('[0-9a-f]{40}', source['sha']), '来源锁定无效')
     if source['tag'] == REGISTRY['bootstrap']['tag']:
         require(source['sha'] == REGISTRY['bootstrap']['sha'], '来源与已审计 bootstrap SHA 不符')
@@ -253,7 +260,7 @@ def prepare(tag, cart_version, output, supply=None):
 
 def prebuilt_location(target):
     prefix={'macos-aarch64':'apple/osx/arm64','windows-x86_64':'windows/x86_64','linux-x86_64':'linux/x86_64'}[target]
-    member=CORE+'_libretro.'+extension(target)
+    member=REGISTRY.get('prebuilt_binary_name',CORE)+'_libretro.'+extension(target)
     return 'https://buildbot.libretro.com/nightly/'+prefix+'/latest/'+member+'.zip',member
 
 
@@ -269,6 +276,20 @@ def freeze_prebuilt(lock):
     if REGISTRY.get('runtime_assets'):
         lock['prebuilt_assets']=prebuilt.file_description('https://buildbot.libretro.com/assets/system/PPSSPP.zip')
     lock['prebuilt']=descriptions
+
+
+def extract_settings(binary, evidence=None):
+    with tempfile.TemporaryDirectory(prefix='continue-core-settings-') as temporary:
+        path = Path(temporary) / 'settings.json'
+        report = Path(temporary) / 'settings-report.json'
+        command=[sys.executable, ROOT/'scripts/core_settings.py', binary, '--core', CORE, '--output', path, '--report', report]
+        if os.environ.get('CONTINUE_CORE_PROBE_CONTENT'):
+            command+=['--content',os.environ['CONTINUE_CORE_PROBE_CONTENT']]
+        subprocess.run(command,
+                       check=True, timeout=30)
+        if evidence is not None:
+            evidence['settings_curation'] = json.loads(report.read_text())
+        return json.loads(path.read_text())
 
 
 def build_prebuilt(lock,target,output):
@@ -287,9 +308,10 @@ def build_prebuilt(lock,target,output):
     require(abi['library_name'].lower()==REGISTRY.get('abi_name','mGBA').lower(),'预编译 Core 名称不符')
     require(REGISTRY.get('allow_prebuilt_snapshots',False),'当前登记未允许预编译快照')
     version=prebuilt.resource_version(abi['library_version'])
-    baseline=tuple(map(int,lock['source']['version'].split('.')))
-    observed=tuple(map(int,prebuilt.base_version(abi['library_version']).split('.')))
-    require(observed>=baseline,'预编译版本低于已选择基线')
+    if REGISTRY.get('source_kind') != 'pinned-reference':
+        baseline=tuple(map(int,lock['source']['version'].split('.')))
+        observed=tuple(map(int,prebuilt.base_version(abi['library_version']).split('.')))
+        require(observed>=baseline,'预编译版本低于已选择基线')
     source=lock['source'];hosts={'raw.githubusercontent.com'}
     paths=REGISTRY.get('license_files',['LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt'])
     license_file=work/'LICENSE'
@@ -310,7 +332,7 @@ def build_prebuilt(lock,target,output):
     evidence={'supply_kind':'prebuilt','binary_origin':origin,'resource_version':version,'abi':abi,
               'dependencies':dependencies,'assets_origin':assets_origin,
               'compiler':'上游预编译；本轮不编译二进制','cmake_cache':'','source_archive':None}
-    return package(lock,target,binary,license_file,evidence,output,runtime)
+    return package(lock,target,binary,license_file,evidence,output,runtime, settings=extract_settings(binary, evidence))
 
 
 def native_target():
@@ -334,7 +356,7 @@ def binary_target(data):
 def extension(target):
     return { 'macos': 'dylib', 'linux': 'so', 'windows': 'dll'}[target.split('-')[0]]
 
-def package(lock, target, binary, license_path, evidence, output, runtime_files=None):
+def package(lock, target, binary, license_path, evidence, output, runtime_files=None, settings=None):
     validate_lock(lock)
     require(target in TARGETS, '未知目标')
     data = Path(binary).read_bytes()
@@ -362,8 +384,39 @@ format = "cart.zip.v1"
 os = "{system}"
 arch = "{arch}"
 [include]
-paths = ["cores/", "LICENSE", "SOURCE.md", "build-report.json"]
+paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json"]
 '''
+    if settings is not None:
+        manifest = f'''schema = "continue.cartfile.v2"
+id = "{CART_ID}"
+version = "{lock['cart_version']}"
+author = "{author}"
+publisher = "Continue"
+default_locale = "en"
+tags = {json.dumps(["core"] + platforms)}
+description = "{core_name()} 模拟核心，支持 {" / ".join(p.upper() for p in platforms)}，并提供核心设置。"
+[name]
+en = "{core_name()}"
+"zh-CN" = "{core_name()} 模拟核心"
+[summary]
+en = "Play {" / ".join(p.upper() for p in platforms)} games with configurable {core_name()} core options."
+"zh-CN" = "用于游玩 {" / ".join(p.upper() for p in platforms)} 游戏，安装后可在卡带配置中调整核心选项。"
+[artifact]
+format = "cart.zip.v1"
+[artifact.target]
+os = "{system}"
+arch = "{arch}"
+[include]
+paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "RELEASE_NOTES.md"]
+'''
+    manifest += '\n[presentation]\ncover = "media/cover.png"\n'
+    cover = (ROOT/'media'/CORE/'cover.png').read_bytes()
+    require(cover[:8] == b'\x89PNG\r\n\x1a\n' and len(cover) >= 24, '封面必须为 PNG')
+    width, height = struct.unpack('>II', cover[16:24])
+    require(width > 0 and height > 0 and width == height * 2, '封面必须为 2:1')
+    provenance = (ROOT/'media'/CORE/'provenance.json').read_bytes()
+    require(json.loads(provenance)['cover_sha256'] == digest(cover), '封面来源摘要不符')
+    media_files = {'media/cover.png': cover, 'media/provenance.json': provenance}
     resource = f'''schema = "continue.resource.v1"
 type = "core"
 id = "{RESOURCE_ID}"
@@ -385,11 +438,26 @@ platforms = {json.dumps(platforms)}
     for name in runtime_files:
         require(name.startswith(prefix) and '..' not in name.split('/') and '\\' not in name, '运行资源路径不安全')
     evidence = dict(evidence)
+    evidence['presentation_files'] = {name:digest(body) for name,body in media_files.items()}
     if runtime_files:
         evidence['runtime_files'] = {name:digest(body) for name, body in sorted(runtime_files.items())}
         resource += 'system_directory = "system"\n'
     elif REGISTRY.get('runtime_assets'):
         raise ReleaseError('缺少 Core 必需运行资源')
+    settings_files = {}
+    if settings is not None:
+        require(settings.get('schema') == 'continue.settings.v1', '设置描述 schema 不受支持')
+        settings_body = (json.dumps(settings, ensure_ascii=False, indent=2) + '\n').encode()
+        settings_files[prefix+'settings.json'] = settings_body
+        platform_names = ' / '.join(p.upper() for p in platforms)
+        settings_files['README.md'] = (f'# {core_name()} 模拟核心\n\n支持 {platform_names}。安装后在 Continue Arcade 的「工坊 → 我的卡带 → 配置」选择 {core_name()}，调整选项并保存；下次使用此核心启动游戏时生效。\n\n设置仅保存到当前 ContinueSpace，不修改卡带或覆盖其他核心的设置。游戏文件与 BIOS 不随包提供；所需运行资源见 SOURCE.md。\n').encode()
+        credit = json.loads(provenance)
+        settings_files['CREDITS.md'] = (f'# Credits\n\n{author}. Packaged by Continue.\n\n上游：https://github.com/{REGISTRY["upstream_repo"]} 。来源身份见 SOURCE.md，许可见 LICENSE.txt。\n\n封面素材：{credit["author"]}；来源：{credit["upstream_url"]}\n授权状态：{credit["license_status"]}。公开分发授权未核验，详见 media/provenance.json。\n').encode()
+        settings_files['LICENSE.txt'] = Path(license_path).read_bytes()
+        settings_files['RELEASE_NOTES.md'] = '包含自动提取并合并分组与多语言资料的核心设置，保存后下次启动生效；封面与来源记录随卡带提供。\n'.encode()
+        resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
+        evidence['settings'] = {'path': prefix+'settings.json', 'sha256': digest(settings_body),
+                                'probe_stage': REGISTRY.get('settings_probe_stage','retro_set_environment')}
     source = lock['source']
     source_text = f'''# {core_name()} 对应源码与许可
 
@@ -417,7 +485,7 @@ Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面
 上游源码入口：{origin['upstream_source_url']}
 
 此包是经过目标、Libretro API、版本、依赖和摘要验证的上游预编译快照。
-下列正式版本仅为更新触发/源码兜底及许可参考，不声称下载二进制恰由此 commit 编译：
+下列源码引用仅供来源及许可核对，不声称下载二进制恰由此 commit 编译：
 https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
 包内许可见 LICENSE；未知编译器与源码 revision 如实保留未知。
 '''
@@ -426,7 +494,7 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
                     'binary_size_bytes': len(data), 'evidence': evidence}
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
              'LICENSE':Path(license_path).read_bytes(), 'SOURCE.md':source_text.encode(),
-             'build-report.json':(json.dumps(build_report,indent=2,ensure_ascii=False)+'\n').encode(), **runtime_files}
+             'build-report.json':(json.dumps(build_report,indent=2,ensure_ascii=False)+'\n').encode(), **runtime_files, **settings_files, **media_files}
     path = output / filename
     require(not path.exists(), '拒绝覆盖本地已有 Cart；请使用新的输出目录')
     with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
@@ -456,7 +524,7 @@ def verify_package(path, report, lock):
         require(all(not n.startswith('/') and '..' not in n.split('/') and '\\' not in n for n in names),'ZIP 路径不安全')
         manifest=tomllib.loads(archive.read('cartfile.toml').decode())
         resource=tomllib.loads(archive.read(prefix+'continue.toml').decode())
-        require(manifest['schema']=='continue.cartfile.v1' and manifest['id']==CART_ID and manifest['version']==lock['cart_version'],'Cart 身份不符')
+        require(manifest['schema']==('continue.cartfile.v2' if 'settings' in report['evidence'] else 'continue.cartfile.v1') and manifest['id']==CART_ID and manifest['version']==lock['cart_version'],'Cart 身份不符')
         require(manifest['artifact']=={'format':'cart.zip.v1','target':{'os':system,'arch':arch}},'Cart 目标不符')
         require(resource['schema']=='continue.resource.v1' and resource['type']=='core' and resource['id']==RESOURCE_ID and resource['version']==report['evidence'].get('resource_version',lock['source']['version']),'资源身份不符')
         entry=f'targets/{target}/{CORE}.{extension(target)}'
@@ -480,7 +548,22 @@ def verify_package(path, report, lock):
             require(resource['core'].get('system_directory')=='system','运行资源目录未声明')
             for required in REGISTRY['required_runtime_assets']:
                 require(dest+required in runtime or any(n.startswith(dest+required+'/') for n in runtime),'缺少 Core 必需运行资源')
-        expected={'cartfile.toml',prefix+'continue.toml',prefix+entry,'LICENSE','SOURCE.md','build-report.json'} | set(runtime)
+        settings_files = set()
+        if 'settings' in report['evidence']:
+            settings = report['evidence']['settings']
+            require(settings['path'] == prefix+'settings.json', '设置文件路径不符')
+            body = archive.read(settings['path'])
+            require(digest(body) == settings['sha256'], '设置描述摘要不符')
+            require(json.loads(body).get('schema') == 'continue.settings.v1', '设置描述 schema 不受支持')
+            require(resource['core'].get('settings') == 'settings.json' and
+                    resource['core'].get('settings_binary_sha256') == report['binary_sha256'], '设置描述与 Core 二进制不符')
+            settings_files.update([settings['path'], 'README.md', 'CREDITS.md', 'LICENSE.txt', 'RELEASE_NOTES.md'])
+        media=report['evidence']['presentation_files']
+        require(manifest.get('presentation',{}).get('cover') == 'media/cover.png' and 'media/' in manifest['include']['paths'], '封面未声明')
+        require(set(media) == {'media/cover.png','media/provenance.json'}, '展示素材清单不符')
+        for name,expected_digest in media.items():
+            require(digest(archive.read(name)) == expected_digest, '展示素材摘要不符')
+        expected={'cartfile.toml',prefix+'continue.toml',prefix+entry,'LICENSE','SOURCE.md','build-report.json'} | set(runtime) | settings_files | set(media)
         require(set(names)==expected,'包内出现未登记文件')
     return report
 
@@ -576,8 +659,9 @@ def native_dependencies(binary, target):
     if target.startswith('macos'):
         listing = run(['otool', '-L', binary])
         install_names = run(['otool', '-D', binary]).splitlines()[1:]
-        require(len(install_names) == 1, 'macOS install name 不唯一')
-        validate_macos_dependencies(listing, install_names[0].strip())
+        is_bundle=struct.unpack_from('<I',Path(binary).read_bytes(),12)[0] == 8
+        require(len(install_names) == 1 or not install_names and is_bundle, 'macOS install name 不唯一')
+        validate_macos_dependencies(listing, install_names[0].strip() if install_names else '')
         return listing
     if target.startswith('linux'):
         listing = run(['ldd', binary])
@@ -697,7 +781,7 @@ def build(lock_path,target,output):
             if '.git' in path.relative_to(assets).parts or path.name == '.gitignore': continue
             require(not path.is_symlink(),'运行资源不接受符号链接')
             if path.is_file(): runtime[f'cores/{CORE}/'+REGISTRY['runtime_assets']['destination']+'/'+path.relative_to(assets).as_posix()]=path.read_bytes()
-    return package(lock,target,binary,license_bundle,evidence,output,runtime)
+    return package(lock,target,binary,license_bundle,evidence,output,runtime, settings=extract_settings(binary, evidence))
 
 def validate_publication(existing, expected):
     if existing is None:
@@ -794,8 +878,10 @@ def main():
             write_json(args.output,result)
         elif args.command == 'check':
             adopted = published_sources()
-            candidate = select_candidate(pages(f'repos/{REGISTRY["upstream_repo"]}/releases'), adopted, resolve_tag)
+            candidate = None if REGISTRY.get('source_kind') == 'pinned-reference' else select_candidate(pages(f'repos/{REGISTRY["upstream_repo"]}/releases'), adopted, resolve_tag)
             result = {'update': candidate is not None, 'candidate':candidate}
+            if REGISTRY.get('source_kind') == 'pinned-reference':
+                result['policy'] = '已固定源码参考；使用 inspect-prebuilt 观察上游二进制变化，不虚构正式 Release 更新'
             if candidate:
                 result['cart_version'] = allocate_cart_version(adopted)
             write_json(args.output, result)
