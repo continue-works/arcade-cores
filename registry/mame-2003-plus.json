@@ -23,10 +23,11 @@
   "platforms": [
     "cps1",
     "cps2",
+    "cps3",
     "pgm",
     "neogeo"
   ],
-  "release_notes": "修正支持平台声明：分别登记 CPS1、CPS2、IGS PGM 和 Neo Geo AES/MVS，移除泛 Arcade 平台。不登记本核心未支持的 CPS3。核心二进制与设置保持不变；各游戏仍需匹配 MAME 2003-Plus 的 ROM 集。",
+  "release_notes": "修正支持平台声明：分别登记 CPS1、CPS2、CPS3、IGS PGM 和 Neo Geo AES/MVS，移除泛 Arcade 平台。核心二进制与设置保持不变；各游戏仍需匹配 MAME 2003-Plus 的 ROM 集。",
   "license_files": [
     "LICENSE.md"
   ],

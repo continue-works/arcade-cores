@@ -15,7 +15,7 @@ class MultiCoreTests(unittest.TestCase):
         import struct, zipfile
         expected = {
             'fbneo': ['cps1', 'cps2', 'cps3', 'pgm', 'neogeo'],
-            'mame-2003-plus': ['cps1', 'cps2', 'pgm', 'neogeo'],
+            'mame-2003-plus': ['cps1', 'cps2', 'cps3', 'pgm', 'neogeo'],
         }
         for slug, platforms in expected.items():
             with self.subTest(core=slug), tempfile.TemporaryDirectory() as directory:
