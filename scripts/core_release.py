@@ -491,7 +491,7 @@ platforms = {json.dumps(platforms)}
         platform_names = ' / '.join(p.upper() for p in platforms)
         credit = json.loads(provenance)
         settings_files['LICENSE.txt'] = Path(license_path).read_bytes()
-        settings_files['RELEASE_NOTES.md'] = '包含自动提取并合并分组与多语言资料的核心设置，保存后下次启动生效；封面与来源记录随卡带提供。\n'.encode()
+        settings_files['RELEASE_NOTES.md'] = (REGISTRY.get('release_notes', '包含自动提取并合并分组与多语言资料的核心设置，保存后下次启动生效；封面与来源记录随卡带提供。') + '\n').encode()
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
         evidence['settings'] = {'path': prefix+'settings.json', 'sha256': digest(settings_body),
                                 'probe_stage': REGISTRY.get('settings_probe_stage','retro_set_environment')}

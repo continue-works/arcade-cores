@@ -11,6 +11,32 @@ spec.loader.exec_module(core)
 
 
 class MultiCoreTests(unittest.TestCase):
+    def test_arcade_packages_declare_concrete_platforms_and_version_changes(self):
+        import struct, zipfile
+        expected = {
+            'fbneo': ['cps1', 'cps2', 'cps3', 'pgm', 'neogeo'],
+            'mame-2003-plus': ['cps1', 'cps2', 'pgm', 'neogeo'],
+        }
+        for slug, platforms in expected.items():
+            with self.subTest(core=slug), tempfile.TemporaryDirectory() as directory:
+                core.select_core(slug)
+                registry = core.REGISTRY
+                lock = core.make_lock(registry['bootstrap']['tag'], registry['bootstrap']['sha'], '0.3.2', 'a' * 40)
+                root = Path(directory)
+                binary = root / 'core.dylib'
+                binary.write_bytes(struct.pack('<IIII', 0xfeedfacf, 0x0100000c, 0, 6) + b'\0' * 48)
+                license_file = root / 'LICENSE'
+                license_file.write_text(registry['license_marker'])
+                report = core.package(lock, 'macos-aarch64', binary, license_file, {}, root / 'out',
+                                      settings={'schema': 'continue.settings.v1', 'settings': []})
+                with zipfile.ZipFile(root / 'out' / report['file']) as archive:
+                    resource = core.tomllib.loads(archive.read(f'cores/{slug}/continue.toml').decode())
+                    self.assertEqual(resource['core']['platforms'], platforms)
+                    manifest = core.tomllib.loads(archive.read('cartfile.toml').decode())
+                    self.assertEqual(manifest['tags'], ['core'] + platforms)
+                    self.assertNotIn('ARCADE', archive.read('README.md').decode())
+                    self.assertIn('CPS1', archive.read('RELEASE_NOTES.md').decode())
+
     def test_registered_pinned_inputs_make_valid_locks(self):
         for path in (core.ROOT/'registry').glob('*.json'):
             core.select_core(path.stem)

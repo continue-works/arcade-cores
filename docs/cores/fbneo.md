@@ -1,6 +1,6 @@
 # FinalBurn Neo
 
-用于游玩 ARCADE / NEOGEO 游戏。
+用于游玩 CPS1、CPS2、CPS3、IGS PGM 和 Neo Geo AES/MVS 游戏。
 
 ## 安装与使用
 
@@ -11,3 +11,5 @@
 ## 使用条件
 
 平台制品包括 macOS arm64、Windows x64 和 Linux x64。实际兼容性取决于游戏、设置与运行宿主；硬件渲染、特殊外设和固件依赖按具体用途另行确认。
+
+游戏需要匹配 FinalBurn Neo 版本的 ROM 集；同名 ZIP 不保证内容兼容。Neo Geo CD、Neo Geo Pocket 和其他街机基板不包含在这份平台声明中。
