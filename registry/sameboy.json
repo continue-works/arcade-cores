@@ -5,7 +5,7 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 1,
+  "recipe_revision": 2,
   "cmake_options": {},
   "upstream_repo": "LIJI32/SameBoy",
   "source_kind": "pinned-reference",
@@ -37,5 +37,29 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
+  },
+  "owned_packaging": true,
+  "verified_release_input": {
+    "version": "0.3.1",
+    "targets": {
+      "macos-aarch64": {
+        "archive_sha256": "652e237455dacb2206f6b983b77d0d6a7aa84f4a42a61afced358296b950dceb",
+        "payload_sha256": "bd66272935c44fc234430f763f2abc97f3d03f235521f31e2757f53374101e40",
+        "library_version": "1.0.5 90e2899",
+        "upstream_archive_sha256": "14cd459dd795c5da3a5e0afa9f1481726192bc054992031a374d7fa063db6d24"
+      },
+      "windows-x86_64": {
+        "archive_sha256": "a6971c50ad4539c8946e06b814436b957ce80d135d632285f344a015400fbcfe",
+        "payload_sha256": "fee91601a6f7f28f5a815360c389457f48766a848d6b7b34073cd7b45a03363b",
+        "library_version": "1.0.5 90e2899",
+        "upstream_archive_sha256": "c3efbccf5ba24dc3d39708e3e051614443300b114e5362cdea95e23ff6aa521d"
+      },
+      "linux-x86_64": {
+        "archive_sha256": "43c6710fc11352dccefc09a7d4aff67b7b9a6d1383793c92e859beb4a6b3902a",
+        "payload_sha256": "a82f691a5164aa459283ec02bb4050526f6ebd79b20d2c55f7d23804f9efe4a6",
+        "library_version": "1.0.5 90e2899",
+        "upstream_archive_sha256": "1c6c44fa0befabadfab4ff58631c95d7589de186c50f698df4453fca3e432397"
+      }
+    }
   }
 }

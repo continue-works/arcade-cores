@@ -54,6 +54,8 @@ def select_core(name):
     RESOURCE_ID = 'org.continue.resource.core.' + name
     STABLE = re.compile(REGISTRY.get('tag_pattern', r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'))
     RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
+    if REGISTRY.get('owned_packaging'):
+        RECIPE_FILES += (f'packaging/{name}/README.md', f'packaging/{name}/RELEASE_NOTES.md')
 
 
 def source_version(tag):
@@ -295,7 +297,35 @@ def prebuilt_location(target):
     return 'https://buildbot.libretro.com/nightly/'+prefix+'/latest/'+member+'.zip',member
 
 
+def previous_release_descriptions():
+    frozen = REGISTRY['verified_release_input']
+    version = frozen['version']
+    require(SEMVER.fullmatch(version) and set(frozen['targets']) == set(TARGETS), '历史原生目标登记不全')
+    descriptions = {}
+    for target, evidence in frozen['targets'].items():
+        stem = f'{CORE}-{version}-{target}.cart'
+        descriptions[target] = {**evidence,
+            'kind':'verified-release-cart', 'url':f'https://github.com/{REGISTRY["release_repo"]}/releases/download/{CORE}/v{version}/{stem}',
+            'member':f'cores/{CORE}/targets/{target}/{CORE}.{extension(target)}'}
+    return descriptions
+
+def previous_release_payload(description, data, target):
+    require(digest(data) == description['archive_sha256'], '历史 Cart 摘要不符')
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        require(len(archive.namelist()) == len(set(archive.namelist())), '历史 ZIP 成员重复')
+        payload = archive.read(description['member'])
+        old = json.loads(archive.read('build-report.json'))
+    origin = old.get('evidence', {}).get('binary_origin', {})
+    require(old.get('target') == target and old.get('lock', {}).get('source', {}).get('sha') == REGISTRY['bootstrap']['sha']
+            and digest(payload) == old.get('binary_sha256') == description['payload_sha256']
+            and origin.get('archive_sha256') == description['upstream_archive_sha256']
+            and origin.get('version') == description['library_version'], '历史二进制与原始原生报告不符')
+    return payload
+
 def freeze_prebuilt(lock):
+    if REGISTRY.get('verified_release_input'):
+        lock['prebuilt'] = previous_release_descriptions()
+        return
     descriptions={}
     for target in TARGETS:
         if target in REGISTRY.get('source_only_targets',[]):
@@ -331,16 +361,24 @@ def build_prebuilt(lock,target,output):
     if not description or description.get('unavailable'):
         require(lock.get('supply_policy')!='prebuilt','强制预编译模式缺少该目标输入')
         return None
-    url,member=prebuilt_location(target)
-    require(description['url']==url and description['member']==member,'预编译来源与登记不符')
+    if REGISTRY.get('verified_release_input'):
+        require(description == previous_release_descriptions()[target], '历史发布输入与登记不符')
+        data = prebuilt.fetch(description['url'], {'github.com','release-assets.githubusercontent.com'})
+        payload = previous_release_payload(description, data, target)
+    else:
+        url,member=prebuilt_location(target)
+        require(description['url']==url and description['member']==member,'预编译来源与登记不符')
+        payload = prebuilt.retrieve(description)
     work=ROOT/'work'/'prebuilt'/CORE/target
     require(not work.exists(),'预编译工作目录已存在')
     work.mkdir(parents=True)
-    binary=work/(CORE+'.'+extension(target));binary.write_bytes(prebuilt.retrieve(description))
+    binary=work/(CORE+'.'+extension(target));binary.write_bytes(payload)
     require(binary_target(binary.read_bytes())==target,'预编译目标架构不符')
     dependencies=native_dependencies(binary,target);abi=abi_probe(binary)
     require(abi['library_name'].lower()==REGISTRY.get('abi_name','mGBA').lower(),'预编译 Core 名称不符')
     require(REGISTRY.get('allow_prebuilt_snapshots',False),'当前登记未允许预编译快照')
+    if description.get('kind') == 'verified-release-cart':
+        require(abi['library_version'] == description['library_version'], '实际核心版本与历史包不符')
     version=prebuilt.resource_version(abi['library_version'])
     if REGISTRY.get('source_kind') != 'pinned-reference':
         baseline=tuple(map(int,lock['source']['version'].split('.')))
@@ -361,7 +399,7 @@ def build_prebuilt(lock,target,output):
         require(assets_origin['url']=='https://buildbot.libretro.com/assets/system/PPSSPP.zip','资源来源与登记不符')
         runtime=prebuilt.runtime_assets(prebuilt.retrieve_file(assets_origin),f'cores/{CORE}/system/PPSSPP')
     origin={k:v for k,v in description.items() if k!='payload'}
-    origin.update({'kind':'libretro-buildbot-snapshot','version':abi['library_version'],
+    origin.update({'kind':description.get('kind','libretro-buildbot-snapshot'),'version':abi['library_version'],
                    'revision':prebuilt.revision(abi['library_version']),
                    'upstream_source_url':REGISTRY.get('prebuilt_source_url','https://github.com/'+source['repo'])})
     evidence={'supply_kind':'prebuilt','binary_origin':origin,'resource_version':version,'abi':abi,
@@ -451,10 +489,16 @@ paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "READM
     cover = (ROOT/'media'/CORE/'cover.png').read_bytes()
     require(cover[:8] == b'\x89PNG\r\n\x1a\n' and len(cover) >= 24, '封面必须为 PNG')
     width, height = struct.unpack('>II', cover[16:24])
-    require(width > 0 and height > 0 and width == height * 2, '封面必须为 2:1')
+    if REGISTRY.get('owned_packaging'):
+        require(width > 0 and height > 0 and width * 10 == height * 16, '新包封面必须为严格 16:10')
+    else:
+        require(width > 0 and height > 0 and width == height * 2, '封面必须为 2:1')
     provenance = (ROOT/'media'/CORE/'provenance.json').read_bytes()
     require(json.loads(provenance)['cover_sha256'] == digest(cover), '封面来源摘要不符')
     icon = (ROOT/'media'/CORE/'icon.png').read_bytes()
+    if REGISTRY.get('owned_packaging'):
+        info = json.loads(provenance)
+        require(info.get('public_distribution') == 'authorized' and info.get('icon_sha256') == digest(icon),'展示媒体未授权或摘要不符')
     media_files = {'media/cover.png': cover, 'media/icon.png': icon, 'media/provenance.json': provenance}
     resource = f'''schema = "continue.resource.v1"
 type = "core"
@@ -527,6 +571,16 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
 包内许可见 LICENSE；未知编译器与源码 revision 如实保留未知。
 '''
         if runtime_files: source_text+='\n运行资源来自另行固定摘要的官方 PPSSPP.zip，目录为 system/PPSSPP。\n'
+    if (evidence.get('binary_origin') or {}).get('kind') == 'verified-release-cart':
+        origin = evidence['binary_origin']
+        source_text = (f'# {core_name()} 来源与许可\n\n'
+                       f'原始版本保持 0.3.1 的动态库字节；本次重新验证原生 ABI 与依赖。\n'
+                       f'固定原 Cart：{origin["url"]}\n原 Cart SHA-256：{origin["archive_sha256"]}\n'
+                       f'原上游 ZIP SHA-256：{origin["upstream_archive_sha256"]}\n'
+                       f'二进制 SHA-256：{origin["payload_sha256"]}\n'
+                       f'运行库自报版本：{origin["version"]}\n'
+                       f'来源参考：https://github.com/{source["repo"]}/tree/{source["sha"]}\n'
+                       '沿用已冻结的上游预编译库，不声称完成独立可复现编译。许可见 LICENSE。\n')
     build_report = {'lock': lock, 'target': target, 'binary_sha256': digest(data),
                     'binary_size_bytes': len(data), 'evidence': evidence}
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
@@ -536,6 +590,9 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
     usage = '安装后在「我的卡带 → 配置」调整选项并保存，下次启动生效。' if settings is not None else '选择支持的游戏并使用此核心启动。'
     files['README.md'] = (f'# {core_name()}\n\n支持 {platform_names}。{usage}\n\n游戏文件与原机 BIOS 不随包提供；部分玩法需自行配置固件。\n').encode()
     credit = json.loads(provenance)
+    if REGISTRY.get('owned_packaging'):
+        for name in ('README.md','RELEASE_NOTES.md'):
+            files[name] = (ROOT/'packaging'/CORE/name).read_bytes()
     files['CREDITS.md'] = (f'# 来源与署名\n\n{author}。由 Continue 封装。\n\n上游：https://github.com/{source["repo"]} 。精确来源与修改记录见 SOURCE.md，许可全文及第三方声明见 LICENSE。\n\n封面与图标：{credit["author"]}；来源：{credit["upstream_url"]}。{credit["license_status"]}\n').encode()
     path = output / filename
     require(not path.exists(), '拒绝覆盖本地已有 Cart；请使用新的输出目录')
