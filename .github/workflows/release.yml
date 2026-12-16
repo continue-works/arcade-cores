@@ -94,6 +94,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac
+        if: runner.os != 'Windows'
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+        if: runner.os == 'Windows'
+        with:
+          version: '2026.12.10'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: input-lock-${{ inputs.core }}
