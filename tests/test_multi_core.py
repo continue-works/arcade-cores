@@ -85,6 +85,24 @@ class MultiCoreTests(unittest.TestCase):
         with self.assertRaisesRegex(core.ReleaseError, '来源锁定无效'):
             core.validate_lock(lock)
 
+    def test_mesen_libretro_fork_uses_the_upstream_windows_make_entry(self):
+        from build_recipes import build_native
+        with tempfile.TemporaryDirectory() as work:
+            source = Path(work)/'source'
+            libretro = source/'Libretro'
+            libretro.mkdir(parents=True)
+            commands = []
+            def run(args):
+                commands.append(args)
+                if args[0] == 'make':
+                    (libretro/'mesen_libretro.dll').touch()
+                return 'fixture'
+            binary, _ = build_native('mesen', {'upstream_repo':'libretro/Mesen'}, {},
+                                     'windows-x86_64', source, Path(work)/'build', run)
+            self.assertEqual(binary, libretro/'mesen_libretro.dll')
+            self.assertEqual(commands[1][:5], ['make','-C',libretro,'-j3','platform=win'])
+            self.assertTrue(commands[1][-1].endswith('g++.exe'))
+
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))
         for slug in ['../mgba', 'other', 'mgba/../../secret']:

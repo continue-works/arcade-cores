@@ -26,7 +26,13 @@ def build_native(core, registry, lock, target, source, build_dir, run):
         logs['compiler']='\n'.join(p.read_text() for p in sorted(build_dir.rglob('CMakeCXXCompiler.cmake')))+logs['compiler']
         search=build_dir
     elif core == 'mesen':
-        if target.startswith('windows'):
+        if target.startswith('windows') and registry['upstream_repo'] == 'libretro/Mesen':
+            mingw=Path('C:/msys64/mingw64/bin')
+            cc, cxx = str(mingw/'gcc.exe'), str(mingw/'g++.exe')
+            logs['compiler']=run([cxx,'--version'])
+            search=source/'Libretro'
+            logs['build_log']=run(['make','-C',search,'-j3','platform=win',f'CC={cc}',f'CXX={cxx}'])
+        elif target.startswith('windows'):
             msbuild=shutil.which('MSBuild.exe') or str(Path(os.environ['VSINSTALLDIR'])/'MSBuild/Current/Bin/MSBuild.exe')
             # Libretro.vcxproj 的依赖在 .sln 中声明；逐项构建三个静态库，保持独立 PCH 目录。
             messages=[]
