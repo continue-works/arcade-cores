@@ -166,10 +166,14 @@ def historical_source(metadata, body):
             require(report['binary_sha256']==metadata['binary_sha256'],'历史二进制台账不符')
             source=report['lock']['source']
         else:
-            reference=REGISTRY['bootstrap']
+            matching=REGISTRY.get('historical_source_references',{}).get(metadata['version'])
+            reference=matching or REGISTRY['bootstrap']
             text=archive.read('SOURCE.md').decode('utf-8')
-            require(reference['sha'] in text and REGISTRY['upstream_repo'] in text,'历史来源参考未被制品声明')
-            source={'repo':REGISTRY['upstream_repo'],'tag':reference['tag'],'sha':reference['sha'],'version':source_version(reference['tag'])}
+            repo=REGISTRY['upstream_repo']
+            source_url=f'https://github.com/{repo}/tree/{reference["sha"]}'
+            require(source_url in text if matching else reference['sha'] in text and repo in text,
+                    '历史来源参考未被制品声明')
+            source={'repo':repo,'tag':reference['tag'],'sha':reference['sha'],'version':reference['version']}
     require(source['repo']==REGISTRY['upstream_repo'],'历史上游来源不符')
     return source
 

@@ -54,3 +54,27 @@ class FirstBatchReleaseTests(unittest.TestCase):
         body=output.getvalue();metadata={'cart_id':release.CART_ID,'kind':'core','version':'0.3.0','bundle_sha256':hashlib.sha256(body).hexdigest(),'bundle_byte_size':len(body),'binary_sha256':'b'*64}
         self.assertEqual(release.historical_source(metadata,body)['sha'],source['sha'])
         with self.assertRaises(release.ReleaseError):release.historical_source(metadata,body+b'tampered')
+
+
+    def test_gambatte_old_preview_ledger_cannot_be_used_as_new_source(self):
+        import hashlib,io
+        old_sha='138bcbbf311300a271896bf93a76370c72cab339'
+        new_sha='b14881d382d251c75dcf465ccc9e0f1e1bb39ca9'
+        release.select_core('gambatte')
+        try:
+            def old_ledger(version,notice_sha):
+                output=io.BytesIO()
+                url=f'https://github.com/libretro/gambatte-libretro/tree/{notice_sha}'
+                with zipfile.ZipFile(output,'w') as archive:
+                    archive.writestr('SOURCE.md',f'{url} （commit:{notice_sha}）')
+                body=output.getvalue()
+                return {'cart_id':release.CART_ID,'kind':'core','version':version,'bundle_sha256':hashlib.sha256(body).hexdigest(),'bundle_byte_size':len(body)},body
+            self.assertEqual(release.historical_source(*old_ledger('0.3.0',old_sha))['sha'],old_sha)
+            for version,sha in [('0.3.0',new_sha),('0.3.1',old_sha)]:
+                with self.assertRaises(release.ReleaseError):
+                    release.historical_source(*old_ledger(version,sha))
+            with self.assertRaises(release.ReleaseError):
+                release.make_lock('commit:'+old_sha,old_sha,'0.3.2','a'*40,'source')
+            self.assertEqual(release.make_lock('commit:'+new_sha,new_sha,'0.3.2','a'*40,'source')['source']['sha'],new_sha)
+        finally:
+            release.select_core('mgba')

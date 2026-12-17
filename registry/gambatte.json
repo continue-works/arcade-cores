@@ -45,5 +45,12 @@
     "Makefile.common",
     "libgambatte/libretro/libretro.cpp"
   ],
-  "owned_packaging": true
+  "owned_packaging": true,
+  "historical_source_references": {
+    "0.3.0": {
+      "tag": "commit:138bcbbf311300a271896bf93a76370c72cab339",
+      "sha": "138bcbbf311300a271896bf93a76370c72cab339",
+      "version": "0.0.0"
+    }
+  }
 }
