@@ -5,7 +5,7 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 1,
+  "recipe_revision": 2,
   "cmake_options": {},
   "upstream_repo": "libretro/libretro-fceumm",
   "source_kind": "pinned-reference",
@@ -13,7 +13,7 @@
     "tag": "commit:fb919fb6fa881aaa6279b765d480220579e5c606",
     "sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
     "version": "0.0.0",
-    "cart_version": "0.2.0-batch1.1"
+    "cart_version": "0.3.2"
   },
   "name": "FCEUmm",
   "author": "FCEU Team|CaH4e3",
@@ -24,11 +24,12 @@
     "nes"
   ],
   "license_files": [
-    "Copying"
+    "Copying",
+    "src/ntsc/license.txt"
   ],
   "abi_name": "FCEUmm",
-  "supply_policy": "prebuilt",
-  "allow_prebuilt_snapshots": true,
+  "supply_policy": "source",
+  "allow_prebuilt_snapshots": false,
   "prebuilt_binary_name": "fceumm",
   "prebuilt_source_url": "https://github.com/libretro/libretro-fceumm",
   "presentation": {
@@ -36,5 +37,66 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
+  },
+  "owned_packaging": true,
+  "required_source_files": [
+    "Copying",
+    "src/ntsc/license.txt",
+    "Makefile",
+    "Makefile.common",
+    "Makefile.libretro",
+    "src/drivers/libretro/libretro.c",
+    "jni/Android.mk",
+    "jni/Application.mk"
+  ],
+  "android_target": {
+    "source": {
+      "repo": "libretro/libretro-fceumm",
+      "tag": "commit:fb919fb6fa881aaa6279b765d480220579e5c606",
+      "sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
+      "version": "0.0.0"
+    },
+    "minimum_cart_version": "0.3.2",
+    "build_system": "ndk-build",
+    "ndk": "29.0.14206865",
+    "api": 26,
+    "ndk_make_options": {
+      "HAVE_HDPACK": 1,
+      "use_dynarec": 0
+    },
+    "libretro_header": "src/drivers/libretro/libretro-common/include",
+    "license_files": [
+      "Copying",
+      "src/ntsc/license.txt"
+    ],
+    "required_source_files": [
+      "Copying",
+      "src/ntsc/license.txt",
+      "Makefile",
+      "Makefile.common",
+      "Makefile.libretro",
+      "src/drivers/libretro/libretro.c",
+      "jni/Android.mk",
+      "jni/Application.mk"
+    ]
+  },
+  "publish_requires_android": true,
+  "core_capabilities": {
+    "save_states": "persistent",
+    "game_save": "sram",
+    "screens": "single",
+    "bottom_touch": false,
+    "renderer": "software",
+    "rewind": true,
+    "fast_forward": true,
+    "cheats": true,
+    "disc_swap": false,
+    "achievements": true,
+    "netplay": false,
+    "microphone": false,
+    "gyroscope": false,
+    "camera": false,
+    "bios_required": [],
+    "bios_optional": []
   }
 }

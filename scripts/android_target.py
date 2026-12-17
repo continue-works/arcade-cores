@@ -54,13 +54,28 @@ def build_and_probe(recipe, source_ref, source, out, run, probe_source):
     tools=ndk/'toolchains/llvm/prebuilt'/host/'bin'
     clang=tools/f'aarch64-linux-android{recipe["api"]}-clang'
     out.mkdir(parents=True,exist_ok=True)
-    cmake_args=[f'-D{k}={v}' for k,v in recipe['cmake_options'].items()]
-    configured=run(['cmake','-S',source,'-B',out,'-G','Unix Makefiles',*cmake_args,
-                    f'-DCMAKE_TOOLCHAIN_FILE={ndk.resolve()}/build/cmake/android.toolchain.cmake',
-                    '-DANDROID_ABI=arm64-v8a',f'-DANDROID_PLATFORM=android-{recipe["api"]}',
-                    '-DSKIP_GIT=ON',f'-DGIT_COMMIT={source_ref["sha"]}',f'-DGIT_COMMIT_SHORT={source_ref["sha"][:7]}'])
-    built=run(['cmake','--build',out,'--target','mgba_libretro','--parallel','3'])
-    binary=out/'mgba_libretro.so'
+    if recipe.get('build_system','cmake') == 'ndk-build':
+        configured=run([ndk/'ndk-build','--version'])
+        built=run([ndk/'ndk-build','-j3','V=1',f'NDK_PROJECT_PATH={source}',
+                   'APP_ABI=arm64-v8a',f'APP_PLATFORM=android-{recipe["api"]}',
+                   f'NDK_OUT={out/"obj"}',f'NDK_LIBS_OUT={out/"lib"}',
+                   *(f'{key}={value}' for key,value in recipe['ndk_make_options'].items())], source)
+        binary=out/'lib/arm64-v8a/libretro.so'
+        cache=''
+        third_party=set()
+    else:
+        cmake_args=[f'-D{k}={v}' for k,v in recipe['cmake_options'].items()]
+        configured=run(['cmake','-S',source,'-B',out,'-G','Unix Makefiles',*cmake_args,
+                        f'-DCMAKE_TOOLCHAIN_FILE={ndk.resolve()}/build/cmake/android.toolchain.cmake',
+                        '-DANDROID_ABI=arm64-v8a',f'-DANDROID_PLATFORM=android-{recipe["api"]}',
+                        '-DSKIP_GIT=ON',f'-DGIT_COMMIT={source_ref["sha"]}',f'-DGIT_COMMIT_SHORT={source_ref["sha"][:7]}'])
+        built=run(['cmake','--build',out,'--target','mgba_libretro','--parallel','3'])
+        binary=out/'mgba_libretro.so'
+        cache=(out/'CMakeCache.txt').read_text()
+        link=(out/'CMakeFiles/mgba_libretro.dir/link.txt').read_text()
+        third_party=set(re.findall(r'src/third-party/[^ \r\n"\t]+',link))
+        if third_party != {'src/third-party/inih/ini.c.o'}:
+            raise ValueError('Android Core 第三方编译对象变化，需审查相应许可')
     dependencies=run([tools/'llvm-readelf','-h','-d','-l','-n',binary])
     libs=set(re.findall(r'Shared library: \[([^\]]+)\]',dependencies))
     alignments=re.findall(r'^\s*LOAD\s+.*\s(0x[0-9a-fA-F]+)$',dependencies,re.M)
@@ -68,25 +83,25 @@ def build_and_probe(recipe, source_ref, source, out, run, probe_source):
         raise ValueError('Android Core 含未审计运行依赖')
     if not alignments or not all(int(v,16)>=16384 for v in alignments):
         raise ValueError('Android Core LOAD 段未按 16 KiB 对齐')
-    link=(out/'CMakeFiles/mgba_libretro.dir/link.txt').read_text()
-    third_party=set(re.findall(r'src/third-party/[^ \r\n"\t]+',link))
-    if third_party != {'src/third-party/inih/ini.c.o'}:
-        raise ValueError('Android Core 第三方编译对象变化，需审查相应许可')
     check=out/'android-probe'
-    run([clang,'-O2','-Wall','-Wextra','-Werror','-I',source/'src/platform/libretro',probe_source,'-ldl','-o',check])
-    remote='/data/local/tmp/continue-core-probe-'+uuid.uuid4().hex
+    run([clang,'-O2','-Wall','-Wextra','-Werror','-I',source/recipe.get('libretro_header','src/platform/libretro'),probe_source,'-ldl','-o',check])
+    ndk_make=recipe.get('build_system')=='ndk-build'
+    scratch_prefix='continue-fceumm-' if ndk_make else 'continue-core-probe-'
+    remote='/data/local/tmp/'+scratch_prefix+uuid.uuid4().hex
+    remote_library=remote+('/fceumm_libretro.so' if ndk_make else '/mgba_libretro.so')
     run([*adb,'shell','mkdir',remote])
     try:
-        run([*adb,'push',binary,remote+'/mgba_libretro.so'])
+        run([*adb,'push',binary,remote_library])
         run([*adb,'push',check,remote+'/probe'])
         run([*adb,'shell','chmod','700',remote+'/probe'])
-        observed=run([*adb,'shell','sha256sum',remote+'/mgba_libretro.so']).split()[0]
+        observed=run([*adb,'shell','sha256sum',remote_library]).split()[0]
         expected=hashlib.sha256(binary.read_bytes()).hexdigest()
         if observed!=expected:
             raise ValueError('Android 真机探测的二进制摘要与构建结果不符')
-        output=json.loads(run([*adb,'shell',remote+'/probe',remote+'/mgba_libretro.so']))
+        output=json.loads(run([*adb,'shell',remote+'/probe',remote_library]))
     finally:
         run([*adb,'shell','rm','-rf',remote])
+        if ndk_make: run([*adb,'shell','test','!','-e',remote])
     observed_abi=output['abi']
     if observed_abi.get('retro_api_version')!=1 or len(set(observed_abi.get('exported_symbols',[])))!=25:
         raise ValueError('Android Libretro 原生 ABI 验证失败')
@@ -94,6 +109,6 @@ def build_and_probe(recipe, source_ref, source, out, run, probe_source):
              'ndk':recipe['ndk'],'api':recipe['api'],'provided_libraries':sorted(libs),
              'verified_load_alignments':alignments,'linked_third_party':sorted(third_party),
              'probe':'on-device dlopen + Libretro API + options registration; no game execution'}
-    logs={'compiler':run([clang,'--version']),'cmake_cache':(out/'CMakeCache.txt').read_text(),
+    logs={'compiler':run([clang,'--version']),'cmake_cache':cache,
           'build_log':built,'configure_log':configured}
     return binary,logs,dependencies,observed_abi,output['settings'],runtime

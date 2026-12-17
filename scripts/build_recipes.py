@@ -65,6 +65,29 @@ def build_native(core, registry, lock, target, source, build_dir, run):
             args += ['options=-Wl,-Bstatic -fopenmp -mthreads -lpthread -lws2_32 -lole32 -static -static-libgcc -static-libstdc++ -mwindows -shared -I../sameboy']
         logs['build_log']=run(args)
         search=source/'bsnes/out'
+    elif core == 'fceumm':
+        if target.startswith('windows'):
+            script = r"""set -euo pipefail
+export MSYSTEM=MINGW64
+export PATH=/mingw64/bin:/usr/bin:"/c/Program Files/Git/cmd"
+cd "$(cygpath -u "$1")"
+git --version
+gcc --version
+exec make -j3 platform=win CC=gcc HAVE_HDPACK=1 HAVE_NTSC=1
+"""
+            logs['build_log'] = run(['C:/msys64/usr/bin/bash.exe','--noprofile','--norc','-c',script,'bash',source.as_posix()])
+            logs['compiler'] = '\n'.join(logs['build_log'].splitlines()[:7])
+            search = source
+        else:
+            on_mac = target == 'macos-aarch64'
+            cc = 'clang' if on_mac else os.environ.get('CC','gcc')
+            args = ['make','-C',source,'-j3','platform='+('osx' if on_mac else 'unix'),
+                    'CC='+cc,'HAVE_HDPACK=1','HAVE_NTSC=1']
+            if on_mac:
+                args += ['ARCHFLAGS=-arch arm64 -mmacosx-version-min=11.0']
+            logs['compiler'] = run([cc,'--version'])
+            logs['build_log'] = run(args)
+            search = source
     elif core == 'ppsspp':
         # 官方 MSVC Make 路径：不引入 CMake 对 libcmt 的排除选项。
         logs['build_log']=run(['make','-C',source/'libretro','-j3','platform=windows_msvc2019_desktop_x64','DEBUG=0','CPUOPTS=-O2 -DNDEBUG -MT'])

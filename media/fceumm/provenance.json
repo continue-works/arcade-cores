@@ -3,11 +3,21 @@
   "core": "fceumm",
   "author": "Continue",
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/fceumm",
-  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "license_status": "Continue 原创封面随核心卡带分发；沿用原图标及其署名。",
   "public_distribution": "authorized",
-  "cover_sha256": "411711635da940982cb4a07ad7f607598974336c218db1e9287200eea741a81a",
+  "cover_sha256": "6bd2979fe2eec30f1b3865022013572cc3a5ac57b400108f69912eb79ba8b2c1",
   "icon_sha256": "e4dce0d297e409a7ef17ee1660fe073770fad766502f005aab474ed665e966d5",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "exact-designer-cover",
+    "basis": "media/cart-covers/cores/cores-manifest.md",
+    "source": "media/cores/fceumm/cover.webp",
+    "source_sha256": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+    "pixels": [
+      1280,
+      800
+    ]
+  }
 }

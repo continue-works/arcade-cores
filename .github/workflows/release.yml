@@ -17,7 +17,7 @@ on:
         type: string
         default: ''
       include_android:
-        description: mGBA 专用，生成四端锁及桌面制品；Android 由独立授权的实验室设备构建
+        description: 生成四端锁及桌面制品；Android 由独立授权的实验室设备构建
         type: boolean
         default: false
       verify_only:
@@ -82,7 +82,7 @@ jobs:
         run: |
           opts=()
           if [ "$INCLUDE_ANDROID" = true ]; then
-            [ "$CORE" = mgba ] && [ "$SUPPLY" = source ] && [ -n "$CART_VERSION" ] && [ "$VERIFY_ONLY" = true ] || exit 1
+            { [ "$CORE" = mgba ] || [ "$CORE" = fceumm ]; } && [ "$SUPPLY" = source ] && [ -n "$CART_VERSION" ] && [ "$VERIFY_ONLY" = true ] || exit 1
             opts+=(--include-android)
           fi
           mise run core-release -- prepare "$CORE" "$CORE_VERSION" --cart-version "$CART_VERSION" --supply "$SUPPLY" "${opts[@]}"
@@ -168,7 +168,7 @@ jobs:
       group: core-publish-${{ inputs.core }}
       cancel-in-progress: false
     needs: [check, build]
-    if: needs.check.outputs.update == 'true' && inputs.include_android != true
+    if: needs.check.outputs.update == 'true' && inputs.include_android != true && inputs.verify_only != true && inputs.core != 'fceumm'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

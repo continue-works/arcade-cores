@@ -132,6 +132,8 @@ def source_license_files(source):
 
 
 def source_abi_version_matches(source, version):
+    if CORE == 'fceumm':
+        return version == '(SVN) '+source['sha'][:7]
     if source == REGISTRY.get('android_target', {}).get('source'):
         try:
             revision = prebuilt.revision(version)
@@ -390,9 +392,10 @@ def validate_lock(lock):
     else:
         require(lock['targets'] == [*TARGETS, ANDROID] and target_sources == {ANDROID:android_recipe()['source']},
                 'Android 目标和 fork 必须使用登记值')
-        require(lock['supply_policy'] == 'source' and snapshot is not None,
+        require(lock['supply_policy'] == 'source' and (snapshot is not None or source == android_recipe()['source']),
                 '四平台必须采用声明的源码快照进行构建')
-        require(cart_version_key(lock['cart_version'])[:3] >= (0,3,6), '不得覆盖已有 mGBA 发行版本')
+        minimum=android_recipe().get('minimum_cart_version','0.3.6')
+        require(cart_version_key(lock['cart_version']) >= cart_version_key(minimum), '不得覆盖既有核心发行版本')
     require(lock.get('supply_policy','source') in ('auto','source','prebuilt'),'供应方式无效')
     require(lock['recipe']['cmake_options'] == REGISTRY['cmake_options']
             and lock['recipe']['revision'] == REGISTRY['recipe_revision']
@@ -734,6 +737,9 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
                        f'运行库自报版本：{origin["version"]}\n'
                        f'来源参考：https://github.com/{source["repo"]}/tree/{source["sha"]}\n'
                        '沿用已冻结的上游预编译库，不声称完成独立可复现编译。许可见 LICENSE。\n')
+    if target == ANDROID and (capabilities:=REGISTRY.get('core_capabilities')):
+        resource += '[core.capabilities]\n'
+        resource += ''.join(f'{key} = {json.dumps(value)}\n' for key,value in capabilities.items())
     build_report = {'lock': lock, 'target': target, 'binary_sha256': digest(data),
                     'binary_size_bytes': len(data), 'evidence': evidence}
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
@@ -794,6 +800,8 @@ def verify_package(path, report, lock):
         if source_patch:
             require(all(source_patch[key] in source_text for key in ('asset','sha256','path')),
                     'Windows 卡带未公开说明对应源码补丁')
+        if target == ANDROID and REGISTRY.get('core_capabilities'):
+            require(resource['core'].get('capabilities')==REGISTRY['core_capabilities'],'Android 原有 Core 能力声明不符')
         if report['evidence'].get('binary_origin'):
             origin=report['evidence']['binary_origin'];abi=report['evidence']['abi']
             require(origin['version']==abi['library_version'] and origin['payload_sha256']==report['binary_sha256'],'预编译来源与二进制报告不符')
@@ -889,8 +897,9 @@ def verify_release(directory):
             archives[name]=verify_source_archive(archive,{**lock,'source':source},source_reports)
     require({p.name for p in directory.glob(f'{CORE}-source-*.tar.gz')}==set(archives), '存在未登记源码归档')
     if ANDROID in targets:
-        require(all(r['evidence'].get('supply_kind')=='source' for r in reports) and len(archives)==2,
-                '四平台发布必须具备全部源码构建报告及两套源码归档')
+        revisions={target_source(lock,target)['sha'] for target in targets}
+        require(all(r['evidence'].get('supply_kind')=='source' for r in reports) and len(archives)==len(revisions),
+                '四平台发布必须具备全部源码构建报告及各独立源码归档')
         android=next(r for r in reports if r['target']==ANDROID)
         runtime=android['evidence'].get('android_runtime',{})
         require(runtime.get('abi')=='arm64-v8a' and runtime.get('sdk',0)>=android_recipe()['api']
@@ -1056,12 +1065,16 @@ def build(lock_path,target,output):
     require(binary_target(binary.read_bytes())==target,'构建输出架构不符')
     expected_name=REGISTRY.get('abi_name','mGBA').lower()
     require(abi['library_name'].lower()==expected_name and source_abi_version_matches(chosen,abi['library_version']),'原生 Core 版本不符')
+    if CORE == 'fceumm':
+        require(abi['valid_extensions']=='fds|nes|unf|unif','FCEUmm 支持格式不符')
     evidence={'platform':platform.platform(),'machine':platform.machine(),'runner_image':os.environ.get('ImageVersion','local'),
               'python':sys.version,'cmake':run(['cmake','--version']),'dependencies':dependencies,'abi':abi,
               'compiler':logs.get('compiler',''),'cmake_cache':logs.get('cmake_cache',''),'build_log':logs['build_log'],
               'configure_log':logs.get('configure_log',''),'submodules':submodules,'supply_kind':'source','prebuilt_fallback_reason':fallback_reason}
     if android_runtime is not None:
         evidence['android_runtime']=android_runtime
+        evidence['resource_version']=chosen['version']+'-snapshot.'+chosen['sha'][:7]
+    elif CORE == 'fceumm':
         evidence['resource_version']=chosen['version']+'-snapshot.'+chosen['sha'][:7]
     elif REGISTRY.get('source_kind')=='pinned-reference' or manual_source_snapshot(chosen['tag']) is not None:
         evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
@@ -1125,6 +1138,8 @@ def publish(directory):
     directory = Path(directory)
     summary = verify_release(directory)
     lock = summary['lock']
+    require(not REGISTRY.get('publish_requires_android') or ANDROID in lock['targets'],
+            '发布必须包含已验包的 Android 目标')
     require_recipe_checkout(lock)
     repo = REGISTRY['release_repo']
     tag = lock['release_tag']
