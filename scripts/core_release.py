@@ -166,11 +166,16 @@ def historical_source(metadata, body):
             require(report['binary_sha256']==metadata['binary_sha256'],'历史二进制台账不符')
             source=report['lock']['source']
         else:
-            reference=REGISTRY['bootstrap']
+            reference=REGISTRY.get('historical_source_reference')
+            if reference is None:
+                bootstrap=REGISTRY['bootstrap']
+                reference={'repo':REGISTRY['upstream_repo'],'tag':bootstrap['tag'],
+                           'sha':bootstrap['sha'],'version':source_version(bootstrap['tag'])}
             text=archive.read('SOURCE.md').decode('utf-8')
-            require(reference['sha'] in text and REGISTRY['upstream_repo'] in text,'历史来源参考未被制品声明')
-            source={'repo':REGISTRY['upstream_repo'],'tag':reference['tag'],'sha':reference['sha'],'version':source_version(reference['tag'])}
-    require(source['repo']==REGISTRY['upstream_repo'],'历史上游来源不符')
+            require(reference['sha'] in text and reference['repo'] in text,'历史来源参考未被制品声明')
+            source=reference
+    allowed_repos = {REGISTRY['upstream_repo'], *REGISTRY.get('historical_source_repos', [])}
+    require(source['repo'] in allowed_repos,'历史上游来源不符')
     return source
 
 
@@ -199,7 +204,8 @@ def published_sources():
                 source=historical_source(report,body)
         except (OSError,ValueError) as error:
             raise ReleaseError('持久发布账本读取失败') from error
-        require(source['repo']==REGISTRY['upstream_repo'],'账本来源不符')
+        allowed_repos = {REGISTRY['upstream_repo'], *REGISTRY.get('historical_source_repos', [])}
+        require(source['repo'] in allowed_repos,'账本来源不符')
         sources.append({**source,'cart_version':cart_version})
     return sources
 

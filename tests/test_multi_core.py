@@ -3,6 +3,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('multi_release', Path(__file__).resolve().parents[1] / 'scripts/core_release.py')
@@ -67,13 +68,17 @@ class MultiCoreTests(unittest.TestCase):
         self.assertTrue(hasattr(core, 'select_core'), '缺少每 Core 正式 tag 策略')
         for slug, tag, version in [('bsnes','v115','115.0.0'), ('ppsspp','v1.20.4','1.20.4'), ('mesen','0.9.9','0.9.9')]:
             core.select_core(slug)
-            lock = core.make_lock(tag, core.REGISTRY['bootstrap']['sha'], '0.1.0-smoke.1', 'a'*40)
-            self.assertEqual(lock['source']['version'], version)
-            releases = [{'tag_name':tag,'draft':False,'prerelease':False},
-                        {'tag_name':'nightly','draft':False,'prerelease':False},
-                        {'tag_name':tag+'-dev','draft':False,'prerelease':True}]
-            candidate = core.select_candidate(releases, [], lambda _: core.REGISTRY['bootstrap']['sha'])
-            self.assertEqual(candidate['tag'],tag)
+            registry = core.REGISTRY
+            if registry.get('source_kind') == 'pinned-reference':
+                registry = {**registry, 'source_kind': None, 'bootstrap': registry['historical_source_reference']}
+            with patch.object(core, 'REGISTRY', registry):
+                lock = core.make_lock(tag, core.REGISTRY['bootstrap']['sha'], '0.1.0-smoke.1', 'a'*40)
+                self.assertEqual(lock['source']['version'], version)
+                releases = [{'tag_name':tag,'draft':False,'prerelease':False},
+                            {'tag_name':'nightly','draft':False,'prerelease':False},
+                            {'tag_name':tag+'-dev','draft':False,'prerelease':True}]
+                candidate = core.select_candidate(releases, [], lambda _: core.REGISTRY['bootstrap']['sha'])
+                self.assertEqual(candidate['tag'],tag)
 
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))

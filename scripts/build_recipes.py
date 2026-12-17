@@ -47,6 +47,20 @@ def build_native(core, registry, lock, target, source, build_dir, run):
             args=['make','-C',source/'Libretro','-j3','platform=osx' if target.startswith('macos') else 'platform=unix']
             args += ['ARCHFLAGS=-arch arm64','CC=clang','CXX=clang++'] if target.startswith('macos') else ['CC='+os.environ.get('CC','gcc'),'CXX='+os.environ.get('CXX','g++')]
             logs['build_log']=run(args); search=source/'Libretro'
+    elif core == 'bsnes' and registry['upstream_repo'] == 'libretro/bsnes-libretro':
+        if target.startswith('windows'):
+            mingw=Path('C:/msys64/mingw64/bin')
+            cc, cxx, platform_name = str(mingw/'gcc.exe'), str(mingw/'g++.exe'), 'win'
+        elif target.startswith('macos'):
+            cc, cxx, platform_name = 'clang -arch arm64', 'clang++ -arch arm64', 'osx'
+        else:
+            cc, cxx, platform_name = os.environ.get('CC','gcc'), os.environ.get('CXX','g++'), 'unix'
+        logs['compiler']=run([cxx.split(' -')[0],'--version'])
+        args=['make','-C',source,'-j3',f'platform={platform_name}',f'CC={cc}',f'CXX={cxx}']
+        if target.startswith('macos'):
+            args += ['fpic=-fPIC -mmacosx-version-min=11.0']
+        logs['build_log']=run(args)
+        search=source
     elif core == 'bsnes':
         platform_name=target.split('-')[0]
         if target.startswith('windows'):

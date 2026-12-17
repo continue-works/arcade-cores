@@ -5,13 +5,14 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 1,
+  "recipe_revision": 2,
   "cmake_options": {},
-  "upstream_repo": "bsnes-emu/bsnes",
+  "upstream_repo": "libretro/bsnes-libretro",
   "bootstrap": {
-    "tag": "v115",
-    "sha": "8e80d2f8a43e34a82931e25143b279e5fbcfaedc",
-    "cart_version": "0.1.0-smoke.1"
+    "tag": "commit:f9344df74b3a6de49996cd4841038443ef595502",
+    "sha": "f9344df74b3a6de49996cd4841038443ef595502",
+    "cart_version": "0.3.2",
+    "version": "115.0.0"
   },
   "name": "bsnes",
   "author": "bsnes Contributors",
@@ -33,7 +34,7 @@
     "bsnes/GNUmakefile"
   ],
   "abi_name": "bsnes",
-  "supply_policy": "auto",
+  "supply_policy": "source",
   "allow_prebuilt_snapshots": true,
   "prebuilt_source_url": "https://github.com/libretro/bsnes",
   "presentation": {
@@ -41,5 +42,16 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8A9F88",
     "inscription": "love-by-author"
+  },
+  "owned_packaging": true,
+  "historical_source_repos": [
+    "bsnes-emu/bsnes"
+  ],
+  "source_kind": "pinned-reference",
+  "historical_source_reference": {
+    "repo": "bsnes-emu/bsnes",
+    "tag": "v115",
+    "version": "115.0.0",
+    "sha": "8e80d2f8a43e34a82931e25143b279e5fbcfaedc"
   }
 }
