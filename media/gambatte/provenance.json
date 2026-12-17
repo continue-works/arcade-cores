@@ -3,11 +3,21 @@
   "core": "gambatte",
   "author": "Continue",
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/gambatte",
-  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "license_status": "Continue 原创封面，随 Continue Core Cart 分发；图标保留原署名。",
   "public_distribution": "authorized",
-  "cover_sha256": "a68575c997ba95d58b65e601273e7c8399f7d514b5d2839d1246bde1c6760721",
+  "cover_sha256": "57f970a237cede7ceaf695598167fa36926ce33c4aa4fc2b6dafd0e0f3e07ba1",
   "icon_sha256": "cf5081c1166135d6cd49d9ff77f0251275f5cb335067f1fa3d7cd0c000fcece0",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "exact-designer-cover",
+    "source": "Continue Arcade / media/cores/gambatte/cover.webp",
+    "basis": "Continue Arcade / media/cart-covers/cores/cores-manifest.md",
+    "source_sha256": "b98ffa0c5aae8d375889ab8431d6d4ca44bbacbde7e5996e8a0e10aa850f0a12",
+    "pixels": [
+      1280,
+      800
+    ]
+  }
 }

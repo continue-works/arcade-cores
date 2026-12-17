@@ -849,6 +849,10 @@ def build(lock_path,target,output):
               'python':sys.version,'cmake':run(['cmake','--version']),'dependencies':dependencies,'abi':abi,
               'compiler':logs.get('compiler',''),'cmake_cache':logs.get('cmake_cache',''),'build_log':logs['build_log'],
               'configure_log':logs.get('configure_log',''),'submodules':submodules,'supply_kind':'source','prebuilt_fallback_reason':fallback_reason}
+    if CORE == 'gambatte':
+        expected_version = 'v' + lock['source']['version'] + ' ' + lock['source']['sha'][:7]
+        require(abi['library_version'] == expected_version and abi['valid_extensions'] == 'gb|gbc|dmg',
+                'Gambatte 版本、netlink 或文件格式不符')
     if REGISTRY.get('source_kind')=='pinned-reference':
         evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
     if target.startswith('macos'):

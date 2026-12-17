@@ -63,6 +63,36 @@ def build_native(core, registry, lock, target, source, build_dir, run):
             args += ['options=-Wl,-Bstatic -fopenmp -mthreads -lpthread -lws2_32 -lole32 -static -static-libgcc -static-libstdc++ -mwindows -shared -I../sameboy']
         logs['build_log']=run(args)
         search=source/'bsnes/out'
+    elif core == 'gambatte':
+        system = target.split('-')[0]
+        if system == 'windows':
+            shell = 'C:/msys64/usr/bin/bash.exe'
+            script = r"""set -euo pipefail
+export MSYSTEM=MINGW64
+export PATH=/mingw64/bin:/usr/bin:"/c/Program Files/Git/cmd"
+src="$(cygpath -u "$1")"
+out="$(cygpath -u "$2")"
+git --version
+gcc --version
+g++ --version
+printf '%s
+' 'int continue_native_compiler_probe() { return 0; }' |
+  g++ -v -x c++ -c - -o "$out/continue-native-compiler-probe.o"
+cd "$src"
+exec make -j3 platform=win CC=gcc CXX=g++ HAVE_NETWORK=1
+"""
+            logs['build_log'] = run([shell,'--noprofile','--norc','-c',script,'bash',source.as_posix(),build_dir.as_posix()])
+            logs['compiler'] = '\n'.join(logs['build_log'].splitlines()[:8])
+        else:
+            platform = 'osx' if system == 'macos' else 'unix'
+            cc = 'clang' if system == 'macos' else os.environ.get('CC','gcc')
+            cxx = 'clang++' if system == 'macos' else os.environ.get('CXX','g++')
+            args = ['make','-C',source,'-j3','platform='+platform,'CC='+cc,'CXX='+cxx,'HAVE_NETWORK=1']
+            if system == 'macos':
+                args += ['ARCHFLAGS=-arch arm64 -mmacosx-version-min=11.0']
+            logs['compiler'] = run([cxx,'--version'])
+            logs['build_log'] = run(args)
+        search = source
     elif core == 'ppsspp':
         # 官方 MSVC Make 路径：不引入 CMake 对 libcmt 的排除选项。
         logs['build_log']=run(['make','-C',source/'libretro','-j3','platform=windows_msvc2019_desktop_x64','DEBUG=0','CPUOPTS=-O2 -DNDEBUG -MT'])
