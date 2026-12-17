@@ -1,0 +1,169 @@
+{
+  "name": "GBA DS",
+  "abi_name": "GBA DS",
+  "author": "kyannon and GBA DS contributors",
+  "license": "GPL-3.0",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "upstream_repo": "kyannon/gba-ds",
+  "release_repo": "continue-works/arcade-cores",
+  "bootstrap": {
+    "tag": "commit:091e5e2e51e8b5da427c020f911350d98cd2d53e",
+    "sha": "091e5e2e51e8b5da427c020f911350d98cd2d53e",
+    "version": "1.9.2",
+    "cart_version": "1.9.2"
+  },
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "recipe_revision": 1,
+  "supply_policy": "source",
+  "cmake_options": {},
+  "owned_packaging": true,
+  "platforms": [
+    "platform.game-boy-advance"
+  ],
+  "catalog_tags": [
+    "gba"
+  ],
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#75658C",
+    "inscription": "love-by-author"
+  },
+  "media_label": true,
+  "capabilities": {
+    "save_states": "persistent",
+    "game_save": "sram",
+    "screens": "video_views",
+    "bottom_touch": false,
+    "renderer": "software",
+    "rewind": true,
+    "fast_forward": true,
+    "cheats": true,
+    "disc_swap": false,
+    "achievements": false,
+    "netplay": false,
+    "microphone": false,
+    "gyroscope": false,
+    "camera": false,
+    "bios_required": [],
+    "bios_optional": [
+      "gba_bios.bin"
+    ]
+  },
+  "rom_crc32": "rom-crc32.txt",
+  "submodules": true,
+  "armgba_sha": "8ec752391d675c54705da86afa758d99397c76d2",
+  "manual_source_snapshots": {
+    "091e5e2e51e8b5da427c020f911350d98cd2d53e": {
+      "version": "1.9.2",
+      "license_files": [
+        "LICENSE",
+        "wiki/Licenses.md",
+        "third_party/rzstd/LICENSE.txt",
+        "deps/mgba/LICENSE",
+        "deps/mgba/src/third-party/inih/LICENSE.txt",
+        "deps/mgba/src/third-party/zlib/README",
+        "deps/mgba/src/third-party/lzma/LzmaDec.c"
+      ],
+      "required_source_files": [
+        "Makefile.libretro",
+        "Makefile",
+        "scripts/mgba-options.sh",
+        "third_party/mgba-patches/series",
+        "src/dumps_data.h",
+        "third_party/armgba/README.md",
+        "deps/mgba/CMakeLists.txt"
+      ]
+    }
+  },
+  "gba_ds_dependency": {
+    "repo": "mgba-emu/mgba",
+    "sha": "143adf5aa2a60c6036810b0cd72445e13d74b0e6",
+    "patches": [
+      {
+        "path": "gba-fast-memory.patch",
+        "sha256": "38c269f238697889e8cf31d90b34d4dc1c3127b5a2317dffee3f97a8b98a8ba9"
+      },
+      {
+        "path": "gba-ldm-stm.patch",
+        "sha256": "ecd03a8295e829d02f05aeb64eaafdc82271cb07542d1bf4f37f4d869b3e7d03"
+      },
+      {
+        "path": "gba-dma-batch.patch",
+        "sha256": "c50ee587c1280561d351ab63625faf8cf3d429f3b7140ba0ce4396577163c469"
+      },
+      {
+        "path": "color-mix.patch",
+        "sha256": "82b21a6db5997df323173650376c41cb027474323fd0b76bb8a7123283a95e79"
+      },
+      {
+        "path": "gba-stall-closed-form.patch",
+        "sha256": "15b9381af2bf6a5b371a6d52446a61bd45de86ad407f25877206244c8f3f9773"
+      },
+      {
+        "path": "gba-jump-inline.patch",
+        "sha256": "5e0a203c73688d2989f393315067c212744734c9a6f9eecb83cbfa1e22663320"
+      },
+      {
+        "path": "gba-audio-fast.patch",
+        "sha256": "29af72905af21b702aae4eceaead06362c7b0827bb3c24a6ecce27b638ae682d"
+      },
+      {
+        "path": "gba-audio-silent.patch",
+        "sha256": "b828b9f9ffe9dcb30a788d3b537becfb340285209ab1362bdae19612df64d48e"
+      },
+      {
+        "path": "cpu-speed.patch",
+        "sha256": "8af88e77e835a7d3cee7c745e982265997f2651b04843299a81637067e15be52"
+      },
+      {
+        "path": "gba-dma-fifo-state.patch",
+        "sha256": "f2dc91b629837b672835b3b014b63d2ee7b63cb316a7325416242967574bf524"
+      },
+      {
+        "path": "rewind-pending-diff.patch",
+        "sha256": "fd77af05327d956673a1da93d6e8492509e62ba0abd9dad0ee1873db6eb61022"
+      }
+    ]
+  },
+  "android_target": {
+    "source": {
+      "repo": "kyannon/gba-ds",
+      "tag": "commit:091e5e2e51e8b5da427c020f911350d98cd2d53e",
+      "sha": "091e5e2e51e8b5da427c020f911350d98cd2d53e",
+      "version": "1.9.2"
+    },
+    "license_files": [
+      "LICENSE",
+      "wiki/Licenses.md",
+      "third_party/rzstd/LICENSE.txt",
+      "deps/mgba/LICENSE",
+      "deps/mgba/src/third-party/inih/LICENSE.txt",
+      "deps/mgba/src/third-party/zlib/README",
+      "deps/mgba/src/third-party/lzma/LzmaDec.c"
+    ],
+    "required_source_files": [
+      "Makefile.libretro",
+      "Makefile",
+      "scripts/mgba-options.sh",
+      "third_party/mgba-patches/series",
+      "src/dumps_data.h",
+      "third_party/armgba/README.md",
+      "deps/mgba/CMakeLists.txt"
+    ],
+    "ndk": "29.0.14206865",
+    "api": 24,
+    "libraries": [
+      "libc.so",
+      "libm.so",
+      "libdl.so",
+      "libz.so",
+      "liblog.so",
+      "libandroid.so"
+    ]
+  }
+}

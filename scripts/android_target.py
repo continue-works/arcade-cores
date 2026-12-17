@@ -33,7 +33,7 @@ def has_android_elf_note(data):
     return False
 
 
-def build_and_probe(recipe, source_ref, source, out, run, probe_source):
+def device_context(recipe,run):
     serial=os.environ.get('CONTINUE_ANDROID_SERIAL','')
     if not re.fullmatch(r'[a-zA-Z0-9_.:-]{1,80}',serial):
         raise ValueError('需要明确指定专用 Android 测试设备 CONTINUE_ANDROID_SERIAL')
@@ -52,6 +52,11 @@ def build_and_probe(recipe, source_ref, source, out, run, probe_source):
     if not host:
         raise ValueError('Android 构建仅支持已登记的 Mac 或 Linux NDK')
     tools=ndk/'toolchains/llvm/prebuilt'/host/'bin'
+    return adb,(abi,sdk,page_size),ndk,tools
+
+
+def build_and_probe(recipe,source_ref,source,out,run,probe_source):
+    adb,abi_info,ndk,tools=device_context(recipe,run)
     clang=tools/f'aarch64-linux-android{recipe["api"]}-clang'
     out.mkdir(parents=True,exist_ok=True)
     cmake_args=[f'-D{k}={v}' for k,v in recipe['cmake_options'].items()]
@@ -61,19 +66,31 @@ def build_and_probe(recipe, source_ref, source, out, run, probe_source):
                     '-DSKIP_GIT=ON',f'-DGIT_COMMIT={source_ref["sha"]}',f'-DGIT_COMMIT_SHORT={source_ref["sha"][:7]}'])
     built=run(['cmake','--build',out,'--target','mgba_libretro','--parallel','3'])
     binary=out/'mgba_libretro.so'
-    dependencies=run([tools/'llvm-readelf','-h','-d','-l','-n',binary])
-    libs=set(re.findall(r'Shared library: \[([^\]]+)\]',dependencies))
-    alignments=re.findall(r'^\s*LOAD\s+.*\s(0x[0-9a-fA-F]+)$',dependencies,re.M)
-    if not libs or not libs <= {'libc.so','libdl.so','libm.so'}:
-        raise ValueError('Android Core 含未审计运行依赖')
-    if not alignments or not all(int(v,16)>=16384 for v in alignments):
-        raise ValueError('Android Core LOAD 段未按 16 KiB 对齐')
     link=(out/'CMakeFiles/mgba_libretro.dir/link.txt').read_text()
     third_party=set(re.findall(r'src/third-party/[^ \r\n"\t]+',link))
     if third_party != {'src/third-party/inih/ini.c.o'}:
         raise ValueError('Android Core 第三方编译对象变化，需审查相应许可')
+    dependencies,abi,settings,runtime=probe_binary(
+        recipe,source,out,binary,adb,abi_info,tools,run,probe_source,source/'src/platform/libretro',
+        {'libc.so','libdl.so','libm.so'})
+    runtime['linked_third_party']=sorted(third_party)
+    logs={'compiler':run([clang,'--version']),'cmake_cache':(out/'CMakeCache.txt').read_text(),
+          'build_log':built,'configure_log':configured}
+    return binary,logs,dependencies,abi,settings,runtime
+
+
+def probe_binary(recipe,source,out,binary,adb,abi_info,tools,run,probe_source,include,allowed_libraries):
+    abi,sdk,page_size=abi_info
+    clang=tools/f'aarch64-linux-android{recipe["api"]}-clang'
+    dependencies=run([tools/'llvm-readelf','-h','-d','-l','-n',binary])
+    libs=set(re.findall(r'Shared library: \[([^\]]+)\]',dependencies))
+    alignments=re.findall(r'^\s*LOAD\s+.*\s(0x[0-9a-fA-F]+)$',dependencies,re.M)
+    if not libs or not libs <= set(allowed_libraries):
+        raise ValueError('Android Core 含未审计运行依赖')
+    if not alignments or not all(int(v,16)>=16384 for v in alignments):
+        raise ValueError('Android Core LOAD 段未按 16 KiB 对齐')
     check=out/'android-probe'
-    run([clang,'-O2','-Wall','-Wextra','-Werror','-I',source/'src/platform/libretro',probe_source,'-ldl','-o',check])
+    run([clang,'-O2','-Wall','-Wextra','-Werror','-I',include,probe_source,'-ldl','-o',check])
     remote='/data/local/tmp/continue-core-probe-'+uuid.uuid4().hex
     run([*adb,'shell','mkdir',remote])
     try:
@@ -92,8 +109,6 @@ def build_and_probe(recipe, source_ref, source, out, run, probe_source):
         raise ValueError('Android Libretro 原生 ABI 验证失败')
     runtime={'abi':abi,'sdk':sdk,'page_size':page_size,'payload_sha256':expected,
              'ndk':recipe['ndk'],'api':recipe['api'],'provided_libraries':sorted(libs),
-             'verified_load_alignments':alignments,'linked_third_party':sorted(third_party),
+             'verified_load_alignments':alignments,
              'probe':'on-device dlopen + Libretro API + options registration; no game execution'}
-    logs={'compiler':run([clang,'--version']),'cmake_cache':(out/'CMakeCache.txt').read_text(),
-          'build_log':built,'configure_log':configured}
-    return binary,logs,dependencies,observed_abi,output['settings'],runtime
+    return dependencies,observed_abi,output['settings'],runtime

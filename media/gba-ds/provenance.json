@@ -1,0 +1,17 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "gba-ds",
+  "author": "Continue",
+  "public_distribution": "authorized",
+  "license_status": "Original Continue GBA DS Cart vector artwork; product and platform names appear as plain typography. No third-party photo, artwork, game screenshot, logo or font file embedded.",
+  "source": "media/cover.svg",
+  "icon_source": "media/icon.svg",
+  "label_source": "media/label.svg",
+  "cover_sha256": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+  "icon_sha256": "4f7e4e117e12057c062d21a055b21806d7b73da0c26f170dd02ffc594f18f0b7",
+  "label_sha256": "cd0ad3034da45bded1b2480fbd4d38b3f0628a63a315e7f6905610bca04ba161",
+  "width": 1280,
+  "height": 800,
+  "preparation": "Hand-authored SVG geometry and system Helvetica; no crop. Chart and landscape motifs are original vector illustrations, not emulation screenshots.",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/gba-ds"
+}

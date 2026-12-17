@@ -66,6 +66,8 @@ def select_core(name):
         RECIPE_FILES += (REGISTRY['windows_source_patch']['path'],)
     if 'android_target' in REGISTRY:
         RECIPE_FILES += ('scripts/android_target.py','scripts/android_probe.c')
+    if 'gba_ds_dependency' in REGISTRY:
+        RECIPE_FILES += ('scripts/gba_ds_recipe.py','media/gba-ds/label.png')
 
 
 ANDROID = 'android-aarch64'
@@ -361,6 +363,9 @@ def make_lock(tag, sha, cart_version, recipe_commit, supply=None, include_androi
                        'cmake_options': REGISTRY['cmake_options'],
                        'files':{name:sha256(ROOT/name) for name in RECIPE_FILES}},
             'targets': TARGETS, 'supply_policy':supply or ('source' if manual_source_snapshot(tag) is not None else REGISTRY.get('supply_policy','source'))}
+    if 'gba_ds_dependency' in REGISTRY:
+        lock['gba_ds_dependency']=REGISTRY['gba_ds_dependency']
+        lock['gba_ds_ndk']={key:android_recipe()[key] for key in ('ndk','api')}
     if include_android:
         lock['targets'] = [*TARGETS, ANDROID]
         lock['target_sources'] = {ANDROID: android_recipe()['source']}
@@ -392,7 +397,14 @@ def validate_lock(lock):
                 'Android 目标和 fork 必须使用登记值')
         require(lock['supply_policy'] == 'source' and snapshot is not None,
                 '四平台必须采用声明的源码快照进行构建')
-        require(cart_version_key(lock['cart_version'])[:3] >= (0,3,6), '不得覆盖已有 mGBA 发行版本')
+        if CORE=='mgba':
+            require(cart_version_key(lock['cart_version'])[:3] >= (0,3,6), '不得覆盖已有 mGBA 发行版本')
+    if 'gba_ds_dependency' in REGISTRY:
+        require(lock.get('gba_ds_dependency')==REGISTRY['gba_ds_dependency'], 'libmGBA 来源或补丁顺序不符')
+        require(lock.get('gba_ds_ndk')=={key:android_recipe()[key] for key in ('ndk','api')},'GBA DS 的 NDK/API 锁不符')
+        require(lock['supply_policy']=='source','GBA DS 仅接受精确源码构建')
+    else:
+        require('gba_ds_dependency' not in lock and 'gba_ds_ndk' not in lock,'未知 GBA DS 配方属性')
     require(lock.get('supply_policy','source') in ('auto','source','prebuilt'),'供应方式无效')
     require(lock['recipe']['cmake_options'] == REGISTRY['cmake_options']
             and lock['recipe']['revision'] == REGISTRY['recipe_revision']
@@ -581,6 +593,7 @@ def package(lock, target, binary, license_path, evidence, output, runtime_files=
     author = REGISTRY.get('author', 'mGBA Contributors')
     license_id = REGISTRY.get('license', 'MPL-2.0')
     platforms = REGISTRY.get('platforms', ['gba','gbc','gb'])
+    catalog_tags=REGISTRY.get('catalog_tags',platforms)
     if evidence.get('binary_origin'):
         description = '由 Continue 封装的上游预编译快照 Libretro Core。'
     elif manual_source_snapshot(lock['source']['tag']) is not None:
@@ -609,14 +622,14 @@ version = "{lock['cart_version']}"
 author = "{author}"
 publisher = "Continue"
 default_locale = "en"
-tags = {json.dumps(["core"] + platforms)}
-description = "{core_name()} 模拟核心，支持 {" / ".join(p.upper() for p in platforms)}，并提供核心设置。"
+tags = {json.dumps(["core"] + catalog_tags)}
+description = "{core_name()} 模拟核心，支持 {" / ".join(p.upper() for p in catalog_tags)}，并提供核心设置。"
 [name]
 en = "{core_name()}"
 "zh-CN" = "{core_name()} 模拟核心"
 [summary]
-en = "Play {" / ".join(p.upper() for p in platforms)} games with configurable {core_name()} core options."
-"zh-CN" = "用于游玩 {" / ".join(p.upper() for p in platforms)} 游戏，安装后可在卡带配置中调整核心选项。"
+en = "Play {" / ".join(p.upper() for p in catalog_tags)} games with configurable {core_name()} core options."
+"zh-CN" = "用于游玩 {" / ".join(p.upper() for p in catalog_tags)} 游戏，安装后可在卡带配置中调整核心选项。"
 [artifact]
 format = "cart.zip.v1"
 [artifact.target]
@@ -628,7 +641,8 @@ paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "READM
     if REGISTRY.get('owned_packaging') and settings is None:
         manifest = manifest.replace('"CREDITS.md"]', '"CREDITS.md", "RELEASE_NOTES.md"]')
     manifest += '\n[presentation]\ncover = "media/cover.png"\nicon = "media/icon.png"\n'
-    manifest += 'label = "media/cover.png"\n'
+    label_file='media/label.png' if REGISTRY.get('media_label') else 'media/cover.png'
+    manifest += 'label = '+json.dumps(label_file)+'\n'
     for key,value in REGISTRY.get('presentation',{}).items():
         manifest += key+' = '+json.dumps(value,ensure_ascii=False)+'\n'
     cover = (ROOT/'media'/CORE/'cover.png').read_bytes()
@@ -645,6 +659,10 @@ paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "READM
         info = json.loads(provenance)
         require(info.get('public_distribution') == 'authorized' and info.get('icon_sha256') == digest(icon),'展示媒体未授权或摘要不符')
     media_files = {'media/cover.png': cover, 'media/icon.png': icon, 'media/provenance.json': provenance}
+    if REGISTRY.get('media_label'):
+        label=(ROOT/'media'/CORE/'label.png').read_bytes()
+        require(json.loads(provenance).get('label_sha256')==digest(label),'卡带贴纸素材校验失败')
+        media_files[label_file]=label
     resource = f'''schema = "continue.resource.v1"
 type = "core"
 id = "{RESOURCE_ID}"
@@ -669,9 +687,14 @@ platforms = {json.dumps(platforms)}
     evidence['presentation_files'] = {name:digest(body) for name,body in media_files.items()}
     if runtime_files:
         evidence['runtime_files'] = {name:digest(body) for name, body in sorted(runtime_files.items())}
-        resource += 'system_directory = "system"\n'
+        if REGISTRY.get('runtime_assets'):
+            resource += 'system_directory = "system"\n'
     elif REGISTRY.get('runtime_assets'):
         raise ReleaseError('缺少 Core 必需运行资源')
+    rom_crc32=REGISTRY.get('rom_crc32')
+    if rom_crc32:
+        require(prefix+rom_crc32 in runtime_files,'GBA DS 缺少支持 ROM 的 CRC 索引')
+        resource += 'rom_crc32 = '+json.dumps(rom_crc32)+'\n'
     settings_files = {}
     if settings is not None:
         require(settings.get('schema') == 'continue.settings.v1', '设置描述 schema 不受支持')
@@ -684,6 +707,10 @@ platforms = {json.dumps(platforms)}
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
         evidence['settings'] = {'path': prefix+'settings.json', 'sha256': digest(settings_body),
                                 'probe_stage': REGISTRY.get('settings_probe_stage','retro_set_environment')}
+    capabilities=REGISTRY.get('capabilities')
+    if capabilities:
+        resource += '[core.capabilities]\n'
+        resource += ''.join(f'{key} = {json.dumps(value,ensure_ascii=False)}\n' for key,value in sorted(capabilities.items()))
     source_text = f'''# {core_name()} 对应源码与许可
 
 上游：https://github.com/{source['repo']}
@@ -695,6 +722,11 @@ platforms = {json.dumps(platforms)}
 本包未修改上游源文件。完整许可与嵌入第三方声明见 LICENSE 及对应源码。
 Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面、声音或性能验收。
 '''
+    if 'gba_ds_dependency' in lock:
+        lib=lock['gba_ds_dependency']
+        source_text += (f'\nlibmGBA 源码：https://github.com/{lib["repo"]}/tree/{lib["sha"]}\n'
+                        '归档含未改动的 libmGBA 源码及 GBA DS 的补丁，按 third_party/mgba-patches/series 顺序构建。'
+                        '根 LICENSE 合并 GNU GPL v3、libmGBA MPL 2.0 及适用第三方声明。\n')
     source_patch=required_source_patch(lock,target)
     if source_patch:
         require(evidence.get('source_patch')==source_patch,'Windows 构建报告缺少固定源码补丁')
@@ -799,6 +831,11 @@ def verify_package(path, report, lock):
             require(origin['version']==abi['library_version'] and origin['payload_sha256']==report['binary_sha256'],'预编译来源与二进制报告不符')
             require(resource['version']==prebuilt.resource_version(abi['library_version']),'预编译资源版本未标记快照')
         runtime=report['evidence'].get('runtime_files',{})
+        if 'gba_ds_dependency' in lock:
+            require(resource['core'].get('capabilities')==REGISTRY['capabilities']
+                    and resource['core'].get('rom_crc32')==REGISTRY['rom_crc32']
+                    and prefix+REGISTRY['rom_crc32'] in runtime
+                    and 'settings' in report['evidence'],'GBA DS 核心能力、CRC 索引或原生设置不符')
         for name,expected in runtime.items():
             require(name.startswith(prefix) and digest(archive.read(name))==expected,'运行资源摘要不符')
         if REGISTRY.get('runtime_assets'):
@@ -823,7 +860,11 @@ def verify_package(path, report, lock):
             settings_files.add('RELEASE_NOTES.md')
         media=report['evidence']['presentation_files']
         require(manifest.get('presentation',{}).get('cover') == 'media/cover.png' and 'media/' in manifest['include']['paths'], '封面未声明')
-        require(set(media) == {'media/cover.png','media/icon.png','media/provenance.json'}, '展示素材清单不符')
+        expected_media={'media/cover.png','media/icon.png','media/provenance.json'}
+        if REGISTRY.get('media_label'):
+            expected_media.add('media/label.png')
+            require(manifest['presentation']['label']=='media/label.png','卡带贴纸路径不符')
+        require(set(media) == expected_media, '展示素材清单不符')
         for name,expected_digest in media.items():
             require(digest(archive.read(name)) == expected_digest, '展示素材摘要不符')
         expected={'cartfile.toml',prefix+'continue.toml',prefix+entry,'LICENSE','SOURCE.md','build-report.json','README.md','CREDITS.md'} | set(runtime) | settings_files | set(media)
@@ -844,6 +885,11 @@ def verify_source_archive(archive_path, lock, reports):
                     resolved=posixpath.normpath(posixpath.join(posixpath.dirname(member.name),member.linkname))
                     require(not member.linkname.startswith('/') and resolved.startswith(CORE+'/'),'源码符号链接越界')
             require(archive.pax_headers.get('comment')==lock['source']['sha'],'源码归档 commit 身份不符')
+            if 'gba_ds_dependency' in lock:
+                dependency=lock['gba_ds_dependency']
+                require(archive.pax_headers.get('continue.libmgba.commit')==dependency['sha'],'对应 libmGBA 归档身份不符')
+                from gba_ds_recipe import verify_patch_series
+                verify_patch_series(lambda name:archive.extractfile(CORE+'/'+name.as_posix()).read(),dependency)
             source=lock['source']
             snapshot=(android_recipe() if source == REGISTRY.get('android_target', {}).get('source')
                       else manual_source_snapshot(source['tag']))
@@ -889,8 +935,9 @@ def verify_release(directory):
             archives[name]=verify_source_archive(archive,{**lock,'source':source},source_reports)
     require({p.name for p in directory.glob(f'{CORE}-source-*.tar.gz')}==set(archives), '存在未登记源码归档')
     if ANDROID in targets:
-        require(all(r['evidence'].get('supply_kind')=='source' for r in reports) and len(archives)==2,
-                '四平台发布必须具备全部源码构建报告及两套源码归档')
+        require(all(r['evidence'].get('supply_kind')=='source' for r in reports)
+                and len(archives)==len({target_source(lock,t)['sha'] for t in targets}),
+                '四平台发布必须具备全部源码构建报告及对应源码归档')
         android=next(r for r in reports if r['target']==ANDROID)
         runtime=android['evidence'].get('android_runtime',{})
         require(runtime.get('abi')=='arm64-v8a' and runtime.get('sdk',0)>=android_recipe()['api']
@@ -978,6 +1025,13 @@ def native_dependencies(binary, target):
 
 def archive_source(source, output):
     repositories=[('',Path(source))]
+    extra_pax={}
+    if 'gba_ds_dependency' in REGISTRY:
+        dep=Path(source)/'deps/mgba'
+        actual=run(['git','rev-parse','HEAD'],dep)
+        require(actual==REGISTRY['gba_ds_dependency']['sha'],'对应 libmGBA 源码归档身份不符')
+        repositories.append(('deps/mgba/',dep))
+        extra_pax['continue.libmgba.commit']=actual
     if REGISTRY.get('submodules'):
         for row in run(['git','submodule','status','--recursive'],source).splitlines():
             require(row and row[0] not in '-+U','子模块未固定或未初始化')
@@ -988,7 +1042,7 @@ def archive_source(source, output):
     sha=run(['git','rev-parse','HEAD'],source)
     with Path(output).open('wb') as raw:
         with gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as compressed:
-            with tarfile.open(fileobj=compressed,mode='w',format=tarfile.PAX_FORMAT,pax_headers={'comment':sha}) as target:
+            with tarfile.open(fileobj=compressed,mode='w',format=tarfile.PAX_FORMAT,pax_headers={'comment':sha,**extra_pax}) as target:
                 names=set()
                 for subdir,repository in repositories:
                     archived=subprocess.run(['git','-c','core.autocrlf=false','-c','core.eol=lf','-C',str(repository),'archive','--format=tar','HEAD'],stdout=subprocess.PIPE,check=True).stdout
@@ -1045,7 +1099,23 @@ def build(lock_path,target,output):
     build_dir=work/'build'
     print(f'[core-release] {CORE}/{target}: native build',file=sys.stderr,flush=True)
     android_runtime=None
-    if target==ANDROID:
+    if CORE=='gba-ds':
+        from gba_ds_recipe import compile_core
+        require(run(['git','rev-parse','HEAD'],source/'third_party/armgba')==REGISTRY['armgba_sha'],
+                'armGBA 子模块提交不符')
+        if target==ANDROID:
+            from android_target import device_context, probe_binary
+            recipe=android_recipe()
+            adb,abi_info,ndk,tools=device_context(recipe,run)
+            binary,logs=compile_core(target,source,lock,run,tools,ndk)
+            dependencies,abi,raw_settings,android_runtime=probe_binary(
+                recipe,source,work,binary,adb,abi_info,tools,run,ROOT/'scripts/android_probe.c',
+                source/'third_party/libretro',recipe['libraries'])
+        else:
+            binary,logs=compile_core(target,source,lock,run)
+            dependencies=native_dependencies(binary,target)
+            abi=abi_probe(binary)
+    elif target==ANDROID:
         from android_target import build_and_probe
         binary,logs,dependencies,abi,raw_settings,android_runtime=build_and_probe(
             android_recipe(),chosen,source,build_dir,run,ROOT/'scripts/android_probe.c')
@@ -1096,6 +1166,17 @@ def build(lock_path,target,output):
             runtime_notices[name]=sha256(notice)
         evidence['toolchain_runtime_notices']=runtime_notices
     runtime={}
+    if CORE=='gba-ds':
+        from gba_ds_recipe import metadata_files,windows_runtime_notices
+        runtime=metadata_files(source)
+        if target.startswith('windows'):
+            runtime_notices={}
+            for path in windows_runtime_notices(output):
+                name=path.parent.name+'/'+path.name
+                with license_bundle.open('a',encoding='utf-8') as bundled:
+                    bundled.write('\n=== MinGW '+name+' ===\n'+path.read_text(encoding='utf-8',errors='replace'))
+                runtime_notices[name]=sha256(path)
+            evidence['toolchain_runtime_notices']=runtime_notices
     if REGISTRY.get('runtime_assets'):
         assets=source/REGISTRY['runtime_assets']['source']
         for required in REGISTRY['required_runtime_assets']: require((assets/required).exists(),'缺少必需运行资源: '+required)
@@ -1108,6 +1189,10 @@ def build(lock_path,target,output):
         settings,evidence['settings_curation']=curate_from_probe(CORE,raw_settings)
     else:
         settings=extract_settings(binary,evidence)
+    if CORE=='gba-ds':
+        curation=evidence['settings_curation']
+        require(not any(curation[k] for k in ('absentOptions','absentChoices','unmappedOptions'))
+                and not any(curation['missingTranslations'].values()),'GBA DS 真实选项与已审设置不符')
     return package(lock,target,binary,license_bundle,evidence,output,runtime,settings=settings)
 
 def validate_publication(existing, expected):

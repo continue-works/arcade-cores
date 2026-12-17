@@ -1,0 +1,79 @@
+{
+  "options": {
+    "gbads_second_screen": {
+      "title": "Second Screen",
+      "description": "The game's map, HUD or logo on the second screen. Off: nothing there, the game plays like an ordinary GBA game.",
+      "choices": {
+        "enabled": "On",
+        "disabled": "Off"
+      }
+    },
+    "gbads_map_refresh": {
+      "title": "Map Refresh (frames)",
+      "description": "How often the map is captured again (60 frames: every second). Shorter can make the sound crackle on a slow device.",
+      "choices": {
+        "30": "30",
+        "60": "60",
+        "90": "90",
+        "180": "180"
+      }
+    },
+    "gbads_screens": {
+      "title": "Screens",
+      "description": "Which screen the game is on; the second screen is the other one.",
+      "choices": {
+        "game_top": "Top",
+        "game_bottom": "Bottom"
+      }
+    },
+    "gbads_views": {
+      "title": "Separate Screens",
+      "description": "Use separate displays when available. Turn off to stack both pictures on one screen.",
+      "choices": {
+        "enabled": "On",
+        "disabled": "Off"
+      }
+    },
+    "gbads_bios": {
+      "title": "Use BIOS File",
+      "description": "The system folder's gba_bios.bin instead of mGBA's built-in BIOS (for states made with one). Takes effect when the next game starts.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "gbads_solar_level": {
+      "title": "Solar Sensor Level",
+      "description": "The sunlight a cartridge's sun sensor reads (Boktai): 0 dark, 10 full sun.",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      }
+    },
+    "gbads_background_captures": {
+      "title": "Background Captures",
+      "description": "Map captures and logo extraction on threads of their own. Off: inside the frame, which then takes longer. Takes effect when the next game starts.",
+      "choices": {
+        "enabled": "On",
+        "disabled": "Off"
+      }
+    }
+  },
+  "groups": {
+    "display": {
+      "title": "Displays"
+    },
+    "system": {
+      "title": "System"
+    }
+  }
+}
