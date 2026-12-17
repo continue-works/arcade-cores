@@ -35,6 +35,8 @@ STABLE = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
 RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
 if REGISTRY.get('owned_packaging'):
     RECIPE_FILES += ('packaging/mgba/README.md', 'packaging/mgba/RELEASE_NOTES.md')
+if REGISTRY.get('windows_source_patch'):
+    RECIPE_FILES += (REGISTRY['windows_source_patch']['path'],)
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -58,6 +60,35 @@ def select_core(name):
     RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
     if REGISTRY.get('owned_packaging'):
         RECIPE_FILES += (f'packaging/{name}/README.md', f'packaging/{name}/RELEASE_NOTES.md')
+    if REGISTRY.get('windows_source_patch'):
+        RECIPE_FILES += (REGISTRY['windows_source_patch']['path'],)
+
+
+def required_source_patch(lock,target):
+    spec=REGISTRY.get('windows_source_patch')
+    if target!='windows-x86_64' or spec is None or lock['source']['sha']!=spec['upstream_sha']:
+        return None
+    require(lock.get('supply_policy')=='source','指定 Windows 补丁只适用于源码编译')
+    return {**spec,'sha256':lock['recipe']['files'][spec['path']]}
+
+
+def apply_source_patch(lock,target,source):
+    spec=required_source_patch(lock,target)
+    if spec is None:
+        return None
+    source=Path(source)
+    patch_file=ROOT/spec['path']
+    require(patch_file.is_file() and sha256(patch_file)==spec['sha256'],'Windows 源码补丁摘要不符')
+    require(run(['git','rev-parse','HEAD'],source)==spec['upstream_sha']
+            and not run(['git','status','--porcelain','--untracked-files=all'],source),'Windows 补丁要求干净的对应上游源码')
+    patched=source/spec['source_file']
+    require(sha256(patched)==spec['before_sha256'],'Windows 补丁应用前上游文件摘要不符')
+    run(['git','apply','--check','--whitespace=error',patch_file],source)
+    run(['git','apply','--whitespace=error',patch_file],source)
+    require(sha256(patched)==spec['after_sha256']
+            and run(['git','diff','--name-only'],source)==spec['source_file']
+            and not run(['git','ls-files','--others','--exclude-standard'],source),'Windows 补丁应用结果不符')
+    return spec
 
 
 def manual_source_snapshot(tag):
@@ -611,6 +642,15 @@ platforms = {json.dumps(platforms)}
 本包未修改上游源文件。完整许可与嵌入第三方声明见 LICENSE 及对应源码。
 Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面、声音或性能验收。
 '''
+    source_patch=required_source_patch(lock,target)
+    if source_patch:
+        require(evidence.get('source_patch')==source_patch,'Windows 构建报告缺少固定源码补丁')
+        source_text=(source_text.replace('本包未修改上游源文件。','Windows 编译对原始上游源码应用下面的限定补丁。')
+                     + f'\nWindows 补丁：{source_patch["path"]}\n'
+                     + f'补丁 SHA-256：{source_patch["sha256"]}\n'
+                     + f'公开对应补丁：https://github.com/{REGISTRY["release_repo"]}/releases/download/{lock["release_tag"]}/{source_patch["asset"]}\n'
+                     + f'锁定配方内补丁：https://github.com/{REGISTRY["release_repo"]}/blob/{lock["recipe"]["commit"]}/{source_patch["path"]}\n'
+                     + '先解压对应上游源码，在根目录 git apply 此补丁，再按锁定配方构建。源码归档保留未修改的 Git 上游原文。\n')
     if runtime_files:
         source_text += '\nPPSSPP 运行时必须将本资源的 system/PPSSPP 目录映射到 Libretro system/PPSSPP。随包资源来自同一正式源码，不包含用户游戏、存档或外部固件。\n'
     if evidence.get('binary_origin'):
@@ -694,7 +734,13 @@ def verify_package(path, report, lock):
         inner=json.loads(archive.read('build-report.json'))
         require(inner=={k:report[k] for k in ('lock','target','binary_sha256','binary_size_bytes','evidence')},'内外构建报告不一致')
         marker=REGISTRY.get('license_marker','Mozilla Public License').encode()
-        require(lock['source']['sha'] in archive.read('SOURCE.md').decode() and marker in archive.read('LICENSE'),'来源或许可缺失')
+        source_text=archive.read('SOURCE.md').decode()
+        require(lock['source']['sha'] in source_text and marker in archive.read('LICENSE'),'来源或许可缺失')
+        source_patch=required_source_patch(lock,target)
+        require(report['evidence'].get('source_patch')==source_patch,'Windows 源码补丁构建报告不符')
+        if source_patch:
+            require(all(source_patch[key] in source_text for key in ('asset','sha256','path')),
+                    'Windows 卡带未公开说明对应源码补丁')
         if report['evidence'].get('binary_origin'):
             origin=report['evidence']['binary_origin'];abi=report['evidence']['abi']
             require(origin['version']==abi['library_version'] and origin['payload_sha256']==report['binary_sha256'],'预编译来源与二进制报告不符')
@@ -778,16 +824,28 @@ def verify_release(directory):
         source_archive=verify_source_archive(archive,lock,source_reports)
     elif archive.exists():
         raise ReleaseError('纯预编译发布目录含未登记源码归档')
+    patches={}
+    for target in lock.get('targets',TARGETS):
+        spec=required_source_patch(lock,target)
+        if spec:
+            asset=directory/spec['asset']
+            require(asset.is_file() and sha256(asset)==spec['sha256'],'缺少或篡改 Windows 对应源码补丁')
+            with tarfile.open(archive,'r:gz') as pristine:
+                require(digest(pristine.extractfile(CORE+'/'+spec['source_file']).read())==spec['before_sha256'],
+                        '上游源码归档应保留原始文件，修改单独发布')
+            patches[spec['asset']]={'file':spec['asset'],'sha256':spec['sha256'],'size_bytes':asset.stat().st_size}
     if any(r['evidence'].get('binary_origin') for r in reports):
         versions={prebuilt.base_version(r['evidence'].get('resource_version',lock['source']['version'])) for r in reports}
         require(len(versions)==1,'各平台 Core 基础版本不同；保留候选，选择匹配包或使用源码模式')
     summary = {'schema': 'continue.core-release-report.v1', 'lock': lock, 'artifacts': reports,
                'source_archive': source_archive}
+    if patches:
+        summary['source_patches']=[patches[name] for name in sorted(patches)]
     existing = directory / 'release-report.json'
     if existing.exists():
         require(json.loads(existing.read_text(encoding='utf-8')) == summary, '已有全发布报告与当前输入不符')
     write_json(existing, summary)
-    names = sorted([r['file'] for r in reports] + ([archive.name] if source_archive else []) + ['input-lock.json', 'release-report.json']
+    names = sorted([r['file'] for r in reports] + ([archive.name] if source_archive else []) + list(patches) + ['input-lock.json', 'release-report.json']
                    + [p.name for p in directory.glob('*.report.json')])
     checksum = ''.join(f'{sha256(directory / name)}  {name}\n' for name in names)
     (directory / 'SHA256SUMS').write_text(checksum, encoding='utf-8')
@@ -903,6 +961,7 @@ def build(lock_path,target,output):
         require(all(not row.startswith(('-', '+','U')) for row in submodules.splitlines()),'子模块未固定')
     sys.path.insert(0,str(ROOT/'scripts'))
     from build_recipes import build_native
+    source_patch=apply_source_patch(lock,target,source)
     build_dir=work/'build'
     print(f'[core-release] {CORE}/{target}: native build',file=sys.stderr,flush=True)
     binary,logs=build_native(CORE,REGISTRY,lock,target,source,build_dir,run)
@@ -918,10 +977,14 @@ def build(lock_path,target,output):
               'configure_log':logs.get('configure_log',''),'submodules':submodules,'supply_kind':'source','prebuilt_fallback_reason':fallback_reason}
     if REGISTRY.get('source_kind')=='pinned-reference' or manual_source_snapshot(lock['source']['tag']) is not None:
         evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
+    if source_patch:
+        evidence['source_patch']=source_patch
     if target.startswith('macos'):
         evidence['sdk']=run(['xcrun','--show-sdk-version']);evidence['binary_load_commands']=run(['otool','-l',binary])
     if target.startswith('linux'): evidence['symbol_versions']=run(['readelf','--version-info',binary])
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    if source_patch:
+        shutil.copyfile(ROOT/source_patch['path'],output/source_patch['asset'])
     archive=output/f'{CORE}-source-{lock["source"]["sha"]}.tar.gz'
     print(f'[core-release] {CORE}/{target}: corresponding source archive',file=sys.stderr,flush=True)
     archive_source(source,archive)
@@ -976,6 +1039,7 @@ def publish(directory):
     expected_names = {a['file'] for a in summary['artifacts']} | {a['target']+'.report.json' for a in summary['artifacts']}
     expected_names |= {'input-lock.json', 'release-report.json', 'SHA256SUMS'}
     if summary['source_archive']: expected_names.add(summary['source_archive']['file'])
+    expected_names.update(patch['file'] for patch in summary.get('source_patches',[]))
     require({p.name for p in files} == expected_names, '发布目录有未登记文件')
     expected = {p.name: sha256(p) for p in files}
     adopted = published_sources()

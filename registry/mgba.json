@@ -11,7 +11,7 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 2,
+  "recipe_revision": 3,
   "cmake_options": {
     "BUILD_LIBRETRO": "ON",
     "BUILD_QT": "OFF",
@@ -71,5 +71,13 @@
     "sha": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
     "cart_version": "0.1.0-smoke.1"
   },
-  "owned_packaging": true
+  "owned_packaging": true,
+  "windows_source_patch": {
+    "upstream_sha": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+    "path": "patches/mgba/mgba-7a12d6d4-windows-dma.patch",
+    "asset": "mgba-7a12d6d4-windows-dma.patch",
+    "source_file": "src/gba/dma.c",
+    "before_sha256": "93e7cf37d3c49a0ccdc890dc0533f4ecccb28c2aca2cabc2f930f328d1ed4fae",
+    "after_sha256": "04c314e609c18b315e1405f8d345188a8bb70884082434941ebf7e0e5ed764b7"
+  }
 }
