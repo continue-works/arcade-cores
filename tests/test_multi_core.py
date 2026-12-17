@@ -170,7 +170,7 @@ class RecipeReferenceTests(unittest.TestCase):
     def test_recipe_reference_is_idempotent_and_refuses_moved_commit(self):
         self.assertTrue(hasattr(core,'ensure_recipe_reference'),'长构建尚未锚定配方提交')
         core.select_core('mgba')
-        lock=core.make_lock('0.10.5',core.REGISTRY['bootstrap']['sha'],'0.2.0','a'*40)
+        lock=core.make_lock('0.10.5',core.REGISTRY.get('historical_bootstrap',core.REGISTRY['bootstrap'])['sha'],'0.2.0','a'*40)
         refs={}
         def remote(path, method='GET', body=None, missing_ok=False):
             if method=='POST':

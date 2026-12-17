@@ -2,8 +2,8 @@
   "upstream_repo": "mgba-emu/mgba",
   "release_repo": "continue-works/arcade-cores",
   "bootstrap": {
-    "tag": "0.10.5",
-    "sha": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+    "tag": "commit:7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+    "sha": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
     "cart_version": "0.1.0-smoke.1"
   },
   "targets": [
@@ -11,7 +11,7 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 1,
+  "recipe_revision": 2,
   "cmake_options": {
     "BUILD_LIBRETRO": "ON",
     "BUILD_QT": "OFF",
@@ -51,5 +51,25 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#75658C",
     "inscription": "love-by-author"
-  }
+  },
+  "manual_source_snapshots": {
+    "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6": {
+      "version": "0.11.0",
+      "license_files": [
+        "LICENSE",
+        "src/third-party/inih/LICENSE.txt"
+      ],
+      "required_source_files": [
+        "version.cmake",
+        "CMakeLists.txt",
+        "src/platform/libretro/libretro.c"
+      ]
+    }
+  },
+  "historical_bootstrap": {
+    "tag": "0.10.5",
+    "sha": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+    "cart_version": "0.1.0-smoke.1"
+  },
+  "owned_packaging": true
 }

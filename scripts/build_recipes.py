@@ -13,7 +13,9 @@ def build_native(core, registry, lock, target, source, build_dir, run):
     if core in ('mgba','swanstation') or (core == 'ppsspp' and not target.startswith('windows')):
         options = [f'-D{k}={v}' for k,v in registry['cmake_options'].items()]
         if core == 'mgba':
-            options += ['-DSKIP_GIT=ON',f'-DGIT_TAG={lock["source"]["tag"]}',f'-DGIT_COMMIT={lock["source"]["sha"]}']
+            source_input = lock['source']
+            git_tag = '' if source_input['tag'].startswith('commit:') else source_input['tag']
+            options += ['-DSKIP_GIT=ON',f'-DGIT_TAG={git_tag}',f'-DGIT_COMMIT={source_input["sha"]}']
         if target.startswith('windows'):
             options += ['-G','Visual Studio 17 2022','-A','x64','-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded','-DCMAKE_POLICY_DEFAULT_CMP0091=NEW']
         else:

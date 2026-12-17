@@ -199,7 +199,12 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(self.root / 'out' / report['file']) as archive:
             readme = archive.read('README.md').decode()
             credits = archive.read('CREDITS.md').decode()
-            self.assertIn('BIOS', readme)
+            if core.REGISTRY.get('owned_packaging'):
+                base = core.ROOT / 'packaging' / core.CORE
+                self.assertEqual(archive.read('README.md'), (base / 'README.md').read_bytes())
+                self.assertEqual(archive.read('RELEASE_NOTES.md'), (base / 'RELEASE_NOTES.md').read_bytes())
+            else:
+                self.assertIn('BIOS', readme)
             self.assertNotIn('https://github.com/', readme)
             self.assertNotIn('LICENSE', readme)
             self.assertIn('由 Continue 封装', credits)

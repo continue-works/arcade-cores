@@ -78,13 +78,13 @@ class PrebuiltReleaseTests(unittest.TestCase):
  def test_forced_prebuilt_without_input_never_silently_builds_source(self):
   script=Path(__file__).resolve().parents[1]/'scripts/core_release.py'
   spec=importlib.util.spec_from_file_location('forced_prebuilt_pipeline',script);pipeline=importlib.util.module_from_spec(spec);spec.loader.exec_module(pipeline)
-  lock=pipeline.make_lock('0.10.5',pipeline.REGISTRY['bootstrap']['sha'],'0.2.0','a'*40,supply='prebuilt')
+  lock=pipeline.make_lock('0.10.5',pipeline.REGISTRY.get('historical_bootstrap',pipeline.REGISTRY['bootstrap'])['sha'],'0.2.0','a'*40,supply='prebuilt')
   with self.assertRaisesRegex(pipeline.ReleaseError,'强制预编译'): pipeline.build_prebuilt(lock,'macos-aarch64','unused')
  def test_pinned_archive_change_does_not_trigger_source_fallback(self):
   import json
   script=Path(__file__).resolve().parents[1]/'scripts/core_release.py'
   spec=importlib.util.spec_from_file_location('pinned_prebuilt_pipeline',script);pipeline=importlib.util.module_from_spec(spec);spec.loader.exec_module(pipeline)
-  lock=pipeline.make_lock('0.10.5',pipeline.REGISTRY['bootstrap']['sha'],'0.2.0','a'*40,supply='auto')
+  lock=pipeline.make_lock('0.10.5',pipeline.REGISTRY.get('historical_bootstrap',pipeline.REGISTRY['bootstrap'])['sha'],'0.2.0','a'*40,supply='auto')
   with tempfile.TemporaryDirectory() as directory:
    path=Path(directory)/'lock.json';path.write_text(json.dumps(lock))
    with patch.object(pipeline,'native_target',return_value='macos-aarch64'),patch.object(pipeline,'require_recipe_checkout'),patch.object(pipeline,'resolve_tag',return_value=lock['source']['sha']),patch.object(pipeline,'build_prebuilt',side_effect=pipeline.prebuilt.PinnedArchiveChanged('changed')),patch.object(pipeline,'run') as runner:
@@ -95,7 +95,7 @@ class PrebuiltReleaseTests(unittest.TestCase):
   script=Path(__file__).resolve().parents[1]/'scripts/core_release.py'
   spec=importlib.util.spec_from_file_location('prebuilt_pipeline',script);pipeline=importlib.util.module_from_spec(spec);spec.loader.exec_module(pipeline)
   pipeline.select_core('mgba')
-  lock=pipeline.make_lock('0.10.5',pipeline.REGISTRY['bootstrap']['sha'],'0.2.0','a'*40)
+  lock=pipeline.make_lock('0.10.5',pipeline.REGISTRY.get('historical_bootstrap',pipeline.REGISTRY['bootstrap'])['sha'],'0.2.0','a'*40)
   with tempfile.TemporaryDirectory() as directory:
    root=Path(directory);license_file=root/'LICENSE';license_file.write_text('Mozilla Public License Version 2.0')
    for target in pipeline.TARGETS:

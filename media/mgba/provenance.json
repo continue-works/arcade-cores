@@ -5,9 +5,10 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/mgba",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "0024eb83679918fa01cba46df55d18d1f67b101b8a7cbe9aefe46a6b03fa1de4",
+  "cover_sha256": "7a3d9f6fbb93b7fff8c7399f4bcb716c875f1277e0c3a587af96122bc1540a6e",
   "icon_sha256": "0f86e9f0a0414dd5f99b391a2f3c03c005aab6ddc464d329aba294dccfad07f2",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 原创封面。原始 1200×600 图像保留在 (40, 100) 起始位置，不裁切、不拉伸。",
+  "original_1200x600_sha256": "0024eb83679918fa01cba46df55d18d1f67b101b8a7cbe9aefe46a6b03fa1de4"
 }

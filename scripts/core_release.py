@@ -33,6 +33,8 @@ CART_ID = 'org.continue.core.mgba'
 RESOURCE_ID = 'org.continue.resource.core.mgba'
 STABLE = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
 RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
+if REGISTRY.get('owned_packaging'):
+    RECIPE_FILES += ('packaging/mgba/README.md', 'packaging/mgba/RELEASE_NOTES.md')
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -58,7 +60,36 @@ def select_core(name):
         RECIPE_FILES += (f'packaging/{name}/README.md', f'packaging/{name}/RELEASE_NOTES.md')
 
 
+def manual_source_snapshot(tag):
+    match = re.fullmatch(r'commit:([0-9a-f]{40})', tag)
+    if not match:
+        return None
+    return REGISTRY.get('manual_source_snapshots', {}).get(match[1])
+
+
+def source_license_files(source):
+    snapshot = manual_source_snapshot(source['tag'])
+    if snapshot is not None:
+        return snapshot['license_files']
+    return REGISTRY.get('license_files',['LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt'])
+
+
+def source_abi_version_matches(source, version):
+    if manual_source_snapshot(source['tag']) is not None:
+        revision = prebuilt.revision(version)
+        try:
+            return bool(revision and source['sha'].startswith(revision)
+                        and prebuilt.base_version(version) == source['version'])
+        except ValueError:
+            return False
+    return (REGISTRY.get('source_kind') == 'pinned-reference'
+            or version.removeprefix('v').startswith(source['tag'].removeprefix('v')))
+
+
 def source_version(tag):
+    snapshot = manual_source_snapshot(tag)
+    if snapshot is not None:
+        return snapshot['version']
     if REGISTRY.get('source_kind') == 'pinned-reference':
         require(tag == REGISTRY['bootstrap']['tag'], '源码参考与登记不符')
         return REGISTRY['bootstrap']['version']
@@ -126,6 +157,11 @@ def pages(path):
     raise ReleaseError('GitHub 分页超过安全限制')
 
 def resolve_tag(tag):
+    if manual_source_snapshot(tag) is not None:
+        sha = tag.removeprefix('commit:')
+        result = api(f'repos/{REGISTRY["upstream_repo"]}/commits/{sha}')
+        require(result.get('sha') == sha, '固定源码 commit 与上游不符')
+        return sha
     if REGISTRY.get('source_kind') == 'pinned-reference':
         require(tag == REGISTRY['bootstrap']['tag'], '源码参考与登记不符')
         return REGISTRY['bootstrap']['sha']
@@ -147,7 +183,8 @@ def select_candidate(releases, adopted, resolver):
     # 先审计所有已采用 tag，旧 tag 被移动也必须报错。
     for prior in adopted:
         require(resolver(prior['tag']) == prior['sha'], f'已采用 tag 移动: {prior["tag"]}')
-    newest = max((version_tuple(p['tag']) for p in adopted), default=(-1, -1, -1))
+    newest = max((version_tuple(p['tag']) for p in adopted if manual_source_snapshot(p['tag']) is None),
+                 default=(-1, -1, -1))
     candidates = [r for r in releases if not r['draft'] and not r['prerelease']
                   and STABLE.fullmatch(r['tag_name']) and version_tuple(r['tag_name']) > newest]
     if not candidates:
@@ -166,7 +203,7 @@ def historical_source(metadata, body):
             require(report['binary_sha256']==metadata['binary_sha256'],'历史二进制台账不符')
             source=report['lock']['source']
         else:
-            reference=REGISTRY['bootstrap']
+            reference=REGISTRY.get('historical_bootstrap',REGISTRY['bootstrap'])
             text=archive.read('SOURCE.md').decode('utf-8')
             require(reference['sha'] in text and REGISTRY['upstream_repo'] in text,'历史来源参考未被制品声明')
             source={'repo':REGISTRY['upstream_repo'],'tag':reference['tag'],'sha':reference['sha'],'version':source_version(reference['tag'])}
@@ -251,18 +288,24 @@ def make_lock(tag, sha, cart_version, recipe_commit, supply=None):
             'recipe': {'revision': REGISTRY['recipe_revision'], 'commit': recipe_commit,
                        'cmake_options': REGISTRY['cmake_options'],
                        'files':{name:sha256(ROOT/name) for name in RECIPE_FILES}},
-            'targets': TARGETS, 'supply_policy':supply or REGISTRY.get('supply_policy','source')}
+            'targets': TARGETS, 'supply_policy':supply or ('source' if manual_source_snapshot(tag) is not None else REGISTRY.get('supply_policy','source'))}
     validate_lock(lock)
     return lock
 
 def validate_lock(lock):
     require(lock['cart_id'] == CART_ID and lock['resource_id'] == RESOURCE_ID, '锁定身份不符')
     source = lock['source']
-    reference_matches = source['tag'] == REGISTRY['bootstrap']['tag'] if REGISTRY.get('source_kind') == 'pinned-reference' else STABLE.fullmatch(source['tag'])
+    snapshot = manual_source_snapshot(source['tag'])
+    reference_matches = (snapshot is not None or (source['tag'] == REGISTRY['bootstrap']['tag']
+                         if REGISTRY.get('source_kind') == 'pinned-reference' else STABLE.fullmatch(source['tag'])))
     require(source['repo'] == REGISTRY['upstream_repo'] and reference_matches
             and source['version'] == source_version(source['tag']) and re.fullmatch('[0-9a-f]{40}', source['sha']), '来源锁定无效')
-    if source['tag'] == REGISTRY['bootstrap']['tag']:
-        require(source['sha'] == REGISTRY['bootstrap']['sha'], '来源与已审计 bootstrap SHA 不符')
+    if snapshot is not None:
+        require(source['sha'] == source['tag'].removeprefix('commit:'), '固定源码 commit 不符')
+        require(lock.get('supply_policy','source') == 'source', '固定源码快照必须采用源码构建')
+    for reference in (REGISTRY['bootstrap'],REGISTRY.get('historical_bootstrap')):
+        if reference is not None and source['tag'] == reference['tag']:
+            require(source['sha'] == reference['sha'], '来源与已审计 bootstrap SHA 不符')
     require(SEMVER.fullmatch(lock['cart_version']), 'Cart 版本必须是 SemVer')
     require(lock['release_tag'] == CORE + '/v' + lock['cart_version'], '发布 tag 不符')
     require(lock['targets'] == TARGETS, '目标集合不符')
@@ -274,7 +317,9 @@ def validate_lock(lock):
             and all(re.fullmatch('[0-9a-f]{64}', h) for h in lock['recipe']['files'].values()), '构建配方不符')
 
 def prepare(tag, cart_version, output, supply=None):
-    if REGISTRY.get('source_kind') == 'pinned-reference':
+    if manual_source_snapshot(tag) is not None:
+        require(supply == 'source', '固定源码快照必须明确选择源码构建')
+    elif REGISTRY.get('source_kind') == 'pinned-reference':
         require(tag == REGISTRY['bootstrap']['tag'], '人工发行必须使用登记的固定源码参考')
     else:
         release = api(f'repos/{REGISTRY["upstream_repo"]}/releases/tags/{tag}')
@@ -442,8 +487,12 @@ def package(lock, target, binary, license_path, evidence, output, runtime_files=
     author = REGISTRY.get('author', 'mGBA Contributors')
     license_id = REGISTRY.get('license', 'MPL-2.0')
     platforms = REGISTRY.get('platforms', ['gba','gbc','gb'])
-    description=('由 Continue 封装的上游预编译快照 Libretro Core。'
-                 if evidence.get('binary_origin') else '由 Continue 从正式源码构建的 Libretro Core。')
+    if evidence.get('binary_origin'):
+        description = '由 Continue 封装的上游预编译快照 Libretro Core。'
+    elif manual_source_snapshot(lock['source']['tag']) is not None:
+        description = '由 Continue 从已固定上游源码快照构建的 Libretro Core。'
+    else:
+        description = '由 Continue 从正式源码构建的 Libretro Core。'
     manifest = f'''schema = "continue.cartfile.v1"
 id = "{CART_ID}"
 name = "{core_name()} Core"
@@ -482,6 +531,8 @@ arch = "{arch}"
 [include]
 paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "RELEASE_NOTES.md"]
 '''
+    if REGISTRY.get('owned_packaging') and settings is None:
+        manifest = manifest.replace('"CREDITS.md"]', '"CREDITS.md", "RELEASE_NOTES.md"]')
     manifest += '\n[presentation]\ncover = "media/cover.png"\nicon = "media/icon.png"\n'
     manifest += 'label = "media/cover.png"\n'
     for key,value in REGISTRY.get('presentation',{}).items():
@@ -657,6 +708,11 @@ def verify_package(path, report, lock):
             require(resource['core'].get('settings') == 'settings.json' and
                     resource['core'].get('settings_binary_sha256') == report['binary_sha256'], '设置描述与 Core 二进制不符')
             settings_files.update([settings['path'], 'README.md', 'CREDITS.md', 'LICENSE.txt', 'RELEASE_NOTES.md'])
+        if REGISTRY.get('owned_packaging'):
+            for name in ('README.md','RELEASE_NOTES.md'):
+                require(digest(archive.read(name)) == lock['recipe']['files'][f'packaging/{CORE}/{name}'],
+                        '包内文档与锁定版本不符：'+name)
+            settings_files.add('RELEASE_NOTES.md')
         media=report['evidence']['presentation_files']
         require(manifest.get('presentation',{}).get('cover') == 'media/cover.png' and 'media/' in manifest['include']['paths'], '封面未声明')
         require(set(media) == {'media/cover.png','media/icon.png','media/provenance.json'}, '展示素材清单不符')
@@ -680,10 +736,12 @@ def verify_source_archive(archive_path, lock, reports):
                     resolved=posixpath.normpath(posixpath.join(posixpath.dirname(member.name),member.linkname))
                     require(not member.linkname.startswith('/') and resolved.startswith(CORE+'/'),'源码符号链接越界')
             require(archive.pax_headers.get('comment')==lock['source']['sha'],'源码归档 commit 身份不符')
-            required=REGISTRY.get('required_source_files',['version.cmake','CMakeLists.txt','LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt'])
+            snapshot=manual_source_snapshot(lock['source']['tag'])
+            required=(snapshot['required_source_files'] + source_license_files(lock['source']) if snapshot is not None
+                      else REGISTRY.get('required_source_files',['version.cmake','CMakeLists.txt','LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt']))
             require(all(CORE+'/'+name in names for name in required),'源码归档缺少正式构建源码或许可')
             require(sum(m.size for m in members)<=2*1024*1024*1024,'源码归档展开大小超限')
-            license_file=REGISTRY.get('license_files',['LICENSE'])[0]
+            license_file=source_license_files(lock['source'])[0]
             marker=REGISTRY.get('license_marker','Mozilla Public License').encode()
             require(marker in archive.extractfile(CORE+'/'+license_file).read(),'源码归档许可不符')
             if CORE=='mgba':
@@ -826,7 +884,7 @@ def build(lock_path,target,output):
     run(['git','-C',source,'config','core.autocrlf','false']);run(['git','-C',source,'config','core.eol','lf'])
     run(['git','-C',source,'checkout','--detach','FETCH_HEAD'])
     # annotated tag 的对象身份也保留，PPSSPP 用它生成准确版本字符串。
-    if REGISTRY.get('source_kind') != 'pinned-reference':
+    if REGISTRY.get('source_kind') != 'pinned-reference' and manual_source_snapshot(lock['source']['tag']) is None:
         run(['git','-C',source,'fetch','--depth=1','origin','refs/tags/'+lock['source']['tag']+':refs/tags/'+lock['source']['tag']])
     require(run(['git','-C',source,'rev-parse','HEAD'])==lock['source']['sha'],'实际源码 SHA 不符')
     submodules=''
@@ -844,12 +902,12 @@ def build(lock_path,target,output):
     dependencies=native_dependencies(binary,target)
     abi=abi_probe(binary)
     expected_name=REGISTRY.get('abi_name','mGBA').lower()
-    require(abi['library_name'].lower()==expected_name and (REGISTRY.get('source_kind')=='pinned-reference' or abi['library_version'].removeprefix('v').startswith(lock['source']['tag'].removeprefix('v'))),'原生 Core 版本不符')
+    require(abi['library_name'].lower()==expected_name and source_abi_version_matches(lock['source'],abi['library_version']),'原生 Core 版本不符')
     evidence={'platform':platform.platform(),'machine':platform.machine(),'runner_image':os.environ.get('ImageVersion','local'),
               'python':sys.version,'cmake':run(['cmake','--version']),'dependencies':dependencies,'abi':abi,
               'compiler':logs.get('compiler',''),'cmake_cache':logs.get('cmake_cache',''),'build_log':logs['build_log'],
               'configure_log':logs.get('configure_log',''),'submodules':submodules,'supply_kind':'source','prebuilt_fallback_reason':fallback_reason}
-    if REGISTRY.get('source_kind')=='pinned-reference':
+    if REGISTRY.get('source_kind')=='pinned-reference' or manual_source_snapshot(lock['source']['tag']) is not None:
         evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
     if target.startswith('macos'):
         evidence['sdk']=run(['xcrun','--show-sdk-version']);evidence['binary_load_commands']=run(['otool','-l',binary])
@@ -859,13 +917,13 @@ def build(lock_path,target,output):
     print(f'[core-release] {CORE}/{target}: corresponding source archive',file=sys.stderr,flush=True)
     archive_source(source,archive)
     evidence['source_archive']={'file':archive.name,'sha256':sha256(archive),'size_bytes':archive.stat().st_size}
-    notice_paths=REGISTRY.get('license_files',['LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt'])
+    notice_paths=source_license_files(lock['source'])
     license_files=[source/name for name in notice_paths]
     if CORE != 'mgba':
         license_files += [p for p in source.rglob('*') if p.is_file() and not p.is_symlink() and '.git' not in p.parts and re.match(r'^(licen[sc]e|copying|notice|copyright)',p.name,re.I)]
     license_files=sorted(set(license_files))
     license_bundle=work/'LICENSE'
-    license_bundle.write_text('\n\n'.join(f'=== {p.relative_to(source)} ===\n{p.read_text(encoding="utf-8",errors="replace")}' for p in license_files)+('\nblip-buf Copyright (C) 2003-2009 Shay Green. LGPL-2.1-or-later.\n' if CORE=='mgba' else ''),encoding='utf-8')
+    license_bundle.write_text('\n\n'.join(f'=== {p.relative_to(source)} ===\n{p.read_text(encoding="utf-8",errors="replace")}' for p in license_files)+('\nblip-buf Copyright (C) 2003-2009 Shay Green. LGPL-2.1-or-later.\n' if CORE=='mgba' and 'src/third-party/blip_buf/license.txt' in notice_paths else ''),encoding='utf-8')
     if CORE=='bsnes' and target.startswith('windows'):
         runtime_notices={}
         for name in ['COPYING.RUNTIME','COPYING3']:
@@ -923,6 +981,8 @@ def publish(directory):
         notes = (f'{core_name()} / 参考版本 {lock["source"]["version"]}（参考源码 {lock["source"]["sha"]}）\n\n'
                  f'Continue Cart {lock["cart_version"]}；原生 ABI 检查通过，未进行 ROM/图像/音频/性能验收。\n'
                  f'{supplies}\n\n三个目标和全部校验材料先收齐，再公开；源码归档仅覆盖本轮源码构建的目标。详见 release-report.json 与各包 SOURCE.md。')
+        if REGISTRY.get('owned_packaging'):
+            notes = (ROOT/'packaging'/CORE/'RELEASE_NOTES.md').read_text(encoding='utf-8').rstrip() + '\n\n' + notes
         existing = api(f'repos/{repo}/releases', 'POST', {'tag_name':tag, 'target_commitish':lock['recipe']['commit'],
                       'name':f'{core_name()} / Cart {lock["cart_version"]}',
                       'body':notes, 'draft':True, 'prerelease':'-' in lock['cart_version']})
