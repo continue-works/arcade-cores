@@ -6,7 +6,7 @@ from pathlib import Path
 
 def windows_mingw_make(run, source, build_dir):
     shell = 'C:/msys64/usr/bin/bash.exe'
-    script = """set -euo pipefail
+    script = r"""set -euo pipefail
 export MSYSTEM=MINGW64
 export PATH=/mingw64/bin:/usr/bin:"/c/Program Files/Git/cmd"
 src="$(cygpath -u "$1")"
@@ -16,8 +16,13 @@ gcc --version
 g++ --version
 printf '%s\n' 'int continue_native_compiler_probe() { return 0; }' |
   g++ -v -x c++ -c - -o "$out/continue-native-compiler-probe.o"
+pthread_archive="$(g++ -print-file-name=libwinpthread.a)"
+test -f "$pthread_archive"
+printf '%s\n' "Static MinGW threads: $pthread_archive"
+export LDFLAGS="${LDFLAGS:+$LDFLAGS }-static -Wl,-Map,continue-native-link.map"
 cd "$src"
-exec make -j3 platform=win CC=gcc CXX=g++
+make -j3 platform=win CC=gcc CXX=g++
+grep -E -m 5 'lib(win)?pthread\.a\(' continue-native-link.map
 """
     return run([shell,'--noprofile','--norc','-c',script,'bash',source,build_dir])
 

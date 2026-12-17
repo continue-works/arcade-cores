@@ -102,7 +102,8 @@ class MultiCoreTests(unittest.TestCase):
             self.assertEqual(binary, libretro/'mesen_libretro.dll')
             self.assertEqual(commands[0][-2], libretro)
             self.assertIn('PATH=/mingw64/bin:/usr/bin', commands[0][4])
-            self.assertIn('exec make -j3 platform=win CC=gcc CXX=g++', commands[0][4])
+            self.assertIn('-static -Wl,-Map,continue-native-link.map',commands[0][4])
+            self.assertIn('make -j3 platform=win CC=gcc CXX=g++', commands[0][4])
 
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))

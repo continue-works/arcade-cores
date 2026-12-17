@@ -587,6 +587,11 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
                        f'运行库自报版本：{origin["version"]}\n'
                        f'来源参考：https://github.com/{source["repo"]}/tree/{source["sha"]}\n'
                        '沿用已冻结的上游预编译库，不声称完成独立可复现编译。许可见 LICENSE。\n')
+    if evidence.get('static_thread_runtime'):
+        thread=evidence['static_thread_runtime']
+        source_text += (f'\n静态 Windows 线程库：{thread["package"]} {thread["version"]}（{thread["license"]}）。\n'
+                        f'上游源码：{thread["source_url"]}（SHA-256：{thread["source_sha256"]}）。\n'
+                        f'对应源码提交：{thread["source_commit"]}。许可见 LICENSE。\n')
     build_report = {'lock': lock, 'target': target, 'binary_sha256': digest(data),
                     'binary_size_bytes': len(data), 'evidence': evidence}
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
@@ -881,6 +886,19 @@ def build(lock_path,target,output):
                 bundled.write('\n=== GCC libgomp '+name+' ===\n'+notice.read_text(encoding='utf-8'))
             runtime_notices[name]=sha256(notice)
         evidence['toolchain_runtime_notices']=runtime_notices
+    if target == 'windows-x86_64' and REGISTRY.get('windows_thread_runtime'):
+        pinned=REGISTRY['windows_thread_runtime']
+        runtime_dir=Path('C:/msys64/mingw64')
+        binaries=[runtime_dir/'lib'/name for name in ('libwinpthread.a','libpthread.a')]
+        notice=runtime_dir/'share/licenses/winpthreads/COPYING'
+        require(all(p.is_file() and sha256(p)==pinned['library_sha256'] for p in binaries), 'static winpthreads 与固定发布摘要不符')
+        require(notice.is_file() and sha256(notice)==pinned['notice_sha256'], 'winpthreads 许可摘要不符')
+        members=[line.strip() for line in evidence['build_log'].splitlines() if re.search(r'lib(win)?pthread\.a\(',line)]
+        require(members,'没有 MinGW 静态线程库链接证据')
+        with license_bundle.open('a',encoding='utf-8') as bundled:
+            bundled.write('\n=== MinGW-w64 winpthreads COPYING ===\n'+notice.read_text(encoding='utf-8'))
+        evidence.setdefault('toolchain_runtime_notices',{})['winpthreads/COPYING']=pinned['notice_sha256']
+        evidence['static_thread_runtime']={**pinned,'linked_entries':members}
     runtime={}
     if REGISTRY.get('runtime_assets'):
         assets=source/REGISTRY['runtime_assets']['source']

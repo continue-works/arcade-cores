@@ -51,5 +51,16 @@
     "tag": "0.9.9",
     "version": "0.9.9",
     "sha": "f3a18bed018fa853627e0e15d02a3f2ba4960222"
+  },
+  "windows_thread_runtime": {
+    "package": "mingw-w64-x86_64-winpthreads",
+    "version": "14.0.0.r777.g38da246f8-2",
+    "license": "MIT AND BSD-3-Clause",
+    "archive_sha256": "59bbbc9e0bdf317a24471f635ca101beacacf906716bacc1743f3630d33c5c3b",
+    "library_sha256": "15fbe04cd1b1577272612ab70b8872415ba03c0c62bfb2fd64416b147ed038a4",
+    "notice_sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+    "source_url": "https://mirror.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r777.g38da246f8-2.src.tar.zst",
+    "source_sha256": "7d9ae822487749732b49471da08490e239f3d690ff23faf6e18fe4faa5913c7a",
+    "source_commit": "38da246f8b5ba7bf4a8c7f01fca63febd2de53a1"
   }
 }
