@@ -78,8 +78,13 @@ g++ --version
 printf '%s
 ' 'int continue_native_compiler_probe() { return 0; }' |
   g++ -v -x c++ -c - -o "$out/continue-native-compiler-probe.o"
+pthread_archive="$(g++ -print-file-name=libwinpthread.a)"
+test -f "$pthread_archive"
+printf '%s\n' "Static MinGW threads: $pthread_archive"
+export LDFLAGS="${LDFLAGS:+$LDFLAGS }-static -Wl,-Map,continue-native-link.map"
 cd "$src"
-exec make -j3 platform=win CC=gcc CXX=g++ HAVE_NETWORK=1
+make -j3 platform=win CC=gcc CXX=g++ HAVE_NETWORK=1
+grep -E -m 5 'lib(win)?pthread\.a\(' continue-native-link.map
 """
             logs['build_log'] = run([shell,'--noprofile','--norc','-c',script,'bash',source.as_posix(),build_dir.as_posix()])
             logs['compiler'] = '\n'.join(logs['build_log'].splitlines()[:8])

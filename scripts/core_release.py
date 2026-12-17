@@ -585,6 +585,10 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
                        f'运行库自报版本：{origin["version"]}\n'
                        f'来源参考：https://github.com/{source["repo"]}/tree/{source["sha"]}\n'
                        '沿用已冻结的上游预编译库，不声称完成独立可复现编译。许可见 LICENSE。\n')
+    if thread:=evidence.get('static_thread_runtime'):
+        source_text += (f'\n静态 Windows 线程库：{thread["package"]} {thread["version"]}（{thread["license"]}）。\n'
+                        f'对应源码：{thread["source_url"]}（SHA-256：{thread["source_sha256"]}）。\n'
+                        f'对应源码提交：{thread["source_commit"]}。许可见 LICENSE。\n')
     build_report = {'lock': lock, 'target': target, 'binary_sha256': digest(data),
                     'binary_size_bytes': len(data), 'evidence': evidence}
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
@@ -639,6 +643,7 @@ def verify_package(path, report, lock):
         require(inner=={k:report[k] for k in ('lock','target','binary_sha256','binary_size_bytes','evidence')},'内外构建报告不一致')
         marker=REGISTRY.get('license_marker','Mozilla Public License').encode()
         require(lock['source']['sha'] in archive.read('SOURCE.md').decode() and marker in archive.read('LICENSE'),'来源或许可缺失')
+        verify_windows_thread_runtime(target,report['evidence'],archive.read('SOURCE.md').decode(),archive.read('LICENSE'))
         if report['evidence'].get('binary_origin'):
             origin=report['evidence']['binary_origin'];abi=report['evidence']['abi']
             require(origin['version']==abi['library_version'] and origin['payload_sha256']==report['binary_sha256'],'预编译来源与二进制报告不符')
@@ -756,6 +761,29 @@ def validate_macos_dependencies(listing, install_name):
     dependencies = [line.strip().split(' (')[0] for line in listing.splitlines()[1:]]
     require(all(d == install_name or d.startswith('/usr/lib/') or d.startswith('/System/Library/')
                 for d in dependencies), 'macOS 非系统动态依赖')
+
+
+THREAD_NOTICE_MARKER=b'\n=== MinGW-w64 winpthreads COPYING ===\n'
+
+
+def verify_windows_thread_runtime(target,evidence,source,license_body):
+    observed=evidence.get('static_thread_runtime')
+    pinned=REGISTRY.get('windows_thread_runtime') if target=='windows-x86_64' else None
+    if pinned is None:
+        require(observed is None,'不支持此目标的 Windows 线程库声明')
+        return
+    require(isinstance(observed,dict) and all(observed.get(key)==value for key,value in pinned.items()),
+            '静态 Windows 线程库来源与发布锁不符')
+    require(any(re.search(r'lib(win)?pthread\.a\(',entry) for entry in observed.get('linked_entries',[])),
+            '缺少静态 Windows 线程库链接证据')
+    require('libwinpthread-1.dll' not in evidence.get('dependencies','').lower()
+            and 'ws2_32.dll' in evidence.get('dependencies','').lower(),'Windows 动态线程库或 netlink 依赖不符')
+    require(all(pinned[key] in source for key in ('source_url','source_sha256','source_commit')),
+            'Windows 线程库对应源码声明不全')
+    _,marker,notice=license_body.rpartition(THREAD_NOTICE_MARKER)
+    require(marker and digest(notice)==pinned['notice_sha256']
+            and evidence.get('toolchain_runtime_notices',{}).get('winpthreads/COPYING')==pinned['notice_sha256'],
+            'Windows 线程库许可摘要不符')
 
 
 def native_dependencies(binary, target):
@@ -883,6 +911,19 @@ def build(lock_path,target,output):
                 bundled.write('\n=== GCC libgomp '+name+' ===\n'+notice.read_text(encoding='utf-8'))
             runtime_notices[name]=sha256(notice)
         evidence['toolchain_runtime_notices']=runtime_notices
+    if target == 'windows-x86_64' and REGISTRY.get('windows_thread_runtime'):
+        pinned=REGISTRY['windows_thread_runtime']
+        runtime_dir=Path('C:/msys64/mingw64')
+        binaries=[runtime_dir/'lib'/name for name in ('libwinpthread.a','libpthread.a')]
+        notice=runtime_dir/'share/licenses/winpthreads/COPYING'
+        require(all(p.is_file() and sha256(p)==pinned['library_sha256'] for p in binaries),'静态 winpthreads 摘要不符')
+        require(notice.is_file() and sha256(notice)==pinned['notice_sha256'],'winpthreads 许可摘要不符')
+        members=[line.strip() for line in evidence['build_log'].splitlines() if re.search(r'lib(win)?pthread\.a\(',line)]
+        require(members,'没有 MinGW 静态线程库链接证据')
+        with license_bundle.open('ab') as bundled:
+            bundled.write(THREAD_NOTICE_MARKER+notice.read_bytes())
+        evidence.setdefault('toolchain_runtime_notices',{})['winpthreads/COPYING']=pinned['notice_sha256']
+        evidence['static_thread_runtime']={**pinned,'linked_entries':members}
     runtime={}
     if REGISTRY.get('runtime_assets'):
         assets=source/REGISTRY['runtime_assets']['source']
