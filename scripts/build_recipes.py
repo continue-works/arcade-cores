@@ -4,6 +4,24 @@ import shutil
 from pathlib import Path
 
 
+def windows_mingw_make(run, source, build_dir):
+    shell = 'C:/msys64/usr/bin/bash.exe'
+    script = """set -euo pipefail
+export MSYSTEM=MINGW64
+export PATH=/mingw64/bin:/usr/bin:"/c/Program Files/Git/cmd"
+src="$(cygpath -u "$1")"
+out="$(cygpath -u "$2")"
+git --version
+gcc --version
+g++ --version
+printf '%s\n' 'int continue_native_compiler_probe() { return 0; }' |
+  g++ -v -x c++ -c - -o "$out/continue-native-compiler-probe.o"
+cd "$src"
+exec make -j3 platform=win CC=gcc CXX=g++
+"""
+    return run([shell,'--noprofile','--norc','-c',script,'bash',source,build_dir])
+
+
 def build_native(core, registry, lock, target, source, build_dir, run):
     source, build_dir = Path(source), Path(build_dir)
     build_dir.mkdir(parents=True, exist_ok=True)
@@ -49,17 +67,18 @@ def build_native(core, registry, lock, target, source, build_dir, run):
             logs['build_log']=run(args); search=source/'Libretro'
     elif core == 'bsnes' and registry['upstream_repo'] == 'libretro/bsnes-libretro':
         if target.startswith('windows'):
-            mingw=Path('C:/msys64/mingw64/bin')
-            cc, cxx, platform_name = (mingw/'gcc.exe').as_posix(), (mingw/'g++.exe').as_posix(), 'win'
-        elif target.startswith('macos'):
-            cc, cxx, platform_name = 'clang -arch arm64', 'clang++ -arch arm64', 'osx'
+            logs['build_log']=windows_mingw_make(run,source,build_dir)
+            logs['compiler']='\n'.join(logs['build_log'].splitlines()[:8])
         else:
-            cc, cxx, platform_name = os.environ.get('CC','gcc'), os.environ.get('CXX','g++'), 'unix'
-        logs['compiler']=run([cxx.split(' -')[0],'--version'])
-        args=['make','-C',source,'-j3',f'platform={platform_name}',f'CC={cc}',f'CXX={cxx}']
-        if target.startswith('macos'):
-            args += ['fpic=-fPIC -mmacosx-version-min=11.0']
-        logs['build_log']=run(args)
+            if target.startswith('macos'):
+                cc, cxx, platform_name = 'clang -arch arm64', 'clang++ -arch arm64', 'osx'
+            else:
+                cc, cxx, platform_name = os.environ.get('CC','gcc'), os.environ.get('CXX','g++'), 'unix'
+            logs['compiler']=run([cxx.split(' -')[0],'--version'])
+            args=['make','-C',source,'-j3',f'platform={platform_name}',f'CC={cc}',f'CXX={cxx}']
+            if target.startswith('macos'):
+                args += ['fpic=-fPIC -mmacosx-version-min=11.0']
+            logs['build_log']=run(args)
         search=source
     elif core == 'bsnes':
         platform_name=target.split('-')[0]

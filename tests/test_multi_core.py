@@ -88,13 +88,15 @@ class MultiCoreTests(unittest.TestCase):
             commands=[]
             def run(args):
                 commands.append(args)
-                if args[0]=='make':
+                if args[0].endswith('bash.exe'):
                     (source/'bsnes_libretro.dll').touch()
                 return 'fixture'
             binary, _=build_native('bsnes', {'upstream_repo':'libretro/bsnes-libretro'}, {},
                                    'windows-x86_64', source, Path(work)/'build', run)
             self.assertEqual(binary,source/'bsnes_libretro.dll')
-            self.assertEqual(commands[-1][-2:], ['CC=C:/msys64/mingw64/bin/gcc.exe','CXX=C:/msys64/mingw64/bin/g++.exe'])
+            self.assertEqual(commands[0][-2],source)
+            self.assertIn('PATH=/mingw64/bin:/usr/bin',commands[0][4])
+            self.assertIn('continue-native-compiler-probe.o',commands[0][4])
 
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))
