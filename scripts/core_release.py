@@ -905,6 +905,8 @@ def verify_release(directory):
         require(runtime.get('abi')=='arm64-v8a' and runtime.get('sdk',0)>=android_recipe()['api']
                 and runtime.get('page_size') in (4096,16384) and runtime.get('payload_sha256')==android['binary_sha256'],
                 '缺少匹配 Android 构建的原生验证报告')
+        if expected:=android_recipe().get('expected_binary_sha256'):
+            require(android['binary_sha256']==expected,'Android Core 摘要必须与随附二进制一致')
     patches={}
     for target in targets:
         spec=required_source_patch(lock,target)

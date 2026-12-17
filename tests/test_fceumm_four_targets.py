@@ -25,8 +25,11 @@ class FceummFourTargetTests(unittest.TestCase):
         self.assertEqual(len({p.target_source(lock,target)['sha'] for target in lock['targets']}),1)
         self.assertTrue(p.source_abi_version_matches(lock['source'],'(SVN) fb919fb'))
         self.assertFalse(p.source_abi_version_matches(lock['source'],'(SVN) fb919fc'))
-        self.assertEqual(p.android_recipe()['build_system'],'ndk-build')
-        self.assertEqual(p.android_recipe()['ndk_make_options'],{'HAVE_HDPACK':1,'use_dynarec':0})
+        self.assertEqual(p.android_recipe()['build_system'],'libretro-make')
+        self.assertEqual(p.android_recipe()['api'],28)
+        self.assertEqual(p.android_recipe()['ndk_make_options'],{'platform':'unix','ARCH':'aarch64','use_dynarec':0,'HAVE_HDPACK':1})
+        self.assertEqual(p.android_recipe()['expected_binary_sha256'],
+                         '68178c83250a3c03475de12ef768c99313487830bd98e7423bbed5170d1a0fff')
         with self.assertRaises(p.ReleaseError):
             self.lock('0.3.1')
         lock['target_sources']={p.ANDROID:{**lock['source'],'sha':'a'*40}}

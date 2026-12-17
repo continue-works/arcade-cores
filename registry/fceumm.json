@@ -57,12 +57,14 @@
       "version": "0.0.0"
     },
     "minimum_cart_version": "0.3.2",
-    "build_system": "ndk-build",
+    "build_system": "libretro-make",
     "ndk": "29.0.14206865",
-    "api": 26,
+    "api": 28,
     "ndk_make_options": {
-      "HAVE_HDPACK": 1,
-      "use_dynarec": 0
+      "platform": "unix",
+      "ARCH": "aarch64",
+      "use_dynarec": 0,
+      "HAVE_HDPACK": 1
     },
     "libretro_header": "src/drivers/libretro/libretro-common/include",
     "license_files": [
@@ -78,7 +80,8 @@
       "src/drivers/libretro/libretro.c",
       "jni/Android.mk",
       "jni/Application.mk"
-    ]
+    ],
+    "expected_binary_sha256": "68178c83250a3c03475de12ef768c99313487830bd98e7423bbed5170d1a0fff"
   },
   "publish_requires_android": true,
   "core_capabilities": {
