@@ -18,6 +18,9 @@ def build_native(core, registry, lock, target, source, build_dir, run):
             options += ['-DSKIP_GIT=ON',f'-DGIT_TAG={git_tag}',f'-DGIT_COMMIT={source_input["sha"]}']
         if target.startswith('windows'):
             options += ['-G','Visual Studio 17 2022','-A','x64','-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded','-DCMAKE_POLICY_DEFAULT_CMP0091=NEW']
+            if core == 'mgba' and lock['source']['tag'].startswith('commit:'):
+                # MSVC 的旧预处理器会把 dma.c 日志调用内的 #endif 当作普通 token。
+                options += ['-DCMAKE_C_FLAGS_INIT=/Zc:preprocessor']
         else:
             options += ['-G','Unix Makefiles']
         if target.startswith('macos'):
