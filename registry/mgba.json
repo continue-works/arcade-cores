@@ -11,7 +11,7 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 3,
+  "recipe_revision": 4,
   "cmake_options": {
     "BUILD_LIBRETRO": "ON",
     "BUILD_QT": "OFF",
@@ -79,5 +79,31 @@
     "source_file": "src/gba/dma.c",
     "before_sha256": "93e7cf37d3c49a0ccdc890dc0533f4ecccb28c2aca2cabc2f930f328d1ed4fae",
     "after_sha256": "04c314e609c18b315e1405f8d345188a8bb70884082434941ebf7e0e5ed764b7"
+  },
+  "android_target": {
+    "source": {
+      "repo": "libretro/mgba",
+      "tag": "commit:0756cfb071bf1031b60777cfa02efa360a015c32",
+      "sha": "0756cfb071bf1031b60777cfa02efa360a015c32",
+      "version": "0.11.0"
+    },
+    "license_files": [
+      "LICENSE",
+      "src/third-party/inih/LICENSE.txt"
+    ],
+    "required_source_files": [
+      "CMakeLists.txt",
+      "version.cmake",
+      ".gitlab-ci.yml",
+      "src/platform/libretro/libretro.c"
+    ],
+    "ndk": "29.0.14206865",
+    "api": 21,
+    "cmake_options": {
+      "LIBMGBA_ONLY": "ON",
+      "BUILD_LIBRETRO": "ON",
+      "CMAKE_BUILD_TYPE": "Release",
+      "ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES": "ON"
+    }
   }
 }

@@ -242,9 +242,15 @@ def generate(binary, core, content=None):
             return generate(binary, core, content=content)
     if registry.get('settings_probe_content_required') and content is None:
         raise ValueError(f'{core} 的选项随内容延迟注册，需要通过 --content 提供已授权测试内容；不生成假空设置')
+    raw = probe(binary,stage=registry.get('settings_probe_stage','retro_set_environment'),content=content)
+    return curate_from_probe(core,raw)
+
+
+def curate_from_probe(core,raw):
+    directory = Path(__file__).resolve().parents[1] / 'settings' / core
     profile = json.loads((directory / 'options.json').read_text(encoding='utf-8'))
     locales = {path.stem: json.loads(path.read_text(encoding='utf-8')) for path in sorted((directory / 'locales').glob('*.json'))}
-    return curate(probe(binary, stage=registry.get('settings_probe_stage','retro_set_environment'),content=content), profile, locales)
+    return curate(raw,profile,locales)
 
 
 def probe(binary, stage='retro_set_environment',content=None):

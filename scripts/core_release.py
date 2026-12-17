@@ -37,6 +37,8 @@ if REGISTRY.get('owned_packaging'):
     RECIPE_FILES += ('packaging/mgba/README.md', 'packaging/mgba/RELEASE_NOTES.md')
 if REGISTRY.get('windows_source_patch'):
     RECIPE_FILES += (REGISTRY['windows_source_patch']['path'],)
+if 'android_target' in REGISTRY:
+    RECIPE_FILES += ('scripts/android_target.py','scripts/android_probe.c')
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -62,11 +64,33 @@ def select_core(name):
         RECIPE_FILES += (f'packaging/{name}/README.md', f'packaging/{name}/RELEASE_NOTES.md')
     if REGISTRY.get('windows_source_patch'):
         RECIPE_FILES += (REGISTRY['windows_source_patch']['path'],)
+    if 'android_target' in REGISTRY:
+        RECIPE_FILES += ('scripts/android_target.py','scripts/android_probe.c')
+
+
+ANDROID = 'android-aarch64'
+
+
+def android_recipe():
+    require('android_target' in REGISTRY, 'Core 未登记 Android 发布配方')
+    return REGISTRY['android_target']
+
+
+def target_source(lock, target):
+    return lock.get('target_sources', {}).get(target, lock['source'])
+
+
+def resolve_target_source(source):
+    if source == REGISTRY.get('android_target', {}).get('source'):
+        path = f'repos/{source["repo"]}/commits/{source["sha"]}'
+        require(api(path).get('sha') == source['sha'], 'Android fork 固定源码不符')
+        return source['sha']
+    return resolve_tag(source['tag'])
 
 
 def required_source_patch(lock,target):
     spec=REGISTRY.get('windows_source_patch')
-    if target!='windows-x86_64' or spec is None or lock['source']['sha']!=spec['upstream_sha']:
+    if target!='windows-x86_64' or spec is None or target_source(lock,target)['sha']!=spec['upstream_sha']:
         return None
     require(lock.get('supply_policy')=='source','指定 Windows 补丁只适用于源码编译')
     return {**spec,'sha256':lock['recipe']['files'][spec['path']]}
@@ -99,6 +123,8 @@ def manual_source_snapshot(tag):
 
 
 def source_license_files(source):
+    if source == REGISTRY.get('android_target', {}).get('source'):
+        return android_recipe()['license_files']
     snapshot = manual_source_snapshot(source['tag'])
     if snapshot is not None:
         return snapshot['license_files']
@@ -106,6 +132,12 @@ def source_license_files(source):
 
 
 def source_abi_version_matches(source, version):
+    if source == REGISTRY.get('android_target', {}).get('source'):
+        try:
+            revision = prebuilt.revision(version)
+            return prebuilt.base_version(version) == source['version'] and (revision is None or source['sha'].startswith(revision))
+        except ValueError:
+            return False
     if manual_source_snapshot(source['tag']) is not None:
         revision = prebuilt.revision(version)
         try:
@@ -320,7 +352,7 @@ def ensure_recipe_reference(lock, remote=api):
     return reference
 
 
-def make_lock(tag, sha, cart_version, recipe_commit, supply=None):
+def make_lock(tag, sha, cart_version, recipe_commit, supply=None, include_android=False):
     lock = {'schema': 'continue.core-release.v1', 'cart_id': CART_ID,
             'resource_id': RESOURCE_ID, 'cart_version': cart_version,
             'release_tag': CORE + '/v' + cart_version,
@@ -329,6 +361,9 @@ def make_lock(tag, sha, cart_version, recipe_commit, supply=None):
                        'cmake_options': REGISTRY['cmake_options'],
                        'files':{name:sha256(ROOT/name) for name in RECIPE_FILES}},
             'targets': TARGETS, 'supply_policy':supply or ('source' if manual_source_snapshot(tag) is not None else REGISTRY.get('supply_policy','source'))}
+    if include_android:
+        lock['targets'] = [*TARGETS, ANDROID]
+        lock['target_sources'] = {ANDROID: android_recipe()['source']}
     validate_lock(lock)
     return lock
 
@@ -348,15 +383,24 @@ def validate_lock(lock):
             require(source['sha'] == reference['sha'], '来源与已审计 bootstrap SHA 不符')
     require(SEMVER.fullmatch(lock['cart_version']), 'Cart 版本必须是 SemVer')
     require(lock['release_tag'] == CORE + '/v' + lock['cart_version'], '发布 tag 不符')
-    require(lock['targets'] == TARGETS, '目标集合不符')
+    files = set(RECIPE_FILES)
+    target_sources = lock.get('target_sources')
+    if target_sources is None:
+        require(lock['targets'] == TARGETS and 'target_sources' not in lock, '桌面目标集合不符')
+    else:
+        require(lock['targets'] == [*TARGETS, ANDROID] and target_sources == {ANDROID:android_recipe()['source']},
+                'Android 目标和 fork 必须使用登记值')
+        require(lock['supply_policy'] == 'source' and snapshot is not None,
+                '四平台必须采用声明的源码快照进行构建')
+        require(cart_version_key(lock['cart_version'])[:3] >= (0,3,6), '不得覆盖已有 mGBA 发行版本')
     require(lock.get('supply_policy','source') in ('auto','source','prebuilt'),'供应方式无效')
     require(lock['recipe']['cmake_options'] == REGISTRY['cmake_options']
             and lock['recipe']['revision'] == REGISTRY['recipe_revision']
             and re.fullmatch('[0-9a-f]{40}', lock['recipe']['commit'])
-            and set(lock['recipe']['files']) == set(RECIPE_FILES)
+            and set(lock['recipe']['files']) == files
             and all(re.fullmatch('[0-9a-f]{64}', h) for h in lock['recipe']['files'].values()), '构建配方不符')
 
-def prepare(tag, cart_version, output, supply=None):
+def prepare(tag, cart_version, output, supply=None, include_android=False):
     if manual_source_snapshot(tag) is not None:
         require(supply == 'source', '固定源码快照必须明确选择源码构建')
     elif REGISTRY.get('source_kind') == 'pinned-reference':
@@ -366,8 +410,10 @@ def prepare(tag, cart_version, output, supply=None):
         require(not release['draft'] and not release['prerelease'] and STABLE.fullmatch(tag), '只接受上游正式 Release')
     commit = run(['git', 'rev-parse', 'HEAD'], ROOT)
     require(not run(['git', 'status', '--porcelain', '--untracked-files=no'], ROOT), '准备发布前必须提交配方改动')
-    lock = make_lock(tag, resolve_tag(tag), cart_version, commit, supply)
+    lock = make_lock(tag, resolve_tag(tag), cart_version, commit, supply, include_android)
     require_recipe_checkout(lock)
+    if include_android:
+        resolve_target_source(target_source(lock, ANDROID))
     prior = published_sources()
     require(not prior or cart_version_key(cart_version) > max(cart_version_key(p['cart_version']) for p in prior), '新 Cart 版本必须大于所有已发布版本')
     ensure_recipe_reference(lock)
@@ -504,7 +550,14 @@ def binary_target(data):
         cpu = struct.unpack_from('<I', data, 4)[0]
         return 'macos-aarch64' if cpu == 0x0100000c else 'macos-x86_64'
     if data[:4] == b'\x7fELF' and len(data) >= 20 and data[4:6] == b'\x02\x01':
-        return 'linux-x86_64' if struct.unpack_from('<H', data, 18)[0] == 62 else 'linux-unknown'
+        machine=struct.unpack_from('<H', data, 18)[0]
+        if machine == 62:
+            return 'linux-x86_64'
+        if machine == 183:
+            from android_target import has_android_elf_note
+            if has_android_elf_note(data):
+                return ANDROID
+        return 'linux-unknown'
     if data[:2] == b'MZ' and len(data) > 64:
         offset = struct.unpack_from('<I', data, 60)[0]
         if data[offset:offset+4] == b'PE\0\0' and len(data) >= offset+6:
@@ -512,11 +565,12 @@ def binary_target(data):
     raise ReleaseError('不能识别二进制目标')
 
 def extension(target):
-    return { 'macos': 'dylib', 'linux': 'so', 'windows': 'dll'}[target.split('-')[0]]
+    return {'macos':'dylib','linux':'so','windows':'dll','android':'so'}[target.split('-')[0]]
 
 def package(lock, target, binary, license_path, evidence, output, runtime_files=None, settings=None):
     validate_lock(lock)
-    require(target in TARGETS, '未知目标')
+    require(target in lock['targets'], '未知目标')
+    source = target_source(lock,target)
     data = Path(binary).read_bytes()
     require(binary_target(data) == target, '二进制目标与 Cart 目标不符')
     output = Path(output)
@@ -630,7 +684,6 @@ platforms = {json.dumps(platforms)}
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
         evidence['settings'] = {'path': prefix+'settings.json', 'sha256': digest(settings_body),
                                 'probe_stage': REGISTRY.get('settings_probe_stage','retro_set_environment')}
-    source = lock['source']
     source_text = f'''# {core_name()} 对应源码与许可
 
 上游：https://github.com/{source['repo']}
@@ -735,7 +788,7 @@ def verify_package(path, report, lock):
         require(inner=={k:report[k] for k in ('lock','target','binary_sha256','binary_size_bytes','evidence')},'内外构建报告不一致')
         marker=REGISTRY.get('license_marker','Mozilla Public License').encode()
         source_text=archive.read('SOURCE.md').decode()
-        require(lock['source']['sha'] in source_text and marker in archive.read('LICENSE'),'来源或许可缺失')
+        require(target_source(lock,target)['sha'] in source_text and marker in archive.read('LICENSE'),'来源或许可缺失')
         source_patch=required_source_patch(lock,target)
         require(report['evidence'].get('source_patch')==source_patch,'Windows 源码补丁构建报告不符')
         if source_patch:
@@ -791,12 +844,19 @@ def verify_source_archive(archive_path, lock, reports):
                     resolved=posixpath.normpath(posixpath.join(posixpath.dirname(member.name),member.linkname))
                     require(not member.linkname.startswith('/') and resolved.startswith(CORE+'/'),'源码符号链接越界')
             require(archive.pax_headers.get('comment')==lock['source']['sha'],'源码归档 commit 身份不符')
-            snapshot=manual_source_snapshot(lock['source']['tag'])
+            source=lock['source']
+            snapshot=(android_recipe() if source == REGISTRY.get('android_target', {}).get('source')
+                      else manual_source_snapshot(source['tag']))
             required=(snapshot['required_source_files'] + source_license_files(lock['source']) if snapshot is not None
                       else REGISTRY.get('required_source_files',['version.cmake','CMakeLists.txt','LICENSE','src/third-party/inih/LICENSE.txt','src/third-party/blip_buf/license.txt']))
             require(all(CORE+'/'+name in names for name in required),'源码归档缺少正式构建源码或许可')
             require(sum(m.size for m in members)<=2*1024*1024*1024,'源码归档展开大小超限')
-            license_file=source_license_files(lock['source'])[0]
+            notices=source_license_files(lock['source'])
+            if 'target_sources' in lock:
+                hashes={name:digest(archive.extractfile(CORE+'/'+name).read()) for name in notices}
+                require(all(r['evidence'].get('source_notices')==hashes for r in reports),
+                        '逐目标 notice 摘要与对应源码不符')
+            license_file=notices[0]
             marker=REGISTRY.get('license_marker','Mozilla Public License').encode()
             require(marker in archive.extractfile(CORE+'/'+license_file).read(),'源码归档许可不符')
             if CORE=='mgba':
@@ -812,25 +872,40 @@ def verify_release(directory):
     lock = json.loads((directory / 'input-lock.json').read_text(encoding='utf-8'))
     validate_lock(lock)
     reports = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(directory.glob('*.report.json'))]
-    require(len(reports) == len(TARGETS) and {r['target'] for r in reports} == set(TARGETS), '发布目标集合不完整或重复')
+    targets=lock.get('targets',TARGETS)
+    require(len(reports) == len(targets) and {r['target'] for r in reports} == set(targets), '发布目标集合不完整或重复')
     for report in reports:
         verify_package(directory / report['file'], report, lock)
     require({p.name for p in directory.glob('*.cart')} == {r['file'] for r in reports}, '存在未登记 Cart')
-    source_reports=[report for report in reports if report['evidence'].get('supply_kind')!='prebuilt']
-    archive = directory / f'{CORE}-source-{lock["source"]["sha"]}.tar.gz'
-    source_archive=None
-    if source_reports:
-        require(archive.is_file(), '发布缺失对应源码归档')
-        source_archive=verify_source_archive(archive,lock,source_reports)
-    elif archive.exists():
-        raise ReleaseError('纯预编译发布目录含未登记源码归档')
+    archives={}
+    for target in targets:
+        source=target_source(lock,target)
+        source_reports=[r for r in reports if target_source(lock,r['target'])==source
+                        and r['evidence'].get('supply_kind')!='prebuilt']
+        name=f'{CORE}-source-{source["sha"]}.tar.gz'
+        if source_reports and name not in archives:
+            archive=directory/name
+            require(archive.is_file(), '发布缺失对应源码归档')
+            archives[name]=verify_source_archive(archive,{**lock,'source':source},source_reports)
+    require({p.name for p in directory.glob(f'{CORE}-source-*.tar.gz')}==set(archives), '存在未登记源码归档')
+    if ANDROID in targets:
+        require(all(r['evidence'].get('supply_kind')=='source' for r in reports) and len(archives)==2,
+                '四平台发布必须具备全部源码构建报告及两套源码归档')
+        android=next(r for r in reports if r['target']==ANDROID)
+        runtime=android['evidence'].get('android_runtime',{})
+        require(runtime.get('abi')=='arm64-v8a' and runtime.get('sdk',0)>=android_recipe()['api']
+                and runtime.get('page_size') in (4096,16384) and runtime.get('payload_sha256')==android['binary_sha256'],
+                '缺少匹配 Android 构建的原生验证报告')
     patches={}
-    for target in lock.get('targets',TARGETS):
+    for target in targets:
         spec=required_source_patch(lock,target)
         if spec:
             asset=directory/spec['asset']
             require(asset.is_file() and sha256(asset)==spec['sha256'],'缺少或篡改 Windows 对应源码补丁')
-            with tarfile.open(archive,'r:gz') as pristine:
+            upstream=target_source(lock,target)['sha']
+            archive_name=f'{CORE}-source-{upstream}.tar.gz'
+            require(archive_name in archives,'Windows 补丁缺少对应上游源码归档')
+            with tarfile.open(directory/archive_name,'r:gz') as pristine:
                 require(digest(pristine.extractfile(CORE+'/'+spec['source_file']).read())==spec['before_sha256'],
                         '上游源码归档应保留原始文件，修改单独发布')
             patches[spec['asset']]={'file':spec['asset'],'sha256':spec['sha256'],'size_bytes':asset.stat().st_size}
@@ -838,14 +913,16 @@ def verify_release(directory):
         versions={prebuilt.base_version(r['evidence'].get('resource_version',lock['source']['version'])) for r in reports}
         require(len(versions)==1,'各平台 Core 基础版本不同；保留候选，选择匹配包或使用源码模式')
     summary = {'schema': 'continue.core-release-report.v1', 'lock': lock, 'artifacts': reports,
-               'source_archive': source_archive}
+               'source_archive': archives.get(f'{CORE}-source-{lock["source"]["sha"]}.tar.gz')}
+    if 'target_sources' in lock:
+        summary['source_archives'] = [archives[name] for name in sorted(archives)]
     if patches:
         summary['source_patches']=[patches[name] for name in sorted(patches)]
     existing = directory / 'release-report.json'
     if existing.exists():
         require(json.loads(existing.read_text(encoding='utf-8')) == summary, '已有全发布报告与当前输入不符')
     write_json(existing, summary)
-    names = sorted([r['file'] for r in reports] + ([archive.name] if source_archive else []) + list(patches) + ['input-lock.json', 'release-report.json']
+    names = sorted([r['file'] for r in reports] + list(archives) + list(patches) + ['input-lock.json', 'release-report.json']
                    + [p.name for p in directory.glob('*.report.json')])
     checksum = ''.join(f'{sha256(directory / name)}  {name}\n' for name in names)
     (directory / 'SHA256SUMS').write_text(checksum, encoding='utf-8')
@@ -927,9 +1004,12 @@ def archive_source(source, output):
 
 def build(lock_path,target,output):
     lock=json.loads(Path(lock_path).read_text(encoding='utf-8')); validate_lock(lock)
-    require(native_target()==target,f'必须在对应原生目标构建: 本机 {native_target()}, 请求 {target}')
+    require(target in lock['targets'],'未知发布目标')
+    if target!=ANDROID:
+        require(native_target()==target,f'必须在对应原生目标构建: 本机 {native_target()}, 请求 {target}')
     require_recipe_checkout(lock)
-    require(resolve_tag(lock['source']['tag'])==lock['source']['sha'],'准备后来源 tag 移动')
+    chosen=target_source(lock,target)
+    require(resolve_target_source(chosen)==chosen['sha'],'准备后来源 tag 移动')
     fallback_reason=None
     if lock.get('supply_policy','source')!='source' and target not in REGISTRY.get('source_only_targets',[]):
         try:
@@ -946,14 +1026,14 @@ def build(lock_path,target,output):
     require(not work.exists(),'构建目录已存在；请使用新的工作目录或显式清理本 Core work')
     work.mkdir(parents=True); source=work/'source'
     print(f'[core-release] {CORE}/{target}: checkout',file=sys.stderr,flush=True)
-    run(['git','init',source]);run(['git','-C',source,'remote','add','origin','https://github.com/'+REGISTRY['upstream_repo']+'.git'])
-    run(['git','-C',source,'fetch','--depth=1','origin',lock['source']['sha']])
+    run(['git','init',source]);run(['git','-C',source,'remote','add','origin','https://github.com/'+chosen['repo']+'.git'])
+    run(['git','-C',source,'fetch','--depth=1','origin',chosen['sha']])
     run(['git','-C',source,'config','core.autocrlf','false']);run(['git','-C',source,'config','core.eol','lf'])
     run(['git','-C',source,'checkout','--detach','FETCH_HEAD'])
     # annotated tag 的对象身份也保留，PPSSPP 用它生成准确版本字符串。
-    if REGISTRY.get('source_kind') != 'pinned-reference' and manual_source_snapshot(lock['source']['tag']) is None:
-        run(['git','-C',source,'fetch','--depth=1','origin','refs/tags/'+lock['source']['tag']+':refs/tags/'+lock['source']['tag']])
-    require(run(['git','-C',source,'rev-parse','HEAD'])==lock['source']['sha'],'实际源码 SHA 不符')
+    if target!=ANDROID and REGISTRY.get('source_kind') != 'pinned-reference' and manual_source_snapshot(chosen['tag']) is None:
+        run(['git','-C',source,'fetch','--depth=1','origin','refs/tags/'+chosen['tag']+':refs/tags/'+chosen['tag']])
+    require(run(['git','-C',source,'rev-parse','HEAD'])==chosen['sha'],'实际源码 SHA 不符')
     submodules=''
     if REGISTRY.get('submodules'):
         run(['git','-C',source,'-c','protocol.file.allow=never','submodule','update','--init','--recursive','--depth=1'])
@@ -964,18 +1044,26 @@ def build(lock_path,target,output):
     source_patch=apply_source_patch(lock,target,source)
     build_dir=work/'build'
     print(f'[core-release] {CORE}/{target}: native build',file=sys.stderr,flush=True)
-    binary,logs=build_native(CORE,REGISTRY,lock,target,source,build_dir,run)
+    android_runtime=None
+    if target==ANDROID:
+        from android_target import build_and_probe
+        binary,logs,dependencies,abi,raw_settings,android_runtime=build_and_probe(
+            android_recipe(),chosen,source,build_dir,run,ROOT/'scripts/android_probe.c')
+    else:
+        binary,logs=build_native(CORE,REGISTRY,lock,target,source,build_dir,run)
+        dependencies=native_dependencies(binary,target)
+        abi=abi_probe(binary)
     require(binary_target(binary.read_bytes())==target,'构建输出架构不符')
-    print(f'[core-release] {CORE}/{target}: ABI verification',file=sys.stderr,flush=True)
-    dependencies=native_dependencies(binary,target)
-    abi=abi_probe(binary)
     expected_name=REGISTRY.get('abi_name','mGBA').lower()
-    require(abi['library_name'].lower()==expected_name and source_abi_version_matches(lock['source'],abi['library_version']),'原生 Core 版本不符')
+    require(abi['library_name'].lower()==expected_name and source_abi_version_matches(chosen,abi['library_version']),'原生 Core 版本不符')
     evidence={'platform':platform.platform(),'machine':platform.machine(),'runner_image':os.environ.get('ImageVersion','local'),
               'python':sys.version,'cmake':run(['cmake','--version']),'dependencies':dependencies,'abi':abi,
               'compiler':logs.get('compiler',''),'cmake_cache':logs.get('cmake_cache',''),'build_log':logs['build_log'],
               'configure_log':logs.get('configure_log',''),'submodules':submodules,'supply_kind':'source','prebuilt_fallback_reason':fallback_reason}
-    if REGISTRY.get('source_kind')=='pinned-reference' or manual_source_snapshot(lock['source']['tag']) is not None:
+    if android_runtime is not None:
+        evidence['android_runtime']=android_runtime
+        evidence['resource_version']=chosen['version']+'-snapshot.'+chosen['sha'][:7]
+    elif REGISTRY.get('source_kind')=='pinned-reference' or manual_source_snapshot(chosen['tag']) is not None:
         evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
     if source_patch:
         evidence['source_patch']=source_patch
@@ -985,12 +1073,14 @@ def build(lock_path,target,output):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     if source_patch:
         shutil.copyfile(ROOT/source_patch['path'],output/source_patch['asset'])
-    archive=output/f'{CORE}-source-{lock["source"]["sha"]}.tar.gz'
+    archive=output/f'{CORE}-source-{chosen["sha"]}.tar.gz'
     print(f'[core-release] {CORE}/{target}: corresponding source archive',file=sys.stderr,flush=True)
     archive_source(source,archive)
     evidence['source_archive']={'file':archive.name,'sha256':sha256(archive),'size_bytes':archive.stat().st_size}
-    notice_paths=source_license_files(lock['source'])
+    notice_paths=source_license_files(chosen)
     license_files=[source/name for name in notice_paths]
+    if 'target_sources' in lock:
+        evidence['source_notices']={name:sha256(source/name) for name in notice_paths}
     if CORE != 'mgba':
         license_files += [p for p in source.rglob('*') if p.is_file() and not p.is_symlink() and '.git' not in p.parts and re.match(r'^(licen[sc]e|copying|notice|copyright)',p.name,re.I)]
     license_files=sorted(set(license_files))
@@ -1013,7 +1103,12 @@ def build(lock_path,target,output):
             if '.git' in path.relative_to(assets).parts or path.name == '.gitignore': continue
             require(not path.is_symlink(),'运行资源不接受符号链接')
             if path.is_file(): runtime[f'cores/{CORE}/'+REGISTRY['runtime_assets']['destination']+'/'+path.relative_to(assets).as_posix()]=path.read_bytes()
-    return package(lock,target,binary,license_bundle,evidence,output,runtime, settings=extract_settings(binary, evidence))
+    if android_runtime is not None:
+        from core_settings import curate_from_probe
+        settings,evidence['settings_curation']=curate_from_probe(CORE,raw_settings)
+    else:
+        settings=extract_settings(binary,evidence)
+    return package(lock,target,binary,license_bundle,evidence,output,runtime,settings=settings)
 
 def validate_publication(existing, expected):
     if existing is None:
@@ -1034,11 +1129,13 @@ def publish(directory):
     repo = REGISTRY['release_repo']
     tag = lock['release_tag']
     # 发布只接受有明确发布保护的平台；每次真正发布前再次审计来源。
-    require(resolve_tag(lock['source']['tag']) == lock['source']['sha'], '发布前来源 tag 移动')
+    for source in [lock['source'],*lock.get('target_sources',{}).values()]:
+        require(resolve_target_source(source)==source['sha'], '发布前来源 tag 移动')
     files = sorted(p for p in directory.iterdir() if p.is_file())
     expected_names = {a['file'] for a in summary['artifacts']} | {a['target']+'.report.json' for a in summary['artifacts']}
     expected_names |= {'input-lock.json', 'release-report.json', 'SHA256SUMS'}
     if summary['source_archive']: expected_names.add(summary['source_archive']['file'])
+    expected_names.update(a['file'] for a in summary.get('source_archives',[]))
     expected_names.update(patch['file'] for patch in summary.get('source_patches',[]))
     require({p.name for p in files} == expected_names, '发布目录有未登记文件')
     expected = {p.name: sha256(p) for p in files}
@@ -1053,7 +1150,7 @@ def publish(directory):
         supplies='\n'.join(f'- {a["target"]}: {a["evidence"].get("supply_kind","source")} / {a["evidence"].get("resource_version",lock["source"]["version"])}' for a in summary['artifacts'])
         notes = (f'{core_name()} / 参考版本 {lock["source"]["version"]}（参考源码 {lock["source"]["sha"]}）\n\n'
                  f'Continue Cart {lock["cart_version"]}；原生 ABI 检查通过，未进行 ROM/图像/音频/性能验收。\n'
-                 f'{supplies}\n\n三个目标和全部校验材料先收齐，再公开；源码归档仅覆盖本轮源码构建的目标。详见 release-report.json 与各包 SOURCE.md。')
+                 f'{supplies}\n\n全部登记目标和校验材料先收齐，再公开；源码归档仅覆盖本轮源码构建的目标。详见 release-report.json 与各包 SOURCE.md。')
         if REGISTRY.get('owned_packaging'):
             notes = (ROOT/'packaging'/CORE/'RELEASE_NOTES.md').read_text(encoding='utf-8').rstrip() + '\n\n' + notes
         existing = api(f'repos/{repo}/releases', 'POST', {'tag_name':tag, 'target_commitish':lock['recipe']['commit'],
@@ -1079,10 +1176,11 @@ def main():
     prep.add_argument('version')
     prep.add_argument('--cart-version')
     prep.add_argument('--supply',choices=['auto','source','prebuilt'])
+    prep.add_argument('--include-android',action='store_true')
     prep.add_argument('--output', default='input-lock.json')
     builder = sub.add_parser('build')
     builder.add_argument('input_lock')
-    builder.add_argument('target', choices=TARGETS)
+    builder.add_argument('target', choices=[*TARGETS,ANDROID])
     builder.add_argument('--output', default='dist')
     builder.add_argument('--core', choices=sorted(p.stem for p in (ROOT/'registry').glob('*.json')))
     for command in ('verify', 'publish'):
@@ -1127,7 +1225,7 @@ def main():
                         output.write(f'version={candidate["tag"]}\ncart_version={result["cart_version"]}\n')
         elif args.command == 'prepare':
             cart = args.cart_version or allocate_cart_version(published_sources())
-            result = prepare(args.version, cart, args.output,args.supply)
+            result = prepare(args.version,cart,args.output,args.supply,args.include_android)
         elif args.command == 'build':
             result = build(args.input_lock, args.target, args.output)
         elif args.command == 'verify':

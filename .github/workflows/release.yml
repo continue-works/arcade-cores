@@ -16,6 +16,14 @@ on:
         description: 明确采用当前登记输入重新发行（留空只检查正式上游更新）
         type: string
         default: ''
+      include_android:
+        description: mGBA 专用，生成四端锁及桌面制品；Android 由独立授权的实验室设备构建
+        type: boolean
+        default: false
+      verify_only:
+        description: 收齐目标并验包，不公开 Release
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       core:
@@ -39,6 +47,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       update: ${{ steps.check.outputs.update }}
+      matrix: ${{ steps.targets.outputs.matrix }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac
@@ -68,7 +77,29 @@ jobs:
           SUPPLY: ${{ inputs.supply }}
           CORE_VERSION: ${{ steps.check.outputs.version }}
           CART_VERSION: ${{ steps.check.outputs.cart_version }}
-        run: mise run core-release -- prepare "$CORE" "$CORE_VERSION" --cart-version "$CART_VERSION" --supply "$SUPPLY"
+          INCLUDE_ANDROID: ${{ inputs.include_android || false }}
+          VERIFY_ONLY: ${{ inputs.verify_only || false }}
+        run: |
+          opts=()
+          if [ "$INCLUDE_ANDROID" = true ]; then
+            [ "$CORE" = mgba ] && [ "$SUPPLY" = source ] && [ -n "$CART_VERSION" ] && [ "$VERIFY_ONLY" = true ] || exit 1
+            opts+=(--include-android)
+          fi
+          mise run core-release -- prepare "$CORE" "$CORE_VERSION" --cart-version "$CART_VERSION" --supply "$SUPPLY" "${opts[@]}"
+      - id: targets
+        if: steps.check.outputs.update == 'true'
+        run: |
+          python - <<'PYTHON'
+          import json,os
+          from pathlib import Path
+          runners={
+            'macos-aarch64':'macos-15','linux-x86_64':'ubuntu-24.04','windows-x86_64':'windows-2022',
+          }
+          targets=json.loads(Path('input-lock.json').read_text())['targets']
+          matrix={'include':[{'target':target,'runner':runners[target]} for target in targets if target in runners]}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('matrix='+json.dumps(matrix,separators=(',',':'))+'\n')
+          PYTHON
       - if: steps.check.outputs.update == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -82,14 +113,7 @@ jobs:
     if: needs.check.outputs.update == 'true'
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - target: macos-aarch64
-            runner: macos-15
-          - target: linux-x86_64
-            runner: ubuntu-24.04
-          - target: windows-x86_64
-            runner: windows-2022
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -144,7 +168,7 @@ jobs:
       group: core-publish-${{ inputs.core }}
       cancel-in-progress: false
     needs: [check, build]
-    if: needs.check.outputs.update == 'true'
+    if: needs.check.outputs.update == 'true' && inputs.include_android != true
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -159,7 +183,8 @@ jobs:
       - env:
           CORE: ${{ inputs.core }}
         run: mise run core-release -- verify dist --core "$CORE"
-      - env:
+      - if: inputs.verify_only != true
+        env:
           GH_TOKEN: ${{ github.token }}
           CORE: ${{ inputs.core }}
         run: mise run core-release -- publish dist --core "$CORE"
