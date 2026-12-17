@@ -28,7 +28,7 @@ def build_native(core, registry, lock, target, source, build_dir, run):
     elif core == 'mesen':
         if target.startswith('windows') and registry['upstream_repo'] == 'libretro/Mesen':
             mingw=Path('C:/msys64/mingw64/bin')
-            cc, cxx = str(mingw/'gcc.exe'), str(mingw/'g++.exe')
+            cc, cxx = (mingw/'gcc.exe').as_posix(), (mingw/'g++.exe').as_posix()
             logs['compiler']=run([cxx,'--version'])
             search=source/'Libretro'
             logs['build_log']=run(['make','-C',search,'-j3','platform=win',f'CC={cc}',f'CXX={cxx}'])
