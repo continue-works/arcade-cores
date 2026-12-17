@@ -96,6 +96,7 @@ class MultiCoreTests(unittest.TestCase):
             self.assertEqual(binary,source/'bsnes_libretro.dll')
             self.assertEqual(commands[0][-2],source)
             self.assertIn('PATH=/mingw64/bin:/usr/bin',commands[0][4])
+            self.assertIn('-static -Wl,-Map,continue-native-link.map',commands[0][4])
             self.assertIn('continue-native-compiler-probe.o',commands[0][4])
 
     def test_unknown_core_and_path_traversal_are_rejected(self):
