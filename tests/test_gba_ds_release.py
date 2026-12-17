@@ -1,5 +1,7 @@
 import copy
 import sys
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
@@ -35,3 +37,32 @@ class GbaDsProducerTests(unittest.TestCase):
         lock=p.make_lock('commit:'+sha,sha,'0.3.6','a'*40,'source',True)
         self.assertNotIn('gba_ds_dependency',lock)
         self.assertNotEqual(p.target_source(lock,'android-aarch64'),lock['source'])
+
+    def test_source_preflight_reads_remotes_without_creating_recipe_reference(self):
+        p.select_core('gba-ds')
+        source = p.REGISTRY['bootstrap']
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(p, 'run', side_effect=['a' * 40, '']),
+            patch.object(p, 'require_recipe_checkout'),
+            patch.object(p, 'resolve_tag', return_value=source['sha']),
+            patch.object(p, 'resolve_target_source', return_value=source['sha']),
+            patch.object(p, 'published_sources', return_value=[]),
+            patch.object(p, 'ensure_recipe_reference') as register,
+            patch.object(p, 'freeze_prebuilt') as freeze,
+        ):
+            output = Path(directory) / 'input-lock.json'
+            lock = p.prepare(source['tag'], '1.9.2', output, 'source', True,
+                             preflight=True)
+            self.assertEqual(len(lock['targets']), 4)
+            self.assertTrue(output.is_file())
+            register.assert_not_called()
+            freeze.assert_not_called()
+
+    def test_preflight_rejects_prebuilt_without_reading_remotes(self):
+        p.select_core('gba-ds')
+        with patch.object(p, 'api') as api:
+            with self.assertRaisesRegex(p.ReleaseError, 'preflight'):
+                p.prepare('v1.9.2', '1.9.2', Path('unused.json'), 'prebuilt', True,
+                          preflight=True)
+            api.assert_not_called()

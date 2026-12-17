@@ -413,7 +413,9 @@ def validate_lock(lock):
             and set(lock['recipe']['files']) == files
             and all(re.fullmatch('[0-9a-f]{64}', h) for h in lock['recipe']['files'].values()), '构建配方不符')
 
-def prepare(tag, cart_version, output, supply=None, include_android=False):
+def prepare(tag, cart_version, output, supply=None, include_android=False, *, preflight=False):
+    if preflight:
+        require(supply == 'source', '仅源码构建可用无需远程引用的 preflight')
     if manual_source_snapshot(tag) is not None:
         require(supply == 'source', '固定源码快照必须明确选择源码构建')
     elif REGISTRY.get('source_kind') == 'pinned-reference':
@@ -429,7 +431,8 @@ def prepare(tag, cart_version, output, supply=None, include_android=False):
         resolve_target_source(target_source(lock, ANDROID))
     prior = published_sources()
     require(not prior or cart_version_key(cart_version) > max(cart_version_key(p['cart_version']) for p in prior), '新 Cart 版本必须大于所有已发布版本')
-    ensure_recipe_reference(lock)
+    if not preflight:
+        ensure_recipe_reference(lock)
     if lock['supply_policy']!='source':
         freeze_prebuilt(lock)
     write_json(output, lock)
@@ -1266,6 +1269,7 @@ def main():
     prep.add_argument('--cart-version')
     prep.add_argument('--supply',choices=['auto','source','prebuilt'])
     prep.add_argument('--include-android',action='store_true')
+    prep.add_argument('--preflight',action='store_true',help='生成源码输入锁而不创建远程配方引用')
     prep.add_argument('--output', default='input-lock.json')
     builder = sub.add_parser('build')
     builder.add_argument('input_lock')
@@ -1314,7 +1318,7 @@ def main():
                         output.write(f'version={candidate["tag"]}\ncart_version={result["cart_version"]}\n')
         elif args.command == 'prepare':
             cart = args.cart_version or allocate_cart_version(published_sources())
-            result = prepare(args.version,cart,args.output,args.supply,args.include_android)
+            result = prepare(args.version,cart,args.output,args.supply,args.include_android,preflight=args.preflight)
         elif args.command == 'build':
             result = build(args.input_lock, args.target, args.output)
         elif args.command == 'verify':

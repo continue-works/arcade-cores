@@ -5,7 +5,7 @@ on:
       core:
         description: 已登记 Core
         type: choice
-        options: [beetle-pce, beetle-psx-hw, bsnes, desmume, fbneo, fceumm, gambatte, genesis-plus-gx, mame-2003-plus, melonds-ds, mesen, mgba, mupen64plus-next, nestopia, parallel-n64, pcsx-rearmed, picodrive, ppsspp, sameboy, snes9x, swanstation]
+        options: [beetle-pce, beetle-psx-hw, bsnes, desmume, fbneo, fceumm, gambatte, gba-ds, genesis-plus-gx, mame-2003-plus, melonds-ds, mesen, mgba, mupen64plus-next, nestopia, parallel-n64, pcsx-rearmed, picodrive, ppsspp, sameboy, snes9x, swanstation]
         default: mgba
       supply:
         description: 二进制供应方式
@@ -57,7 +57,15 @@ jobs:
           CORE: ${{ inputs.core }}
           GH_TOKEN: ${{ github.token }}
           CART_VERSION: ${{ inputs.cart_version }}
+          SUPPLY: ${{ inputs.supply }}
+          INCLUDE_ANDROID: ${{ inputs.include_android || false }}
+          VERIFY_ONLY: ${{ inputs.verify_only || false }}
         run: |
+          if [ "$CORE" = gba-ds ]; then
+            [ "$INCLUDE_ANDROID" = true ] && [ "$VERIFY_ONLY" = true ] && [ "$SUPPLY" = source ] && [ -n "$CART_VERSION" ] || {
+              echo 'GBA DS hosted CI is source-only preflight with all four targets locked'; exit 1;
+            }
+          fi
           if [ -n "$CART_VERSION" ]; then
             python - <<'PYTHON'
           import json,os
@@ -85,6 +93,9 @@ jobs:
             { [ "$CORE" = mgba ] || [ "$CORE" = gba-ds ]; } && [ "$SUPPLY" = source ] && [ -n "$CART_VERSION" ] && [ "$VERIFY_ONLY" = true ] || exit 1
             opts+=(--include-android)
           fi
+          if [ "$CORE" = gba-ds ]; then
+            opts+=(--preflight)
+          fi
           mise run core-release -- prepare "$CORE" "$CORE_VERSION" --cart-version "$CART_VERSION" --supply "$SUPPLY" "${opts[@]}"
       - id: targets
         if: steps.check.outputs.update == 'true'
@@ -100,13 +111,19 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('matrix='+json.dumps(matrix,separators=(',',':'))+'\n')
           PYTHON
-      - if: steps.check.outputs.update == 'true'
+      - if: steps.check.outputs.update == 'true' && inputs.core != 'gba-ds'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: input-lock-${{ inputs.core }}
           path: |
             input-lock.json
             frozen-inputs/
+          if-no-files-found: error
+      - if: steps.check.outputs.update == 'true' && inputs.core == 'gba-ds'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: input-lock-${{ inputs.core }}
+          path: input-lock.json
           if-no-files-found: error
   build:
     needs: check
@@ -158,6 +175,7 @@ jobs:
         shell: bash
         run: mise run core-release -- build input-lock.json "$CORE_TARGET" --core "$CORE" --output dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.core != 'gba-ds'
         with:
           name: core-${{ inputs.core }}-${{ matrix.target }}
           path: dist/*
@@ -168,7 +186,7 @@ jobs:
       group: core-publish-${{ inputs.core }}
       cancel-in-progress: false
     needs: [check, build]
-    if: needs.check.outputs.update == 'true' && inputs.include_android != true
+    if: needs.check.outputs.update == 'true' && inputs.include_android != true && inputs.core != 'gba-ds'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
