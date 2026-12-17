@@ -94,14 +94,15 @@ class MultiCoreTests(unittest.TestCase):
             commands = []
             def run(args):
                 commands.append(args)
-                if args[0] == 'make':
+                if args[0].endswith('bash.exe'):
                     (libretro/'mesen_libretro.dll').touch()
                 return 'fixture'
             binary, _ = build_native('mesen', {'upstream_repo':'libretro/Mesen'}, {},
                                      'windows-x86_64', source, Path(work)/'build', run)
             self.assertEqual(binary, libretro/'mesen_libretro.dll')
-            self.assertEqual(commands[1][:5], ['make','-C',libretro,'-j3','platform=win'])
-            self.assertEqual(commands[1][-2:], ['CC=C:/msys64/mingw64/bin/gcc.exe', 'CXX=C:/msys64/mingw64/bin/g++.exe'])
+            self.assertEqual(commands[0][-2], libretro)
+            self.assertIn('PATH=/mingw64/bin:/usr/bin', commands[0][4])
+            self.assertIn('exec make -j3 platform=win CC=gcc CXX=g++', commands[0][4])
 
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))
