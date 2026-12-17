@@ -65,7 +65,7 @@ class MultiCoreTests(unittest.TestCase):
 
     def test_official_single_component_and_v_prefixed_versions_are_normalized(self):
         self.assertTrue(hasattr(core, 'select_core'), '缺少每 Core 正式 tag 策略')
-        for slug, tag, version in [('bsnes','v115','115.0.0'), ('ppsspp','v1.20.4','1.20.4'), ('mesen','0.9.9','0.9.9')]:
+        for slug, tag, version in [('bsnes','v115','115.0.0'), ('ppsspp','v1.20.4','1.20.4'), ('mgba','0.10.5','0.10.5')]:
             core.select_core(slug)
             lock = core.make_lock(tag, core.REGISTRY['bootstrap']['sha'], '0.1.0-smoke.1', 'a'*40)
             self.assertEqual(lock['source']['version'], version)
@@ -74,6 +74,16 @@ class MultiCoreTests(unittest.TestCase):
                         {'tag_name':tag+'-dev','draft':False,'prerelease':True}]
             candidate = core.select_candidate(releases, [], lambda _: core.REGISTRY['bootstrap']['sha'])
             self.assertEqual(candidate['tag'],tag)
+
+    def test_mesen_historical_repository_is_not_a_current_source_lock(self):
+        core.select_core('mesen')
+        bootstrap = core.REGISTRY['bootstrap']
+        self.assertIn('SourMesen/Mesen', core.REGISTRY['historical_source_repos'])
+        lock = core.make_lock(bootstrap['tag'], bootstrap['sha'], '0.3.2', 'a'*40)
+        self.assertEqual(lock['source']['repo'], 'libretro/Mesen')
+        lock['source']['repo'] = 'SourMesen/Mesen'
+        with self.assertRaisesRegex(core.ReleaseError, '来源锁定无效'):
+            core.validate_lock(lock)
 
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))

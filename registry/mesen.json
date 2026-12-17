@@ -5,13 +5,14 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
-  "recipe_revision": 1,
+  "recipe_revision": 2,
   "cmake_options": {},
-  "upstream_repo": "SourMesen/Mesen",
+  "upstream_repo": "libretro/Mesen",
   "bootstrap": {
-    "tag": "0.9.9",
-    "sha": "f3a18bed018fa853627e0e15d02a3f2ba4960222",
-    "cart_version": "0.1.0-smoke.1"
+    "tag": "commit:db07fcfce64cb09e95b4c61bff39d94c457eeddb",
+    "sha": "db07fcfce64cb09e95b4c61bff39d94c457eeddb",
+    "cart_version": "0.3.2",
+    "version": "0.9.9"
   },
   "name": "Mesen",
   "author": "Mesen Contributors",
@@ -31,7 +32,7 @@
     "Libretro/libretro.cpp"
   ],
   "abi_name": "Mesen",
-  "supply_policy": "auto",
+  "supply_policy": "source",
   "allow_prebuilt_snapshots": true,
   "prebuilt_source_url": "https://github.com/libretro/Mesen",
   "presentation": {
@@ -39,5 +40,16 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#BD7770",
     "inscription": "love-by-author"
+  },
+  "owned_packaging": true,
+  "historical_source_repos": [
+    "SourMesen/Mesen"
+  ],
+  "source_kind": "pinned-reference",
+  "historical_source_reference": {
+    "repo": "SourMesen/Mesen",
+    "tag": "0.9.9",
+    "version": "0.9.9",
+    "sha": "f3a18bed018fa853627e0e15d02a3f2ba4960222"
   }
 }
