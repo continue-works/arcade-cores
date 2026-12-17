@@ -26,6 +26,8 @@ class GbaDsProducerTests(unittest.TestCase):
             p.validate_lock(wrong)
         with self.assertRaises(p.ReleaseError):
             p.make_lock('commit:'+sha,sha,'1.9.2','a'*40,'prebuilt',True)
+        with self.assertRaisesRegex(p.ReleaseError,'四目标'):
+            p.make_lock('commit:'+sha,sha,'1.9.2','a'*40,'source',False)
 
     def test_legacy_mgba_android_still_has_two_distinct_sources(self):
         p.select_core('mgba')

@@ -403,6 +403,7 @@ def validate_lock(lock):
         require(lock.get('gba_ds_dependency')==REGISTRY['gba_ds_dependency'], 'libmGBA 来源或补丁顺序不符')
         require(lock.get('gba_ds_ndk')=={key:android_recipe()[key] for key in ('ndk','api')},'GBA DS 的 NDK/API 锁不符')
         require(lock['supply_policy']=='source','GBA DS 仅接受精确源码构建')
+        require(ANDROID in lock['targets'],'GBA DS 必须作为四目标版本准备')
     else:
         require('gba_ds_dependency' not in lock and 'gba_ds_ndk' not in lock,'未知 GBA DS 配方属性')
     require(lock.get('supply_policy','source') in ('auto','source','prebuilt'),'供应方式无效')
@@ -724,6 +725,7 @@ Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面
 '''
     if 'gba_ds_dependency' in lock:
         lib=lock['gba_ds_dependency']
+        source_text=source_text.replace('本包未修改上游源文件。','GBA DS 主源码未修改；内嵌的 libmGBA 已应用上游 GBA DS 的固定补丁。')
         source_text += (f'\nlibmGBA 源码：https://github.com/{lib["repo"]}/tree/{lib["sha"]}\n'
                         '归档含未改动的 libmGBA 源码及 GBA DS 的补丁，按 third_party/mgba-patches/series 顺序构建。'
                         '根 LICENSE 合并 GNU GPL v3、libmGBA MPL 2.0 及适用第三方声明。\n')
@@ -1135,6 +1137,8 @@ def build(lock_path,target,output):
         evidence['resource_version']=chosen['version']+'-snapshot.'+chosen['sha'][:7]
     elif REGISTRY.get('source_kind')=='pinned-reference' or manual_source_snapshot(chosen['tag']) is not None:
         evidence['resource_version']=prebuilt.resource_version(abi['library_version'])
+    if 'gba_ds_dependency' in lock:
+        evidence['resource_version']=chosen['version']
     if source_patch:
         evidence['source_patch']=source_patch
     if target.startswith('macos'):
