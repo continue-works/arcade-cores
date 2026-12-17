@@ -48,6 +48,21 @@ def metadata_files(source):
     return {'cores/gba-ds/rom-crc32.txt': ('\n'.join(sorted(crcs))+'\n').encode()}
 
 
+def windows_toolchain(compiler):
+    cc=Path(compiler)
+    if not cc.name.lower().endswith('-gcc.exe'):
+        raise ValueError('GBA DS Windows 必须指定 MinGW -gcc.exe 的完整路径')
+    prefix=cc.name.removesuffix('-gcc.exe')
+    executables={'C':cc, 'CXX':cc.with_name(prefix+'-g++.exe'),
+                 'RC':cc.with_name(prefix+'-windres.exe')}
+    for path in executables.values():
+        if not path.is_file():
+            raise ValueError('GBA DS Windows 工具不存在: '+str(path))
+    options=['-DCMAKE_SYSTEM_NAME=Windows','-DGBADS_LIBRARY=ON']
+    options.extend(f'-DCMAKE_{kind}_COMPILER={path.as_posix()}' for kind,path in executables.items())
+    return cc.as_posix(), options
+
+
 def compile_core(target,source,lock,runner,android_tools=None,ndk=None):
     source=Path(source)
     dep=prepare_dependency(source,lock,runner)
@@ -62,8 +77,9 @@ def compile_core(target,source,lock,runner,android_tools=None,ndk=None):
         make+=['platform=unix','CC='+cc]
         name='gba_ds_libretro.so'
     elif target=='windows-x86_64':
-        cc=os.environ.get('CONTINUE_GBA_DS_MINGW_CC','C:/msys64/mingw64/bin/x86_64-w64-mingw32-gcc')
-        make+=['platform=win64','CC='+cc]
+        cc,cmake_args=windows_toolchain(os.environ.get('CONTINUE_GBA_DS_MINGW_CC',
+                                                     'C:/msys64/mingw64/bin/x86_64-w64-mingw32-gcc.exe'))
+        make+=['platform=win64','CC='+cc,'CMAKE_ARGS='+' '.join(cmake_args)]
         name='gba_ds_libretro.dll'
     elif target=='android-aarch64':
         recipe=lock['gba_ds_ndk']

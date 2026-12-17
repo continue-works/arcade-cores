@@ -745,8 +745,10 @@ Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面
                      + f'公开对应补丁：https://github.com/{REGISTRY["release_repo"]}/releases/download/{lock["release_tag"]}/{source_patch["asset"]}\n'
                      + f'锁定配方内补丁：https://github.com/{REGISTRY["release_repo"]}/blob/{lock["recipe"]["commit"]}/{source_patch["path"]}\n'
                      + '先解压对应上游源码，在根目录 git apply 此补丁，再按锁定配方构建。源码归档保留未修改的 Git 上游原文。\n')
-    if runtime_files:
+    if CORE == 'ppsspp' and runtime_files:
         source_text += '\nPPSSPP 运行时必须将本资源的 system/PPSSPP 目录映射到 Libretro system/PPSSPP。随包资源来自同一正式源码，不包含用户游戏、存档或外部固件。\n'
+    if rom_crc32:
+        source_text += f'\n{rom_crc32} 由锁定源码 src/dumps_data.h 生成，只记录可识别的 ROM CRC，不含 ROM 或 BIOS。\n'
     if evidence.get('binary_origin'):
         origin=evidence['binary_origin']
         source_text=f'''# {core_name()} 预编译快照来源
@@ -764,7 +766,8 @@ Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面
 https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
 包内许可见 LICENSE；未知编译器与源码 revision 如实保留未知。
 '''
-        if runtime_files: source_text+='\n运行资源来自另行固定摘要的官方 PPSSPP.zip，目录为 system/PPSSPP。\n'
+        if CORE == 'ppsspp' and runtime_files:
+            source_text += '\n运行资源来自另行固定摘要的官方 PPSSPP.zip，目录为 system/PPSSPP。\n'
     if (evidence.get('binary_origin') or {}).get('kind') == 'verified-release-cart':
         origin = evidence['binary_origin']
         source_text = (f'# {core_name()} 来源与许可\n\n'

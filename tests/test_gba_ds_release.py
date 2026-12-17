@@ -1,6 +1,8 @@
 import copy
+import struct
 import sys
 import tempfile
+import zipfile
 from unittest.mock import patch
 from pathlib import Path
 import unittest
@@ -83,3 +85,37 @@ class GbaDsProducerTests(unittest.TestCase):
                 (root / 'crt/COPYING.MinGW-w64-runtime.txt').unlink()
                 with self.assertRaisesRegex(ValueError, 'crt/COPYING.MinGW-w64-runtime.txt'):
                     windows_runtime_notices()
+
+    def test_windows_cmake_uses_all_three_real_executables(self):
+        from gba_ds_recipe import windows_toolchain
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ('gcc', 'g++', 'windres'):
+                (root / f'x86_64-w64-mingw32-{name}.exe').touch()
+            cc, arguments = windows_toolchain(root / 'x86_64-w64-mingw32-gcc.exe')
+            self.assertTrue(cc.endswith('x86_64-w64-mingw32-gcc.exe'))
+            self.assertIn('-DGBADS_LIBRARY=ON', arguments)
+            self.assertIn('-DCMAKE_SYSTEM_NAME=Windows', arguments)
+            for cmake, tool in (('C', 'gcc'), ('CXX', 'g++'), ('RC', 'windres')):
+                self.assertIn('-DCMAKE_'+cmake+'_COMPILER='+(root/f'x86_64-w64-mingw32-{tool}.exe').as_posix(), arguments)
+            (root / 'x86_64-w64-mingw32-windres.exe').unlink()
+            with self.assertRaisesRegex(ValueError, 'windres'):
+                windows_toolchain(root / 'x86_64-w64-mingw32-gcc.exe')
+
+    def test_actual_cart_describes_crc_not_ppsspp_runtime(self):
+        p.select_core('gba-ds')
+        sha=p.REGISTRY['bootstrap']['sha']
+        lock=p.make_lock('commit:'+sha,sha,'1.9.2','a'*40,'source',True)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            binary=root/'gba_ds_libretro.dylib'
+            binary.write_bytes(struct.pack('<IIII',0xfeedfacf,0x0100000c,0,6)+b'\0'*48)
+            license_path=root/'LICENSE'
+            license_path.write_text('GNU GENERAL PUBLIC LICENSE',encoding='utf-8')
+            data={'cores/gba-ds/rom-crc32.txt':b'1234abcd\n'}
+            settings={'schema':'continue.settings.v1','defaultLocale':'en','groups':[],'settings':[]}
+            report=p.package(lock,'macos-aarch64',binary,license_path,{},root/'out',data,settings=settings)
+            with zipfile.ZipFile(root/'out'/report['file']) as cart:
+                text=cart.read('SOURCE.md').decode()
+                self.assertNotIn('PPSSPP',text)
+                self.assertIn('rom-crc32.txt',text)
