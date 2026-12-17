@@ -124,7 +124,16 @@ def run(args, cwd=None):
     completed = subprocess.run(list(map(str, args)), cwd=cwd, text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
     if completed.returncode:
-        raise ReleaseError(f'命令失败 ({completed.returncode}): {args[0]}\n{completed.stdout[-12000:]}')
+        output = completed.stdout
+        tail = output[-12000:]
+        if Path(str(args[0])).stem.lower() == 'cmake' and len(output) > len(tail):
+            # MSBuild can emit hundreds of warnings after its first compiler error.
+            earlier_errors = [line for line in output[:-len(tail)].splitlines()
+                              if re.search(r'\berror(?:\s+[A-Z]+\d+)?\s*:|fatal error|\bLNK\d+\b',
+                                           line, re.IGNORECASE)]
+            if earlier_errors:
+                tail = '\n'.join(dict.fromkeys(earlier_errors))[-12000:] + '\n…\n' + tail
+        raise ReleaseError(f'命令失败 ({completed.returncode}): {args[0]}\n{tail}')
     return completed.stdout.strip()
 
 def api(path, method='GET', body=None, missing_ok=False):
