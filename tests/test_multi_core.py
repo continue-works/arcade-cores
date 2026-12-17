@@ -80,6 +80,22 @@ class MultiCoreTests(unittest.TestCase):
                 candidate = core.select_candidate(releases, [], lambda _: core.REGISTRY['bootstrap']['sha'])
                 self.assertEqual(candidate['tag'],tag)
 
+    def test_bsnes_windows_make_receives_shell_safe_compiler_paths(self):
+        from build_recipes import build_native
+        with tempfile.TemporaryDirectory() as work:
+            source=Path(work)/'source'
+            source.mkdir()
+            commands=[]
+            def run(args):
+                commands.append(args)
+                if args[0]=='make':
+                    (source/'bsnes_libretro.dll').touch()
+                return 'fixture'
+            binary, _=build_native('bsnes', {'upstream_repo':'libretro/bsnes-libretro'}, {},
+                                   'windows-x86_64', source, Path(work)/'build', run)
+            self.assertEqual(binary,source/'bsnes_libretro.dll')
+            self.assertEqual(commands[-1][-2:], ['CC=C:/msys64/mingw64/bin/gcc.exe','CXX=C:/msys64/mingw64/bin/g++.exe'])
+
     def test_unknown_core_and_path_traversal_are_rejected(self):
         self.assertTrue(hasattr(core, 'select_core'))
         for slug in ['../mgba', 'other', 'mgba/../../secret']:

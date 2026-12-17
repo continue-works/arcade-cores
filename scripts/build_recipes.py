@@ -50,7 +50,7 @@ def build_native(core, registry, lock, target, source, build_dir, run):
     elif core == 'bsnes' and registry['upstream_repo'] == 'libretro/bsnes-libretro':
         if target.startswith('windows'):
             mingw=Path('C:/msys64/mingw64/bin')
-            cc, cxx, platform_name = str(mingw/'gcc.exe'), str(mingw/'g++.exe'), 'win'
+            cc, cxx, platform_name = (mingw/'gcc.exe').as_posix(), (mingw/'g++.exe').as_posix(), 'win'
         elif target.startswith('macos'):
             cc, cxx, platform_name = 'clang -arch arm64', 'clang++ -arch arm64', 'osx'
         else:
