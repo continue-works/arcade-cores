@@ -732,6 +732,10 @@ Core 与 Cart 发布版本分别记录；原生 ABI 检查不代表 ROM、画面
         source_text += (f'\nlibmGBA 源码：https://github.com/{lib["repo"]}/tree/{lib["sha"]}\n'
                         '归档含未改动的 libmGBA 源码及 GBA DS 的补丁，按 third_party/mgba-patches/series 顺序构建。'
                         '根 LICENSE 合并 GNU GPL v3、libmGBA MPL 2.0 及适用第三方声明。\n')
+        if target.startswith('windows'):
+            source_text += ('Windows 构建还由上游 Makefile.libretro 的 MGBA_PREP'
+                            '调整 libmGBA CMakeLists.txt 的库专用编译条件（GBADS_LIBRARY=ON）；'
+                            '此命令随原始上游 Makefile 一起归档。\n')
     source_patch=required_source_patch(lock,target)
     if source_patch:
         require(evidence.get('source_patch')==source_patch,'Windows 构建报告缺少固定源码补丁')
@@ -1178,7 +1182,7 @@ def build(lock_path,target,output):
         runtime=metadata_files(source)
         if target.startswith('windows'):
             runtime_notices={}
-            for path in windows_runtime_notices(output):
+            for path in windows_runtime_notices():
                 name=path.parent.name+'/'+path.name
                 with license_bundle.open('a',encoding='utf-8') as bundled:
                     bundled.write('\n=== MinGW '+name+' ===\n'+path.read_text(encoding='utf-8',errors='replace'))

@@ -3,7 +3,6 @@ import hashlib
 import os
 from pathlib import Path
 import re
-import shutil
 
 PATCHES=Path('third_party/mgba-patches')
 
@@ -90,14 +89,11 @@ def compile_core(target,source,lock,runner,android_tools=None,ndk=None):
                         'build_log':log,'configure_log':' '.join(make)}
 
 
-def windows_runtime_notices(output):
-    choices=[Path(os.environ.get('CONTINUE_GBA_DS_MINGW_NOTICE_DIR','C:/msys64/mingw64/share/licenses'))]
-    result=[]
-    for name in ('mingw-w64','winpthreads','gcc'):
-        root=choices[0]
-        matches=[p for d in root.iterdir() if name in d.name.lower() and d.is_dir()
-                 for p in d.iterdir() if p.is_file() and re.match(r'(copying|license|notice)',p.name,re.I)]
-        if not matches:
-            raise ValueError('Windows 发布缺少 MinGW/运行库 notices: '+name)
-        result.extend(matches)
-    return sorted(set(result))
+def windows_runtime_notices():
+    root=Path(os.environ.get('CONTINUE_GBA_DS_MINGW_NOTICE_DIR','C:/msys64/mingw64/share/licenses'))
+    paths=('crt/COPYING', 'crt/COPYING.MinGW-w64-runtime.txt', 'crt/COPYING.MinGW-w64.txt',
+           'gcc/COPYING.RUNTIME', 'gcc/COPYING3', 'winpthreads/COPYING')
+    for path in paths:
+        if not (root/path).is_file():
+            raise ValueError('Windows 发布缺少 MinGW/运行库 notices: '+path)
+    return [root/path for path in paths]

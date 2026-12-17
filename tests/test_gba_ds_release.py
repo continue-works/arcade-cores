@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import core_release as p
+from gba_ds_recipe import windows_runtime_notices
 
 class GbaDsProducerTests(unittest.TestCase):
     def tearDown(self):
@@ -66,3 +67,19 @@ class GbaDsProducerTests(unittest.TestCase):
                 p.prepare('v1.9.2', '1.9.2', Path('unused.json'), 'prebuilt', True,
                           preflight=True)
             api.assert_not_called()
+
+    def test_windows_notices_require_exact_msys2_package_paths(self):
+        files = ('crt/COPYING', 'crt/COPYING.MinGW-w64-runtime.txt',
+                 'crt/COPYING.MinGW-w64.txt', 'gcc/COPYING.RUNTIME',
+                 'gcc/COPYING3', 'winpthreads/COPYING')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in files:
+                path = root / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_text('fixture notice', encoding='utf-8')
+            with patch.dict('os.environ', {'CONTINUE_GBA_DS_MINGW_NOTICE_DIR': directory}):
+                self.assertEqual(set(windows_runtime_notices()), {root / name for name in files})
+                (root / 'crt/COPYING.MinGW-w64-runtime.txt').unlink()
+                with self.assertRaisesRegex(ValueError, 'crt/COPYING.MinGW-w64-runtime.txt'):
+                    windows_runtime_notices()
