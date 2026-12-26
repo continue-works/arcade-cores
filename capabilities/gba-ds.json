@@ -1,0 +1,38 @@
+{
+  "capabilities": {
+    "screens": "video_views",
+    "bottom_touch": false,
+    "bios_required": [],
+    "bios_optional": [
+      "gba_bios.bin"
+    ],
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "software"
+  },
+  "capability_targets": {
+    "android-aarch64": {
+      "save_states": "persistent",
+      "game_save": "sram",
+      "screens": "video_views",
+      "bottom_touch": false,
+      "renderer": "software",
+      "rewind": true,
+      "fast_forward": true,
+      "cheats": true,
+      "disc_swap": false,
+      "achievements": false,
+      "netplay": false,
+      "microphone": false,
+      "gyroscope": false,
+      "camera": false,
+      "bios_required": [],
+      "bios_optional": [
+        "gba_bios.bin"
+      ]
+    }
+  },
+  "capability_sources": [
+    "https://github.com/kyannon/gba-ds/tree/091e5e2e51e8b5da427c020f911350d98cd2d53e"
+  ]
+}

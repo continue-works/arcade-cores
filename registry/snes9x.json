@@ -36,5 +36,15 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#AAA5BC",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/snes9x/204ea1c0b851f960cbf223075eb1c25641cb483c/libretro/libretro.cpp"
+  ]
 }

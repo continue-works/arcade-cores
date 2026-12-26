@@ -46,5 +46,14 @@
     "CMakeLists.txt",
     "LICENSE",
     "src/libretro/CMakeLists.txt"
+  ],
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms"
   ]
 }

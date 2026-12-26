@@ -79,5 +79,14 @@
     "macos-aarch64",
     "windows-x86_64",
     "linux-x86_64"
+  ],
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms"
   ]
 }

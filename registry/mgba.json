@@ -51,5 +51,22 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#75658C",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software",
+    "bios_optional": [
+      "gba_bios.bin",
+      "gb_bios.bin",
+      "gbc_bios.bin",
+      "sgb_bios.bin"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://docs.libretro.com/library/mgba/",
+    "https://raw.githubusercontent.com/mgba-emu/mgba/26b7884bc25a5933960f3cdcd98bac1ae14d42e2/src/platform/libretro/libretro.c"
+  ]
 }
