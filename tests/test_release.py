@@ -180,6 +180,23 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(core.ReleaseError,'展示素材摘要'):
             core.verify_package(path,report,self.lock)
 
+    def test_configured_cart_tool_inspects_packs_and_verifies(self):
+        from unittest.mock import patch
+        calls = []
+        def execute(args, cwd=None):
+            calls.append(args[1])
+            if args[1] == 'pack':
+                source = Path(args[2])
+                output = Path(args[args.index('--out')+1])
+                with zipfile.ZipFile(output, 'w') as archive:
+                    for file in source.rglob('*'):
+                        if file.is_file():
+                            archive.write(file, file.relative_to(source).as_posix())
+            return ''
+        with patch.dict(core.os.environ, {'CONTINUE_CART_BIN':'cart-tool'}), patch.object(core, 'run', side_effect=execute):
+            self.package()
+        self.assertEqual(calls, ['inspect', 'pack', 'verify', 'verify-core'])
+
     def test_settings_are_bound_to_binary_and_verified_in_cart(self):
         settings = {'schema':'continue.settings.v1','defaultLocale':'en','groups':[],
                     'settings':[{'id':'model','group':None,'type':'choice','title':{'en':'Model'},

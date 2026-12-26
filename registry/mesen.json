@@ -39,5 +39,15 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#BD7770",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/SourMesen/Mesen/f3a18bed018fa853627e0e15d02a3f2ba4960222/Libretro/LibretroRenderer.h"
+  ]
 }

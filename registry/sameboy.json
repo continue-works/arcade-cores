@@ -37,5 +37,15 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/LIJI32/SameBoy/90e2899574b7b63c59dce8a7276783426d52a068/libretro/libretro.c"
+  ]
 }

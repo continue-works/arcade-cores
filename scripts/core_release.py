@@ -26,13 +26,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import prebuilt
+import core_capabilities
 CORE = 'mgba'
 REGISTRY = json.loads((ROOT / 'registry/mgba.json').read_text(encoding='utf-8'))
 TARGETS = REGISTRY['targets']
 CART_ID = 'org.continue.core.mgba'
 RESOURCE_ID = 'org.continue.resource.core.mgba'
 STABLE = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
-RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
+RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'scripts/core_capabilities.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -53,7 +54,7 @@ def select_core(name):
     CART_ID = 'org.continue.core.' + name
     RESOURCE_ID = 'org.continue.resource.core.' + name
     STABLE = re.compile(REGISTRY.get('tag_pattern', r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'))
-    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
+    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'scripts/core_capabilities.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
 
 
 def source_version(tag):
@@ -495,6 +496,10 @@ platforms = {json.dumps(platforms)}
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
         evidence['settings'] = {'path': prefix+'settings.json', 'sha256': digest(settings_body),
                                 'probe_stage': REGISTRY.get('settings_probe_stage','retro_set_environment')}
+    capabilities = core_capabilities.validate(dict(REGISTRY['capabilities']))
+    capabilities.update(REGISTRY.get('capability_targets', {}).get(target, {}))
+    resource = core_capabilities.apply(resource, capabilities)
+    evidence['capabilities'] = {'declaration': capabilities, 'binary_sha256': digest(data)}
     source = lock['source']
     source_text = f'''# {core_name()} 对应源码与许可
 
@@ -539,12 +544,25 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
     files['CREDITS.md'] = (f'# 来源与署名\n\n{author}。由 Continue 封装。\n\n上游：https://github.com/{source["repo"]} 。精确来源与修改记录见 SOURCE.md，许可全文及第三方声明见 LICENSE。\n\n封面与图标：{credit["author"]}；来源：{credit["upstream_url"]}。{credit["license_status"]}\n').encode()
     path = output / filename
     require(not path.exists(), '拒绝覆盖本地已有 Cart；请使用新的输出目录')
-    with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
-        for name,content in sorted(files.items()):
-            info = zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info,content)
+    tool = os.environ.get('CONTINUE_CART_BIN')
+    if tool:
+        with tempfile.TemporaryDirectory(dir=output) as directory:
+            staging = Path(directory)
+            for name, content in files.items():
+                file = staging/name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(content)
+            run([tool, 'inspect', staging])
+            run([tool, 'pack', staging, '--out', path])
+        run([tool, 'verify', path])
+        run([tool, 'verify-core', path])
+    else:
+        with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+            for name,content in sorted(files.items()):
+                info = zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info,content)
     report = {**build_report,'file':filename,'sha256':sha256(path),'size_bytes':path.stat().st_size}
     verify_package(path,report,lock)
     write_json(output/f'{target}.report.json',report)
@@ -566,6 +584,10 @@ def verify_package(path, report, lock):
         require(all(not n.startswith('/') and '..' not in n.split('/') and '\\' not in n for n in names),'ZIP 路径不安全')
         manifest=tomllib.loads(archive.read('cartfile.toml').decode())
         resource=tomllib.loads(archive.read(prefix+'continue.toml').decode())
+        if 'scripts/core_capabilities.py' in lock['recipe']['files'] or 'capabilities' in report['evidence']:
+            expected_caps = {**REGISTRY['capabilities'], **REGISTRY.get('capability_targets', {}).get(target, {})}
+            require(resource['core'].get('capabilities') == expected_caps, '核心能力与配方不符')
+            require(report['evidence'].get('capabilities') == {'declaration': expected_caps, 'binary_sha256': report['binary_sha256']}, '核心能力与二进制不符')
         require(manifest['schema']==('continue.cartfile.v2' if 'settings' in report['evidence'] else 'continue.cartfile.v1') and manifest['id']==CART_ID and manifest['version']==lock['cart_version'],'Cart 身份不符')
         require(manifest['artifact']=={'format':'cart.zip.v1','target':{'os':system,'arch':arch}},'Cart 目标不符')
         require(resource['schema']=='continue.resource.v1' and resource['type']=='core' and resource['id']==RESOURCE_ID and resource['version']==report['evidence'].get('resource_version',lock['source']['version']),'资源身份不符')
