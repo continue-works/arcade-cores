@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "debug": {
+      "title": "Debug",
+      "description": "Enable RPG Maker test-play debug utilities for inspecting game state or bypassing obstacles."
+    }
+  },
+  "options": {
+    "easyrpg_debug_mode": {
+      "title": "Debug Mode & Walk Through Walls",
+      "description": "Unlocks RPG Maker test-play mode: open the in-game debug menu to inspect switches, variables, items, or teleport, and hold the debug modifier to walk through obstacles. Useful for testing or escaping softlocks; keep disabled during normal play to avoid breaking event progression. Takes effect immediately.",
+      "choices": {
+        "Disabled": "Disabled",
+        "Enabled": "Enabled"
+      }
+    }
+  }
+}

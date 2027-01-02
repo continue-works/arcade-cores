@@ -1,0 +1,17 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "debug"
+  ],
+  "options": {
+    "easyrpg_debug_mode": {
+      "group": "debug",
+      "presentation": {
+        "control": "switch",
+        "featured": true,
+        "onValue": "Enabled",
+        "offValue": "Disabled"
+      }
+    }
+  }
+}

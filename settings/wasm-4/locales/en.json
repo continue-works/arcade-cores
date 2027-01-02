@@ -1,0 +1,44 @@
+{
+  "groups": {
+    "video": {
+      "title": "Video",
+      "description": "Choose the software framebuffer color format used to output the 160x160 4-color display."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Configure how the 4-channel chiptune synthesizer delivers 44.1 kHz stereo audio to the host."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Tune touchscreen pointer hold timing for single-finger and multi-finger mouse clicks."
+    }
+  },
+  "options": {
+    "wasm4_pixel_type": {
+      "title": "Pixel Format",
+      "description": "Select the pixel format sent to the display pipeline. Keep XRGB8888 for exact 24-bit palette colors; use RGB565 only if a low-power device or filter expects 16-bit color. Restart the game for changes to take effect.",
+      "choices": {
+        "xrgb8888": "XRGB8888 (24-bit)",
+        "rgb565": "RGB565 (16-bit)"
+      }
+    },
+    "wasm4_audio_type": {
+      "title": "Audio Output Mode",
+      "description": "Switch between asynchronous audio callbacks and synchronous per-frame audio output. Callback is the upstream default, but produces silence in Continue Arcade; choose Normal and restart the game to hear sound.",
+      "choices": {
+        "callback": "Callback (Async)",
+        "normal": "Normal (Recommended)"
+      }
+    },
+    "wasm4_touchscreen_hold_frames": {
+      "title": "Touch Hold Window",
+      "description": "How many 60 Hz frames touchscreen pointer positions and finger counts are held before switching mouse buttons (1 finger = left, 2 = right, 3+ = middle). Lower values feel snappier for taps; higher values make multi-finger clicks easier to land. Applies immediately.",
+      "choices": {
+        "5": "5 frames (~83 ms)",
+        "10": "10 frames (~167 ms)",
+        "20": "20 frames (~333 ms)",
+        "30": "30 frames (~500 ms)"
+      }
+    }
+  }
+}

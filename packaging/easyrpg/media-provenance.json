@@ -1,0 +1,15 @@
+{
+  "core": "easyrpg",
+  "source_cart_sha256": "37d66d4d04a74e885b918526522369f4402b607b33f44ce9b53094223583cdc1",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "c2390c7e32071968999ccd77d22b0f72dbd7c6ec431d4ec5a012d160b2860da9",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "c2390c7e32071968999ccd77d22b0f72dbd7c6ec431d4ec5a012d160b2860da9",
+    "media/icon.png": "ed73687c7712da6bf2f92aa08a00d0dda4ed64cbe4f82356974ce8d5457c9e5e",
+    "media/label.png": "6319f0d3a988a4ff0a33fd3a311c527c13cfe4aaa40a60b1fd1b3d0a16e92137",
+    "media/provenance.json": "f081201fd19f28bfc067cb90a6b7f27e40260e6df4468f77bdc2806028447a06",
+    "media/screenshots/testgame-2000-title.png": "c619652a1790c0cc2aa34cde083fddbc32ac2fbaeb6f66e4140aa8dec158ba08",
+    "media/screenshots/testgame-map.png": "73c882cb547f346231bcdfa31eb265a397182e03546127df353adf7118d67038"
+  }
+}

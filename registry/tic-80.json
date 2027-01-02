@@ -1,0 +1,67 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "nesbox/TIC-80",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:ae1195a9d0fbda243bf0ebd861d6876d072a979e",
+    "sha": "ae1195a9d0fbda243bf0ebd861d6876d072a979e",
+    "version": "1.2.25",
+    "cart_version": "1.2.25-prebuilt.1"
+  },
+  "name": "TIC-80",
+  "author": "Vadim Grigoruk, TIC-80 Contributors",
+  "license": "MIT",
+  "license_marker": "MIT License",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.tic-80"
+  ],
+  "license_files": [
+    "LICENSE"
+  ],
+  "abi_name": "TIC-80",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "tic80",
+  "prebuilt_source_url": "https://github.com/nesbox/TIC-80",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#3D7A57",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "none",
+    "game_save": "sram",
+    "screens": "single",
+    "bottom_touch": false,
+    "renderer": "software",
+    "rewind": false,
+    "seamless_relay": false,
+    "fast_forward": true,
+    "cheats": true,
+    "disc_swap": false,
+    "achievements": false,
+    "netplay": false,
+    "microphone": false,
+    "gyroscope": false,
+    "camera": false,
+    "bios_required": [],
+    "bios_optional": []
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/tic80_libretro.info",
+    "https://github.com/nesbox/TIC-80/tree/ae1195a9d0fbda243bf0ebd861d6876d072a979e"
+  ]
+}

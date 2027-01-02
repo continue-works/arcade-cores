@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "tic-80",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/tic-80",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "551cb1d5dcea0897c522c9dd4f443201a2d6a104065c046aac5c54829f5b4373",
+  "icon_sha256": "19c4f6391c8a8eaf002d3a613f8f57759399f2e1dc7edbc4b27b2fc6a266cc14",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

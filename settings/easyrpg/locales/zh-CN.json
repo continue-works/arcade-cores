@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "debug": {
+      "title": "调试",
+      "description": "启用 RPG Maker 测试游玩调试工具，用于查看或修改事件状态及排查卡关。"
+    }
+  },
+  "options": {
+    "easyrpg_debug_mode": {
+      "title": "调试模式与穿墙",
+      "description": "开启 RPG Maker 测试游玩模式，可在游戏内呼出调试菜单查看或修改开关、变量、物品与传送，并按住调试键穿墙。适合调试作品或解决卡关；日常游玩建议保持关闭，以免打乱剧情事件触发。修改后即时生效。",
+      "choices": {
+        "Disabled": "关闭",
+        "Enabled": "开启"
+      }
+    }
+  }
+}

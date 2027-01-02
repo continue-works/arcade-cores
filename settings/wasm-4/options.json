@@ -1,0 +1,30 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "wasm4_pixel_type": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "wasm4_audio_type": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "wasm4_touchscreen_hold_frames": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "input"
+  ],
+  "options": {
+    "tic80_crop_border": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "featured": true,
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "tic80_pointer_device": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "tic80_pointer_speed": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": false
+      }
+    },
+    "tic80_mouse_cursor": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "tic80_mouse_cursor_color": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": false
+      }
+    },
+    "tic80_mouse_hide_delay": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": false
+      }
+    },
+    "tic80_analog_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": false
+      }
+    }
+  }
+}

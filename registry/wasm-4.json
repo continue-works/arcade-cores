@@ -1,0 +1,67 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "aduros/wasm4",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:912008e790966f6302c95e352f465b602c5c6fd5",
+    "sha": "912008e790966f6302c95e352f465b602c5c6fd5",
+    "version": "1.0.0",
+    "cart_version": "1.0.0-prebuilt.1"
+  },
+  "name": "WASM-4",
+  "author": "Bruno Garcia",
+  "license": "ISC",
+  "license_marker": "Permission to use, copy, modify",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.wasm-4"
+  ],
+  "license_files": [
+    "LICENSE.txt"
+  ],
+  "abi_name": "WASM-4",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "wasm4",
+  "prebuilt_source_url": "https://github.com/aduros/wasm4",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#557A4B",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "achievements": false,
+    "bios_optional": [],
+    "bios_required": [],
+    "bottom_touch": false,
+    "camera": false,
+    "cheats": false,
+    "disc_swap": false,
+    "fast_forward": true,
+    "game_save": "sram",
+    "gyroscope": false,
+    "microphone": false,
+    "netplay": false,
+    "renderer": "software",
+    "rewind": true,
+    "save_states": "persistent",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/wasm4_libretro.info",
+    "https://github.com/aduros/wasm4/tree/912008e790966f6302c95e352f465b602c5c6fd5"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "wasm-4",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/wasm-4",
+  "license_status": "Continue 原创几何排版、图形与自制测试卡带实机运行截图，随 Continue Core Cart 分发；未使用第三方商标、Logo、游戏画面、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "9b6da2e0101672e1800edd7217d2ba530fb7177d82fa63393c4b6b4bcd269e3a",
+  "icon_sha256": "c1fc8457e179f8b25dfba08be7e3d831a78596b755dce419b69bdf30a240e097",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

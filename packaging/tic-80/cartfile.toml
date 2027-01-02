@@ -1,0 +1,58 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.tic-80"
+version = "1.2.25-prebuilt.1"
+author = "Vadim Grigoruk (Nesbox), Libretro Contributors"
+publisher = "Continue"
+default_locale = "zh-CN"
+tags = ["core", "tic-80", "fantasy-console", "homebrew"]
+targets = { include = ["platform.tic-80"] }
+description = "开源 TIC-80 虚拟主机运行核心，直接运行 .tic 与 .png 卡带，无需固件，支持键鼠、触控与 4 人手柄。"
+
+[name]
+en = "TIC-80"
+"zh-CN" = "TIC-80"
+"zh-TW" = "TIC-80"
+ja = "TIC-80"
+
+[summary]
+en = "Open-source TIC-80 fantasy computer core for .tic and .png cartridges with keyboard, mouse, touch, and 4-player gamepad support."
+"zh-CN" = "开源 TIC-80 虚拟主机核心，直接运行 .tic 与 .png 卡带，支持键盘、鼠标、触控与 4 人手柄。"
+"zh-TW" = "開源 TIC-80 虛擬主機核心，直接執行 .tic 與 .png 卡匣，支援鍵盤、滑鼠、觸控與 4 人手把。"
+ja = "オープンソースの TIC-80 ファンタジーコンピューター向けコア。.tic / .png カートリッジとキーボード・マウス・4人コントローラーに対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+screenshots = [
+  "media/screenshots/runtime-lua.png",
+  "media/screenshots/runtime-cropped.png",
+]
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#3D7A57"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://tic80.com"
+source = "https://github.com/nesbox/TIC-80"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

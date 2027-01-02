@@ -1,0 +1,13 @@
+{
+  "core": "scummvm",
+  "source_cart_sha256": "096fc5926f268677126be8cebb3c024f2430ceac644cc2208f51737aeaf1bebd",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "bae43f4f530ad0c2d8134f59b1a82a6673305d31a58a96046add5fc3d0d478fe",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "bae43f4f530ad0c2d8134f59b1a82a6673305d31a58a96046add5fc3d0d478fe",
+    "media/icon.png": "82e9959bfee10d5f04b851653ab27fb44f552132668d3badbe21315583774c9d",
+    "media/label.png": "28bdff5f951c7e60731130571ada6bf926e5c160e34bcbc22d357019be7e2979",
+    "media/provenance.json": "fc1fdd111f5ba16a38897f4a687395e78cdbb9f864210e4e50c831afda4bf4a1"
+  }
+}

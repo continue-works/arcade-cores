@@ -1,0 +1,131 @@
+{
+  "groups": {
+    "video": {
+      "title": "Video",
+      "description": "Adjust framing around TIC-80's 240x136 fantasy computer display."
+    },
+    "input": {
+      "title": "Pointer & Mouse",
+      "description": "Configure how physical mouse, touch, or gamepad input drives TIC-80's emulated mouse pointer and optional software cursor."
+    }
+  },
+  "options": {
+    "tic80_crop_border": {
+      "title": "Crop Screen Border",
+      "description": "Hide TIC-80's 8 px horizontal and 4 px vertical overscan border (256x144 -> 240x136). Turn on to fill the viewport with the playfield; keep off if a cartridge uses border colors for ambient effects. Applies immediately.",
+      "choices": {
+        "disabled": "Off (256x144 with Border)",
+        "enabled": "On (240x136 Cropped)"
+      }
+    },
+    "tic80_pointer_device": {
+      "title": "Pointer Device",
+      "description": "Choose which physical input controls TIC-80's emulated mouse. Use Mouse on desktop, Touchscreen on phones/tablets, or an analog stick / D-Pad when playing mouse-driven carts with a controller.",
+      "choices": {
+        "mouse": "Mouse",
+        "touchscreen": "Touchscreen (Pointer API)",
+        "left_analog": "Left Analog Stick",
+        "right_analog": "Right Analog Stick",
+        "dpad": "D-Pad"
+      }
+    },
+    "tic80_pointer_speed": {
+      "title": "Pointer Speed",
+      "description": "Scale the movement sensitivity of relative pointer devices (Mouse, Analog Stick, or D-Pad). Ignored when Pointer Device is set to Touchscreen.",
+      "choices": {
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%",
+        "100": "100%",
+        "110": "110%",
+        "120": "120%",
+        "130": "130%",
+        "140": "140%",
+        "150": "150%",
+        "160": "160%",
+        "170": "170%",
+        "180": "180%",
+        "190": "190%",
+        "200": "200%",
+        "210": "210%",
+        "220": "220%",
+        "230": "230%",
+        "240": "240%",
+        "250": "250%",
+        "260": "260%",
+        "270": "270%",
+        "280": "280%",
+        "290": "290%",
+        "300": "300%"
+      }
+    },
+    "tic80_mouse_cursor": {
+      "title": "Software Mouse Cursor",
+      "description": "Draw a software cursor directly onto the TIC-80 framebuffer. Helpful for cartridges that accept mouse input without drawing their own cursor; keep Off if the cartridge already draws one.",
+      "choices": {
+        "disabled": "Off",
+        "dot": "Dot",
+        "cross": "Crosshair",
+        "arrow": "Arrow"
+      }
+    },
+    "tic80_mouse_cursor_color": {
+      "title": "Cursor Palette Color Index",
+      "description": "Select which TIC-80 palette index (0–15) colors the software cursor. The actual RGB color depends on the loaded cartridge's active 16-color palette.",
+      "choices": {
+        "0": "Color 0",
+        "1": "Color 1",
+        "2": "Color 2",
+        "3": "Color 3",
+        "4": "Color 4",
+        "5": "Color 5",
+        "6": "Color 6",
+        "7": "Color 7",
+        "8": "Color 8",
+        "9": "Color 9",
+        "10": "Color 10",
+        "11": "Color 11",
+        "12": "Color 12",
+        "13": "Color 13",
+        "14": "Color 14",
+        "15": "Color 15"
+      }
+    },
+    "tic80_mouse_hide_delay": {
+      "title": "Cursor Auto-Hide Delay",
+      "description": "Seconds of pointer inactivity before hiding the software cursor. Set to Never Hide if you want the cursor to remain visible while stationary.",
+      "choices": {
+        "disabled": "Never Hide",
+        "1": "1 s",
+        "2": "2 s",
+        "3": "3 s",
+        "4": "4 s",
+        "5": "5 s",
+        "6": "6 s",
+        "7": "7 s",
+        "8": "8 s",
+        "9": "9 s",
+        "10": "10 s"
+      }
+    },
+    "tic80_analog_deadzone": {
+      "title": "Gamepad Analog Deadzone",
+      "description": "Ignore small analog stick deflections when using a gamepad stick as the emulated mouse pointer. Raise if the cursor drifts on its own; lower for finer micro-movements.",
+      "choices": {
+        "0": "0%",
+        "3": "3%",
+        "6": "6%",
+        "9": "9%",
+        "12": "12%",
+        "15": "15%",
+        "18": "18%",
+        "21": "21%",
+        "24": "24%",
+        "27": "27%",
+        "30": "30%"
+      }
+    }
+  }
+}

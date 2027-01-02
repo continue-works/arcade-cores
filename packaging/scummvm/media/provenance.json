@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "scummvm",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/scummvm",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "bae43f4f530ad0c2d8134f59b1a82a6673305d31a58a96046add5fc3d0d478fe",
+  "icon_sha256": "82e9959bfee10d5f04b851653ab27fb44f552132668d3badbe21315583774c9d",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

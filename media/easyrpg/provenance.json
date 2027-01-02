@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "easyrpg",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/easyrpg",
+  "license_status": "cover.png、icon.png 与 label.png 为 Continue 原创几何排版与图形，随 Continue Core Cart 分发，未使用第三方 Logo、插画或照片；media/screenshots/ 下的实机运行截图由 EasyRPG Player 运行开源测试项目 EasyRPG/TestGame（GPL-3.0-or-later）直接采集。",
+  "public_distribution": "authorized",
+  "cover_sha256": "c2390c7e32071968999ccd77d22b0f72dbd7c6ec431d4ec5a012d160b2860da9",
+  "icon_sha256": "ed73687c7712da6bf2f92aa08a00d0dda4ed64cbe4f82356974ce8d5457c9e5e",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

@@ -1,0 +1,239 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "cursor",
+    "timing",
+    "system",
+    "retropad"
+  ],
+  "options": {
+    "scummvm_gui_aspect_ratio": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "scummvm_gui_h_res": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "scummvm_video_hw_acceleration": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_pointer_device": {
+      "group": "cursor",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "scummvm_mouse_speed": {
+      "group": "cursor",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "scummvm_mouse_fine_control_speed_reduction": {
+      "group": "cursor",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "scummvm_gamepad_cursor_speed": {
+      "group": "cursor",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "scummvm_gamepad_cursor_acceleration_time": {
+      "group": "cursor",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_analog_response": {
+      "group": "cursor",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "scummvm_analog_deadzone": {
+      "group": "cursor",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_framerate": {
+      "group": "timing",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_samplerate": {
+      "group": "timing",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "scummvm_browsing_mode": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "scummvm_mapper_up": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_down": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_left": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_right": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_a": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_b": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_x": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_y": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_select": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_start": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_l": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_r": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_l2": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_r2": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_l3": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_r3": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_lu": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_ld": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_ll": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_lr": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_ru": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_rd": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_rl": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "scummvm_mapper_rr": {
+      "group": "retropad",
+      "presentation": {
+        "control": "select"
+      }
+    }
+  }
+}

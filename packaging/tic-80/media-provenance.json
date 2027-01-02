@@ -1,0 +1,15 @@
+{
+  "core": "tic-80",
+  "source_cart_sha256": "54b467343e87f2d2556b63630ba97d7b8df6c8a92201f213cefdae784289933c",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "551cb1d5dcea0897c522c9dd4f443201a2d6a104065c046aac5c54829f5b4373",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "551cb1d5dcea0897c522c9dd4f443201a2d6a104065c046aac5c54829f5b4373",
+    "media/icon.png": "19c4f6391c8a8eaf002d3a613f8f57759399f2e1dc7edbc4b27b2fc6a266cc14",
+    "media/label.png": "53236d2d6c14139e4af97418736813f1894bd55947d774d3775cea700da1ce69",
+    "media/provenance.json": "2e62846662f66dd2562d6178502ad47b7440a6d2acdfe38075ffca46ed78e5d2",
+    "media/screenshots/runtime-cropped.png": "5d90944d3679edfa476cbd8ebb5ca7827cbc048aca509b750697c6e23482116e",
+    "media/screenshots/runtime-lua.png": "65cf8bcb4e1149d3d4b60419a712a04435349bdc1781f88a39f801a6d5f14991"
+  }
+}

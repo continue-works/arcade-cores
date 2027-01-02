@@ -1,0 +1,55 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.wasm-4"
+version = "1.0.0-prebuilt.1"
+author = "Bruno Garcia"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "wasm-4", "fantasy-console", "webassembly", "homebrew"]
+targets = { include = ["platform.wasm-4"] }
+description = "开源 WASM-4 虚拟主机模拟核心，直接运行 .wasm 独立游戏卡带，支持 160×160 四色画面、四声道音源、四人手柄与 1 KB 持久化存档。"
+
+[name]
+en = "WASM-4"
+"zh-CN" = "WASM-4"
+"zh-TW" = "WASM-4"
+ja = "WASM-4"
+
+[summary]
+en = "Open-source WASM-4 fantasy console core for .wasm cartridges with 160x160 4-color display, 4-channel sound, saves, and 4-player input."
+"zh-CN" = "开源 WASM-4 虚拟主机模拟核心，直接游玩 .wasm 卡带，支持 160×160 四色画面、即时存档与四人输入。"
+"zh-TW" = "開源 WASM-4 虛擬主機模擬核心，直接遊玩 .wasm 卡匣，支援 160×160 四色畫面、即時存檔與四人輸入。"
+ja = "オープンソースの WASM-4 ファンタジーコンソールコア。.wasm カートリッジ、160×160 4 色表示、セーブ、4 人入力に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+screenshots = ["media/screenshots/dash-demo.png"]
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#557A4B"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://wasm4.org"
+source = "https://github.com/aduros/wasm4"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

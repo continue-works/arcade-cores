@@ -1,0 +1,76 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "scummvm/scummvm",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:9ca99835452ed8a1c2ef22d6e30a4795e5417877",
+    "sha": "9ca99835452ed8a1c2ef22d6e30a4795e5417877",
+    "version": "2026.4.1",
+    "cart_version": "2026.4.1-prebuilt.1"
+  },
+  "name": "ScummVM",
+  "author": "ScummVM Team, Libretro Contributors",
+  "license": "GPL-3.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.scummvm"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "ScummVM",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "scummvm",
+  "prebuilt_source_url": "https://github.com/scummvm/scummvm",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#9E6334",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "achievements": false,
+    "bios_optional": [
+      "scummvm/theme/scummremastered.zip",
+      "scummvm/theme/scummmodern.zip",
+      "scummvm/theme/translations.dat",
+      "scummvm/theme/gui-icons.dat",
+      "scummvm/extra/sky.cpt",
+      "scummvm/extra/lure.dat",
+      "scummvm/extra/queen.tbl",
+      "scummvm/extra/kyra.dat",
+      "scummvm/extra/drascula.dat",
+      "scummvm/extra/teenagent.dat",
+      "scummvm/extra/fonts.dat",
+      "scummvm/extra/vkeybd_default.zip",
+      "scummvm/extra/Roland_SC-55.sf2"
+    ],
+    "bios_required": [],
+    "cheats": false,
+    "disc_swap": false,
+    "game_save": "core_files",
+    "netplay": false,
+    "renderer": "software",
+    "rewind": false,
+    "save_states": "none",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/scummvm_libretro.info",
+    "https://github.com/scummvm/scummvm/tree/9ca99835452ed8a1c2ef22d6e30a4795e5417877"
+  ]
+}

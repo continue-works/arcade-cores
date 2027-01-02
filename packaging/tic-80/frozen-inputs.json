@@ -1,0 +1,128 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "prerelease",
+  "publish_enabled": true,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.tic-80",
+      "version": "1.2.25-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "prerelease",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/tic-80/v1.2.25-prebuilt.1/tic-80-1.2.25-prebuilt.1-macos-aarch64.cart",
+      "sha256": "54b467343e87f2d2556b63630ba97d7b8df6c8a92201f213cefdae784289933c",
+      "size_bytes": 2001532,
+      "binary_sha256": "852a098b6f7e50bd7e11afc64cb39d502bbab7ab6dc879b0e44a50cfcbc1ba5e",
+      "resource_version": "1.2.25-snapshot.ae1195a",
+      "binary_origin": {
+        "kind": "libretro-buildbot-snapshot",
+        "url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/tic80_libretro.dylib.zip",
+        "last_modified": "Sat, 02 Jan 2027 07:45:10 GMT",
+        "member": "tic80_libretro.dylib",
+        "archive_sha256": "302317974026206987f24d887086a29b6fdb10d6171645a55e418f08d2203237",
+        "payload_sha256": "852a098b6f7e50bd7e11afc64cb39d502bbab7ab6dc879b0e44a50cfcbc1ba5e",
+        "version": "1.2.25-dev (ae1195a)",
+        "upstream_source_url": "https://github.com/nesbox/TIC-80",
+        "reference_commit": "ae1195a9d0fbda243bf0ebd861d6876d072a979e"
+      }
+    },
+    {
+      "cart_id": "org.continue.core.tic-80",
+      "version": "1.2.25-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "prerelease",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/tic-80/v1.2.25-prebuilt.1/tic-80-1.2.25-prebuilt.1-linux-x86_64.cart",
+      "sha256": "3f24a8bcec83ddbd2e9f29fa97960449f727eb22ec42994c1722c4edc3eb2585",
+      "size_bytes": 2116502,
+      "binary_sha256": "42c4a3b0450f3727a27fa180ec226aa00f05783ce3e2b4d6c40cf8ce44e78366",
+      "resource_version": "1.2.25-snapshot.ae1195a",
+      "binary_origin": {
+        "kind": "libretro-buildbot-snapshot",
+        "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/tic80_libretro.so.zip",
+        "last_modified": "Fri, 01 Jan 2027 07:57:04 GMT",
+        "member": "tic80_libretro.so",
+        "archive_sha256": "1c49c4448d2e7b9cbef0f94a9a046fd7578bd0e0ef2349e5613e602c0fc52bea",
+        "payload_sha256": "42c4a3b0450f3727a27fa180ec226aa00f05783ce3e2b4d6c40cf8ce44e78366",
+        "version": "1.2.50-dev (ae1195a)",
+        "upstream_source_url": "https://github.com/nesbox/TIC-80",
+        "reference_commit": "ae1195a9d0fbda243bf0ebd861d6876d072a979e"
+      }
+    },
+    {
+      "cart_id": "org.continue.core.tic-80",
+      "version": "1.2.25-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "prerelease",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/tic-80/v1.2.25-prebuilt.1/tic-80-1.2.25-prebuilt.1-windows-x86_64.cart",
+      "sha256": "cfeddba5724a495be5c5cb74bf79b74b9d660bdfabcb68abd51ce22aa4b51763",
+      "size_bytes": 2346937,
+      "binary_sha256": "19cd234719bb0ec0244700a64d4604f1ae9849481c6e968009e122b1e7c3d32b",
+      "resource_version": "1.2.25-snapshot.ae1195a",
+      "binary_origin": {
+        "kind": "libretro-buildbot-snapshot",
+        "url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/tic80_libretro.dll.zip",
+        "last_modified": "Sat, 02 Jan 2027 08:00:58 GMT",
+        "member": "tic80_libretro.dll",
+        "archive_sha256": "8b793b584744c3d29c2afbe376f699b54219d520baceed016f0f170629ef4471",
+        "payload_sha256": "19cd234719bb0ec0244700a64d4604f1ae9849481c6e968009e122b1e7c3d32b",
+        "version": "1.2.50-dev (ae1195a)",
+        "upstream_source_url": "https://github.com/nesbox/TIC-80",
+        "reference_commit": "ae1195a9d0fbda243bf0ebd861d6876d072a979e"
+      }
+    },
+    {
+      "cart_id": "org.continue.core.tic-80",
+      "version": "1.2.25-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "prerelease",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/tic-80/v1.2.25-prebuilt.1/tic-80-1.2.25-prebuilt.1-android-aarch64.cart",
+      "sha256": "16e3dddf52e40cb4da9d284d1f437fbd8314a43ee7bf4d3d73ac58ed36fcba97",
+      "size_bytes": 1986138,
+      "binary_sha256": "0437cd9d05897999804d26f9f0f047f61c2a093ffe8458524c104bea6c0e8edb",
+      "resource_version": "1.2.25-snapshot.ae1195a",
+      "binary_origin": {
+        "kind": "libretro-buildbot-snapshot",
+        "url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/tic80_libretro_android.so.zip",
+        "last_modified": "Sat, 02 Jan 2027 08:08:22 GMT",
+        "member": "tic80_libretro_android.so",
+        "archive_sha256": "44b164502b6c5babd07014f6a2d8c8d31a945d199c80c3854dca92cdc8ba5a71",
+        "payload_sha256": "0437cd9d05897999804d26f9f0f047f61c2a093ffe8458524c104bea6c0e8edb",
+        "version": "1.2.50-dev (ae1195a)",
+        "upstream_source_url": "https://github.com/nesbox/TIC-80",
+        "reference_commit": "ae1195a9d0fbda243bf0ebd861d6876d072a979e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.scummvm"
+version = "2026.4.1-prebuilt.1"
+author = "ScummVM Team, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "scummvm", "adventure", "point-and-click"]
+targets = { include = ["platform.scummvm"] }
+description = "经典点击式冒险游戏与 RPG 引擎 ScummVM 的 Libretro 核心，支持 .scummvm 启动文件、鼠标/触控/手柄光标控制与核心按键映射。"
+
+[name]
+en = "ScummVM"
+"zh-CN" = "ScummVM"
+
+[summary]
+en = "Classic point-and-click adventure and RPG engine core with .scummvm launcher files, mouse, touch, and gamepad cursor support."
+"zh-CN" = "经典点击式冒险与 RPG 引擎核心，支持 .scummvm 启动文件与鼠标、触控及手柄光标操控。"
+
+[presentation]
+cover = "media/cover.png"
+icon = "media/icon.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#9E6334"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://www.scummvm.org"
+source = "https://github.com/scummvm/scummvm"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

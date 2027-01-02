@@ -1,0 +1,57 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.easyrpg"
+version = "0.8.2-prebuilt.1"
+author = "EasyRPG Team"
+publisher = "Continue"
+default_locale = "zh-CN"
+tags = ["core", "easyrpg", "rpg-maker", "rm2k", "rm2k3"]
+targets = { include = ["platform.easyrpg"] }
+description = "开源 RPG Maker 2000/2003 与 EasyRPG 游戏引擎核心，无需原机固件即可游玩经典 2D 像素 RPG 作品。"
+
+[name]
+en = "EasyRPG"
+"zh-CN" = "EasyRPG"
+"zh-TW" = "EasyRPG"
+ja = "EasyRPG"
+
+[summary]
+en = "Open-source RPG Maker 2000/2003 and EasyRPG game engine core with software rendering and live debug toggle."
+"zh-CN" = "开源 RPG Maker 2000/2003 与 EasyRPG 引擎核心，支持软件渲染与即时调试模式切换。"
+"zh-TW" = "開源 RPG Maker 2000/2003 與 EasyRPG 引擎核心，支援軟體渲染與即時除錯模式切換。"
+ja = "オープンソースの RPG ツクール 2000/2003・EasyRPG 向けゲームエンジンコア。ソフトウェア描画とデバッグ切替に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+screenshots = [
+  "media/screenshots/testgame-map.png",
+  "media/screenshots/testgame-2000-title.png",
+]
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#4A5D9E"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://easyrpg.org"
+source = "https://github.com/EasyRPG/Player"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "SOURCE.md",
+  "build-report.json",
+]
