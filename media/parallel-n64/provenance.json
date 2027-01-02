@@ -5,9 +5,29 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/parallel-n64",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "dfb70ccae7579dbccf4afc01023d5fc86b9f44a49feeaab6c04b9f5498955952",
+  "cover_sha256": "d94933a4e5393e4f3f6a074562080aae1e81fb86f7d44ab28f2767e01004d35a",
   "icon_sha256": "471123f9903eb0e96725598127225523f9dfd47663034184ca7fd17ee8ae4adb",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/parallel-n64/provenance.json",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/parallel-n64/cover.png",
+    "source_sha256": "dfb70ccae7579dbccf4afc01023d5fc86b9f44a49feeaab6c04b9f5498955952",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "changed_original_pixels": 0,
+    "new_cover": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/cover-samples/parallel-n64-16x10.webp",
+    "cover_sha256": "dc3b50a8c55d09e8bc0bf22a33f91e2c9826222587ce37d0245813ed63e8b126",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }

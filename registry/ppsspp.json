@@ -43,7 +43,7 @@
   "tag_pattern": "^v(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
   "builder": "ppsspp",
   "platforms": [
-    "psp"
+    "platform.psp"
   ],
   "license_files": [
     "LICENSE.TXT"
@@ -75,9 +75,18 @@
     "shell": "#779DAE",
     "inscription": "love-by-author"
   },
-  "source_only_targets": [
-    "macos-aarch64",
-    "windows-x86_64",
-    "linux-x86_64"
+  "source_only_targets": [],
+  "supply_review": {
+    "reviewed_on": "2026-12-15",
+    "reason": "已复核官方桌面包系统依赖与实际 ABI/设置，macOS 实际 Dash 出帧通过；不再强制三端源码构建。Windows 检查环境为 Wine，Linux 为转译容器，均不冒充真实设备全验收。"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms"
   ]
 }

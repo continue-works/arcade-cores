@@ -5,9 +5,29 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/mupen64plus-next",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "f61040d47941577916a561d5f57a9f5c1f368983a93af08a64ec76b432c363d8",
+  "cover_sha256": "454b5da9cb420b4fb55bf86dfa3742ce27578845559046fafbf66e7fe6a3562f",
   "icon_sha256": "471123f9903eb0e96725598127225523f9dfd47663034184ca7fd17ee8ae4adb",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/mupen64plus-next/provenance.json",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/mupen64plus-next/cover.png",
+    "source_sha256": "f61040d47941577916a561d5f57a9f5c1f368983a93af08a64ec76b432c363d8",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "changed_original_pixels": 0,
+    "new_cover": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/cover-samples/mupen64plus-next-16x10.webp",
+    "cover_sha256": "e78659d7a04702b706562dff52201aa4cd0c4687055de8b7a258877906a78200",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }

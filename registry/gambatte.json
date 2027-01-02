@@ -21,8 +21,8 @@
   "license_marker": "Copyright",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "gb",
-    "gbc"
+    "platform.game-boy",
+    "platform.game-boy-color"
   ],
   "license_files": [
     "COPYING"
@@ -37,5 +37,15 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/gambatte-libretro/138bcbbf311300a271896bf93a76370c72cab339/libgambatte/libretro/libretro.cpp"
+  ]
 }

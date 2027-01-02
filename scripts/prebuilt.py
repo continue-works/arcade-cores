@@ -66,6 +66,9 @@ def revision(version):
 
 
 def base_version(value):
+    # PPSSPP 等快照会只返回 Git revision，即使以数字开头也不是版本号。
+    if re.fullmatch(r'[0-9a-f]{7,40}', value, re.I):
+        raise ValueError('上游仅提供源码 revision，数值版本未知')
     found=re.match(r'^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?',value)
     if not found: raise ValueError('无法识别预编译 Core 版本')
     return '.'.join(str(int(x or 0)) for x in found.groups())

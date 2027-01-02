@@ -25,10 +25,15 @@
       "choices": {}
     },
     "fbneo-sample-interpolation": {
-      "choices": {}
+      "choices": {
+        "2-point 1st order": "2 点采样插补",
+        "4-point 3rd order": "4 点采样插补"
+      }
     },
     "fbneo-fm-interpolation": {
-      "choices": {}
+      "choices": {
+        "4-point 3rd order": "4 点采样插补"
+      }
     },
     "fbneo-lowpass-filter": {
       "choices": {}
@@ -40,7 +45,11 @@
       "choices": {}
     },
     "fbneo-lightgun-crosshair-emulation": {
-      "choices": {}
+      "choices": {
+        "hide with lightgun device": "光枪设备时隐藏",
+        "always hide": "始终隐藏",
+        "always show": "始终显示"
+      }
     },
     "fbneo-rumble": {
       "choices": {}
@@ -55,7 +64,10 @@
       "choices": {}
     },
     "fbneo-vertical-mode": {
-      "choices": {}
+      "choices": {
+        "alternate": "替换",
+        "TATE alternate": "TATE 替换"
+      }
     },
     "fbneo-fixed-frameskip": {
       "choices": {}

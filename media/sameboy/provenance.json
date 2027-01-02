@@ -5,9 +5,29 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/sameboy",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "1dad933358712da895b90bb821828fe3aa15b58a670cccea3f8b230dc7056562",
+  "cover_sha256": "e9fa4f5fdc2d17a3860900b239ba8740fadff93763459a87b629bb6a754ef57a",
   "icon_sha256": "cf5081c1166135d6cd49d9ff77f0251275f5cb335067f1fa3d7cd0c000fcece0",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/sameboy/provenance.json",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/sameboy/cover.png",
+    "source_sha256": "1dad933358712da895b90bb821828fe3aa15b58a670cccea3f8b230dc7056562",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "changed_original_pixels": 0,
+    "new_cover": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/cover-samples/sameboy-16x10.webp",
+    "cover_sha256": "f6bdf19048fff0f3f2fa127799bc59021ca4e57ceaef2afd109b2eb1123e9618",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }

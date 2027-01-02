@@ -1061,6 +1061,26 @@
         "8": "8",
         "9": "9"
       }
+    },
+    "ppsspp_depth_raster": {
+      "title": "镜头光晕遮挡",
+      "description": "让物体遮住背后的镜头光晕，适用于通过深度缓冲判断遮挡的游戏。低精度更快；默认按设备选择。",
+      "choices": {
+        "default": "默认",
+        "auto": "自动",
+        "low": "低精度",
+        "off": "关",
+        "always_on": "始终开启"
+      }
+    },
+    "ppsspp_vr_mode": {
+      "title": "VR 模式（Vulkan）",
+      "description": "立体模式显示三维屏幕；沉浸模式使用头部追踪与双眼视野。需要宿主支持立体视图和 Vulkan 多视图，兼容性因游戏而异。",
+      "choices": {
+        "Off": "关",
+        "Stereoscopic": "立体",
+        "Immersive": "沉浸"
+      }
     }
   }
 }

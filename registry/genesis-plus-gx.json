@@ -21,10 +21,10 @@
   "license_marker": "Copyright",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "md",
-    "sms",
-    "gg",
-    "segacd"
+    "platform.sega-mega-drive",
+    "platform.sega-master-system",
+    "platform.game-gear",
+    "platform.sega-cd"
   ],
   "license_files": [
     "LICENSE.txt"
@@ -39,5 +39,18 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "commercial_use": "forbidden",
+  "distribution_channel": "community-review",
+  "distribution_reason": "非商用许可：不随官方商业产品内置，不走官方发布入口；仅保留独立社区非商用分发审核候选。",
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/Genesis-Plus-GX/099c962e7374eb84cae9bba180c9e0e49e767b40/libretro/libretro.c"
+  ]
 }

@@ -23,9 +23,10 @@ class FirstBatchReleaseTests(unittest.TestCase):
     def test_arcade_probe_registers_real_options_using_empty_driver_archive(self):
         root=Path(__file__).resolve().parents[1]
         raw=json.loads((root/'tests/fixtures/core-options/fbneo.json').read_text())
-        def inspect(binary,stage,content):
+        def inspect(binary,stage,content,language=12):
             self.assertEqual(stage,'retro_load_game')
             self.assertEqual(content.name,'sf.zip')
+            self.assertEqual(language,0)
             with zipfile.ZipFile(content) as archive:self.assertEqual(archive.namelist(),[])
             return raw
         with patch.object(settings,'probe',side_effect=inspect):

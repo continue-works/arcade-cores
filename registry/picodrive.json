@@ -21,8 +21,8 @@
   "license_marker": "Redistribution",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "md",
-    "32x"
+    "platform.sega-mega-drive",
+    "platform.sega-32x"
   ],
   "license_files": [
     "COPYING"
@@ -37,5 +37,18 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "commercial_use": "forbidden",
+  "distribution_channel": "community-review",
+  "distribution_reason": "非商用许可：不随官方商业产品内置，不走官方发布入口；仅保留独立社区非商用分发审核候选。",
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/picodrive/1890c2932234c9d30f4cd3851d02228baae8f09e/platform/libretro/libretro.c"
+  ]
 }

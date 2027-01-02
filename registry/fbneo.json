@@ -21,11 +21,11 @@
   "license_marker": "You may freely use",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "cps1",
-    "cps2",
-    "cps3",
-    "pgm",
-    "neogeo"
+    "platform.cps1",
+    "platform.cps2",
+    "platform.cps3",
+    "platform.igs-pgm",
+    "platform.neo-geo"
   ],
   "release_notes": "修正支持平台声明：分别登记 CPS1、CPS2、CPS3、IGS PGM 和 Neo Geo AES/MVS，移除泛 Arcade 平台。核心二进制与设置保持不变；各游戏仍需匹配本核心版本的 ROM 集。",
   "license_files": [
@@ -45,5 +45,18 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "commercial_use": "forbidden",
+  "distribution_channel": "community-review",
+  "distribution_reason": "非商用许可：不随官方商业产品内置，不走官方发布入口；仅保留独立社区非商用分发审核候选。",
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/FBNeo/c04f5f536a46cd19e5e327d105ed96e9f54d6b6d/src/burner/libretro/libretro.cpp"
+  ]
 }

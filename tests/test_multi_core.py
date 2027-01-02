@@ -14,8 +14,8 @@ class MultiCoreTests(unittest.TestCase):
     def test_arcade_packages_declare_concrete_platforms_and_version_changes(self):
         import struct, zipfile
         expected = {
-            'fbneo': ['cps1', 'cps2', 'cps3', 'pgm', 'neogeo'],
-            'mame-2003-plus': ['cps1', 'cps2', 'cps3', 'pgm', 'neogeo'],
+            'fbneo': ['platform.cps1', 'platform.cps2', 'platform.cps3', 'platform.igs-pgm', 'platform.neo-geo'],
+            'mame-2003-plus': ['platform.cps1', 'platform.cps2', 'platform.cps3', 'platform.igs-pgm', 'platform.neo-geo'],
         }
         for slug, platforms in expected.items():
             with self.subTest(core=slug), tempfile.TemporaryDirectory() as directory:
@@ -33,7 +33,10 @@ class MultiCoreTests(unittest.TestCase):
                     resource = core.tomllib.loads(archive.read(f'cores/{slug}/continue.toml').decode())
                     self.assertEqual(resource['core']['platforms'], platforms)
                     manifest = core.tomllib.loads(archive.read('cartfile.toml').decode())
-                    self.assertEqual(manifest['tags'], ['core'] + platforms)
+                    self.assertEqual(manifest["targets"]["include"], platforms)
+                    self.assertEqual(manifest['tags'], ['core'] + [p.replace('.', '-') for p in platforms])
+                    for tag in manifest['tags']:
+                        self.assertRegex(tag, r'^[a-z0-9-]{1,48}$')
                     self.assertNotIn('ARCADE', archive.read('README.md').decode())
                     self.assertIn('CPS1', archive.read('RELEASE_NOTES.md').decode())
 
@@ -161,7 +164,8 @@ class RuntimePackageTests(unittest.TestCase):
                     manifest=core.tomllib.loads(z.read('cartfile.toml').decode())
                     self.assertEqual(manifest['name']['en'], registry['name'])
                     self.assertNotIn('mGBA', z.read('README.md').decode())
-                    self.assertEqual(manifest['tags'], ['core']+registry['platforms'])
+                    self.assertEqual(manifest["targets"]["include"], registry['platforms'])
+                    self.assertEqual(manifest['tags'], ['core'] + [p.replace('.', '-') for p in registry['platforms']])
                     self.assertIn(registry['name'],z.read('CREDITS.md').decode())
                     self.assertEqual(manifest['presentation']['cover'],'media/cover.png')
                     self.assertEqual(z.read('media/cover.png'),(core.ROOT/'media'/slug/'cover.png').read_bytes())

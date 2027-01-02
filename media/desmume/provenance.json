@@ -5,9 +5,29 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/desmume",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "cfdaea60eb88f4f29915131da849b21ff401b219a9cabea61a2e3eb4b963cf07",
+  "cover_sha256": "c878fecf3ead293b6ff21d4e531cc4da33c3771a302b6d6a173693fae8c0abc0",
   "icon_sha256": "e25c7f56675cf4a1d14b0e348e317dd024eb28e2aaa5b354312b7faeaf0d8e49",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/desmume/provenance.json",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/desmume/cover.png",
+    "source_sha256": "cfdaea60eb88f4f29915131da849b21ff401b219a9cabea61a2e3eb4b963cf07",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "changed_original_pixels": 0,
+    "new_cover": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/cover-samples/desmume-16x10.webp",
+    "cover_sha256": "58182b1c2c74013173057277bbfcde7aceaafab2c6b882218df6765e451f07a9",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }

@@ -26,13 +26,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import prebuilt
+import core_capabilities
 CORE = 'mgba'
 REGISTRY = json.loads((ROOT / 'registry/mgba.json').read_text(encoding='utf-8'))
 TARGETS = REGISTRY['targets']
 CART_ID = 'org.continue.core.mgba'
 RESOURCE_ID = 'org.continue.resource.core.mgba'
 STABLE = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
-RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
+RECIPE_FILES = ('platform-labels.json', 'scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'scripts/core_capabilities.py', 'registry/mgba.json', 'mise.toml', '.github/workflows/release.yml', 'media/mgba/cover.png', 'media/mgba/icon.png', 'media/mgba/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings/mgba').rglob('*.json')))
 SEMVER = re.compile(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$')
 
 class ReleaseError(Exception):
@@ -53,7 +54,7 @@ def select_core(name):
     CART_ID = 'org.continue.core.' + name
     RESOURCE_ID = 'org.continue.resource.core.' + name
     STABLE = re.compile(REGISTRY.get('tag_pattern', r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'))
-    RECIPE_FILES = ('scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
+    RECIPE_FILES = ('platform-labels.json', 'scripts/core_release.py', 'scripts/build_recipes.py', 'scripts/prebuilt.py', 'scripts/core_settings.py', 'scripts/core_capabilities.py', f'registry/{name}.json', 'mise.toml', '.github/workflows/release.yml', f'media/{name}/cover.png', f'media/{name}/icon.png', f'media/{name}/provenance.json') + tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT/'settings'/name).rglob('*.json')))
 
 
 def source_version(tag):
@@ -391,6 +392,25 @@ def binary_target(data):
 def extension(target):
     return { 'macos': 'dylib', 'linux': 'so', 'windows': 'dll'}[target.split('-')[0]]
 
+def validate_new_cover(folder):
+    folder = Path(folder)
+    path = folder/'cover.png'
+    require(path.is_file(), f'新包需要已授权 16:10 封面：{path}')
+    cover = path.read_bytes()
+    require(cover[:8] == b'\x89PNG\r\n\x1a\n' and len(cover) >= 24, f'新包封面必须为 PNG：{path}')
+    width, height = struct.unpack('>II', cover[16:24])
+    require(width > 0 and height > 0 and width * 10 == height * 16,
+            f'新包需要严格 16:10 已授权封面，请提供 {path}；不自动采用外部覆盖图')
+    provenance_path = folder/'provenance.json'
+    require(provenance_path.is_file(), f'缺少封面授权来源：{provenance_path}')
+    provenance = provenance_path.read_bytes()
+    origin = json.loads(provenance)
+    require(origin.get('public_distribution') == 'authorized', f'封面尚未获得分发授权：{path}')
+    require(origin.get('cover_sha256') == digest(cover), f'封面来源摘要不符：{path}')
+    icon = (folder/'icon.png').read_bytes()
+    require(origin.get('icon_sha256') == digest(icon), f'图标来源摘要不符：{folder / "icon.png"}')
+    return {'media/cover.png': cover, 'media/icon.png': icon, 'media/provenance.json': provenance}
+
 def package(lock, target, binary, license_path, evidence, output, runtime_files=None, settings=None):
     validate_lock(lock)
     require(target in TARGETS, '未知目标')
@@ -403,10 +423,15 @@ def package(lock, target, binary, license_path, evidence, output, runtime_files=
     entry = f'targets/{target}/{CORE}.{extension(target)}'
     author = REGISTRY.get('author', 'mGBA Contributors')
     license_id = REGISTRY.get('license', 'MPL-2.0')
-    platforms = REGISTRY.get('platforms', ['gba','gbc','gb'])
+    platforms = REGISTRY['platforms']
+    labels = json.loads((ROOT / 'platform-labels.json').read_text())
+    # Cart 标签只接受连字符，完整机种 ID 原样保留在 core.platforms。
+    tags = ['core'] + [p.replace('.', '-') for p in platforms]
     description=('由 Continue 封装的上游预编译快照 Libretro Core。'
                  if evidence.get('binary_origin') else '由 Continue 从正式源码构建的 Libretro Core。')
-    manifest = f'''schema = "continue.cartfile.v1"
+    manifest = f'''schema = "continue.cartfile.v2"
+tags = {json.dumps(tags)}
+targets = {{ include = {json.dumps(platforms)} }}
 id = "{CART_ID}"
 name = "{core_name()} Core"
 version = "{lock['cart_version']}"
@@ -428,14 +453,15 @@ version = "{lock['cart_version']}"
 author = "{author}"
 publisher = "Continue"
 default_locale = "en"
-tags = {json.dumps(["core"] + platforms)}
-description = "{core_name()} 模拟核心，支持 {" / ".join(p.upper() for p in platforms)}，并提供核心设置。"
+targets = {{ include = {json.dumps(platforms)} }}
+tags = {json.dumps(tags)}
+description = "{core_name()} 模拟核心，支持 {" / ".join(labels[p] for p in platforms)}，并提供核心设置。"
 [name]
 en = "{core_name()}"
 "zh-CN" = "{core_name()} 模拟核心"
 [summary]
-en = "Play {" / ".join(p.upper() for p in platforms)} games with configurable {core_name()} core options."
-"zh-CN" = "用于游玩 {" / ".join(p.upper() for p in platforms)} 游戏，安装后可在卡带配置中调整核心选项。"
+en = "Play {" / ".join(labels[p] for p in platforms)} games with configurable {core_name()} core options."
+"zh-CN" = "用于游玩 {" / ".join(labels[p] for p in platforms)} 游戏，安装后可在卡带配置中调整核心选项。"
 [artifact]
 format = "cart.zip.v1"
 [artifact.target]
@@ -448,14 +474,8 @@ paths = ["cores/", "media/", "LICENSE", "SOURCE.md", "build-report.json", "READM
     manifest += 'label = "media/cover.png"\n'
     for key,value in REGISTRY.get('presentation',{}).items():
         manifest += key+' = '+json.dumps(value,ensure_ascii=False)+'\n'
-    cover = (ROOT/'media'/CORE/'cover.png').read_bytes()
-    require(cover[:8] == b'\x89PNG\r\n\x1a\n' and len(cover) >= 24, '封面必须为 PNG')
-    width, height = struct.unpack('>II', cover[16:24])
-    require(width > 0 and height > 0 and width == height * 2, '封面必须为 2:1')
-    provenance = (ROOT/'media'/CORE/'provenance.json').read_bytes()
-    require(json.loads(provenance)['cover_sha256'] == digest(cover), '封面来源摘要不符')
-    icon = (ROOT/'media'/CORE/'icon.png').read_bytes()
-    media_files = {'media/cover.png': cover, 'media/icon.png': icon, 'media/provenance.json': provenance}
+    media_files = validate_new_cover(ROOT/'media'/CORE)
+    provenance = media_files['media/provenance.json']
     resource = f'''schema = "continue.resource.v1"
 type = "core"
 id = "{RESOURCE_ID}"
@@ -488,13 +508,17 @@ platforms = {json.dumps(platforms)}
         require(settings.get('schema') == 'continue.settings.v1', '设置描述 schema 不受支持')
         settings_body = (json.dumps(settings, ensure_ascii=False, indent=2) + '\n').encode()
         settings_files[prefix+'settings.json'] = settings_body
-        platform_names = ' / '.join(p.upper() for p in platforms)
+        platform_names = ' / '.join(labels[p] for p in platforms)
         credit = json.loads(provenance)
         settings_files['LICENSE.txt'] = Path(license_path).read_bytes()
         settings_files['RELEASE_NOTES.md'] = (REGISTRY.get('release_notes', '包含自动提取并合并分组与多语言资料的核心设置，保存后下次启动生效；封面与来源记录随卡带提供。') + '\n').encode()
         resource += 'settings = "settings.json"\nsettings_binary_sha256 = "' + digest(data) + '"\n'
         evidence['settings'] = {'path': prefix+'settings.json', 'sha256': digest(settings_body),
                                 'probe_stage': REGISTRY.get('settings_probe_stage','retro_set_environment')}
+    capabilities = core_capabilities.validate(dict(REGISTRY['capabilities']))
+    capabilities.update(REGISTRY.get('capability_targets', {}).get(target, {}))
+    resource = core_capabilities.apply(resource, capabilities)
+    evidence['capabilities'] = {'declaration': capabilities, 'binary_sha256': digest(data)}
     source = lock['source']
     source_text = f'''# {core_name()} 对应源码与许可
 
@@ -532,19 +556,32 @@ https://github.com/{source['repo']}/tree/{source['sha']} （{source['tag']}）
     files = {'cartfile.toml':manifest.encode(), prefix+'continue.toml':resource.encode(), prefix+entry:data,
              'LICENSE':Path(license_path).read_bytes(), 'SOURCE.md':source_text.encode(),
              'build-report.json':(json.dumps(build_report,indent=2,ensure_ascii=False)+'\n').encode(), **runtime_files, **settings_files, **media_files}
-    platform_names = ' / '.join(p.upper() for p in platforms)
+    platform_names = ' / '.join(labels[p] for p in platforms)
     usage = '安装后在「我的卡带 → 配置」调整选项并保存，下次启动生效。' if settings is not None else '选择支持的游戏并使用此核心启动。'
     files['README.md'] = (f'# {core_name()}\n\n支持 {platform_names}。{usage}\n\n游戏文件与原机 BIOS 不随包提供；部分玩法需自行配置固件。\n').encode()
     credit = json.loads(provenance)
     files['CREDITS.md'] = (f'# 来源与署名\n\n{author}。由 Continue 封装。\n\n上游：https://github.com/{source["repo"]} 。精确来源与修改记录见 SOURCE.md，许可全文及第三方声明见 LICENSE。\n\n封面与图标：{credit["author"]}；来源：{credit["upstream_url"]}。{credit["license_status"]}\n').encode()
     path = output / filename
     require(not path.exists(), '拒绝覆盖本地已有 Cart；请使用新的输出目录')
-    with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
-        for name,content in sorted(files.items()):
-            info = zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info,content)
+    tool = os.environ.get('CONTINUE_CART_BIN')
+    if tool:
+        with tempfile.TemporaryDirectory(dir=output) as directory:
+            staging = Path(directory)
+            for name, content in files.items():
+                file = staging/name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(content)
+            run([tool, 'inspect', staging])
+            run([tool, 'pack', staging, '--out', path])
+        run([tool, 'verify', path])
+        run([tool, 'verify-core', path])
+    else:
+        with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+            for name,content in sorted(files.items()):
+                info = zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info,content)
     report = {**build_report,'file':filename,'sha256':sha256(path),'size_bytes':path.stat().st_size}
     verify_package(path,report,lock)
     write_json(output/f'{target}.report.json',report)
@@ -566,7 +603,15 @@ def verify_package(path, report, lock):
         require(all(not n.startswith('/') and '..' not in n.split('/') and '\\' not in n for n in names),'ZIP 路径不安全')
         manifest=tomllib.loads(archive.read('cartfile.toml').decode())
         resource=tomllib.loads(archive.read(prefix+'continue.toml').decode())
-        require(manifest['schema']==('continue.cartfile.v2' if 'settings' in report['evidence'] else 'continue.cartfile.v1') and manifest['id']==CART_ID and manifest['version']==lock['cart_version'],'Cart 身份不符')
+        if 'scripts/core_capabilities.py' in lock['recipe']['files'] or 'capabilities' in report['evidence']:
+            expected_caps = {**REGISTRY['capabilities'], **REGISTRY.get('capability_targets', {}).get(target, {})}
+            require(resource['core'].get('capabilities') == expected_caps, '核心能力与配方不符')
+            require(report['evidence'].get('capabilities') == {'declaration': expected_caps, 'binary_sha256': report['binary_sha256']}, '核心能力与二进制不符')
+        if 'targets' in manifest:
+            require(manifest['schema']=='continue.cartfile.v2' and manifest['targets']=={'include':REGISTRY['platforms']},'推荐平台与配方不符')
+        else:
+            require(manifest['schema']==('continue.cartfile.v2' if 'settings' in report['evidence'] else 'continue.cartfile.v1'),'历史 Cart 格式不符')
+        require(manifest['id']==CART_ID and manifest['version']==lock['cart_version'],'Cart 身份不符')
         require(manifest['artifact']=={'format':'cart.zip.v1','target':{'os':system,'arch':arch}},'Cart 目标不符')
         require(resource['schema']=='continue.resource.v1' and resource['type']=='core' and resource['id']==RESOURCE_ID and resource['version']==report['evidence'].get('resource_version',lock['source']['version']),'资源身份不符')
         entry=f'targets/{target}/{CORE}.{extension(target)}'
@@ -840,6 +885,7 @@ def validate_publication(existing, expected):
     return sorted(set(expected) - {a['name'] for a in assets})
 
 def publish(directory):
+    require(REGISTRY.get('commercial_use') != 'forbidden', '非商用 Core 不得经官方发布入口发布；仅保留社区审核候选')
     directory = Path(directory)
     summary = verify_release(directory)
     lock = summary['lock']

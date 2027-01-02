@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "swanstation",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/swanstation",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "1bc394a823072100e0abc38a08af43bdfe20e269f440b2a4eca1063aa0670666",
+  "icon_sha256": "919d643f2576ff608762591f745813763c1c803d9b73ded533ce2ba45922d610",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

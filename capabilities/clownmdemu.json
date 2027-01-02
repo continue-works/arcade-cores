@@ -1,0 +1,11 @@
+{
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "https://github.com/Clownacy/clownmdemu-libretro/tree/a4e557c73258e890fd94542d88c6249d8d98ed75"
+  ]
+}

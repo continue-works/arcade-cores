@@ -21,7 +21,7 @@
   "license_marker": "Copyright",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "nds"
+    "platform.nintendo-ds"
   ],
   "license_files": [
     "LICENSE"
@@ -37,5 +37,46 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe",
+    "screens": "stacked",
+    "bottom_touch": true,
+    "bios_optional": [
+      "bios7.bin",
+      "bios9.bin",
+      "firmware.bin"
+    ]
+  },
+  "capability_targets": {
+    "android-aarch64": {
+      "save_states": "persistent",
+      "game_save": "sram",
+      "screens": "stacked",
+      "bottom_touch": true,
+      "renderer": "software",
+      "rewind": true,
+      "fast_forward": true,
+      "cheats": true,
+      "disc_swap": false,
+      "achievements": true,
+      "netplay": true,
+      "microphone": true,
+      "gyroscope": true,
+      "camera": false,
+      "bios_required": [],
+      "bios_optional": [
+        "bios7.bin",
+        "bios9.bin",
+        "firmware.bin"
+      ]
+    }
+  },
+  "capability_sources": [
+    "platforms",
+    "tests/fixtures/core-options/melonds-ds.json",
+    "https://github.com/JesseTG/melonds-ds/tree/f394adbacb5722ee97c1b37c8064da9a25818310"
+  ]
 }

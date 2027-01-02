@@ -21,7 +21,7 @@
   "license_marker": "Copyright",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "n64"
+    "platform.nintendo-64"
   ],
   "license_files": [
     "LICENSE"
@@ -36,5 +36,14 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms"
+  ]
 }

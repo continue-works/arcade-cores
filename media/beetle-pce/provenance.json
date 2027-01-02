@@ -5,9 +5,29 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/beetle-pce",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "74898c7ad0cd2d387072dd05c3c35890d5868857f20b9e99402775712916a316",
+  "cover_sha256": "11804c758f91fca686ab2f26d360a4462658b8d87508d8f784d196235e0bd8d7",
   "icon_sha256": "623ef31d244b64e84f0eddde03d1d53230fff0efe3a08f004764b01fda7620fd",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/beetle-pce/provenance.json",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/beetle-pce/cover.png",
+    "source_sha256": "74898c7ad0cd2d387072dd05c3c35890d5868857f20b9e99402775712916a316",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "changed_original_pixels": 0,
+    "new_cover": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/cover-samples/beetle-pce-16x10.webp",
+    "cover_sha256": "b18654c5efb1b3331e4ca67c4db1d8d75bdaeadfba69458fe966f7f0fe615c47",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }

@@ -1,0 +1,13 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "nestopia",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/nestopia",
+  "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "b3e3150854e07e08ededdff8c4adcc4b347499960c8961454356a4f164c14f0a",
+  "icon_sha256": "e4dce0d297e409a7ef17ee1660fe073770fad766502f005aab474ed665e966d5",
+  "width": 1200,
+  "height": 600,
+  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+}

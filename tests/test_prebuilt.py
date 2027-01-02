@@ -13,6 +13,9 @@ if SCRIPT.exists():
  spec=importlib.util.spec_from_file_location('prebuilt',SCRIPT);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 class HybridTests(unittest.TestCase):
+ def test_digit_prefixed_git_revision_is_not_a_numeric_release(self):
+  self.assertEqual(module.resource_version('135de238'),'0.0.0-snapshot.135de238')
+
  def test_non_numeric_upstream_version_is_marked_unknown_snapshot(self):
   self.assertEqual(module.resource_version('git 95b4d79'),'0.0.0-snapshot.95b4d79')
 

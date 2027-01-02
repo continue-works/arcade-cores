@@ -388,6 +388,12 @@
     },
     "ppsspp_pro_ad_hoc_server_address12": {
       "group": "network"
+    },
+    "ppsspp_depth_raster": {
+      "group": "video"
+    },
+    "ppsspp_vr_mode": {
+      "group": "video"
     }
   }
 }

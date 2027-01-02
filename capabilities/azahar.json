@@ -1,0 +1,34 @@
+{
+  "capabilities": {
+    "screens": "centered3ds",
+    "bottom_touch": true,
+    "bios_required": [],
+    "bios_optional": [],
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe"
+  },
+  "capability_targets": {
+    "android-aarch64": {
+      "save_states": "persistent",
+      "game_save": "core_files",
+      "screens": "centered3ds",
+      "bottom_touch": true,
+      "renderer": "vulkan",
+      "rewind": false,
+      "fast_forward": true,
+      "cheats": false,
+      "disc_swap": false,
+      "achievements": false,
+      "netplay": false,
+      "microphone": true,
+      "gyroscope": true,
+      "camera": false,
+      "bios_required": [],
+      "bios_optional": []
+    }
+  },
+  "capability_sources": [
+    "https://github.com/azahar-emu/azahar/tree/5f885223e336d9059835cc37255a3999f7dcb042"
+  ]
+}

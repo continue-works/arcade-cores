@@ -5,7 +5,7 @@ on:
       core:
         description: 已登记 Core
         type: choice
-        options: [beetle-pce, beetle-psx-hw, bsnes, desmume, fbneo, fceumm, gambatte, genesis-plus-gx, mame-2003-plus, melonds-ds, mesen, mgba, mupen64plus-next, nestopia, parallel-n64, pcsx-rearmed, picodrive, ppsspp, sameboy, snes9x, swanstation]
+        options: [beetle-pce, beetle-psx-hw, bsnes, desmume, fceumm, gambatte, melonds-ds, mesen, mgba, mupen64plus-next, nestopia, parallel-n64, pcsx-rearmed, ppsspp, sameboy, swanstation]
         default: mgba
       supply:
         description: 二进制供应方式

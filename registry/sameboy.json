@@ -5,6 +5,10 @@
     "windows-x86_64",
     "linux-x86_64"
   ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
   "recipe_revision": 1,
   "cmake_options": {},
   "upstream_repo": "LIJI32/SameBoy",
@@ -21,8 +25,8 @@
   "license_marker": "Copyright",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "gb",
-    "gbc"
+    "platform.game-boy",
+    "platform.game-boy-color"
   ],
   "license_files": [
     "LICENSE"
@@ -37,5 +41,15 @@
     "shell_model": "CONTINUE-CART-006",
     "shell": "#8D91A3",
     "inscription": "love-by-author"
-  }
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/LIJI32/SameBoy/90e2899574b7b63c59dce8a7276783426d52a068/libretro/libretro.c"
+  ]
 }

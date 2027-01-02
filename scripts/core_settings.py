@@ -72,6 +72,8 @@ def description_v1(definitions, local=None):
     translations = {text(item.key): item for item in table(local)}
     for item in table(definitions):
         key = text(item.key)
+        if isinstance(item, DefinitionV2) and item.default_value is None:
+            continue
         choices = []
         for value in item.values:
             if not value.value:
@@ -82,7 +84,7 @@ def description_v1(definitions, local=None):
         setting = {'id': key, 'group': text(getattr(item, 'category_key', None)) or None,
                    'type': 'choice', 'title': {'en': text(item.desc) or key},
                    'description': {'en': text(item.info)} if item.info else {},
-                   'default': text(item.default_value) if item.default_value else choices[0]['value'],
+                   'default': text(item.default_value) if item.default_value is not None else choices[0]['value'],
                    'choices': choices}
         translated = translations.get(key)
         if translated:
@@ -244,10 +246,12 @@ def generate(binary, core, content=None):
         raise ValueError(f'{core} 的选项随内容延迟注册，需要通过 --content 提供已授权测试内容；不生成假空设置')
     profile = json.loads((directory / 'options.json').read_text(encoding='utf-8'))
     locales = {path.stem: json.loads(path.read_text(encoding='utf-8')) for path in sorted((directory / 'locales').glob('*.json'))}
-    return curate(probe(binary, stage=registry.get('settings_probe_stage','retro_set_environment'),content=content), profile, locales)
+    raw = probe(binary, stage=registry.get('settings_probe_stage', 'retro_set_environment'),
+                content=content, language=0 if core == 'fbneo' else 12)
+    return curate(raw, profile, locales)
 
 
-def probe(binary, stage='retro_set_environment',content=None):
+def probe(binary, stage='retro_set_environment',content=None,language=12):
     library = c.CDLL(str(Path(binary).resolve()))
     library.retro_api_version.restype = c.c_uint
     if library.retro_api_version() != 1:
@@ -278,8 +282,8 @@ def probe(binary, stage='retro_set_environment',content=None):
             if command == 52:  # GET_CORE_OPTIONS_VERSION
                 c.cast(data, c.POINTER(c.c_uint))[0] = 2
                 return True
-            if command == 39:  # GET_LANGUAGE: 简体中文
-                c.cast(data, c.POINTER(c.c_uint))[0] = 12
+            if command == 39:
+                c.cast(data, c.POINTER(c.c_uint))[0] = language
                 return True
             if command == 67:  # SET_CORE_OPTIONS_V2
                 collected.append(description(c.cast(data, c.POINTER(OptionsV2)).contents))

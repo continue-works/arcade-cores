@@ -23,7 +23,7 @@
   "license_marker": "Copyright",
   "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
   "platforms": [
-    "psx"
+    "platform.playstation"
   ],
   "license_files": [
     "LICENSE"
@@ -46,5 +46,17 @@
     "CMakeLists.txt",
     "LICENSE",
     "src/libretro/CMakeLists.txt"
+  ],
+  "source_build_reasons": {
+    "windows-x86_64": "2026-12-15 官方预编译 DLL 仍导入 MSVCP140.dll、VCRUNTIME140.dll、VCRUNTIME140_1.dll；现行发行仅允许系统依赖，保留静态 CRT 源码构建。"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "renderer": "probe",
+    "screens": "single"
+  },
+  "capability_sources": [
+    "platforms"
   ]
 }

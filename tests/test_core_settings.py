@@ -60,7 +60,9 @@ class CoreSettingsTests(unittest.TestCase):
                 profile=json.loads((directory/'options.json').read_text())
                 locales={path.stem:json.loads(path.read_text()) for path in (directory/'locales').glob('*.json')}
                 result,report=s.curate(raw,profile,locales)
-                self.assertEqual(report,{'unmappedOptions':[],'absentOptions':[],'absentChoices':{},'missingTranslations':{'en':[],'zh-CN':[]}})
+                # 历史 PPSSPP fixture 不含新快照增加的两个选项。
+                absent = ['ppsspp_depth_raster', 'ppsspp_vr_mode'] if core == 'ppsspp' else []
+                self.assertEqual(report,{'unmappedOptions':[],'absentOptions':absent,'absentChoices':{},'missingTranslations':{'en':[],'zh-CN':[]}})
                 before={x['id']:(x['default'],[c['value'] for c in x['choices']]) for x in raw['settings']}
                 after={x['id']:(x['default'],[c['value'] for c in x['choices']]) for x in result['settings']}
                 self.assertEqual(before,after)

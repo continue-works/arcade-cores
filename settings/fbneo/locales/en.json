@@ -193,8 +193,8 @@
       "description": "设置采样插补, 可能会影响性能",
       "choices": {
         "disabled": "disabled",
-        "2 点采样插补": "2 点采样插补",
-        "4 点采样插补": "4 点采样插补"
+        "2-point 1st order": "2-point 1st order",
+        "4-point 3rd order": "4-point 3rd order"
       }
     },
     "fbneo-fm-interpolation": {
@@ -202,7 +202,7 @@
       "description": "配置 FM 插补, 可能会影响性能",
       "choices": {
         "disabled": "disabled",
-        "4 点采样插补": "4 点采样插补"
+        "4-point 3rd order": "4-point 3rd order"
       }
     },
     "fbneo-lowpass-filter": {
@@ -352,9 +352,9 @@
       "title": "十字准心",
       "description": "更改十字准心",
       "choices": {
-        "光枪设备时隐藏": "光枪设备时隐藏",
-        "始终隐藏": "始终隐藏",
-        "始终显示": "始终显示"
+        "hide with lightgun device": "hide with lightgun device",
+        "always hide": "always hide",
+        "always show": "always show"
       }
     },
     "fbneo-rumble": {
@@ -403,9 +403,9 @@
       "choices": {
         "disabled": "disabled",
         "enabled": "enabled",
-        "替换": "替换",
         "TATE": "TATE",
-        "TATE 替换": "TATE 替换"
+        "alternate": "alternate",
+        "TATE alternate": "TATE alternate"
       }
     },
     "fbneo-fixed-frameskip": {

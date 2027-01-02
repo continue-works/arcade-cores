@@ -5,9 +5,29 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/swanstation",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "1bc394a823072100e0abc38a08af43bdfe20e269f440b2a4eca1063aa0670666",
+  "cover_sha256": "dd09427b1df1a612103dc4909cc69160755b4e08e751e111522afb6ca2a6ac9c",
   "icon_sha256": "919d643f2576ff608762591f745813763c1c803d9b73ded533ce2ba45922d610",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/swanstation/provenance.json",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/swanstation/cover.png",
+    "source_sha256": "1bc394a823072100e0abc38a08af43bdfe20e269f440b2a4eca1063aa0670666",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "changed_original_pixels": 0,
+    "new_cover": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/cover-samples/swanstation-16x10.webp",
+    "cover_sha256": "61b181f5aedb44feba62b7590e92c8076004993d076156ee72f0f5e2b22aedb5",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }

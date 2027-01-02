@@ -5,9 +5,27 @@
   "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/picodrive",
   "license_status": "Continue 原创排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo 或照片。",
   "public_distribution": "authorized",
-  "cover_sha256": "4a2b9a6154cf594e049b749304a1a90619c4c3799e66c426c785d4699d0efe3f",
+  "cover_sha256": "d321b252d499027b027dc8182ab978ac67427127f89113f2491a12007ab3096b",
   "icon_sha256": "1e20544e85aa715e95ddc337edfbed4fd1ba180a6461eaaf494a2edded78a0e0",
-  "width": 1200,
-  "height": 600,
-  "preparation": "原创几何卡带图形和产品文字；系统字体仅用于文字栅格化，不分发字体文件。"
+  "width": 1280,
+  "height": 800,
+  "preparation": "16:10 original-framing migration; no legacy published Cart bytes modified.",
+  "migration": {
+    "mode": "preserved-pixel-frame-match",
+    "source": "/Volumes/GM9000/Continue/repos/cores/media/picodrive/cover-legacy-1200x600.png",
+    "source_sha256": "4a2b9a6154cf594e049b749304a1a90619c4c3799e66c426c785d4699d0efe3f",
+    "basis": "/Volumes/GM9000/Continue/repos/cores/media/picodrive/provenance-legacy-1200x600.json",
+    "original_bounds": [
+      40,
+      100,
+      1200,
+      600
+    ],
+    "pixels": [
+      1280,
+      800
+    ],
+    "changed_original_pixels": 0
+  },
+  "previous_provenance": "provenance-legacy-1200x600.json"
 }
