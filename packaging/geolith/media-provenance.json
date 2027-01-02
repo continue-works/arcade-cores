@@ -1,0 +1,13 @@
+{
+  "core": "geolith",
+  "source_cart_sha256": "3ee00c019004de98cf85c3f76e23e2a29933c61546100df7dcfcc26c15699c1e",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "fde0b65d9631b533dfb9c96d396ea6504556766297208a4dfd487dd786ac3b7f",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "fde0b65d9631b533dfb9c96d396ea6504556766297208a4dfd487dd786ac3b7f",
+    "media/icon.png": "947c5b02ab8acc10561f4bbeecc8e0ff1f71088087e83302c826f677db316a6c",
+    "media/label.png": "fde0b65d9631b533dfb9c96d396ea6504556766297208a4dfd487dd786ac3b7f",
+    "media/provenance.json": "e0a0f9a1a5e0bba1bbbe829a5cb03eff69a45fe6ed4342100391fd6b57082b22"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": {
+    "en": "Beetle Saturn",
+    "zh-CN": "Beetle Saturn",
+    "zh-TW": "Beetle Saturn",
+    "ja": "Beetle Saturn"
+  },
+  "summary": {
+    "en": "High-accuracy software-rendered Sega Saturn emulator core with disc swapping, expansion cartridge support, and configurable options.",
+    "zh-CN": "高精度软件渲染 Sega Saturn 模拟核心，支持多盘切换、扩展卡带模拟与核心设置。",
+    "zh-TW": "高精度軟體渲染 Sega Saturn 模擬核心，支援多碟切換、擴充卡匣模擬與核心設定。",
+    "ja": "高精度なソフトウェア描画のセガサターン向けエミュレーターコア。ディスク交換・拡張カートリッジ・コア設定に対応。"
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "saturn",
+    "sega-saturn"
+  ],
+  "description": "基于 Mednafen 的高精度 Sega Saturn 软件渲染模拟核心，支持多盘切换、外置扩展卡带模拟与核心设置。",
+  "publisher": "Continue"
+}

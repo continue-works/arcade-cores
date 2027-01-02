@@ -1,0 +1,55 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/beetle-vb-libretro",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:3d8052cfee21bf3987545edc684c37f150155d4f",
+    "sha": "3d8052cfee21bf3987545edc684c37f150155d4f",
+    "version": "1.31.0",
+    "cart_version": "1.31.0-prebuilt.1"
+  },
+  "name": "Beetle VB",
+  "author": "Mednafen Team, Libretro Contributors",
+  "license": "GPL-2.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.virtual-boy"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "Beetle VB",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "mednafen_vb",
+  "prebuilt_source_url": "https://github.com/libretro/beetle-vb-libretro",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#C93842",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "probe"
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mednafen_vb_libretro.info",
+    "https://github.com/libretro/beetle-vb-libretro/tree/3d8052cfee21bf3987545edc684c37f150155d4f"
+  ]
+}

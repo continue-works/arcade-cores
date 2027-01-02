@@ -1,0 +1,750 @@
+{
+  "groups": {
+    "system": {
+      "title": "システム・ストレージ",
+      "description": "PC-98 機種、CPU アーキテクチャとクロック、メモリ容量、FDD・HDD・CD-ROM 動作を設定します。"
+    },
+    "video": {
+      "title": "映像・表示",
+      "description": "グラフィック表示コントローラ（GDC）、スキップライン、リアルパレット、モノクロ液晶、ビデオフィルターを調整します。"
+    },
+    "audio": {
+      "title": "サウンド・ミキサー",
+      "description": "PC-98 サウンドボードや FM 音源エンジンを選択し、各チャンネル音量・FDD シーク音・ビープ音を調整します。"
+    },
+    "expansion": {
+      "title": "ウィンドウアクセラレータ・PCI",
+      "description": "PC-9821 向けウィンドウアクセラレータ（WAB）、PEGC プレーンモード、PCI バス機能を設定します。"
+    },
+    "input": {
+      "title": "キーボード・マウス・ゲームパッド",
+      "description": "PC-98 キーボード配列やキーリピート、マウス入力、ゲームパッドからのマウス／キーボード／メニュー割当を設定します。"
+    }
+  },
+  "options": {
+    "np2kai_model": {
+      "title": "PC 機種（要再起動）",
+      "description": "エミュレートする PC-98 機種を選びます。通常は PC-9801VX で動作し、古いタイミング依存ソフトでは PC-9801VM や PC-286 が有効です。",
+      "choices": {
+        "PC-9801VX": "PC-9801VX",
+        "PC-286": "PC-286",
+        "PC-9801VM": "PC-9801VM"
+      }
+    },
+    "np2kai_cpu_feature": {
+      "title": "CPU 機能（要再起動）",
+      "description": "エミュレートする x86 CPU 世代を選択します。互換性重視なら Intel 80386、後期の重い PC-9821 作品では i486DX や Pentium を選びます。",
+      "choices": {
+        "Intel 80386": "Intel 80386",
+        "(custom)": "カスタム",
+        "Intel i486SX": "Intel i486SX",
+        "Intel i486DX": "Intel i486DX",
+        "Intel Pentium": "Intel Pentium",
+        "Intel MMX Pentium": "Intel MMX Pentium",
+        "Intel Pentium Pro": "Intel Pentium Pro",
+        "Intel Pentium II": "Intel Pentium II",
+        "Intel Pentium III": "Intel Pentium III",
+        "Intel Pentium M": "Intel Pentium M",
+        "Intel Pentium 4": "Intel Pentium 4",
+        "AMD K6-2": "AMD K6-2",
+        "AMD K6-III": "AMD K6-III",
+        "AMD K7 Athlon": "AMD K7 Athlon",
+        "AMD K7 Athlon XP": "AMD K7 Athlon XP",
+        "Neko Processor II": "Neko Processor II"
+      }
+    },
+    "np2kai_clk_base": {
+      "title": "CPU ベースクロック（要再起動）",
+      "description": "倍率を掛ける基準周波数です。2.4576 MHz は 10/20/40 MHz 系、1.9968 MHz は 8/16 MHz 系機種に相当します。",
+      "choices": {
+        "2.4576 MHz": "2.4576 MHz",
+        "1.9968 MHz": "1.9968 MHz"
+      }
+    },
+    "np2kai_clk_mult": {
+      "title": "CPU クロック倍率（要再起動）",
+      "description": "ベースクロックに掛ける倍率です。処理落ちする作品では上げ、動作が速すぎる古いソフトでは下げてください。",
+      "choices": {
+        "4": "×4",
+        "2": "×2",
+        "5": "×5",
+        "6": "×6",
+        "8": "×8",
+        "10": "×10",
+        "12": "×12",
+        "16": "×16",
+        "20": "×20",
+        "24": "×24",
+        "30": "×30",
+        "36": "×36",
+        "40": "×40",
+        "42": "×42",
+        "52": "×52",
+        "64": "×64",
+        "76": "×76",
+        "88": "×88",
+        "100": "×100"
+      }
+    },
+    "np2kai_async_cpu": {
+      "title": "非同期 CPU（実験的・要再起動）",
+      "description": "高負荷時に CPU 速度を動的調整してフレーム維持を試みます。タイミング不具合の原因になることがあります（Android 版では非搭載）。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_ExMemory": {
+      "title": "拡張メモリ容量（要再起動）",
+      "description": "基本 640 KiB に加えて搭載する拡張 RAM 容量（MiB）です。後期タイトルでは 7〜16 MiB が必要な一方、古いソフトは多すぎると誤動作することがあります。",
+      "choices": {
+        "3": "3 MiB",
+        "1": "1 MiB",
+        "7": "7 MiB",
+        "11": "11 MiB",
+        "13": "13 MiB",
+        "16": "16 MiB",
+        "32": "32 MiB",
+        "64": "64 MiB",
+        "120": "120 MiB",
+        "230": "230 MiB",
+        "512": "512 MiB",
+        "1024": "1024 MiB"
+      }
+    },
+    "np2kai_FastMC": {
+      "title": "高速メモリチェック",
+      "description": "起動時の BIOS メモリカウントを短縮し、PC-98 ソフトの起動を速めます。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_drive": {
+      "title": "ディスク入替先ドライブ",
+      "description": "フロントエンドのディスク交換機能で差し替える対象を FDD2（データ側）にするか FDD1（起動側）にするかを選びます。",
+      "choices": {
+        "FDD2": "FDD2（第2ドライブ）",
+        "FDD1": "FDD1（起動ドライブ）"
+      }
+    },
+    "np2kai_uselasthddmount": {
+      "title": "前回の HDD マウントを維持",
+      "description": "別のフロッピー等を起動した際、前回マウントしていた PC-98 ハードディスクイメージを自動で再マウントします。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_usecdecc": {
+      "title": "CD-ROM EDC/ECC エミュレーション",
+      "description": "CD-ROM セクタの誤り検出・訂正を再現し、PC-98 CD-ROM ゲームの互換性を高めます。",
+      "choices": {
+        "ON": "オン",
+        "OFF": "オフ"
+      }
+    },
+    "np2kai_gdc": {
+      "title": "グラフィックコントローラ（GDC）",
+      "description": "NEC 製 GDC チップの世代を選びます。uPD7220 が標準で、uPD72020 は拡張描画コマンドに対応します。",
+      "choices": {
+        "uPD7220": "uPD7220",
+        "uPD72020": "uPD72020"
+      }
+    },
+    "np2kai_skipline": {
+      "title": "スキップライン補正",
+      "description": "200 ライン表示を 400 ライン出力へ補完する方式を選びます。全 255 ラインは隙間なく描画し、オンは従来の走査線風表示になります。",
+      "choices": {
+        "Full 255 lines": "全 255 ライン（隙間なし）",
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_realpal": {
+      "title": "リアルパレット（ラスター効果）",
+      "description": "フレーム途中のパレット書き換えを再現します。グラデーション表現が欠けるタイトルでのみオンにしてください。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_lcd": {
+      "title": "モノクロ液晶モード",
+      "description": "カラー出力の代わりに、旧型 PC-98Note 風のモノクロ液晶表示を再現します。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_vf1": {
+      "title": "内蔵ビデオフィルター",
+      "description": "NP2kai 独自のソフトウェア映像フィルターを適用します。くっきりしたピクセル表示や外部シェーダー使用時はオフを推奨します。",
+      "choices": {
+        "OFF": "オフ",
+        "Profile 0": "プロファイル 0",
+        "Profile 1": "プロファイル 1",
+        "Profile 2": "プロファイル 2"
+      }
+    },
+    "np2kai_SNDboard": {
+      "title": "サウンドボード（要再起動）",
+      "description": "エミュレートする PC-98 音源ボードを選びます。90 年代作品は PC9801-86（OPNA）、80 年代作品は PC9801-26K（OPN）が適しています。",
+      "choices": {
+        "PC9801-86": "PC9801-86",
+        "PC9801-14": "PC9801-14",
+        "PC9801-86 + 118(B460)": "PC9801-86 + 118(B460)",
+        "PC9801-86 + Mate-X PCM(B460)": "PC9801-86 + Mate-X PCM(B460)",
+        "PC9801-86 + Chibi-oto": "PC9801-86 + Chibi-oto",
+        "PC9801-86 + Speak Board": "PC9801-86 + Speak Board",
+        "PC9801-26K": "PC9801-26K",
+        "PC9801-26K + 86": "PC9801-26K + 86",
+        "PC9801-118": "PC9801-118",
+        "Mate-X PCM": "Mate-X PCM",
+        "Chibi-oto": "Chibi-oto",
+        "Speak Board": "Speak Board",
+        "Spark Board": "Spark Board",
+        "Sound Orchestra": "Sound Orchestra",
+        "Sound Orchestra-V": "Sound Orchestra-V",
+        "Little Orchestra L": "Little Orchestra L",
+        "Multimedia Orchestra": "Multimedia Orchestra",
+        "Sound Blaster 16": "Sound Blaster 16",
+        "PC9801-86 + Sound Blaster 16": "PC9801-86 + Sound Blaster 16",
+        "Mate-X PCM + Sound Blaster 16": "Mate-X PCM + Sound Blaster 16",
+        "PC9801-118 + Sound Blaster 16": "PC9801-118 + Sound Blaster 16",
+        "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16": "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16",
+        "PC9801-86 + 118(B460) + Sound Blaster 16": "PC9801-86 + 118(B460) + Sound Blaster 16",
+        "AMD-98": "AMD-98",
+        "WaveStar": "WaveStar",
+        "Otomi-chanx2": "Otomi-chanx2",
+        "Otomi-chanx2 + 86": "Otomi-chanx2 + 86",
+        "None": "なし"
+      }
+    },
+    "np2kai_usefmgen": {
+      "title": "FM 音源エンジン",
+      "description": "OPN/OPNA 合成エンジンを選びます。fmgen は高再現な YM2608 音色、標準エンジンは軽量動作に向いています。",
+      "choices": {
+        "fmgen": "fmgen（高再現）",
+        "Default": "標準内蔵"
+      }
+    },
+    "np2kai_118ROM": {
+      "title": "PC-9801-118 ROM を有効化",
+      "description": "118 系サウンドボード構成を選択している際に 118 ROM を有効にします。",
+      "choices": {
+        "ON": "オン",
+        "OFF": "オフ"
+      }
+    },
+    "np2kai_jast_snd": {
+      "title": "JastSound パラレル音源",
+      "description": "プリンタポート接続の簡易 PCM 音源 JastSound をエミュレートします（一部対応ソフト向け）。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_volume_M": {
+      "title": "マスター音量",
+      "description": "PC-98 全サウンド出力のマスター音量（％）を調整します。",
+      "choices": {
+        "100": "100%",
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      }
+    },
+    "np2kai_volume_F": {
+      "title": "FM 音量",
+      "description": "YM2203 / YM2608 の FM 音源チャンネル音量を個別に調整します。",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_S": {
+      "title": "SSG 音量",
+      "description": "PSG / SSG 矩形波・ノイズチャンネルの音量を調整します。",
+      "choices": {
+        "28": "28",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_A": {
+      "title": "ADPCM 音量",
+      "description": "YM2608 の ADPCM サンプリング音声・効果音の音量を調整します。",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_P": {
+      "title": "PCM 音量",
+      "description": "86 音源や CS4231 のデジタル PCM チャンネル音量を調整します。",
+      "choices": {
+        "92": "92",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_R": {
+      "title": "リズム音量",
+      "description": "YM2608 リズム音源の音量を調整します（system/np2kai 配下の 2608_*.WAV が必要です）。",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_C": {
+      "title": "CD-DA 音量",
+      "description": "PC-98 CD-ROM ソフトの CD-DA 音楽トラック音量を調整します。",
+      "choices": {
+        "128": "128",
+        "0": "0",
+        "8": "8",
+        "16": "16",
+        "24": "24",
+        "32": "32",
+        "40": "40",
+        "48": "48",
+        "56": "56",
+        "64": "64",
+        "72": "72",
+        "80": "80",
+        "88": "88",
+        "96": "96",
+        "104": "104",
+        "112": "112",
+        "120": "120",
+        "136": "136",
+        "144": "144",
+        "154": "154",
+        "160": "160",
+        "168": "168",
+        "196": "196",
+        "184": "184",
+        "192": "192",
+        "200": "200",
+        "208": "208",
+        "216": "216",
+        "224": "224",
+        "232": "232",
+        "240": "240",
+        "248": "248",
+        "255": "255"
+      }
+    },
+    "np2kai_BEEP_vol": {
+      "title": "ビープ音量",
+      "description": "PC-98 本体ビープ音の大きさを調整します（0 でミュート、3 が最大）。",
+      "choices": {
+        "3": "3（大）",
+        "0": "0（ミュート）",
+        "1": "1（小）",
+        "2": "2（中）"
+      }
+    },
+    "np2kai_Seek_Snd": {
+      "title": "FDD シーク音",
+      "description": "フロッピー読み込み時の機械的なヘッドシーク音を再現します。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_Seek_Vol": {
+      "title": "FDD シーク音量",
+      "description": "FDD シーク音がオンのときのシーク音量を調整します。",
+      "choices": {
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_CLGD_en": {
+      "title": "ウィンドウアクセラレータ有効化（要アプリ再起動）",
+      "description": "Windows 3.1/95 や一部の高色数 PC-9821 ソフト向けに Cirrus Logic GD54xx WAB を有効にします。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_CLGD_type": {
+      "title": "WAB ボード種別",
+      "description": "WAB 有効時にエミュレートする Cirrus Logic ボードモデルや PCI 自動選択構成を選びます。",
+      "choices": {
+        "PC-9821Xe10,Xa7e,Xb10 built-in": "PC-9821Xe10,Xa7e,Xb10 内蔵",
+        "PC-9821Bp,Bs,Be,Bf built-in": "PC-9821Bp,Bs,Be,Bf 内蔵",
+        "PC-9821Xe built-in": "PC-9821Xe 内蔵",
+        "PC-9821Cb built-in": "PC-9821Cb 内蔵",
+        "PC-9821Cf built-in": "PC-9821Cf 内蔵",
+        "PC-9821Cb2 built-in": "PC-9821Cb2 内蔵",
+        "PC-9821Cx2 built-in": "PC-9821Cx2 内蔵",
+        "PC-9821 PCI CL-GD5446 built-in": "PC-9821 PCI CL-GD5446 内蔵",
+        "MELCO WAB-S": "MELCO WAB-S",
+        "MELCO WSN-A2F": "MELCO WSN-A2F",
+        "MELCO WSN-A4F": "MELCO WSN-A4F",
+        "I-O DATA GA-98NBI/C": "I-O DATA GA-98NBI/C",
+        "I-O DATA GA-98NBII": "I-O DATA GA-98NBII",
+        "I-O DATA GA-98NBIV": "I-O DATA GA-98NBIV",
+        "PC-9801-96(PC-9801B3-E02)": "PC-9801-96(PC-9801B3-E02）",
+        "Auto Select(Xe10, GA-98NBI/C), PCI": "自動選択（Xe10, GA-98NBI/C）, PCI",
+        "Auto Select(Xe10, GA-98NBII), PCI": "自動選択（Xe10, GA-98NBII）, PCI",
+        "Auto Select(Xe10, GA-98NBIV), PCI": "自動選択（Xe10, GA-98NBIV）, PCI",
+        "Auto Select(Xe10, WAB-S), PCI": "自動選択（Xe10, WAB-S）, PCI",
+        "Auto Select(Xe10, WSN-A2F), PCI": "自動選択（Xe10, WSN-A2F）, PCI",
+        "Auto Select(Xe10, WSN-A4F), PCI": "自動選択（Xe10, WSN-A4F）, PCI",
+        "Auto Select(Xe10, WAB-S)": "自動選択（Xe10, WAB-S）",
+        "Auto Select(Xe10, WSN-A2F)": "自動選択（Xe10, WSN-A2F）",
+        "Auto Select(Xe10, WSN-A4F)": "自動選択（Xe10, WSN-A4F）"
+      }
+    },
+    "np2kai_CLGD_fc": {
+      "title": "疑似ハードウェアカーソルを使用",
+      "description": "Windows 上で WAB のハードウェアマウスカーソルが消える・乱れる場合にソフトウェア描画で代替します。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_PEGC": {
+      "title": "PEGC プレーンモードを有効化",
+      "description": "多くの PC-9821 タイトルが使用する 256 色 PEGC プレーン描画モードを有効にします。",
+      "choices": {
+        "ON": "オン",
+        "OFF": "オフ"
+      }
+    },
+    "np2kai_PCI_en": {
+      "title": "PCI バス有効化（要アプリ再起動）",
+      "description": "後期 PC-9821 の Windows 環境向けに PCI チップセットを有効にします。通常の DOS ゲームではオフで構いません。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_PCI_type": {
+      "title": "PCMC（PCI チップセット）種別",
+      "description": "PCI バス有効時にエミュレートする PCI ホストブリッジチップを選択します。",
+      "choices": {
+        "Intel 82434LX": "Intel 82434LX",
+        "Intel 82441FX": "Intel 82441FX",
+        "VLSI Wildcat": "VLSI Wildcat"
+      }
+    },
+    "np2kai_PCI_bios32": {
+      "title": "PCI BIOS32 を使用（非推奨）",
+      "description": "実験的な 32 ビット PCI BIOS サービスを有効にします。明示的に必要な場合以外はオフを推奨します。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_keyboard": {
+      "title": "キーボード配列（要再起動）",
+      "description": "記号や PC-98 固有キーを正しく入力できるよう、使用中の物理キーボード配列（日本語／英語）に合わせます。",
+      "choices": {
+        "Ja": "日本語配列（JIS）",
+        "Us": "英語配列（US）"
+      }
+    },
+    "np2kai_xroll": {
+      "title": "PageUp / PageDown を入替",
+      "description": "PC-98 独自の ROLL UP / ROLL DOWN 挙動に合わせて、PageUp と PageDown の割り当てを入れ替えます。",
+      "choices": {
+        "ON": "オン",
+        "OFF": "オフ"
+      }
+    },
+    "np2kai_keyrepeat": {
+      "title": "キーリピート",
+      "description": "キーを押し続けた際の PC-98 ハードウェア自動連打を有効にします。",
+      "choices": {
+        "OFF": "オフ",
+        "ON": "オン"
+      }
+    },
+    "np2kai_keyrepeat_delay": {
+      "title": "キーリピート開始遅延",
+      "description": "キーを押し始めてから自動リピートが始まるまでの待ち時間です。",
+      "choices": {
+        "500ms": "500ms",
+        "250ms": "250ms",
+        "1000ms": "1000ms"
+      }
+    },
+    "np2kai_keyrepeat_interval": {
+      "title": "キーリピート間隔",
+      "description": "自動リピート中のキー入力間隔を設定します。",
+      "choices": {
+        "50ms": "50ms",
+        "25ms": "25ms",
+        "100ms": "100ms"
+      }
+    },
+    "np2kai_inputmouse": {
+      "title": "マウス・タッチ入力",
+      "description": "ホスト側のマウスやタッチ操作をエミュレートされた PC-98 バスマウスへ転送します。",
+      "choices": {
+        "ON": "オン",
+        "OFF": "オフ"
+      }
+    },
+    "np2kai_joymode": {
+      "title": "ゲームパッド十字キー割当",
+      "description": "コントローラー単体で遊びやすいよう、十字キーとボタンをマウス・矢印キー・テンキー・ジョイスティックへ割り当てます。",
+      "choices": {
+        "OFF": "オフ",
+        "Mouse": "マウス",
+        "Arrows": "矢印キー",
+        "Arrows 3button": "矢印キー（3ボタン）",
+        "Keypad": "テンキー",
+        "Keypad 3button": "テンキー（3ボタン）",
+        "Manual Keyboard": "手動キーボード",
+        "Atari Joypad": "Atari 規格ジョイスティック",
+        "Keypad Fighting": "テンキー（格闘向け）"
+      }
+    },
+    "np2kai_stick2mouse": {
+      "title": "アナログスティック→マウス割当",
+      "description": "ゲームパッドの左または右スティックで PC-98 のマウスカーソルを操作します。",
+      "choices": {
+        "R-stick": "右スティック",
+        "OFF": "オフ",
+        "L-stick": "左スティック"
+      }
+    },
+    "np2kai_stick2mouse_shift": {
+      "title": "スティックマウス切替ボタン",
+      "description": "スティック操作中にこのボタンを押している間、フェイスボタンをマウスの左右クリックとして扱います。",
+      "choices": {
+        "R1": "R1",
+        "OFF": "オフ",
+        "L1": "L1",
+        "L2": "L2",
+        "R2": "R2"
+      }
+    },
+    "np2kai_joynp2menu": {
+      "title": "NP2 内蔵メニュー呼出ボタン",
+      "description": "ディスク交換やリセットを行う NP2kai 内蔵メニューを開くゲームパッドボタンを選びます。",
+      "choices": {
+        "L2": "L2",
+        "OFF": "オフ",
+        "L1": "L1",
+        "L3": "L3",
+        "R1": "R1",
+        "R2": "R2",
+        "R3": "R3",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    }
+  }
+}

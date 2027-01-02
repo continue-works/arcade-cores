@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.dolphin"
+version = "2612.0.158-prebuilt.1"
+author = "Dolphin Emulator Project, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "gamecube", "wii", "3d"]
+targets = { include = ["platform.gamecube", "platform.wii"] }
+description = "基于 Dolphin 的 Nintendo GameCube 与 Wii 硬件渲染模拟核心，支持高清内部分辨率、宽屏与 Wii 体感映射。"
+
+[name]
+en = "Dolphin"
+"zh-CN" = "Dolphin"
+"zh-TW" = "Dolphin"
+ja = "Dolphin"
+
+[summary]
+en = "Hardware-accelerated Nintendo GameCube and Wii emulator core with HD upscaling, shader caching, and Wii Remote mapping."
+"zh-CN" = "Nintendo GameCube 与 Wii 硬件渲染模拟核心，支持高倍分辨率、宽屏与 Wii 遥控器映射。"
+"zh-TW" = "Nintendo GameCube 與 Wii 硬體算繪模擬核心，支援高倍解析度、寬螢幕與 Wii 遙控器映射。"
+ja = "ニンテンドー ゲームキューブ／Wii 向けのハードウェア描画コア。高解像度化や Wii リモコン操作に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#6356A8"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://docs.libretro.com/library/dolphin/"
+source = "https://github.com/libretro/dolphin"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

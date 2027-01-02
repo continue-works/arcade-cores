@@ -1,0 +1,67 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/geolith-libretro",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43",
+    "sha": "b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43",
+    "version": "0.5.1",
+    "cart_version": "0.5.1-prebuilt.1"
+  },
+  "name": "Geolith",
+  "author": "Rupert Carmichael",
+  "license": "BSD-3-Clause AND MIT",
+  "license_marker": "Redistribution and use in source and binary forms",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.neo-geo",
+    "platform.neo-geo-cd"
+  ],
+  "license_files": [
+    "LICENSE"
+  ],
+  "abi_name": "Geolith",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "geolith",
+  "prebuilt_source_url": "https://github.com/libretro/geolith-libretro",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#C29B38",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "screens": "single",
+    "renderer": "software",
+    "cheats": false,
+    "disc_swap": false,
+    "bios_required": [
+      "aes.zip",
+      "neogeo.zip"
+    ],
+    "bios_optional": [
+      "neocd.zip",
+      "neocdz.zip",
+      "irrmaze.zip"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/geolith_libretro.info",
+    "https://raw.githubusercontent.com/libretro/geolith-libretro/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43/libretro/libretro.c"
+  ]
+}

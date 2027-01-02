@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.beetle-cygne"
+version = "0.9.35-prebuilt.1"
+author = "Dox, Mednafen Team, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "wonderswan", "wsc", "handheld"]
+targets = { include = ["platform.wonderswan", "platform.wonderswan-color"] }
+description = "基于 Mednafen 的轻量 WonderSwan / WonderSwan Color 模拟核心（mednafen_wswan），支持横竖屏切换、27 套黑白配色、EEPROM 档案与 RetroAchievements。"
+
+[name]
+en = "Beetle Cygne"
+"zh-CN" = "Beetle Cygne"
+"zh-TW" = "Beetle Cygne"
+ja = "Beetle Cygne"
+
+[summary]
+en = "Lightweight Mednafen WonderSwan and WonderSwan Color core (mednafen_wswan) with rotation, 27 mono palettes, EEPROM profile, and RetroAchievements."
+"zh-CN" = "轻量 WonderSwan / Color 模拟核心，支持横竖屏切换、黑白配色、EEPROM 档案与成就。"
+"zh-TW" = "輕量 WonderSwan / Color 模擬核心，支援橫直屏切換、黑白配色、EEPROM 檔案與成就。"
+ja = "軽量なワンダースワン／カラー向け Mednafen コア。縦横画面回転、27 種のモノクロ配色、EEPROM 設定・実績に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#4B6CB8"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://docs.libretro.com/library/beetle_cygne/"
+source = "https://github.com/libretro/beetle-wswan-libretro"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

@@ -1,0 +1,39 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video"
+  ],
+  "options": {
+    "fake08_video_scale": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "fake08_crop_h_left": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "fake08_crop_h_right": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "fake08_crop_v_top": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "fake08_crop_v_bottom": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    }
+  }
+}

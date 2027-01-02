@@ -1,0 +1,213 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "input",
+    "system",
+    "hacks"
+  ],
+  "options": {
+    "mame_rotation_mode": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mame_alternate_renderer": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "mame_altres": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_mame_4way_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "mame_lightgun_mode": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "mame_lightgun_offscreen_mode": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_mouse_enable": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_buttons_profiles": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_joystick_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_joystick_saturation": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_joystick_threshold": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_thread_mode": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "mame_cheats_enable": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "mame_boot_to_osd": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_boot_to_bios": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_throttle": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_read_config": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_write_config": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_mame_paths_enable": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_saves": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "mame_auto_save": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_softlists_enable": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_softlists_auto_media": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_media_type": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_cpu_overclock": {
+      "group": "hacks",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_cpu_sound_overclock": {
+      "group": "hacks",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "mame_autoloadfastforward": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "mame_coin_limit": {
+      "group": "hacks",
+      "presentation": {
+        "control": "select"
+      }
+    }
+  }
+}

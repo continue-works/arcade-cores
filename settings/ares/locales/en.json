@@ -1,0 +1,85 @@
+{
+  "groups": {
+    "system": {
+      "title": "System",
+      "description": "Choose the target machine when auto-detection needs an override and set preferred console region."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Control overscan border visibility and authentic hardware color emulation."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Configure controller hardware preferences for Mega Drive / Genesis titles."
+    }
+  },
+  "options": {
+    "ares_system": {
+      "title": "Emulated System",
+      "description": "Select a console manually or leave on Auto-detect to identify hardware from the file extension, ROM header, or CD disc sector. Manual selection is useful for headerless or ambiguous .bin images.",
+      "choices": {
+        "auto": "Auto-detect",
+        "fc": "NES / Famicom",
+        "sfc": "SNES / Super Famicom",
+        "md": "Sega Mega Drive / Genesis",
+        "mcd": "Sega Mega CD / Sega CD",
+        "m32x": "Sega 32X",
+        "ms": "Sega Master System",
+        "gg": "Sega Game Gear",
+        "sg": "Sega SG-1000",
+        "pce": "PC Engine / TurboGrafx-16",
+        "sgx": "PC Engine SuperGrafx",
+        "pcecd": "PC Engine CD / TurboGrafx-CD",
+        "gb": "Game Boy",
+        "gbc": "Game Boy Color",
+        "gba": "Game Boy Advance",
+        "ws": "WonderSwan",
+        "wsc": "WonderSwan Color",
+        "ngp": "Neo Geo Pocket",
+        "ngpc": "Neo Geo Pocket Color",
+        "ng": "Neo Geo AES",
+        "a26": "Atari 2600",
+        "a52": "Atari 5200",
+        "cv": "ColecoVision",
+        "msx": "MSX",
+        "msx2": "MSX2",
+        "myvision": "Nichibutsu My Vision"
+      }
+    },
+    "ares_region": {
+      "title": "Region Preference",
+      "description": "Preferred hardware region when a game supports multiple regions or does not specify one. Takes effect on next launch.",
+      "choices": {
+        "auto": "Auto (NTSC-U > NTSC-J > PAL)",
+        "NTSC-U": "Americas (NTSC-U)",
+        "NTSC-J": "Japan (NTSC-J)",
+        "PAL": "Europe (PAL)"
+      }
+    },
+    "ares_overscan": {
+      "title": "Show Overscan",
+      "description": "Display full TV overscan borders instead of cropping to the standard safe area. Turn on if a game draws artwork near the screen edges; turn off to hide border glitches.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "ares_color_emulation": {
+      "title": "Color Emulation",
+      "description": "Simulate authentic CRT gamma and handheld LCD color response for the active system. Turn off for raw RGB output.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "ares_md_pad": {
+      "title": "Mega Drive Controller",
+      "description": "Choose between the 6-button Fighting Pad and 3-button Control Pad on Mega Drive / Genesis. Auto selects 6-button and falls back to 3-button for known incompatible titles.",
+      "choices": {
+        "auto": "Auto",
+        "6button": "6-Button Pad",
+        "3button": "3-Button Pad"
+      }
+    }
+  }
+}

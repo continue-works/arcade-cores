@@ -1,0 +1,21 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "0.0.2.20a",
+  "binarySha256": "5652c7e4a3cf323757de4d8555622b5126da7bb7a28dde6facea3c930a24668e",
+  "referenceCommit": "814991a2571ad3970e386cef48f3b148aa1c27b9",
+  "sources": {
+    "binary": "continue-source-build (jtothebell/fake-08@814991a2571ad3970e386cef48f3b148aa1c27b9, macos-aarch64)",
+    "reference": "https://github.com/jtothebell/fake-08/blob/814991a2571ad3970e386cef48f3b148aa1c27b9/platform/libretro/libretro_core_options.h"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从 Continue 源码编译的 macOS arm64 动态库直接提取；全部 5 个平台由同一固定源码与 z8lua 子模块（e6928578d46b61fd5ea30cfcf547e855a30a0553）编译，共享完全一致的 5 个选项键。分组、控件提示与 en / zh-CN / zh-TW / ja 文案由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

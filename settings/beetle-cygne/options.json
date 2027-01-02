@@ -1,0 +1,115 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "performance",
+    "audio",
+    "system"
+  ],
+  "options": {
+    "wswan_rotate_display": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "wswan_rotate_keymap": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "wswan_mono_palette": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "wswan_gfx_colors": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "wswan_60hz_mode": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "wswan_frameskip": {
+      "group": "performance",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "wswan_frameskip_threshold": {
+      "group": "performance",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "wswan_sound_sample_rate": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "wswan_sound_low_pass": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "wswan_language": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "wswan_name_source": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "wswan_birth_year": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "wswan_birth_month": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "wswan_birth_day": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "wswan_sex": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "wswan_blood": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    }
+  }
+}

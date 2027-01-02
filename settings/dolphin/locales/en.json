@@ -1,0 +1,1723 @@
+{
+  "groups": {
+    "core": {
+      "title": "Core & CPU",
+      "description": "Configure CPU emulation backend (JIT / interpreter), clock rate, dual-core threading, fastmem, BIOS boot, and system language."
+    },
+    "graphics_settings": {
+      "title": "Graphics & Resolution",
+      "description": "Set internal rendering resolution, anti-aliasing, aspect ratio, widescreen hack, shader compilation strategy, and lighting accuracy."
+    },
+    "graphics_enhancements": {
+      "title": "Visual Enhancements",
+      "description": "Configure texture filtering, anisotropic filtering, custom HD texture packs, output resampling, true color, and HDR output."
+    },
+    "graphics_hacks": {
+      "title": "Graphics Hacks & Accuracy",
+      "description": "Balance speed vs. visual accuracy for EFB (Embedded Framebuffer) and XFB (External Framebuffer) copies, Bounding Box, and per-game INI hacks."
+    },
+    "audio": {
+      "title": "Audio & DSP",
+      "description": "Choose between fast HLE and accurate LLE DSP audio emulation and configure audio synchronization."
+    },
+    "sysconf_gc": {
+      "title": "GameCube System",
+      "description": "Configure GameCube Serial Port 1 (SP1) broadband/modem adapter emulation and the GameCube Microphone accessory."
+    },
+    "sysconf": {
+      "title": "Wii System & Peripherals",
+      "description": "Configure Wii widescreen, progressive scan, PAL60, sensor bar placement, rumble, Bluetooth passthrough, and Wii microphones."
+    },
+    "wiimote": {
+      "title": "Wii Remote & Pointer",
+      "description": "Configure default Wii Remote attachment, upright/sideways toggle hotkeys, IR pointer sensitivity/deadzone, and stick-based swing motion."
+    },
+    "wiimote_dsu": {
+      "title": "Motion Server (DSU)",
+      "description": "Connect Dolphin to a Cemuhook / DSU UDP server for real DualShock, DualSense, or Switch Pro gyro motion input."
+    },
+    "interface": {
+      "title": "Host Integration & Diagnostics",
+      "description": "Control on-screen notifications, virtual filesystem (VFS), INI persistence, default mouse bindings, and debug log channels."
+    }
+  },
+  "options": {
+    "dolphin_language": {
+      "title": "System Language",
+      "description": "Console language reported to GameCube and Wii titles that support multiple languages.",
+      "choices": {
+        "1": "English",
+        "0": "Japanese",
+        "2": "German",
+        "3": "French",
+        "4": "Spanish",
+        "5": "Italian",
+        "6": "Dutch",
+        "7": "Simplified Chinese",
+        "8": "Traditional Chinese",
+        "9": "Korean"
+      }
+    },
+    "dolphin_cpu_core": {
+      "title": "CPU Emulation Engine",
+      "description": "Select PowerPC CPU execution backend: JIT delivers full speed; Cached Interpreter or Interpreter are slower fallbacks for troubleshooting.",
+      "choices": {
+        "0": "Interpreter (Slowest)",
+        "4": "JITARM64 (Recommended)",
+        "5": "Cached Interpreter (Slower)"
+      }
+    },
+    "dolphin_cpu_clock_rate": {
+      "title": "CPU Clock Override",
+      "description": "Scale the emulated PowerPC clock rate (1.00 = stock). Overclocking can smooth in-game slowdown; underclocking reduces host CPU load.",
+      "choices": {
+        "0.05": "5%",
+        "0.10": "10%",
+        "0.20": "20%",
+        "0.30": "30%",
+        "0.40": "40%",
+        "0.50": "50%",
+        "0.60": "60%",
+        "0.70": "70%",
+        "0.80": "80%",
+        "0.90": "90%",
+        "1.00": "100% (Default)",
+        "1.50": "150%",
+        "2.00": "200%",
+        "2.50": "250%",
+        "3.00": "300%"
+      }
+    },
+    "dolphin_emulation_speed": {
+      "title": "Core Emulation Speed Limit",
+      "description": "Keep Unlimited so Continue Arcade manages frame pacing cleanly, or cap internally at 100% normal speed.",
+      "choices": {
+        "1.0": "100% (Normal Speed)",
+        "0.0": "Unlimited"
+      }
+    },
+    "dolphin_main_cpu_thread": {
+      "title": "Dual-Core CPU Threading",
+      "description": "Run CPU and GPU emulation on separate threads for a major speed boost. Disable if a game suffers random freezes or FIFO errors. Requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_sync_gpu": {
+      "title": "Synchronize GPU Thread",
+      "description": "Keep the dual-core GPU thread synchronized with the CPU thread to prevent FIFO desyncs at a modest performance cost. Requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_skip_gc_bios": {
+      "title": "Skip GameCube BIOS",
+      "description": "Boot GameCube games directly without playing the IPL cube intro animation (requires optional IPL.bin BIOS when disabled).",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_disc_based_games_boot_to_wii_menu": {
+      "title": "Boot Disc Games to Wii Menu",
+      "description": "When a matching-region Wii System Menu is installed in saves, launch the Wii Menu with the disc inserted instead of booting directly.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_fast_disc_speed": {
+      "title": "Speed Up Disc Transfer",
+      "description": "Remove emulated optical drive speed limits to shorten loading screens; disable if a game's streaming audio or cutscenes desync.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_main_load_game_into_memory": {
+      "title": "Preload Disc Image to RAM",
+      "description": "Load the entire disc image into RAM at startup to eliminate disk I/O stutters (requires ample free memory). Requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_fastmem": {
+      "title": "Fastmem Memory Mapping",
+      "description": "Use host virtual-memory mapping for significantly faster emulated memory reads/writes; leave enabled unless debugging.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_fastmem_arena": {
+      "title": "Fastmem Virtual Arena",
+      "description": "Reserve a contiguous 12 GiB virtual address arena for maximum Fastmem speed (uses virtual address space, not physical RAM).",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_main_mmu": {
+      "title": "Emulate MMU",
+      "description": "Enable full PowerPC Memory Management Unit emulation. Required by select titles (e.g., Rogue Squadron II/III) at a noticeable CPU cost.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_main_accurate_cpu_cache": {
+      "title": "Accurate CPU Cache",
+      "description": "Emulate PowerPC data cache behavior strictly for rare games that depend on cache coherency; reduces performance.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_cheats_enabled": {
+      "title": "Internal Cheat Codes",
+      "description": "Enable Dolphin's Action Replay and Gecko code engine. Requires restarting the core.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_precision_frame_timing": {
+      "title": "Precision Frame Timing",
+      "description": "Use busy-wait timing for tighter frame-pacing consistency at slightly higher CPU usage.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_rush_presentation": {
+      "title": "Rush Frame Presentation",
+      "description": "Submit completed frames to the display as early as possible to reduce input-to-display latency.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_early_presentation": {
+      "title": "Smooth Early Presentation",
+      "description": "Smooth out frame submission intervals when early presentation is active to reduce judder.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_scale": {
+      "title": "Internal Resolution",
+      "description": "Multiply native 640×528 internal resolution up to 12x (8K). 2x–3x offers crisp 720p/1080p visuals with balanced GPU load.",
+      "choices": {
+        "1": "1x Native (640×528)",
+        "2": "2x Native (720p)",
+        "3": "3x Native (1080p)",
+        "4": "4x Native (1440p)",
+        "5": "5x Native (3200×2640)",
+        "6": "6x Native (4K)",
+        "7": "7x Native (4480×3696)",
+        "8": "8x Native (5K)",
+        "9": "9x Native (5760×4752)",
+        "10": "10x Native (6400×5280)",
+        "11": "11x Native (7040×5808)",
+        "12": "12x Native (8K)"
+      }
+    },
+    "dolphin_anti_aliasing": {
+      "title": "Anti-Aliasing",
+      "description": "Smooth jagged 3D edges using MSAA (faster) or SSAA (sharper but much heavier on GPU).",
+      "choices": {
+        "0": "None",
+        "1": "2x MSAA",
+        "2": "4x MSAA",
+        "3": "8x MSAA",
+        "4": "2x SSAA",
+        "5": "4x SSAA",
+        "6": "8x SSAA"
+      }
+    },
+    "dolphin_aspect_ratio": {
+      "title": "Aspect Ratio",
+      "description": "Control how the rendered image fits the screen: Auto respects game/Wii settings; Force Wide or Standard overrides aspect ratio.",
+      "choices": {
+        "0": "Auto",
+        "1": "Force 16:9 Wide",
+        "2": "Force 4:3 Standard",
+        "3": "Stretch to Window",
+        "4": "Custom",
+        "5": "Custom Stretch",
+        "6": "Raw (Native)"
+      }
+    },
+    "dolphin_widescreen_hack": {
+      "title": "Widescreen Hack",
+      "description": "Force 4:3 games to render a wider 16:9 camera projection; works well in many 3D titles but can cause edge culling or stretched HUDs.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_shader_compilation_mode": {
+      "title": "Shader Compilation Mode",
+      "description": "Reduce shader-compile stutters: Async (UberShaders) avoids pauses while keeping effects visible; Async (Skip) skips new effects briefly on low-end GPUs.",
+      "choices": {
+        "0": "Synchronous",
+        "3": "Async (Skip Drawing)",
+        "1": "Sync (UberShaders)",
+        "2": "Async (UberShaders)"
+      }
+    },
+    "dolphin_wait_for_shaders": {
+      "title": "Precompile Shaders on Boot",
+      "description": "Compile cached shaders before starting gameplay to eliminate early-session stutters at the cost of a slightly longer boot.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_renderer": {
+      "title": "Graphics Backend",
+      "description": "Graphics rendering path exposed by this build (Hardware uses host GPU acceleration).",
+      "choices": {
+        "Hardware": "Hardware (GPU)"
+      }
+    },
+    "dolphin_texture_cache_accuracy": {
+      "title": "Texture Cache Accuracy",
+      "description": "Fast suits most games; switch to Middle or Safe if dynamic textures, minimaps, or menus look corrupted.",
+      "choices": {
+        "128": "Fast",
+        "512": "Middle",
+        "0": "Safe"
+      }
+    },
+    "dolphin_gpu_texture_decoding": {
+      "title": "GPU Texture Decoding",
+      "description": "Offload GameCube/Wii texture decoding from CPU to GPU compute shaders; helps CPU-bound systems.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_pixel_lighting": {
+      "title": "Per-Pixel Lighting",
+      "description": "Compute lighting per pixel instead of per vertex for smoother specular highlights and shadows at a moderate GPU cost.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_fast_depth_calculation": {
+      "title": "Fast Depth Calculation",
+      "description": "Use fast hardware depth math. Disable only if a game exhibits z-fighting or flickering shadows/water.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_disable_fog": {
+      "title": "Disable Fog Effects",
+      "description": "Skip rendering distance fog. Slightly reduces GPU work but alters original atmospheric visuals.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_crop_overscan": {
+      "title": "Crop Overscan",
+      "description": "Report standard 480p (NTSC) / 576i (PAL) output geometry to the frontend, trimming analog TV overscan borders.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_mods_enabled": {
+      "title": "Enable Graphics Mods",
+      "description": "Load Dolphin GraphicsMods packages placed under User/Load/GraphicsMods.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_vr_mode": {
+      "title": "VR Stereo Mode",
+      "description": "Enable stereoscopic or head-tracked immersive rendering for VR-capable frontends; keep Disabled on standard displays.",
+      "choices": {
+        "disabled": "Disabled",
+        "stereo": "Stereoscopic",
+        "immersive": "Immersive (Free Look)"
+      }
+    },
+    "dolphin_max_anisotropy": {
+      "title": "Anisotropic Filtering",
+      "description": "Keep ground and distant textures sharp when viewed at steep angles; 4x–16x has minimal GPU cost on modern hardware.",
+      "choices": {
+        "0": "1x (Off)",
+        "1": "2x",
+        "2": "4x",
+        "3": "8x",
+        "4": "16x"
+      }
+    },
+    "dolphin_force_texture_filtering_mode": {
+      "title": "Force Texture Filtering",
+      "description": "Override game texture filtering with Nearest (crisp pixels) or Linear (smooth); Default preserves per-material settings.",
+      "choices": {
+        "0": "Default",
+        "1": "Nearest (Sharp)",
+        "2": "Linear (Smooth)"
+      }
+    },
+    "dolphin_force_true_color": {
+      "title": "Force 24-Bit True Color",
+      "description": "Disable 18-bit color dithering for cleaner gradients and skies with virtually no performance penalty.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_disable_copy_filter": {
+      "title": "Disable Copy Filter",
+      "description": "Remove the original CRT anti-flicker blur filter for a sharper image; disable this if a game relies on it for bloom/effects.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_enhance_output_resampling": {
+      "title": "Output Resampling Filter",
+      "description": "Choose the scaling filter applied to the final rendered image (e.g., Sharp Bilinear, Catmull-Rom, Area Sampling).",
+      "choices": {
+        "0": "Default",
+        "1": "Bilinear",
+        "2": "B-Spline",
+        "3": "Mitchell-Netravali",
+        "4": "Catmull-Rom",
+        "5": "Sharp Bilinear",
+        "6": "Area Sampling"
+      }
+    },
+    "dolphin_enhance_hdr_output": {
+      "title": "HDR Output",
+      "description": "Enable High Dynamic Range output when supported by both the graphics backend and your monitor.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_load_custom_textures": {
+      "title": "Load Custom HD Textures",
+      "description": "Replace original game textures with community HD texture packs stored in User/Load/Textures.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_cache_custom_textures": {
+      "title": "Prefetch Custom Textures",
+      "description": "Preload custom HD textures into RAM at startup to avoid mid-game hitching (uses additional memory).",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_mipmap_detection": {
+      "title": "Arbitrary Mipmap Detection",
+      "description": "Detect non-standard mipmaps used by custom texture packs or specific games; improves accuracy at minor GPU cost.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_to_texture": {
+      "title": "Skip EFB Copy to RAM",
+      "description": "Keep Embedded Framebuffer copies on the GPU for high speed. Disable if photo modes, reflections, or mini-maps render black.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_xfb_to_texture_enable": {
+      "title": "Skip XFB Copy to RAM",
+      "description": "Store External Framebuffer copies in GPU memory for speed; disable only for rare games that read back XFB on CPU.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_access_enable": {
+      "title": "Allow CPU Access to EFB",
+      "description": "Allow CPU readbacks from the framebuffer (needed for heat haze, sun glare, or Wii pointer hitboxes like Super Mario Galaxy star bits), at significant CPU/GPU sync cost.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_access_defer_invalidation": {
+      "title": "Defer EFB Cache Invalidation",
+      "description": "Delay invalidating CPU EFB readback caches to claw back performance when CPU EFB access is enabled.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_access_tile_size": {
+      "title": "EFB Access Tile Size",
+      "description": "Block size used when caching CPU EFB reads: 64 is fastest; smaller sizes (down to 1) increase accuracy at heavy speed cost.",
+      "choices": {
+        "1": "1 px (Most Accurate / Slowest)",
+        "4": "4",
+        "8": "8",
+        "16": "16",
+        "32": "32",
+        "64": "64 px (Default)"
+      }
+    },
+    "dolphin_efb_scaled_copy": {
+      "title": "Scaled EFB Copy",
+      "description": "Render EFB copies at your chosen Internal Resolution instead of native 480p so reflections and post-effects stay sharp.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_emulate_format_changes": {
+      "title": "Emulate EFB Format Changes",
+      "description": "Accurately emulate dynamic framebuffer pixel-format switches needed by effects in select titles.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_defer_efb_copies": {
+      "title": "Defer EFB Copies",
+      "description": "Wait until an EFB copy is actually read before executing it, saving redundant GPU work.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_efb_to_vram": {
+      "title": "Disable EFB to VRAM",
+      "description": "Force EFB copies out of VRAM into RAM even when Skip EFB Copy to RAM is active; diagnostic compatibility option.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_bbox_enabled": {
+      "title": "Bounding Box Hardware Emulation",
+      "description": "Emulate GameCube/Wii bounding box calculations required by Paper Mario: The Thousand-Year Door and Super Paper Mario.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_force_progressive": {
+      "title": "Force Progressive Scan Hack",
+      "description": "Force progressive 480p video output even in games that default to interlaced 480i.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_immediate_xfb": {
+      "title": "Immediate XFB Output",
+      "description": "Present frames immediately without waiting for XFB buffering to lower latency; may cause tearing or timing glitches in some titles.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_skip_dupe_frames": {
+      "title": "Skip Presenting Duplicate Frames",
+      "description": "Avoid re-presenting identical frames in 30 FPS games to save GPU bandwidth and improve frame pacing.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_early_xfb_output": {
+      "title": "Early XFB Output",
+      "description": "Output the External Framebuffer earlier in the video cycle to reduce latency by up to one frame.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_vertex_rounding": {
+      "title": "Vertex Rounding",
+      "description": "Round 2D/UI vertex coordinates at high internal resolutions to close hairline seams between tiles and sprites.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_vi_skip": {
+      "title": "VI Skip (Frame Skip Hack)",
+      "description": "Skip video-interface updates to boost speed on weak devices at the expense of animation smoothness and timing accuracy.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_override_game_hacks": {
+      "title": "Ignore Per-Game INI Hacks",
+      "description": "Force your manual EFB/XFB/VI settings above instead of Dolphin's per-game compatibility overrides. May break game-specific effects.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_fast_texture_sampling": {
+      "title": "Fast Texture Sampling",
+      "description": "Use hardware-friendly texture sampling for higher speed; disable if mipmap or edge artifacts appear.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_no_mipmapping": {
+      "title": "Disable Mipmapping (macOS/iOS)",
+      "description": "Workaround for macOS/iOS GPU driver mipmap issues; leave disabled unless textures appear corrupted on Apple hardware.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_per_queries_enable": {
+      "title": "GPU Performance Queries",
+      "description": "Emulate hardware performance counter queries used by a tiny handful of games; off by default for speed.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_dsp_hle": {
+      "title": "DSP Audio Engine",
+      "description": "HLE is fast and works cleanly for almost all games; LLE is cycle-accurate for rare audio glitches (requires DSP ROMs in Sys).",
+      "choices": {
+        "enabled": "HLE (Fast)",
+        "disabled": "LLE (Accurate)"
+      }
+    },
+    "dolphin_dsp_jit": {
+      "title": "DSP LLE Recompiler (JIT)",
+      "description": "Accelerate DSP LLE audio emulation with a JIT recompiler when DSP Audio Engine is set to LLE.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_call_back_audio_method": {
+      "title": "Audio Synchronization Method",
+      "description": "Choose how Dolphin feeds audio samples to the host: Sync Per Frame (default) balances stability; Async reduces crackles on variable frame rates.",
+      "choices": {
+        "0": "Sync — Dolphin Push",
+        "1": "Sync — Per Frame",
+        "2": "Async — Callback Driven"
+      }
+    },
+    "dolphin_gc_sp1": {
+      "title": "GameCube SP1 Expansion Slot",
+      "description": "Select the broadband adapter, modem, or baseboard attached to the GameCube Serial Port 1 slot (None for normal play).",
+      "choices": {
+        "255": "None",
+        "0": "Dummy",
+        "5": "Ethernet",
+        "10": "Ethernet (XLink)",
+        "11": "Ethernet (TapServer)",
+        "12": "Ethernet (Built-In)",
+        "13": "Modem (TapServer)",
+        "6": "Triforce Baseboard"
+      }
+    },
+    "dolphin_enable_gamecube_mic": {
+      "title": "GameCube Microphone",
+      "description": "Emulate the official GameCube microphone accessory (for Mario Party 6/7, Odama, etc.). Requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_hotkey_activate_microphone": {
+      "title": "Microphone Push-to-Talk Button",
+      "description": "Controller button held or pressed to activate GameCube microphone input.",
+      "choices": {
+        "Disabled": "Disabled",
+        "L3": "L3",
+        "R3": "R3",
+        "L1": "L1",
+        "R1": "R1",
+        "L2": "L2",
+        "R2": "R2",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    },
+    "dolphin_widescreen": {
+      "title": "Wii 16:9 Widescreen",
+      "description": "Set the emulated Wii console's native TV aspect setting to 16:9 Widescreen for games with native widescreen support.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_progressive_scan": {
+      "title": "Progressive Scan (480p)",
+      "description": "Tell games a component 480p display is connected so supported GameCube/Wii titles output sharper progressive frames.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_pal60": {
+      "title": "PAL60 Mode (60Hz)",
+      "description": "Allow European PAL games with 60Hz support to run at 60Hz instead of 50Hz.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_sensor_bar_position": {
+      "title": "Wii Sensor Bar Position",
+      "description": "Inform Wii games whether the sensor bar sits below or above the screen for pointer alignment.",
+      "choices": {
+        "0": "Bottom",
+        "1": "Top"
+      }
+    },
+    "dolphin_enable_rumble": {
+      "title": "Controller Rumble",
+      "description": "Enable rumble motor feedback for GameCube controllers and Wii Remotes.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_wiimote_continuous_scanning": {
+      "title": "Continuous Real Wiimote Scanning",
+      "description": "Continuously search for real Bluetooth Wii Remotes during gameplay.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_alt_gc_ports_on_wii": {
+      "title": "Use Ports 5–8 for GameCube Pads in Wii",
+      "description": "Assign frontend ports 5–8 to GameCube controllers while running Wii games so ports 1–4 remain dedicated to Wii Remotes.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_bluetooth_passthrough": {
+      "title": "Bluetooth Adapter Passthrough",
+      "description": "Hand direct USB Bluetooth adapter control to Dolphin for real Wii Remotes (requires compatible adapter; press F12 to sync).",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_wiispeak_enable": {
+      "title": "Emulate Wii Speak",
+      "description": "Emulate the Wii Speak room microphone accessory. Requires restarting the core.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_wiispeak_muted": {
+      "title": "Mute Wii Speak",
+      "description": "Mute or unmute the emulated Wii Speak microphone input.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_wii_logi_microphone_enable": {
+      "title": "Emulate Logitech USB Microphone",
+      "description": "Emulate the Wii Logitech USB microphone used by karaoke and music titles. Requires restarting the core.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_wiimote_default_device": {
+      "title": "Default Wii Remote Profile",
+      "description": "Override the controller profile on all Wii ports (e.g., Nunchuk, Sideways, Classic Controller, Real Wiimote) or follow per-port settings.",
+      "choices": {
+        "frontend": "Set Per Port",
+        "upright": "Wii Remote (Upright)",
+        "sideways": "Wii Remote (Sideways)",
+        "nunchuk": "Wii Remote + Nunchuk",
+        "classic": "Wii Remote + Classic Controller",
+        "classic_pro": "Wii Remote + Classic Pro",
+        "motionplus": "MotionPlus (Upright)",
+        "motionplus_sideways": "MotionPlus (Sideways)",
+        "motionplus_nunchuk": "MotionPlus + Nunchuk",
+        "motionplus_classic": "MotionPlus + Classic",
+        "motionplus_classic_pro": "MotionPlus + Classic Pro",
+        "real": "Real Wii Remote",
+        "gamecube": "GameCube Controller"
+      }
+    },
+    "dolphin_hotkey_sideways_toggle": {
+      "title": "Toggle Sideways Wiimote Button",
+      "description": "Button pressed to toggle sideways Wii Remote orientation on the fly.",
+      "choices": {
+        "Disabled": "Disabled",
+        "L3": "L3 (Default)",
+        "R3": "R3",
+        "L1": "L1",
+        "R1": "R1",
+        "L2": "L2",
+        "R2": "R2",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    },
+    "dolphin_hotkey_upright_toggle": {
+      "title": "Toggle Upright Wiimote Button",
+      "description": "Button pressed to toggle upright Wii Remote orientation on the fly.",
+      "choices": {
+        "Disabled": "Disabled",
+        "L3": "L3",
+        "R3": "R3",
+        "L1": "L1",
+        "R1": "R1",
+        "L2": "L2",
+        "R2": "R2",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    },
+    "dolphin_ir_mode": {
+      "title": "Wii Pointer (IR) Control Mode",
+      "description": "Drive the Wii Remote IR pointer using the right stick (relative/absolute) or host mouse.",
+      "choices": {
+        "0": "Right Stick (Relative)",
+        "1": "Right Stick (Absolute)",
+        "2": "Mouse Pointer"
+      }
+    },
+    "dolphin_ir_offset": {
+      "title": "IR Pointer Vertical Offset",
+      "description": "Shift the vertical resting center of the emulated Wii Remote IR pointer.",
+      "choices": {
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "-50": "-50",
+        "-49": "-49",
+        "-48": "-48",
+        "-47": "-47",
+        "-46": "-46",
+        "-45": "-45",
+        "-44": "-44",
+        "-43": "-43",
+        "-42": "-42",
+        "-41": "-41",
+        "-40": "-40",
+        "-39": "-39",
+        "-38": "-38",
+        "-37": "-37",
+        "-36": "-36",
+        "-35": "-35",
+        "-34": "-34",
+        "-33": "-33",
+        "-32": "-32",
+        "-31": "-31",
+        "-30": "-30",
+        "-29": "-29",
+        "-28": "-28",
+        "-27": "-27",
+        "-26": "-26",
+        "-25": "-25",
+        "-24": "-24",
+        "-23": "-23",
+        "-22": "-22",
+        "-21": "-21",
+        "-20": "-20",
+        "-19": "-19",
+        "-18": "-18",
+        "-17": "-17",
+        "-16": "-16",
+        "-15": "-15",
+        "-14": "-14",
+        "-13": "-13",
+        "-12": "-12",
+        "-11": "-11",
+        "-10": "-10",
+        "-9": "-9",
+        "-8": "-8",
+        "-7": "-7",
+        "-6": "-6",
+        "-5": "-5",
+        "-4": "-4",
+        "-3": "-3",
+        "-2": "-2",
+        "-1": "-1",
+        "0": "0 (Center)",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      }
+    },
+    "dolphin_ir_yaw": {
+      "title": "IR Pointer Horizontal Range (Yaw)",
+      "description": "Adjust horizontal reach/sensitivity of the Wii Remote IR pointer.",
+      "choices": {
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25 (Default)",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14"
+      }
+    },
+    "dolphin_ir_pitch": {
+      "title": "IR Pointer Vertical Range (Pitch)",
+      "description": "Adjust vertical reach/sensitivity of the Wii Remote IR pointer.",
+      "choices": {
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25 (Default)",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14"
+      }
+    },
+    "dolphin_ir_deadzone": {
+      "title": "IR Pointer Deadzone (%)",
+      "description": "Ignore small stick/cursor movements near center (0–50%) to prevent pointer jitter.",
+      "choices": {
+        "0": "0% (No Deadzone)",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50"
+      }
+    },
+    "dolphin_ir_modifier": {
+      "title": "IR Pointer Modifier Button",
+      "description": "Require holding a modifier button to aim with the right stick, or leave None so aiming is always active.",
+      "choices": {
+        "None": "None (Always Active)",
+        "L3": "L3",
+        "R3": "R3",
+        "L1": "L1",
+        "R1": "R1",
+        "L2": "L2",
+        "R2": "R2",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    },
+    "dolphin_swing_modifier": {
+      "title": "Swing Motion Modifier Button",
+      "description": "Button held while flicking the right stick to simulate swinging the Wii Remote (Disabled turns off stick swing).",
+      "choices": {
+        "Disabled": "Disabled",
+        "None": "None (Always Active)",
+        "L3": "L3",
+        "R3": "R3",
+        "L1": "L1",
+        "R1": "R1",
+        "L2": "L2",
+        "R2": "R2",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    },
+    "dolphin_swing_angle": {
+      "title": "Swing Motion Angle (°)",
+      "description": "Rotation arc (1–180°) applied at full stick tilt during simulated Wii Remote swings.",
+      "choices": {
+        "1": "1",
+        "5": "5",
+        "10": "10",
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "30": "30",
+        "35": "35",
+        "40": "40",
+        "45": "45",
+        "50": "50",
+        "55": "55",
+        "60": "60",
+        "65": "65",
+        "70": "70",
+        "75": "75",
+        "80": "80",
+        "85": "85",
+        "90": "90° (Default)",
+        "100": "100",
+        "110": "110",
+        "120": "120",
+        "130": "130",
+        "140": "140",
+        "150": "150",
+        "160": "160",
+        "170": "170",
+        "180": "180"
+      }
+    },
+    "dolphin_ir_passthrough": {
+      "title": "Direct IR Sensor Bar Passthrough",
+      "description": "Accept raw multi-point IR sensor bar coordinates directly from VR or tracked lightgun frontends. Keep off for normal mice/gamepads.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_dsu_enabled": {
+      "title": "Enable DSU Motion Client",
+      "description": "Receive real controller gyroscope/accelerometer motion data over UDP from a DSU/Cemuhook server. Requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_dsu_ip_octet1": {
+      "title": "DSU Server IP — Octet 1",
+      "description": "First segment of the DSU server IPv4 address (127 for localhost, 192 for LAN).",
+      "choices": {
+        "127": "127",
+        "192": "192"
+      }
+    },
+    "dolphin_dsu_ip_octet2": {
+      "title": "DSU Server IP — Octet 2",
+      "description": "Second segment of the DSU server IPv4 address (0 for localhost, 168 for 192.168.x.x).",
+      "choices": {
+        "0": "0",
+        "168": "168"
+      }
+    },
+    "dolphin_dsu_ip_octet3": {
+      "title": "DSU Server IP — Octet 3",
+      "description": "Third segment of the DSU server IPv4 address (0 for 127.0.0.1).",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100",
+        "101": "101",
+        "102": "102",
+        "103": "103",
+        "104": "104",
+        "105": "105",
+        "106": "106",
+        "107": "107",
+        "108": "108",
+        "109": "109",
+        "110": "110",
+        "111": "111",
+        "112": "112",
+        "113": "113",
+        "114": "114",
+        "115": "115",
+        "116": "116",
+        "117": "117",
+        "118": "118",
+        "119": "119",
+        "120": "120",
+        "121": "121",
+        "122": "122",
+        "123": "123",
+        "124": "124"
+      }
+    },
+    "dolphin_dsu_ip_octet4": {
+      "title": "DSU Server IP — Octet 4",
+      "description": "Fourth segment of the DSU server IPv4 address (1 for 127.0.0.1).",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60",
+        "61": "61",
+        "62": "62",
+        "63": "63",
+        "64": "64",
+        "65": "65",
+        "66": "66",
+        "67": "67",
+        "68": "68",
+        "69": "69",
+        "70": "70",
+        "71": "71",
+        "72": "72",
+        "73": "73",
+        "74": "74",
+        "75": "75",
+        "76": "76",
+        "77": "77",
+        "78": "78",
+        "79": "79",
+        "80": "80",
+        "81": "81",
+        "82": "82",
+        "83": "83",
+        "84": "84",
+        "85": "85",
+        "86": "86",
+        "87": "87",
+        "88": "88",
+        "89": "89",
+        "90": "90",
+        "91": "91",
+        "92": "92",
+        "93": "93",
+        "94": "94",
+        "95": "95",
+        "96": "96",
+        "97": "97",
+        "98": "98",
+        "99": "99",
+        "100": "100",
+        "101": "101",
+        "102": "102",
+        "103": "103",
+        "104": "104",
+        "105": "105",
+        "106": "106",
+        "107": "107",
+        "108": "108",
+        "109": "109",
+        "110": "110",
+        "111": "111",
+        "112": "112",
+        "113": "113",
+        "114": "114",
+        "115": "115",
+        "116": "116",
+        "117": "117",
+        "118": "118",
+        "119": "119",
+        "120": "120",
+        "121": "121",
+        "122": "122",
+        "123": "123",
+        "124": "124"
+      }
+    },
+    "dolphin_dsu_port": {
+      "title": "DSU Server UDP Port",
+      "description": "UDP port listening for DSU motion packets (default 26760).",
+      "choices": {
+        "26760": "26760 (Default)",
+        "26761": "26761",
+        "26762": "26762",
+        "26763": "26763",
+        "26764": "26764",
+        "26765": "26765"
+      }
+    },
+    "dolphin_osd_enabled": {
+      "title": "On-Screen Status Messages",
+      "description": "Display Dolphin's on-screen status notifications (shader compilation progress, controller events).",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_default_mouse_bindings_enabled": {
+      "title": "Default Mouse Bindings",
+      "description": "Enable built-in default mouse button bindings for Wii pointer/clicks; disable to customize mouse bindings manually.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_cheats_import": {
+      "title": "Auto-Import Dolphin INI Cheats",
+      "description": "Automatically import game INI cheat definitions into the Libretro cheat list. Requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_libretro_vfs_enabled": {
+      "title": "Libretro Virtual File System (VFS)",
+      "description": "Use the frontend's virtual filesystem for Android SAF or network storage access. Experimental; requires restart.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_save_load_settings": {
+      "title": "Use External Controller INI (Read-Only)",
+      "description": "Load GCPad.ini / WiimoteNew.ini directly and prevent core options from overwriting them. For advanced users only.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_level": {
+      "title": "Diagnostic Log Level",
+      "description": "Control verbosity of Dolphin diagnostic logs written to host logs.",
+      "choices": {
+        "1": "Notice",
+        "2": "Error",
+        "3": "Warning",
+        "4": "Info"
+      }
+    },
+    "dolphin_log_popups_enabled": {
+      "title": "Popup Log Warnings",
+      "description": "Show non-fatal Dolphin warning popups as on-screen log alerts.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_debug_mode_enabled": {
+      "title": "Enable Debugger",
+      "description": "Enable Dolphin's internal developer debugger hooks; leave disabled for normal play.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_boot_enabled": {
+      "title": "Boot Log",
+      "description": "Record boot log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_core_enabled": {
+      "title": "Core Log",
+      "description": "Record core log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_video_enabled": {
+      "title": "Video Log",
+      "description": "Record video log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_common_enabled": {
+      "title": "Common Log",
+      "description": "Record common log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_host_gpu_enabled": {
+      "title": "Host GPU Log",
+      "description": "Record host gpu log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_memmap_enabled": {
+      "title": "Memory Map Log",
+      "description": "Record memory map log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_dspinterface_enabled": {
+      "title": "DSP Interface Log",
+      "description": "Record dsp interface log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_dsphle_enabled": {
+      "title": "DSP HLE Log",
+      "description": "Record dsp hle log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_dsplle_enabled": {
+      "title": "DSP LLE Log",
+      "description": "Record dsp lle log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "dolphin_log_dsp_mail_enabled": {
+      "title": "DSP Mail Log",
+      "description": "Record dsp mail log messages for troubleshooting.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    }
+  }
+}

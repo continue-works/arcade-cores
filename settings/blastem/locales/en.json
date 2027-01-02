@@ -1,0 +1,349 @@
+{
+  "groups": {
+    "system": {
+      "title": "System",
+      "description": "Choose console hardware revision, region, CPU timing, and Sega CD backup memory layout."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Control overscan border cropping on each edge of the frame."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Tune FM synthesis DAC behavior and the console output low-pass filter."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Select the controller type connected to each console port."
+    }
+  },
+  "options": {
+    "blastem_system_type": {
+      "title": "System Type",
+      "description": "Force a specific emulated machine. Auto detects the hardware from the game file and works for nearly all Mega Drive, Master System, Game Gear, Sega CD, and 32X titles.",
+      "choices": {
+        "auto": "Auto",
+        "gen": "Mega Drive / Genesis",
+        "sms": "Master System",
+        "gg": "Game Gear",
+        "sg1000": "SG-1000",
+        "sc3000": "SC-3000",
+        "32x": "Sega 32X",
+        "32xcd": "Sega 32X CD",
+        "pico": "Sega Pico",
+        "copera": "Yamaha Copera",
+        "laseractive": "LaserActive",
+        "mediaplayer": "Media Player"
+      }
+    },
+    "blastem_model": {
+      "title": "Mega Drive Model",
+      "description": "Hardware revision to emulate for Mega Drive / Genesis games. Model 2 and later include TMSS boot checks and require tmss.md or bios_MD.bin in the system directory.",
+      "choices": {
+        "md1va3": "Mega Drive / Genesis 1 VA3",
+        "md1va0": "Mega Drive / Genesis 1 VA0",
+        "md1va6": "Mega Drive / Genesis 1 VA6",
+        "md2va1": "Mega Drive / Genesis 2 VA1",
+        "md2va2": "Mega Drive / Genesis 2 VA2",
+        "md3va1": "Genesis 3 VA1",
+        "md3va2": "Genesis 3 VA2",
+        "teradrive": "TeraDrive"
+      }
+    },
+    "blastem_sms_model": {
+      "title": "Master System Model",
+      "description": "Console revision used when running Master System games. Choosing a Mega Drive revision emulates running Master System cartridges via a Power Base Converter.",
+      "choices": {
+        "sms2": "Master System II",
+        "sms1": "Master System I",
+        "md1va3": "Mega Drive / Genesis 1 VA3",
+        "md1va0": "Mega Drive / Genesis 1 VA0",
+        "md1va6": "Mega Drive / Genesis 1 VA6",
+        "md2va1": "Mega Drive / Genesis 2 VA1",
+        "md2va2": "Mega Drive / Genesis 2 VA2",
+        "md3va1": "Genesis 3 VA1",
+        "md3va2": "Genesis 3 VA2",
+        "teradrive": "TeraDrive"
+      }
+    },
+    "blastem_region": {
+      "title": "Default Region",
+      "description": "Console region used when a game header does not specify a region or supports multiple regions.",
+      "choices": {
+        "U": "Americas (NTSC-U)",
+        "J": "Japan (NTSC-J)",
+        "E": "Europe (PAL)"
+      }
+    },
+    "blastem_force_region": {
+      "title": "Force Default Region",
+      "description": "Always boot games in the selected default region even when the cartridge requests another region. Useful for testing 60 Hz or regional variations; may trigger region locks.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "blastem_ram_init": {
+      "title": "Initial RAM Value",
+      "description": "Initial contents of work RAM at power-on. Keep Zero for normal play; Random helps reproduce bugs in software that reads uninitialized memory.",
+      "choices": {
+        "zero": "Zero",
+        "random": "Random"
+      }
+    },
+    "blastem_m68k_divider": {
+      "title": "68000 Clock Divider",
+      "description": "Clock divider for the main Motorola 68000 CPU. Lower than 7 overclocks the CPU to reduce slowdown, but can break timing-sensitive games.",
+      "choices": {
+        "7": "7 (7.67 MHz, Native)",
+        "6": "6 (8.9 MHz)",
+        "5": "5 (10.7 MHz)",
+        "4": "4 (13.4 MHz)",
+        "3": "3 (17.9 MHz)",
+        "2": "2 (26.8 MHz)",
+        "1": "1 (53.7 MHz)",
+        "8": "8 (6.7 MHz)",
+        "10": "10 (5.4 MHz)",
+        "14": "14 (3.8 MHz)"
+      }
+    },
+    "blastem_megawifi": {
+      "title": "MegaWiFi",
+      "description": "Emulate the MegaWiFi network cartridge so homebrew software can open network connections. Keep off unless running trusted MegaWiFi-enabled software.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "blastem_scd_system_bram": {
+      "title": "CD System BRAM (Restart Required)",
+      "description": "Choose whether Sega CD / Mega-CD internal save memory is shared per region BIOS (scd_U/E/J.brm) or isolated per game. Uses the same file layout as Genesis Plus GX.",
+      "choices": {
+        "per bios": "Per-BIOS",
+        "per game": "Per-Game"
+      }
+    },
+    "blastem_scd_cart_bram": {
+      "title": "CD Backup Cart BRAM (Restart Required)",
+      "description": "Choose whether the Sega CD / Mega-CD backup RAM cartridge is shared across games or stored per game. Compatible with Genesis Plus GX cart files.",
+      "choices": {
+        "per cart": "Per-Cart",
+        "per game": "Per-Game"
+      }
+    },
+    "blastem_scd_cart_size": {
+      "title": "CD Backup Cart Size (Restart Required)",
+      "description": "Capacity of the Sega CD / Mega-CD backup RAM cartridge. Match the size used in Genesis Plus GX if sharing backup cart files between cores.",
+      "choices": {
+        "4meg": "4 Mbit",
+        "disabled": "Disabled",
+        "128k": "128 Kbit",
+        "256k": "256 Kbit",
+        "512k": "512 Kbit",
+        "1meg": "1 Mbit",
+        "2meg": "2 Mbit"
+      }
+    },
+    "blastem_overscan_top": {
+      "title": "Top Overscan Crop",
+      "description": "Number of scanlines cropped from the top edge. Auto trims the regional overscan border and can reduce input latency by up to one frame in supported titles.",
+      "choices": {
+        "auto": "Auto",
+        "0": "0 px",
+        "1": "1 px",
+        "2": "2 px",
+        "3": "3 px",
+        "4": "4 px",
+        "5": "5 px",
+        "6": "6 px",
+        "7": "7 px",
+        "8": "8 px",
+        "9": "9 px",
+        "10": "10 px",
+        "11": "11 px",
+        "12": "12 px",
+        "13": "13 px",
+        "14": "14 px",
+        "15": "15 px",
+        "16": "16 px",
+        "17": "17 px",
+        "18": "18 px",
+        "19": "19 px",
+        "20": "20 px",
+        "21": "21 px",
+        "22": "22 px",
+        "23": "23 px",
+        "24": "24 px",
+        "25": "25 px",
+        "26": "26 px",
+        "27": "27 px",
+        "28": "28 px",
+        "29": "29 px",
+        "30": "30 px",
+        "31": "31 px",
+        "32": "32 px"
+      }
+    },
+    "blastem_overscan_bottom": {
+      "title": "Bottom Overscan Crop",
+      "description": "Number of scanlines cropped from the bottom edge. Auto trims the regional overscan border.",
+      "choices": {
+        "auto": "Auto",
+        "0": "0 px",
+        "1": "1 px",
+        "2": "2 px",
+        "3": "3 px",
+        "4": "4 px",
+        "5": "5 px",
+        "6": "6 px",
+        "7": "7 px",
+        "8": "8 px",
+        "9": "9 px",
+        "10": "10 px",
+        "11": "11 px",
+        "12": "12 px",
+        "13": "13 px",
+        "14": "14 px",
+        "15": "15 px",
+        "16": "16 px",
+        "17": "17 px",
+        "18": "18 px",
+        "19": "19 px",
+        "20": "20 px",
+        "21": "21 px",
+        "22": "22 px",
+        "23": "23 px",
+        "24": "24 px",
+        "25": "25 px",
+        "26": "26 px",
+        "27": "27 px",
+        "28": "28 px",
+        "29": "29 px",
+        "30": "30 px",
+        "31": "31 px",
+        "32": "32 px"
+      }
+    },
+    "blastem_overscan_left": {
+      "title": "Left Overscan Crop",
+      "description": "Number of columns cropped from the left edge. Auto trims the regional overscan border.",
+      "choices": {
+        "auto": "Auto",
+        "0": "0 px",
+        "1": "1 px",
+        "2": "2 px",
+        "3": "3 px",
+        "4": "4 px",
+        "5": "5 px",
+        "6": "6 px",
+        "7": "7 px",
+        "8": "8 px",
+        "9": "9 px",
+        "10": "10 px",
+        "11": "11 px",
+        "12": "12 px",
+        "13": "13 px",
+        "14": "14 px",
+        "15": "15 px",
+        "16": "16 px",
+        "17": "17 px",
+        "18": "18 px",
+        "19": "19 px",
+        "20": "20 px",
+        "21": "21 px",
+        "22": "22 px",
+        "23": "23 px",
+        "24": "24 px",
+        "25": "25 px",
+        "26": "26 px",
+        "27": "27 px",
+        "28": "28 px",
+        "29": "29 px",
+        "30": "30 px",
+        "31": "31 px",
+        "32": "32 px"
+      }
+    },
+    "blastem_overscan_right": {
+      "title": "Right Overscan Crop",
+      "description": "Number of columns cropped from the right edge. Auto trims the regional overscan border.",
+      "choices": {
+        "auto": "Auto",
+        "0": "0 px",
+        "1": "1 px",
+        "2": "2 px",
+        "3": "3 px",
+        "4": "4 px",
+        "5": "5 px",
+        "6": "6 px",
+        "7": "7 px",
+        "8": "8 px",
+        "9": "9 px",
+        "10": "10 px",
+        "11": "11 px",
+        "12": "12 px",
+        "13": "13 px",
+        "14": "14 px",
+        "15": "15 px",
+        "16": "16 px",
+        "17": "17 px",
+        "18": "18 px",
+        "19": "19 px",
+        "20": "20 px",
+        "21": "21 px",
+        "22": "22 px",
+        "23": "23 px",
+        "24": "24 px",
+        "25": "25 px",
+        "26": "26 px",
+        "27": "27 px",
+        "28": "28 px",
+        "29": "29 px",
+        "30": "30 px",
+        "31": "31 px",
+        "32": "32 px"
+      }
+    },
+    "blastem_fm_dac": {
+      "title": "FM DAC Mode",
+      "description": "Select the FM audio DAC model. Zero offset reproduces the discrete YM2612 ladder effect of early Mega Drive units; Linear matches the cleaner integrated YM3438 in later revisions.",
+      "choices": {
+        "auto": "Match Console Model",
+        "zero_offset": "Zero Offset (YM2612)",
+        "linear": "Linear (YM3438)"
+      }
+    },
+    "blastem_lowpass_cutoff": {
+      "title": "Low-Pass Filter Cutoff",
+      "description": "Cutoff frequency of the console audio low-pass filter. Lower values give a warmer Model 1 tone; higher values retain sharper high frequencies (24000 Hz disables filtering).",
+      "choices": {
+        "3390": "3390 Hz (Model 1)",
+        "2000": "2000 Hz",
+        "2500": "2500 Hz",
+        "3000": "3000 Hz",
+        "4000": "4000 Hz",
+        "5000": "5000 Hz",
+        "8000": "8000 Hz",
+        "24000": "24000 Hz (Off)"
+      }
+    },
+    "blastem_io_1": {
+      "title": "Port 1 Controller",
+      "description": "Controller type plugged into Port 1. Use 3-button pad if an older game misreads inputs with a 6-button controller.",
+      "choices": {
+        "gamepad6.1": "6-Button Pad",
+        "gamepad3.1": "3-Button Pad",
+        "none": "None"
+      }
+    },
+    "blastem_io_2": {
+      "title": "Port 2 Controller",
+      "description": "Controller type plugged into Port 2. Switch to 3-button pad or None if a title has compatibility quirks with Port 2.",
+      "choices": {
+        "gamepad6.2": "6-Button Pad",
+        "gamepad3.2": "3-Button Pad",
+        "none": "None"
+      }
+    }
+  }
+}

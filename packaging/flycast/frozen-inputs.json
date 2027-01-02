@@ -1,0 +1,258 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.flycast",
+      "version": "2.7.0-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/macos-aarch64/flycast-2.7.0-prebuilt.1.cart",
+      "sha256": "3747bddaed57692b33555ab4f53746e6bd9fb9b8a98f0b65c345b389a674ae70",
+      "size_bytes": 6263038,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.flycast",
+        "version": "2.7.0-snapshot.fca27f0",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.dreamcast",
+          "platform.naomi",
+          "platform.atomiswave"
+        ],
+        "entrypoint": "cores/flycast/targets/macos-aarch64/flycast.dylib",
+        "binary_sha256": "1ab79ca15bdd93f5810cc9b0b7d578c78e63d2cd608b3775d54dc59c0d4a2cd5",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/flycast_libretro.dylib.zip",
+        "archive_sha256": "0c38214b1bcf15d28752e7bd10e98cb2be806273c3657389c4fa7399f1b36489"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "continue-cart probe core --trust-local"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.flycast",
+      "version": "2.7.0-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/linux-x86_64/flycast-2.7.0-prebuilt.1.cart",
+      "sha256": "94c2d65c4668f5d34b5652a6ddd70cef99f2424c4005a78e625d98e6ebb94601",
+      "size_bytes": 7739828,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.flycast",
+        "version": "2.7.0-snapshot.fca27f0",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.dreamcast",
+          "platform.naomi",
+          "platform.atomiswave"
+        ],
+        "entrypoint": "cores/flycast/targets/linux-x86_64/flycast.so",
+        "binary_sha256": "9196bfad3bbd9d8f4e0d47b6117837431ffed2508a974d4be83bf9ff408dba58",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/flycast_libretro.so.zip",
+        "archive_sha256": "f1aa68669cf6516a928251337cf8228195583ade3fb7298cf485c3129027a609"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.flycast",
+      "version": "2.7.0-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/windows-x86_64/flycast-2.7.0-prebuilt.1.cart",
+      "sha256": "af42dbab25231c66b565ce1cbfecf49dd9bb2103aa241ca05076baf239006021",
+      "size_bytes": 8397840,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.flycast",
+        "version": "2.7.0-snapshot.fca27f0",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.dreamcast",
+          "platform.naomi",
+          "platform.atomiswave"
+        ],
+        "entrypoint": "cores/flycast/targets/windows-x86_64/flycast.dll",
+        "binary_sha256": "f80ea32cf8689ebe74efbd98f27e86c8b6e9686c77482963ef0d76b057b6d7c6",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/flycast_libretro.dll.zip",
+        "archive_sha256": "34e0f58ffccfac7652bd3b999f5ff925a1c76bfb70dc952d8990fb4de2f13dcb"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.flycast",
+      "version": "2.7.0-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/android-aarch64/flycast-2.7.0-prebuilt.1.cart",
+      "sha256": "7e31d2de53564ddb1ece0dfa29c6f408dc65a20deeada900c69f3c68977c7261",
+      "size_bytes": 6390473,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.flycast",
+        "version": "2.7.0-snapshot.fca27f0",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.dreamcast",
+          "platform.naomi",
+          "platform.atomiswave"
+        ],
+        "entrypoint": "cores/flycast/targets/android-aarch64/flycast.so",
+        "binary_sha256": "863d00229a521f9f78ea29791845c36ba1c47cbecebbcc6c149904fa81a2e0e8",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/flycast_libretro_android.so.zip",
+        "archive_sha256": "44df223229c8450750f2a56e6d3285bd4d118a2fb68fa5d0f57080130e46190c"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.flycast",
+      "version": "2.7.0-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/ios-aarch64/flycast-2.7.0-prebuilt.1.cart",
+      "sha256": "9fa2fdcf06d3375e1be6f8e02e938224643a2998acfbd67ebff3995b52f0fbd8",
+      "size_bytes": 6155030,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.flycast",
+        "version": "2.7.0-snapshot.fca27f0",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.dreamcast",
+          "platform.naomi",
+          "platform.atomiswave"
+        ],
+        "entrypoint": "cores/flycast/targets/ios-aarch64/flycast.dylib",
+        "binary_sha256": "e836ec2ef007ce983a4760eaba8258eabbe0421c8d823a37a940431464575e71",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/flycast_libretro.dylib.zip",
+        "archive_sha256": "d43e139e45a51d4a9a3bb0d5e1fa9eb583c05d960772fd1b189b628739a5aa00"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

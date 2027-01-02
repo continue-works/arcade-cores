@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统",
+      "description": "控制 Neo Geo Pocket / Color 主机 BIOS 的系统语言，支持双语的卡带会按此显示文字。"
+    }
+  },
+  "options": {
+    "ngp_language": {
+      "title": "系统语言",
+      "description": "切换支持日英双语的 NGP / NGPC 游戏所显示的界面语言；修改后需重启核心生效。",
+      "choices": {
+        "english": "英语",
+        "japanese": "日语"
+      }
+    }
+  }
+}

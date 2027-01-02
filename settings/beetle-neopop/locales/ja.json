@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "system": {
+      "title": "システム",
+      "description": "ネオジオポケット／カラーの本体 BIOS 言語を設定します。多言語対応ソフトの表示言語に反映されます。"
+    }
+  },
+  "options": {
+    "ngp_language": {
+      "title": "システム言語",
+      "description": "日英両対応の NGP／NGPC ソフトで表示する言語を選びます。変更後はコアの再起動が必要です。",
+      "choices": {
+        "english": "英語",
+        "japanese": "日本語"
+      }
+    }
+  }
+}

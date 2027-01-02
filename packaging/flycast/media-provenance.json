@@ -1,0 +1,13 @@
+{
+  "core": "flycast",
+  "source_cart_sha256": "5b0512b71994ad1a0bbe48faf5ad10c96b87274adc5a0a6d3bd84bf5cd64dcc6",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+    "media/icon.png": "b0578a949a5c7316c08dc7c0d6c38a76140732c478db42cd7719e4376716a83a",
+    "media/label.png": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+    "media/provenance.json": "c0805b832d4b122dcb7be81c7996db29869b06f8f68bcb7b83788007b0d17aae"
+  }
+}

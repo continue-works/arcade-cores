@@ -1,0 +1,57 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/beetle-wswan-libretro",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:77d26500ac23f7d30ecfd4014a9ce2bdcbe67963",
+    "sha": "77d26500ac23f7d30ecfd4014a9ce2bdcbe67963",
+    "version": "0.9.35",
+    "cart_version": "0.9.35-prebuilt.1"
+  },
+  "name": "Beetle Cygne",
+  "author": "Dox, Mednafen Team, Libretro Contributors",
+  "license": "GPL-2.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.wonderswan",
+    "platform.wonderswan-color"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "Beetle WonderSwan",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "mednafen_wswan",
+  "prebuilt_source_url": "https://github.com/libretro/beetle-wswan-libretro",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#4B6CB8",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software",
+    "achievements": true
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mednafen_wswan_libretro.info",
+    "https://github.com/libretro/beetle-wswan-libretro/tree/77d26500ac23f7d30ecfd4014a9ce2bdcbe67963"
+  ]
+}

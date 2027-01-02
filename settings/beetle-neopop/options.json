@@ -1,0 +1,15 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system"
+  ],
+  "options": {
+    "ngp_language": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    }
+  }
+}

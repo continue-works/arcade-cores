@@ -1,0 +1,206 @@
+{
+  "groups": {
+    "system": {
+      "title": "システム・ハードウェア",
+      "description": "Neo Geo AES / MVS / CD の機種・リージョン・メモリーカード・アーケード DIP スイッチを設定します。"
+    },
+    "video": {
+      "title": "映像・表示",
+      "description": "アスペクト比、カラー出力の再現方式、CRT オーバースキャンのマスク範囲を調整します。"
+    },
+    "hacks": {
+      "title": "高速化・実験オプション",
+      "description": "Neo Geo CD のロード高速化や、スプライト上限緩和・オーバークロックなどの実機外ハック設定です。"
+    }
+  },
+  "options": {
+    "geolith_system_type": {
+      "title": "システム種別（要再起動）",
+      "description": "カートリッジ動作時の機種を選択します（AES 家庭用、MVS アーケード、または Universe BIOS）。対応する aes.zip または neogeo.zip がシステムディレクトリに必要です。",
+      "choices": {
+        "aes": "Neo Geo AES（家庭用）",
+        "mvs": "Neo Geo MVS（アーケード）",
+        "uni": "Universe BIOS"
+      }
+    },
+    "geolith_unibios_hw": {
+      "title": "Universe BIOS ハードウェア（要再起動）",
+      "description": "Universe BIOS 使用時に AES 家庭用機として起動するか、MVS アーケード基板として起動するかを指定します。",
+      "choices": {
+        "aes": "Neo Geo AES（家庭用）",
+        "mvs": "Neo Geo MVS（アーケード）"
+      }
+    },
+    "geolith_cd_system_type": {
+      "title": "CD システム種別（要再起動）",
+      "description": ".cue または .chd ディスクイメージ起動時の Neo Geo CD 機種を選択します。CDZ は初期型より読み込みが高速で、neocdz.zip が必要です。",
+      "choices": {
+        "cd_front": "Neo Geo CD（フロントローディング）",
+        "cd_top": "Neo Geo CD（トップローディング）",
+        "cdz": "Neo Geo CDZ",
+        "cdz_unibios": "Neo Geo CDZ（Universe BIOS）"
+      }
+    },
+    "geolith_region": {
+      "title": "リージョン（要再起動）",
+      "description": "エミュレートする本体のリージョン BIOS を選択します。ゲーム内言語やタイトル表記、地域別の表現に影響します。",
+      "choices": {
+        "us": "米国（USA）",
+        "jp": "日本（Japan）",
+        "as": "アジア（Asia）",
+        "eu": "欧州（Europe）"
+      }
+    },
+    "geolith_memcard": {
+      "title": "メモリーカード",
+      "description": "ハイスコアやコンティニュー、進行状況を保存する仮想 Neo Geo メモリーカードの装着状態を切り替えます。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    },
+    "geolith_memcard_wp": {
+      "title": "メモリーカード書き込み保護",
+      "description": "メモリーカードの物理プロテクトスイッチを再現し、既存セーブデータの上書きを防ぎます。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    },
+    "geolith_settingmode": {
+      "title": "テスト／セッティングモード（要再起動）",
+      "description": "MVS 基板の Setting Mode DIP スイッチをオンにし、起動時にアーケード管理メニューを開きます。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    },
+    "geolith_4player": {
+      "title": "4人プレイモード（要再起動）",
+      "description": "アジア／日本版 MVS で2筐体連結の 4 人用拡張ボード（NEO-FTC1B）を有効化します。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    },
+    "geolith_freeplay": {
+      "title": "フリープレイ（DIP スイッチ）",
+      "description": "MVS アーケードのフリープレイ設定を有効にし、コイン投入なしでゲームを開始できるようにします。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    },
+    "geolith_aspect": {
+      "title": "アスペクト比",
+      "description": "画面の表示比率を選びます。1:1 は最も鮮明な正方形ピクセル、45:44 は NTSC ピクセル比、4:3 は従来の CRT テレビ比率に合わせます。",
+      "choices": {
+        "1:1": "正方形ピクセル（1:1 PAR）",
+        "45:44": "NTSC ピクセル比（45:44 PAR）",
+        "4:3": "標準 CRT 比率（4:3 DAR）"
+      }
+    },
+    "geolith_palette": {
+      "title": "カラーパレット",
+      "description": "「抵抗ラダー再現」は実機のアナログ DAC 特性を再現します。「生 RGB」は補正なしのデジタル RGB 値をそのまま出力します。",
+      "choices": {
+        "resnet": "抵抗ラダー再現（実機準拠）",
+        "raw": "生 RGB"
+      }
+    },
+    "geolith_overscan_t": {
+      "title": "オーバースキャンマスク（上）",
+      "description": "CRT のベゼルで隠れていた上端の走査線をマスクします。0 px で全画面を表示します。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_b": {
+      "title": "オーバースキャンマスク（下）",
+      "description": "CRT のベゼルで隠れていた下端の走査線をマスクします。0 px で全画面を表示します。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_l": {
+      "title": "オーバースキャンマスク（左）",
+      "description": "スクロール時の端ノイズが出やすい左端のピクセル列をマスクします。既定の 8 px で一般的な端ゴミを隠せます。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_r": {
+      "title": "オーバースキャンマスク（右）",
+      "description": "スクロール時の端ノイズが出やすい右端のピクセル列をマスクします。既定の 8 px で一般的な端ゴミを隠せます。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_cd_speed_hack": {
+      "title": "CD ロード高速化ハック",
+      "description": "標準 Neo Geo CD BIOS の待機ループを最適化して読み込み時間を短縮します。CD Universe BIOS では機能しません。",
+      "choices": {
+        "enabled": "有効",
+        "disabled": "無効"
+      }
+    },
+    "geolith_cd_skip_loading": {
+      "title": "CD ロード画面スキップ",
+      "description": "Neo Geo CD の読み込み画面を自動的に早送りし、ステージ間の待ち時間を減らします。",
+      "choices": {
+        "enabled": "有効",
+        "disabled": "無効"
+      }
+    },
+    "geolith_cd_dma_len_limit": {
+      "title": "CD DMA 長制限（ハック）",
+      "description": "1 セクターを超える CD バッファ DMA のポインタずれを補正し、『龍虎の拳』ボーナスステージ等の音声乱れを軽減します。通常は無効のままにしてください。",
+      "choices": {
+        "enabled": "有効",
+        "disabled": "無効"
+      }
+    },
+    "geolith_sprlimit": {
+      "title": "1ラインあたりのスプライト上限（ハック）",
+      "description": "走査線あたり 96 個の実機上限を引き上げてチラつきを減らします。スプライトマスクに依存するゲームでは表示崩れが起きる場合があります。",
+      "choices": {
+        "96": "実機準拠（96）",
+        "192": "2倍（192）",
+        "288": "3倍（288）",
+        "381": "最大（381）"
+      }
+    },
+    "geolith_oc": {
+      "title": "CPU オーバークロック 24 MHz（ハック）",
+      "description": "メイン 68000 CPU クロックを 24 MHz に倍速化し処理落ちを軽減します。タイミング依存の描画崩れが発生する場合があります。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    },
+    "geolith_disable_adpcm_wrap": {
+      "title": "ADPCM アキュムレータ折り返し無効化（ハック）",
+      "description": "ADPCM 演算の折り返しを無効化し、『武蔵厳流記』や『ナイトメア・イン・ザ・ダーク』等の効果音不具合を修正します。通常はオフを推奨します。",
+      "choices": {
+        "off": "オフ",
+        "on": "オン"
+      }
+    }
+  }
+}

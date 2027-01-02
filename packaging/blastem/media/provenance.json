@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "blastem",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/blastem",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "987704beea55578041c00c97d4ec8e69d1e858b9ef846dd0e76d48cf07ab7461",
+  "icon_sha256": "4810747695a926613fa94c3fb9115ab71d9f604dc66731b43727986477c039aa",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

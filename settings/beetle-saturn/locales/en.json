@@ -1,0 +1,605 @@
+{
+  "groups": {
+    "system": {
+      "title": "System",
+      "description": "Choose console region, BIOS language, clock sync, expansion cards, and disc caching."
+    },
+    "performance": {
+      "title": "CPU & Timing",
+      "description": "Balance SH-2 accuracy, cache emulation, and DSP JIT translators for speed or compatibility."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Control deinterlacing, mesh transparency blending, horizontal filtering, and scanline cropping."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Configure multitap ports, input synchronization, 3D Control Pad deadzones, mouse, and light gun crosshairs."
+    },
+    "memcards": {
+      "title": "Cartridge & Saves",
+      "description": "Select external RAM/ROM/backup cartridges and how Saturn Backup RAM saves are stored."
+    }
+  },
+  "options": {
+    "beetle_saturn_region": {
+      "title": "System Region",
+      "description": "Console region used to boot games. Keep Auto Detect to match the disc header automatically; override only if a game fails region detection.",
+      "choices": {
+        "Auto Detect": "Auto Detect",
+        "Japan": "Japan (NTSC-J)",
+        "North America": "North America (NTSC-U)",
+        "Europe": "Europe (PAL)",
+        "South Korea": "South Korea",
+        "Asia (NTSC)": "Asia (NTSC)",
+        "Asia (PAL)": "Asia (PAL)",
+        "Brazil": "Brazil",
+        "Latin America": "Latin America"
+      }
+    },
+    "beetle_saturn_autortc_lang": {
+      "title": "BIOS Language",
+      "description": "System menu language passed to the Saturn BIOS and multi-language games such as European Panzer Dragoon.",
+      "choices": {
+        "english": "English",
+        "german": "German",
+        "french": "French",
+        "spanish": "Spanish",
+        "italian": "Italian",
+        "japanese": "Japanese"
+      }
+    },
+    "beetle_saturn_autortc": {
+      "title": "Auto-Sync Real-Time Clock",
+      "description": "Automatically set the Saturn internal clock to the device date and time when launching a game. Useful for titles with calendar events.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_mpeg_card": {
+      "title": "Video CD Card (MPEG Card)",
+      "description": "Emulate the Saturn Movie / Video CD MPEG-1 expansion card. Requires mpeg_card.bin in the system directory and takes effect after restart.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_cdimagecache": {
+      "title": "Preload Disc Image in RAM",
+      "description": "Load the entire disc image into memory at startup to avoid storage read stutters. Increases memory usage and startup time; restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_link_cable": {
+      "title": "Link Cable Emulation",
+      "description": "Emulate the SH-2 serial ports behind the Saturn Communication Connector when a host runs two linked instances. Has no effect in single-console play.",
+      "choices": {
+        "enabled": "On",
+        "disabled": "Off"
+      }
+    },
+    "beetle_saturn_sh2_interleave": {
+      "title": "SH-2 CPU Sync Mode (Restart)",
+      "description": "How tightly the Master and Slave SH-2 CPUs stay synchronized. Fast modes improve performance by roughly 15% on demanding 3D titles; switch back to Exact if a game hangs, desyncs, or glitches.",
+      "choices": {
+        "exact": "Exact (Accurate)",
+        "4": "Fast (4 cycles)",
+        "8": "Fast (8 cycles, recommended)",
+        "16": "Fast (16 cycles)"
+      }
+    },
+    "beetle_saturn_cpucache_emumode": {
+      "title": "CPU Cache Emulation (Restart)",
+      "description": "Choose SH-2 cache emulation depth. Auto follows the built-in per-game database (Full for ST-V and games that need instruction cache, Data Only for others); forcing Data Only on titles that require Full can cause crashes.",
+      "choices": {
+        "auto": "Auto",
+        "data": "Data Only",
+        "full": "Full"
+      }
+    },
+    "beetle_saturn_jit_scu": {
+      "title": "SCU DSP JIT Translator (Restart)",
+      "description": "Compile SCU DSP programs natively on x86/x86-64 and Linux/Android arm64 for faster geometry math; other platforms always fall back to the interpreter. Restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_jit_scsp": {
+      "title": "SCSP DSP JIT Translator (Restart)",
+      "description": "Compile SCSP audio DSP programs natively on x86/x86-64 and Linux/Android arm64 to lower audio CPU overhead; other platforms fall back to the interpreter. Restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_sh2_jit": {
+      "title": "SH-2 Instruction JIT (Experimental, Restart)",
+      "description": "Accelerate Master SH-2 instructions via native per-instruction handlers while keeping exact timing. Works on x86/x86-64 only when CPU cache is Data Only; restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_deinterlacer": {
+      "title": "Deinterlace Method",
+      "description": "Choose how interlaced Saturn games (such as Virtua Fighter 2) combine odd and even fields. Weave keeps full resolution but combs on motion; Bob Offset or FastMAD reduce combing at higher CPU cost.",
+      "choices": {
+        "weave": "Weave",
+        "bob": "Bob",
+        "bob_offset": "Bob (Offset)",
+        "fastmad": "FastMAD (Motion Adaptive)",
+        "progressive": "Progressive",
+        "off": "Off"
+      }
+    },
+    "beetle_saturn_mesh_transparency": {
+      "title": "Improved Mesh Transparencies",
+      "description": "Replace Saturn hardware checkerboard dithering on smoke, shadows, and water with true 50% alpha blending on modern displays. Disable if a game shows brief sprite residue during transitions.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_horizontal_blend": {
+      "title": "Horizontal Blend Filter",
+      "description": "Apply a subtle horizontal blur to blend dithered gradients and pseudo-transparency, especially in high-res 640/704px modes. Softens sharp pixel edges slightly.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_horizontal_overscan": {
+      "title": "Horizontal Overscan Mask",
+      "description": "Trim left and right edge columns (in pixels) to hide garbage border pixels visible in some Saturn games.",
+      "choices": {
+        "0": "Off (0 px)",
+        "2": "2 px",
+        "4": "4 px",
+        "6": "6 px",
+        "8": "8 px",
+        "10": "10 px",
+        "12": "12 px",
+        "14": "14 px",
+        "16": "16 px",
+        "18": "18 px",
+        "20": "20 px",
+        "22": "22 px",
+        "24": "24 px",
+        "26": "26 px",
+        "28": "28 px",
+        "30": "30 px",
+        "32": "32 px",
+        "34": "34 px",
+        "36": "36 px",
+        "38": "38 px",
+        "40": "40 px",
+        "42": "42 px",
+        "44": "44 px",
+        "46": "46 px",
+        "48": "48 px",
+        "50": "50 px",
+        "52": "52 px",
+        "54": "54 px",
+        "56": "56 px",
+        "58": "58 px",
+        "60": "60 px"
+      }
+    },
+    "beetle_saturn_initial_scanline": {
+      "title": "First Scanline (NTSC)",
+      "description": "First visible scanline at the top of NTSC frames. Raise to hide top border garbage; lower to reveal full overscan.",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8 (Default)",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40"
+      }
+    },
+    "beetle_saturn_last_scanline": {
+      "title": "Last Scanline (NTSC)",
+      "description": "Last visible scanline at the bottom of NTSC frames. Lower to trim bottom overscan noise; raise to show full height.",
+      "choices": {
+        "210": "210",
+        "211": "211",
+        "212": "212",
+        "213": "213",
+        "214": "214",
+        "215": "215",
+        "216": "216",
+        "217": "217",
+        "218": "218",
+        "219": "219",
+        "220": "220",
+        "221": "221",
+        "222": "222",
+        "223": "223",
+        "224": "224",
+        "225": "225",
+        "226": "226",
+        "227": "227",
+        "228": "228",
+        "229": "229",
+        "230": "230",
+        "231": "231 (Default)",
+        "232": "232",
+        "233": "233",
+        "234": "234",
+        "235": "235",
+        "236": "236",
+        "237": "237",
+        "238": "238",
+        "239": "239"
+      }
+    },
+    "beetle_saturn_initial_scanline_pal": {
+      "title": "First Scanline (PAL)",
+      "description": "First visible scanline at the top of PAL frames. Adjust to trim or reveal top PAL letterboxing.",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16 (Default)",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "34",
+        "35": "35",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "39",
+        "40": "40",
+        "41": "41",
+        "42": "42",
+        "43": "43",
+        "44": "44",
+        "45": "45",
+        "46": "46",
+        "47": "47",
+        "48": "48",
+        "49": "49",
+        "50": "50",
+        "51": "51",
+        "52": "52",
+        "53": "53",
+        "54": "54",
+        "55": "55",
+        "56": "56",
+        "57": "57",
+        "58": "58",
+        "59": "59",
+        "60": "60"
+      }
+    },
+    "beetle_saturn_last_scanline_pal": {
+      "title": "Last Scanline (PAL)",
+      "description": "Last visible scanline at the bottom of PAL frames. Adjust to trim or reveal bottom PAL borders.",
+      "choices": {
+        "230": "230",
+        "231": "231",
+        "232": "232",
+        "233": "233",
+        "234": "234",
+        "235": "235",
+        "236": "236",
+        "237": "237",
+        "238": "238",
+        "239": "239",
+        "240": "240",
+        "241": "241",
+        "242": "242",
+        "243": "243",
+        "244": "244",
+        "245": "245",
+        "246": "246",
+        "247": "247",
+        "248": "248",
+        "249": "249",
+        "250": "250",
+        "251": "251",
+        "252": "252",
+        "253": "253",
+        "254": "254",
+        "255": "255",
+        "256": "256",
+        "257": "257",
+        "258": "258",
+        "259": "259",
+        "260": "260",
+        "261": "261",
+        "262": "262",
+        "263": "263",
+        "264": "264",
+        "265": "265",
+        "266": "266",
+        "267": "267",
+        "268": "268",
+        "269": "269",
+        "270": "270",
+        "271": "271 (Default)",
+        "272": "272",
+        "273": "273",
+        "274": "274",
+        "275": "275",
+        "276": "276",
+        "277": "277",
+        "278": "278",
+        "279": "279",
+        "280": "280",
+        "281": "281",
+        "282": "282",
+        "283": "283",
+        "284": "284",
+        "285": "285",
+        "286": "286",
+        "287": "287"
+      }
+    },
+    "beetle_saturn_midsync": {
+      "title": "Mid-Frame Input Sync",
+      "description": "Poll controller input mid-frame to lower input latency at a modest CPU cost. Disable if using netplay, run-ahead, or deterministic movie recording.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_multitap_port1": {
+      "title": "6-Player Adaptor on Port 1",
+      "description": "Attach a Sega Saturn 6-player multitap to controller port 1 for supported multiplayer titles such as Saturn Bomberman.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_multitap_port2": {
+      "title": "6-Player Adaptor on Port 2",
+      "description": "Attach a Sega Saturn 6-player multitap to controller port 2 for games supporting up to 10–12 players.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_opposite_directions": {
+      "title": "Allow Simultaneous Opposite Directions",
+      "description": "Allow pressing left+right or up+down on the D-pad simultaneously. Keep Off for normal play; enabling can cause glitches in some games.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_analog_stick_deadzone": {
+      "title": "3D Pad Analog Stick Deadzone",
+      "description": "Extra inner deadzone applied to the Saturn 3D Control Pad analog stick on top of the frontend deadzone. Keep 0% unless your stick drifts.",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "beetle_saturn_trigger_deadzone": {
+      "title": "3D Pad Trigger Deadzone",
+      "description": "Extra pull threshold applied to the Saturn 3D Control Pad analog triggers on top of the frontend deadzone. Leave at 0% unless triggers activate accidentally.",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "beetle_saturn_mouse_sensitivity": {
+      "title": "Mouse Sensitivity",
+      "description": "Adjust cursor speed when emulating the Saturn Shuttle Mouse peripheral.",
+      "choices": {
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%",
+        "35%": "35%",
+        "40%": "40%",
+        "45%": "45%",
+        "50%": "50%",
+        "55%": "55%",
+        "60%": "60%",
+        "65%": "65%",
+        "70%": "70%",
+        "75%": "75%",
+        "80%": "80%",
+        "85%": "85%",
+        "90%": "90%",
+        "95%": "95%",
+        "100%": "100%",
+        "105%": "105%",
+        "110%": "110%",
+        "115%": "115%",
+        "120%": "120%",
+        "125%": "125%",
+        "130%": "130%",
+        "135%": "135%",
+        "140%": "140%",
+        "145%": "145%",
+        "150%": "150%",
+        "155%": "155%",
+        "160%": "160%",
+        "165%": "165%",
+        "170%": "170%",
+        "175%": "175%",
+        "180%": "180%",
+        "185%": "185%",
+        "190%": "190%",
+        "195%": "195%",
+        "200%": "200%"
+      }
+    },
+    "beetle_saturn_virtuagun_input": {
+      "title": "Light Gun Input Mode",
+      "description": "Select whether Virtua Gun / Stunner aiming uses a desktop pointer/light gun or direct touchscreen taps.",
+      "choices": {
+        "Lightgun": "Light Gun / Pointer",
+        "Touchscreen": "Touchscreen"
+      }
+    },
+    "beetle_saturn_virtuagun_crosshair": {
+      "title": "Light Gun Crosshair Style",
+      "description": "Choose the on-screen aiming reticle shown for Stunner and Virtua Gun light gun games.",
+      "choices": {
+        "Off": "Off",
+        "Cross": "Cross",
+        "Dot": "Dot"
+      }
+    },
+    "beetle_saturn_crosshair_color_p1": {
+      "title": "Light Gun Crosshair Color (Port 1)",
+      "description": "Reticle color for Player 1 light gun aiming.",
+      "choices": {
+        "red": "Red",
+        "blue": "Blue",
+        "green": "Green",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "cyan": "Cyan",
+        "pink": "Pink",
+        "purple": "Purple",
+        "black": "Black",
+        "white": "White"
+      }
+    },
+    "beetle_saturn_crosshair_color_p2": {
+      "title": "Light Gun Crosshair Color (Port 2)",
+      "description": "Reticle color for Player 2 light gun aiming.",
+      "choices": {
+        "blue": "Blue",
+        "red": "Red",
+        "green": "Green",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "cyan": "Cyan",
+        "pink": "Pink",
+        "purple": "Purple",
+        "black": "Black",
+        "white": "White"
+      }
+    },
+    "beetle_saturn_cart": {
+      "title": "Expansion Cartridge",
+      "description": "Select the external cartridge inserted into the Saturn cartridge slot. Auto Detect automatically supplies 1 MB/4 MB RAM or dedicated ROM carts when needed.",
+      "choices": {
+        "Auto Detect": "Auto Detect",
+        "None": "None",
+        "Backup Memory": "Backup Memory Cart",
+        "Extended RAM (1MB)": "Extended RAM (1 MB)",
+        "Extended RAM (4MB)": "Extended RAM (4 MB)",
+        "The King of Fighters '95": "The King of Fighters '95 ROM Cart",
+        "Ultraman: Hikari no Kyojin Densetsu": "Ultraman: Hikari no Kyojin Densetsu ROM Cart"
+      }
+    },
+    "beetle_saturn_backup_memory_size": {
+      "title": "Backup Memory Cartridge Size",
+      "description": "Capacity of the external Backup Memory cartridge. The 4 MB option uses a separate .4mb.bcr file and is not interchangeable with 512 KB save states; restart required.",
+      "choices": {
+        "Default": "512 KB (Standard)",
+        "4MB": "4 MB (32 Mbit)"
+      }
+    },
+    "beetle_saturn_save_method": {
+      "title": "Internal Save Format",
+      "description": "Format for internal Saturn Backup RAM. Keep Libretro (.srm) for Continue Arcade save management and cloud sync; use Mednafen (.bkr) only to read legacy standalone saves. Restart required.",
+      "choices": {
+        "libretro": "Libretro (.srm)",
+        "mednafen": "Mednafen (.bkr)"
+      }
+    },
+    "beetle_saturn_shared_int": {
+      "title": "Shared Internal Backup RAM",
+      "description": "Share one internal Backup RAM save file across all Saturn games (useful for sequels that import prior saves). May fill up faster; restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "beetle_saturn_shared_ext": {
+      "title": "Shared Backup Memory Cartridge",
+      "description": "Share one external Backup Memory cartridge file across all Saturn games instead of creating one per game. Restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    }
+  }
+}

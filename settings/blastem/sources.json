@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "1.0.1-pre",
+  "binarySha256": "116642a82363b652ae9228744dd13d036b5984a8efe5c2aa54498995aa4d48d9",
+  "referenceCommit": "efdf9c9018ad8cba7700cd19b9b706da12aa9f0a",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/blastem_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/blastem/blob/efdf9c9018ad8cba7700cd19b9b706da12aa9f0a/libblastem.c",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/blastem_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对含相同 24 个选项键。分组、控件提示与 en / zh-CN / zh-TW / ja 文案由 Continue 整理。5 个音频增益项因上游 libblastem.c 候选值列表含重复项而按规则显式排除，不修改原始二进制或伪造候选值。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "expansion",
+    "input"
+  ],
+  "options": {
+    "np2kai_model": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "np2kai_cpu_feature": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "np2kai_clk_base": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_clk_mult": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "np2kai_async_cpu": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_ExMemory": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "np2kai_FastMC": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_drive": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_uselasthddmount": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_usecdecc": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_gdc": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "np2kai_skipline": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "np2kai_realpal": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_lcd": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_vf1": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_SNDboard": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "np2kai_usefmgen": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "np2kai_118ROM": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_jast_snd": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_volume_M": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "np2kai_volume_F": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_volume_S": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_volume_A": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_volume_P": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_volume_R": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_volume_C": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_BEEP_vol": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_Seek_Snd": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_Seek_Vol": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_CLGD_en": {
+      "group": "expansion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_CLGD_type": {
+      "group": "expansion",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_CLGD_fc": {
+      "group": "expansion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_PEGC": {
+      "group": "expansion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_PCI_en": {
+      "group": "expansion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_PCI_type": {
+      "group": "expansion",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_PCI_bios32": {
+      "group": "expansion",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_keyboard": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "np2kai_xroll": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_keyrepeat": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF"
+      }
+    },
+    "np2kai_keyrepeat_delay": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_keyrepeat_interval": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_inputmouse": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "ON",
+        "offValue": "OFF",
+        "featured": true
+      }
+    },
+    "np2kai_joymode": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "np2kai_stick2mouse": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "np2kai_stick2mouse_shift": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "np2kai_joynp2menu": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    }
+  }
+}

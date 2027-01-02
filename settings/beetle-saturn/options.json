@@ -1,0 +1,260 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "performance",
+    "video",
+    "input",
+    "memcards"
+  ],
+  "options": {
+    "beetle_saturn_region": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_saturn_autortc_lang": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_saturn_autortc": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_mpeg_card": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_cdimagecache": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_link_cable": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_sh2_interleave": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_saturn_cpucache_emumode": {
+      "group": "performance",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "beetle_saturn_jit_scu": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_jit_scsp": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_sh2_jit": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_deinterlacer": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_saturn_mesh_transparency": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "beetle_saturn_horizontal_blend": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_horizontal_overscan": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_initial_scanline": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_last_scanline": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_initial_scanline_pal": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_last_scanline_pal": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_midsync": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "beetle_saturn_multitap_port1": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_multitap_port2": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_opposite_directions": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_analog_stick_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_trigger_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_mouse_sensitivity": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_virtuagun_input": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "beetle_saturn_virtuagun_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "beetle_saturn_crosshair_color_p1": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_crosshair_color_p2": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "beetle_saturn_cart": {
+      "group": "memcards",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "beetle_saturn_backup_memory_size": {
+      "group": "memcards",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "beetle_saturn_save_method": {
+      "group": "memcards",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "beetle_saturn_shared_int": {
+      "group": "memcards",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "beetle_saturn_shared_ext": {
+      "group": "memcards",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  }
+}

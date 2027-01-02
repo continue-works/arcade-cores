@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.geolith"
+version = "0.5.1-prebuilt.1"
+author = "Rupert Carmichael"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "neogeo", "neo-geo-cd", "snk"]
+targets = { include = ["platform.neo-geo", "platform.neo-geo-cd"] }
+description = "高精度 SNK Neo Geo 模拟核心，支持 AES 家用机、MVS 街机基板以及 Neo Geo CD / CDZ 光盘游戏，并提供完整核心设置。"
+
+[name]
+en = "Geolith"
+"zh-CN" = "Geolith"
+"zh-TW" = "Geolith"
+ja = "Geolith"
+
+[summary]
+en = "High-accuracy SNK Neo Geo AES, MVS, CD, and CDZ emulator core with configurable hardware, video, and CD options."
+"zh-CN" = "高精度 SNK Neo Geo AES、MVS、CD 与 CDZ 模拟核心，支持机种地区、显示与 CD 加速设置。"
+"zh-TW" = "高精度 SNK Neo Geo AES、MVS、CD 與 CDZ 模擬核心，支援機種地區、顯示與 CD 加速設定。"
+ja = "高精度な SNK Neo Geo AES・MVS・CD・CDZ エミュレーターコア。機種・映像・CD 高速化設定に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#C29B38"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://gitlab.com/jgemu/geolith"
+source = "https://github.com/libretro/geolith-libretro"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

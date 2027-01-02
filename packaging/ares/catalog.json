@@ -1,0 +1,72 @@
+{
+  "name": {
+    "en": "ares",
+    "zh-CN": "ares",
+    "zh-TW": "ares",
+    "ja": "ares"
+  },
+  "summary": {
+    "en": "High-accuracy multi-system emulator core covering 24 classic 8/16-bit consoles and handhelds with configurable options and save states.",
+    "zh-CN": "高精度多机种 8/16 位主机与掌机模拟核心，覆盖 24 个经典平台，支持核心设置与即时存档。",
+    "zh-TW": "高精度多機種 8/16 位元主機與掌機模擬核心，涵蓋 24 個經典平台，支援核心設定與即時存檔。",
+    "ja": "24 種類のクラシック 8/16 ビット据置機・携帯機に対応する高精度マルチシステムエミュレーターコア。コア設定とステートセーブに対応。"
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "nes",
+    "snes",
+    "md",
+    "segacd",
+    "32x",
+    "sms",
+    "gg",
+    "sg1000",
+    "pce",
+    "sgx",
+    "pcecd",
+    "gb",
+    "gbc",
+    "gba",
+    "ws",
+    "wsc",
+    "ngp",
+    "ngpc",
+    "neogeo",
+    "a2600",
+    "a5200",
+    "cv",
+    "msx",
+    "msx2"
+  ],
+  "targets": {
+    "include": [
+      "platform.nes",
+      "platform.snes",
+      "platform.sega-mega-drive",
+      "platform.sega-cd",
+      "platform.sega-32x",
+      "platform.sega-master-system",
+      "platform.game-gear",
+      "platform.sg-1000",
+      "platform.pc-engine",
+      "platform.supergrafx",
+      "platform.pc-engine-cd",
+      "platform.game-boy",
+      "platform.game-boy-color",
+      "platform.game-boy-advance",
+      "platform.wonderswan",
+      "platform.wonderswan-color",
+      "platform.neo-geo-pocket",
+      "platform.neo-geo-pocket-color",
+      "platform.neo-geo",
+      "platform.atari-2600",
+      "platform.atari-5200",
+      "platform.colecovision",
+      "platform.msx",
+      "platform.msx2"
+    ]
+  },
+  "description": "高精度多机种复古模拟核心，覆盖 NES、SNES、Mega Drive / Sega CD / 32X、Master System、Game Gear、PC Engine、Game Boy 系列、WonderSwan、Neo Geo Pocket 与多款经典 8/16 位主机，支持核心设置与即时存档。",
+  "publisher": "Continue"
+}

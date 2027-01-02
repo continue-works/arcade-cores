@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.blastem"
+version = "1.0.1-prebuilt.1"
+author = "Michael Pavone"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "md", "sms", "gg", "segacd", "32x"]
+targets = { include = ["platform.sega-mega-drive", "platform.sega-master-system", "platform.game-gear", "platform.sega-cd", "platform.sega-32x"] }
+description = "高精度与低延迟兼备的 Sega 8/16 位模拟核心，支持 Mega Drive / Genesis、Master System、Game Gear、Sega CD 与 32X，并提供核心设置。"
+
+[name]
+en = "BlastEm"
+"zh-CN" = "BlastEm"
+"zh-TW" = "BlastEm"
+ja = "BlastEm"
+
+[summary]
+en = "Accurate, fast Sega Mega Drive / Genesis, Master System, Game Gear, Sega CD, and 32X emulator core with configurable options."
+"zh-CN" = "高精度且高效的 Sega Mega Drive / Genesis、Master System、Game Gear、Sega CD 与 32X 模拟核心，支持核心设置。"
+"zh-TW" = "高精度且高效的 Sega Mega Drive / Genesis、Master System、Game Gear、Sega CD 與 32X 模擬核心，支援核心設定。"
+ja = "高精度かつ高速なメガドライブ / Genesis・マスターシステム・ゲームギア・メガCD・スーパー32X 向けエミュレーターコア。コア設定に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#8D91A3"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://www.retrodev.com/blastem/"
+source = "https://github.com/libretro/blastem"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

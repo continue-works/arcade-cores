@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "fake-08",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/fake-08",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "3b02bfb72f38b9a0aaa4fd3fb324ba5105fd6b098a383c18d1843e0b50e8773e",
+  "icon_sha256": "95c185410aee149a117f704d00cecb5812eb0430058ac832ce92c5be44164587",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

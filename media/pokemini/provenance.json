@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "pokemini",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/pokemini",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+  "icon_sha256": "d50bc7ca5f31ed8dfabe023b008976d92f3b27ca856314811491f31f9005cb42",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

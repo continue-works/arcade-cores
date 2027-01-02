@@ -1,0 +1,258 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "community",
+  "publish_enabled": true,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.pokemini",
+      "version": "0.60.0-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/macos-aarch64/pokemini-0.60.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/pokemini/v0.60.0-prebuilt.1/pokemini-0.60.0-prebuilt.1-macos-aarch64.cart",
+      "sha256": "c2e498dba93df7bc5bb50bf4fab878b2dd4a15bf50dc3162a91a0ff9dcf608b2",
+      "size_bytes": 341433,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.pokemini",
+        "version": "0.60.0-snapshot.132111b",
+        "license": "GPL-3.0-or-later",
+        "platforms": [
+          "platform.pokemon-mini"
+        ],
+        "entrypoint": "cores/pokemini/targets/macos-aarch64/pokemini.dylib",
+        "binary_sha256": "0ae11c129a0e6a0014589399b3bf4a53f19ad724223431dc7e9483a4d40450b5",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/pokemini_libretro.dylib.zip",
+        "archive_sha256": "ec08ac9c572dfa638f0edf4a19e5f26126a2d8ddeafa6c8efe1a7d75edcfba8c"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "continue-cart probe core --trust-local"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.pokemini",
+      "version": "0.60.0-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/linux-x86_64/pokemini-0.60.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/pokemini/v0.60.0-prebuilt.1/pokemini-0.60.0-prebuilt.1-linux-x86_64.cart",
+      "sha256": "422cd26caee20e0fbf10a8bfe64aae18c60db2ae5f6c75fe4f3df91f2894b85b",
+      "size_bytes": 342941,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.pokemini",
+        "version": "0.60.0-snapshot.132111b",
+        "license": "GPL-3.0-or-later",
+        "platforms": [
+          "platform.pokemon-mini"
+        ],
+        "entrypoint": "cores/pokemini/targets/linux-x86_64/pokemini.so",
+        "binary_sha256": "5ebf26b2f4eab0fd5fc00c7a5f72d1e31beb5528cc476597ea8ba81081ddf379",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pokemini_libretro.so.zip",
+        "archive_sha256": "73ee9263db43f47846d4914af250c600fba504a13ea7836fc119b779e827ccb5"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.pokemini",
+      "version": "0.60.0-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/windows-x86_64/pokemini-0.60.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/pokemini/v0.60.0-prebuilt.1/pokemini-0.60.0-prebuilt.1-windows-x86_64.cart",
+      "sha256": "28016f902f2883c372bf3e436d38e94c67932ce8251387a799c54f9b3dc3ae53",
+      "size_bytes": 363502,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.pokemini",
+        "version": "0.60.0-snapshot.132111b",
+        "license": "GPL-3.0-or-later",
+        "platforms": [
+          "platform.pokemon-mini"
+        ],
+        "entrypoint": "cores/pokemini/targets/windows-x86_64/pokemini.dll",
+        "binary_sha256": "cdd10919660a3679dd9b8417b3694d2759414d41a854446a3fe30eec42a087b3",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/pokemini_libretro.dll.zip",
+        "archive_sha256": "3b789cb8b2a4baf83b6b16d8dac7dae70f5694cdaf5ef5d7a1ed73a5cd5a8cc1"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.pokemini",
+      "version": "0.60.0-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/android-aarch64/pokemini-0.60.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/pokemini/v0.60.0-prebuilt.1/pokemini-0.60.0-prebuilt.1-android-aarch64.cart",
+      "sha256": "83b9c67b0666209b77bd609cd464f8808c78007c8c1a8a26787a5a85168641f4",
+      "size_bytes": 319217,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.pokemini",
+        "version": "0.60.0-snapshot.132111b",
+        "license": "GPL-3.0-or-later",
+        "platforms": [
+          "platform.pokemon-mini"
+        ],
+        "entrypoint": "cores/pokemini/targets/android-aarch64/pokemini.so",
+        "binary_sha256": "2f16388be8c3e9523c1e00a3beec3a36b9492ab3a0d0d03b372605d6bde09ed9",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/pokemini_libretro_android.so.zip",
+        "archive_sha256": "e66fcd8e73ea63d9ab24fdfec9cf12b47dcefd1ddc951260ffee21f01eeb384d"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.pokemini",
+      "version": "0.60.0-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/ios-aarch64/pokemini-0.60.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/pokemini/v0.60.0-prebuilt.1/pokemini-0.60.0-prebuilt.1-ios-aarch64.cart",
+      "sha256": "f1588c9b4a14bec411dd853054c7202b2c5635397d3385af6993415ad9346d71",
+      "size_bytes": 337933,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.pokemini",
+        "version": "0.60.0-snapshot.132111b",
+        "license": "GPL-3.0-or-later",
+        "platforms": [
+          "platform.pokemon-mini"
+        ],
+        "entrypoint": "cores/pokemini/targets/ios-aarch64/pokemini.dylib",
+        "binary_sha256": "ea44fd3e06a0fb0fa74c7c10b632934d1a5ad708068598ec5ad2a71bfe641757",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/pokemini_libretro_ios.dylib.zip",
+        "archive_sha256": "c2eb234fd9278e8b702f15588f2936dfbf2893dc72f23a986c3785b1ac82402e"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

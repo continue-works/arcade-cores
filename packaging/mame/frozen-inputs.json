@@ -1,0 +1,283 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "community",
+  "publish_enabled": true,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.mame",
+      "version": "0.289.0-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/macos-aarch64/mame-0.289.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/mame/v0.289.0-prebuilt.1/mame-0.289.0-prebuilt.1-macos-aarch64.cart",
+      "sha256": "1720803ed434ab7762b29df5a71facac44f730ede8b576b82df5febecfbd2c3b",
+      "size_bytes": 104578968,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mame",
+        "version": "0.289.0-snapshot.cc989eb",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.arcade",
+          "platform.cps1",
+          "platform.cps2",
+          "platform.cps3",
+          "platform.igs-pgm",
+          "platform.neo-geo"
+        ],
+        "entrypoint": "cores/mame/targets/macos-aarch64/mame.dylib",
+        "binary_sha256": "5287d9c11dcec82247bf035bb4f739fa847ee5f898c3733695e9028f3caa26c4",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/mame_libretro.dylib.zip",
+        "archive_sha256": "fb5de06657dd50ef692338772e3f27e5423567fd24a30a3fbfdb034d415d6f28"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "continue-cart probe core --trust-local"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mame",
+      "version": "0.289.0-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/linux-x86_64/mame-0.289.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/mame/v0.289.0-prebuilt.1/mame-0.289.0-prebuilt.1-linux-x86_64.cart",
+      "sha256": "eaf8aef7cd5256ed1277cd053ae4d88cd204b458acb0c9b428f4a848548b0d52",
+      "size_bytes": 119803022,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mame",
+        "version": "0.289.0-snapshot.cc989eb",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.arcade",
+          "platform.cps1",
+          "platform.cps2",
+          "platform.cps3",
+          "platform.igs-pgm",
+          "platform.neo-geo"
+        ],
+        "entrypoint": "cores/mame/targets/linux-x86_64/mame.so",
+        "binary_sha256": "aae0782f2b3d90b8e17084c685d647529087c22469796276bfa7f61d5c119766",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame_libretro.so.zip",
+        "archive_sha256": "64b34c61734785315baf0e5bb0d57c715096adeaa42ab80bbf8873fe87788f3d"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mame",
+      "version": "0.289.0-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/windows-x86_64/mame-0.289.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/mame/v0.289.0-prebuilt.1/mame-0.289.0-prebuilt.1-windows-x86_64.cart",
+      "sha256": "19c4e58db7df04f1215b2e86e89770fc75e415904d44364dc08dd0089f99e833",
+      "size_bytes": 111384444,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mame",
+        "version": "0.289.0-snapshot.cc989eb",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.arcade",
+          "platform.cps1",
+          "platform.cps2",
+          "platform.cps3",
+          "platform.igs-pgm",
+          "platform.neo-geo"
+        ],
+        "entrypoint": "cores/mame/targets/windows-x86_64/mame.dll",
+        "binary_sha256": "eb0993748d7f781fd477c7f200f356d76381d1beb5b21ddc28c9740abb8b5cd3",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/mame_libretro.dll.zip",
+        "archive_sha256": "7004d3d961dc951e4c7fd16a811a757bde04f9bf0525775689b4533d29e7adab"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mame",
+      "version": "0.289.0-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/android-aarch64/mame-0.289.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/mame/v0.289.0-prebuilt.1/mame-0.289.0-prebuilt.1-android-aarch64.cart",
+      "sha256": "0a4e22ab1e9fb03a4a06581a0e6a3d333c722629c5616f8731d423c6d1e7a9bf",
+      "size_bytes": 115831583,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mame",
+        "version": "0.289.0-snapshot.cc989eb",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.arcade",
+          "platform.cps1",
+          "platform.cps2",
+          "platform.cps3",
+          "platform.igs-pgm",
+          "platform.neo-geo"
+        ],
+        "entrypoint": "cores/mame/targets/android-aarch64/mame.so",
+        "binary_sha256": "0c9b53b622618bf6acb934a62098fe5c8e0bb2e476e179f31ef63a4aced429bc",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/mame_libretro_android.so.zip",
+        "archive_sha256": "b67bb978281f12cea308728adbdddda4e4f31735a4d7c8892f4a9c40d4fa7ba8"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mame",
+      "version": "0.289.0-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/ios-aarch64/mame-0.289.0-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/mame/v0.289.0-prebuilt.1/mame-0.289.0-prebuilt.1-ios-aarch64.cart",
+      "sha256": "ca8d4e9f1b5c8b40443193f9709543d27965f1acfe4435d8cdb790b80fa28649",
+      "size_bytes": 94502875,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mame",
+        "version": "0.289.0-snapshot.cc989eb",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.arcade",
+          "platform.cps1",
+          "platform.cps2",
+          "platform.cps3",
+          "platform.igs-pgm",
+          "platform.neo-geo"
+        ],
+        "entrypoint": "cores/mame/targets/ios-aarch64/mame.dylib",
+        "binary_sha256": "db7b6fc982c733d70c8afeaa9f5d14b1dfc51ad73c3679a3f85d61af6b7d98f9",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/mame_libretro_ios.dylib.zip",
+        "archive_sha256": "e9801d5d16ac4653d50276fa063bcd8db162eeb6bcdc34b35a1ce6a8e747bb3c"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

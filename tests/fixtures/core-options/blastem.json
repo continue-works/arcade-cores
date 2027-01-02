@@ -1,0 +1,2078 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Which machine is emulated, how it is clocked and where it thinks it is."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "How much of the picture the core hands to the frontend."
+      }
+    },
+    {
+      "id": "audio",
+      "title": {
+        "en": "Audio"
+      },
+      "description": {
+        "en": "Mixing and filtering of the emulated sound chips."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "What is plugged into the console's controller ports."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "blastem_system_type",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System Type"
+      },
+      "description": {
+        "en": "Which machine to emulate. Auto works out the system from the media, which is right for everything except a LaserActive disc and some Pico and Copera titles."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "gen",
+          "label": {
+            "en": "gen"
+          }
+        },
+        {
+          "value": "sms",
+          "label": {
+            "en": "sms"
+          }
+        },
+        {
+          "value": "gg",
+          "label": {
+            "en": "gg"
+          }
+        },
+        {
+          "value": "sg1000",
+          "label": {
+            "en": "sg1000"
+          }
+        },
+        {
+          "value": "sc3000",
+          "label": {
+            "en": "sc3000"
+          }
+        },
+        {
+          "value": "32x",
+          "label": {
+            "en": "32x"
+          }
+        },
+        {
+          "value": "32xcd",
+          "label": {
+            "en": "32xcd"
+          }
+        },
+        {
+          "value": "pico",
+          "label": {
+            "en": "pico"
+          }
+        },
+        {
+          "value": "copera",
+          "label": {
+            "en": "copera"
+          }
+        },
+        {
+          "value": "laseractive",
+          "label": {
+            "en": "laseractive"
+          }
+        },
+        {
+          "value": "mediaplayer",
+          "label": {
+            "en": "mediaplayer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_model",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Mega Drive Model"
+      },
+      "description": {
+        "en": "Which revision of the console to emulate. Models from the Mega Drive 2 on have TMSS, which shows the licensed-by-Sega screen at boot and needs the TMSS ROM in the system directory, named tmss.md or bios_MD.bin."
+      },
+      "default": "md1va3",
+      "choices": [
+        {
+          "value": "md1va3",
+          "label": {
+            "en": "Gen/MD 1 VA3"
+          }
+        },
+        {
+          "value": "md1va0",
+          "label": {
+            "en": "Gen/MD 1 VA0"
+          }
+        },
+        {
+          "value": "md1va6",
+          "label": {
+            "en": "Gen/MD 1 VA6"
+          }
+        },
+        {
+          "value": "md2va1",
+          "label": {
+            "en": "Gen/MD 2 VA1"
+          }
+        },
+        {
+          "value": "md2va2",
+          "label": {
+            "en": "Gen/MD 2 VA2"
+          }
+        },
+        {
+          "value": "md3va1",
+          "label": {
+            "en": "Genesis 3 VA1"
+          }
+        },
+        {
+          "value": "md3va2",
+          "label": {
+            "en": "Genesis 3 VA2"
+          }
+        },
+        {
+          "value": "teradrive",
+          "label": {
+            "en": "Teradrive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_sms_model",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Master System Model"
+      },
+      "description": {
+        "en": "Which machine to run Master System software on. The Mega Drive models run it the way a Mega Drive with a Power Base Converter does."
+      },
+      "default": "sms2",
+      "choices": [
+        {
+          "value": "sms2",
+          "label": {
+            "en": "SMS 2"
+          }
+        },
+        {
+          "value": "md1va0",
+          "label": {
+            "en": "Gen/MD 1 VA0"
+          }
+        },
+        {
+          "value": "md1va3",
+          "label": {
+            "en": "Gen/MD 1 VA3"
+          }
+        },
+        {
+          "value": "md1va6",
+          "label": {
+            "en": "Gen/MD 1 VA6"
+          }
+        },
+        {
+          "value": "md2va1",
+          "label": {
+            "en": "Gen/MD 2 VA1"
+          }
+        },
+        {
+          "value": "md2va2",
+          "label": {
+            "en": "Gen/MD 2 VA2"
+          }
+        },
+        {
+          "value": "md3va1",
+          "label": {
+            "en": "Genesis 3 VA1"
+          }
+        },
+        {
+          "value": "md3va2",
+          "label": {
+            "en": "Genesis 3 VA2"
+          }
+        },
+        {
+          "value": "sms1",
+          "label": {
+            "en": "SMS 1"
+          }
+        },
+        {
+          "value": "teradrive",
+          "label": {
+            "en": "Teradrive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Default Region"
+      },
+      "description": {
+        "en": "Region to use when the software does not say which it wants, or says it will take more than one."
+      },
+      "default": "U",
+      "choices": [
+        {
+          "value": "U",
+          "label": {
+            "en": "U - Americas"
+          }
+        },
+        {
+          "value": "J",
+          "label": {
+            "en": "J - Japan"
+          }
+        },
+        {
+          "value": "E",
+          "label": {
+            "en": "E - Europe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_force_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Force Default Region"
+      },
+      "description": {
+        "en": "Use the region above even for software that asks for a different one."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_ram_init",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Initial RAM Value"
+      },
+      "description": {
+        "en": "What work RAM holds at power on. Random exposes software that relies on uninitialized memory."
+      },
+      "default": "zero",
+      "choices": [
+        {
+          "value": "zero",
+          "label": {
+            "en": "Zero"
+          }
+        },
+        {
+          "value": "random",
+          "label": {
+            "en": "Random"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_m68k_divider",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "68000 Clock Divider"
+      },
+      "description": {
+        "en": "Divider between the master clock and the 68000. Anything below 7 overclocks the CPU, which some software will not survive."
+      },
+      "default": "7",
+      "choices": [
+        {
+          "value": "7",
+          "label": {
+            "en": "7 (7.67 MHz, native)"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6 (8.9 MHz)"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5 (10.7 MHz)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4 (13.4 MHz)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 (17.9 MHz)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2 (26.8 MHz)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1 (53.7 MHz)"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8 (6.7 MHz)"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10 (5.4 MHz)"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14 (3.8 MHz)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_megawifi",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "MegaWiFi"
+      },
+      "description": {
+        "en": "Emulate the MegaWiFi cartridge hardware, which lets software make its own connections to the internet. Only turn this on for software you trust."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_scd_system_bram",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD System BRAM (Requires Restart)"
+      },
+      "description": {
+        "en": "When running Sega CD/Mega-CD content, specifies whether to share a single save file between all games from a specific region (Per-BIOS, scd_U/E/J.brm) or to create a separate save file for each game (Per-Game). The files are the ones Genesis Plus GX uses, so the two cores share them. Note that the Sega CD/Mega-CD has limited internal storage, sufficient only for a handful of titles."
+      },
+      "default": "per bios",
+      "choices": [
+        {
+          "value": "per bios",
+          "label": {
+            "en": "Per-BIOS"
+          }
+        },
+        {
+          "value": "per game",
+          "label": {
+            "en": "Per-Game"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_scd_cart_bram",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD Backup Cart BRAM (Requires Restart)"
+      },
+      "description": {
+        "en": "When running Sega CD/Mega-CD content, specifies whether to share a single backup RAM cart for all games (Per-Cart) or to create a separate backup RAM cart for each game (Per-Game). The files are the ones Genesis Plus GX uses, so the two cores share them."
+      },
+      "default": "per cart",
+      "choices": [
+        {
+          "value": "per cart",
+          "label": {
+            "en": "Per-Cart"
+          }
+        },
+        {
+          "value": "per game",
+          "label": {
+            "en": "Per-Game"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_scd_cart_size",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD Backup Cart BRAM Size (Requires Restart)"
+      },
+      "description": {
+        "en": "Sets the backup RAM cart size when running Sega CD/Mega-CD content. Useful when setting the backup RAM cart to Per-Game to avoid multiple larger cart sizes. Use the size Genesis Plus GX is set to for the two cores to share the cart file."
+      },
+      "default": "4meg",
+      "choices": [
+        {
+          "value": "4meg",
+          "label": {
+            "en": "4Mbit"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "128k",
+          "label": {
+            "en": "128Kbit"
+          }
+        },
+        {
+          "value": "256k",
+          "label": {
+            "en": "256Kbit"
+          }
+        },
+        {
+          "value": "512k",
+          "label": {
+            "en": "512Kbit"
+          }
+        },
+        {
+          "value": "1meg",
+          "label": {
+            "en": "1Mbit"
+          }
+        },
+        {
+          "value": "2meg",
+          "label": {
+            "en": "2Mbit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_io_1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Port 1 Device"
+      },
+      "description": {
+        "en": "What is plugged into the first controller port."
+      },
+      "default": "gamepad6.1",
+      "choices": [
+        {
+          "value": "gamepad6.1",
+          "label": {
+            "en": "6-button pad"
+          }
+        },
+        {
+          "value": "gamepad3.1",
+          "label": {
+            "en": "3-button pad"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_io_2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Port 2 Device"
+      },
+      "description": {
+        "en": "What is plugged into the second controller port."
+      },
+      "default": "gamepad6.2",
+      "choices": [
+        {
+          "value": "gamepad6.2",
+          "label": {
+            "en": "6-button pad"
+          }
+        },
+        {
+          "value": "gamepad3.2",
+          "label": {
+            "en": "3-button pad"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_gain",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Overall Gain"
+      },
+      "description": {
+        "en": "Gain applied to the mix of every sound chip."
+      },
+      "default": "0.0",
+      "choices": [
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "6.0",
+          "label": {
+            "en": "+6 dB"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "+4.5 dB"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "+3 dB"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "+1.5 dB"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5 dB"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3 dB"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5 dB"
+          }
+        },
+        {
+          "value": "-6.0",
+          "label": {
+            "en": "-6 dB"
+          }
+        },
+        {
+          "value": "-9.5",
+          "label": {
+            "en": "-9.5 dB"
+          }
+        },
+        {
+          "value": "-12.0",
+          "label": {
+            "en": "-12 dB"
+          }
+        },
+        {
+          "value": "-18.0",
+          "label": {
+            "en": "-18 dB"
+          }
+        },
+        {
+          "value": "-24.0",
+          "label": {
+            "en": "-24 dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_fm_gain",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "FM Gain"
+      },
+      "description": {
+        "en": "Gain applied to the YM2612 / YM3438."
+      },
+      "default": "0.0",
+      "choices": [
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "6.0",
+          "label": {
+            "en": "+6 dB"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "+4.5 dB"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "+3 dB"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "+1.5 dB"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5 dB"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3 dB"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5 dB"
+          }
+        },
+        {
+          "value": "-6.0",
+          "label": {
+            "en": "-6 dB"
+          }
+        },
+        {
+          "value": "-9.5",
+          "label": {
+            "en": "-9.5 dB"
+          }
+        },
+        {
+          "value": "-12.0",
+          "label": {
+            "en": "-12 dB"
+          }
+        },
+        {
+          "value": "-18.0",
+          "label": {
+            "en": "-18 dB"
+          }
+        },
+        {
+          "value": "-24.0",
+          "label": {
+            "en": "-24 dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_psg_gain",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "PSG Gain"
+      },
+      "description": {
+        "en": "Gain applied to the SN76489 PSG."
+      },
+      "default": "0.0",
+      "choices": [
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "6.0",
+          "label": {
+            "en": "+6 dB"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "+4.5 dB"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "+3 dB"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "+1.5 dB"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5 dB"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3 dB"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5 dB"
+          }
+        },
+        {
+          "value": "-6.0",
+          "label": {
+            "en": "-6 dB"
+          }
+        },
+        {
+          "value": "-9.5",
+          "label": {
+            "en": "-9.5 dB"
+          }
+        },
+        {
+          "value": "-12.0",
+          "label": {
+            "en": "-12 dB"
+          }
+        },
+        {
+          "value": "-18.0",
+          "label": {
+            "en": "-18 dB"
+          }
+        },
+        {
+          "value": "-24.0",
+          "label": {
+            "en": "-24 dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_rf5c164_gain",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "RF5C164 Gain"
+      },
+      "description": {
+        "en": "Gain applied to the Sega CD's PCM chip."
+      },
+      "default": "-6.0",
+      "choices": [
+        {
+          "value": "-6.0",
+          "label": {
+            "en": "-6 dB"
+          }
+        },
+        {
+          "value": "6.0",
+          "label": {
+            "en": "+6 dB"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "+4.5 dB"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "+3 dB"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "+1.5 dB"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5 dB"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3 dB"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5 dB"
+          }
+        },
+        {
+          "value": "-6.0",
+          "label": {
+            "en": "-6 dB"
+          }
+        },
+        {
+          "value": "-9.5",
+          "label": {
+            "en": "-9.5 dB"
+          }
+        },
+        {
+          "value": "-12.0",
+          "label": {
+            "en": "-12 dB"
+          }
+        },
+        {
+          "value": "-18.0",
+          "label": {
+            "en": "-18 dB"
+          }
+        },
+        {
+          "value": "-24.0",
+          "label": {
+            "en": "-24 dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_cdda_gain",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "CD Audio Gain"
+      },
+      "description": {
+        "en": "Gain applied to CD audio tracks."
+      },
+      "default": "-9.5",
+      "choices": [
+        {
+          "value": "-9.5",
+          "label": {
+            "en": "-9.5 dB"
+          }
+        },
+        {
+          "value": "6.0",
+          "label": {
+            "en": "+6 dB"
+          }
+        },
+        {
+          "value": "4.5",
+          "label": {
+            "en": "+4.5 dB"
+          }
+        },
+        {
+          "value": "3.0",
+          "label": {
+            "en": "+3 dB"
+          }
+        },
+        {
+          "value": "1.5",
+          "label": {
+            "en": "+1.5 dB"
+          }
+        },
+        {
+          "value": "0.0",
+          "label": {
+            "en": "0 dB"
+          }
+        },
+        {
+          "value": "-1.5",
+          "label": {
+            "en": "-1.5 dB"
+          }
+        },
+        {
+          "value": "-3.0",
+          "label": {
+            "en": "-3 dB"
+          }
+        },
+        {
+          "value": "-4.5",
+          "label": {
+            "en": "-4.5 dB"
+          }
+        },
+        {
+          "value": "-6.0",
+          "label": {
+            "en": "-6 dB"
+          }
+        },
+        {
+          "value": "-9.5",
+          "label": {
+            "en": "-9.5 dB"
+          }
+        },
+        {
+          "value": "-12.0",
+          "label": {
+            "en": "-12 dB"
+          }
+        },
+        {
+          "value": "-18.0",
+          "label": {
+            "en": "-18 dB"
+          }
+        },
+        {
+          "value": "-24.0",
+          "label": {
+            "en": "-24 dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_fm_dac",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "FM DAC"
+      },
+      "description": {
+        "en": "Which DAC behaviour to emulate. The discrete YM2612's zero offset is the source of the ladder effect, the integrated YM3438 in later models does not have it."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Default for model"
+          }
+        },
+        {
+          "value": "zero_offset",
+          "label": {
+            "en": "Zero offset (discrete YM2612)"
+          }
+        },
+        {
+          "value": "linear",
+          "label": {
+            "en": "Linear (integrated YM3438)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_lowpass_cutoff",
+      "group": "audio",
+      "type": "choice",
+      "title": {
+        "en": "Low Pass Filter Cutoff"
+      },
+      "description": {
+        "en": "Cutoff of the low pass filter the console's audio circuit applies. Higher values leave more high end in."
+      },
+      "default": "3390",
+      "choices": [
+        {
+          "value": "3390",
+          "label": {
+            "en": "3390 Hz (Model 1)"
+          }
+        },
+        {
+          "value": "2000",
+          "label": {
+            "en": "2000 Hz"
+          }
+        },
+        {
+          "value": "2500",
+          "label": {
+            "en": "2500 Hz"
+          }
+        },
+        {
+          "value": "3000",
+          "label": {
+            "en": "3000 Hz"
+          }
+        },
+        {
+          "value": "4000",
+          "label": {
+            "en": "4000 Hz"
+          }
+        },
+        {
+          "value": "5000",
+          "label": {
+            "en": "5000 Hz"
+          }
+        },
+        {
+          "value": "8000",
+          "label": {
+            "en": "8000 Hz"
+          }
+        },
+        {
+          "value": "24000",
+          "label": {
+            "en": "24000 Hz (off)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_overscan_top",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Cropped, Top"
+      },
+      "description": {
+        "en": "Lines cropped off the top of the picture. Auto crops the region's overscan area, which in some games also shaves a frame off the input lag: the picture is finished before the game reads the pad."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_overscan_bottom",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Cropped, Bottom"
+      },
+      "description": {
+        "en": "Lines cropped off the bottom of the picture. Auto crops the region's overscan area."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_overscan_left",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Cropped, Left"
+      },
+      "description": {
+        "en": "Columns cropped off the left of the picture. Auto crops the region's overscan area."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blastem_overscan_right",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Overscan Cropped, Right"
+      },
+      "description": {
+        "en": "Columns cropped off the right of the picture. Auto crops the region's overscan area."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        }
+      ]
+    }
+  ]
+}

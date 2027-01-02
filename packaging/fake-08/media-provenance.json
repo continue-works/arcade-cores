@@ -1,0 +1,13 @@
+{
+  "core": "fake-08",
+  "source_cart_sha256": "c451a3e55e9b9d92827123b5b5f7f72fde10b012e2c9aaa39b34cd5bf5347cce",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "3b02bfb72f38b9a0aaa4fd3fb324ba5105fd6b098a383c18d1843e0b50e8773e",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "3b02bfb72f38b9a0aaa4fd3fb324ba5105fd6b098a383c18d1843e0b50e8773e",
+    "media/icon.png": "95c185410aee149a117f704d00cecb5812eb0430058ac832ce92c5be44164587",
+    "media/label.png": "3b02bfb72f38b9a0aaa4fd3fb324ba5105fd6b098a383c18d1843e0b50e8773e",
+    "media/provenance.json": "4f5c4eb23ffd115767b2a4f95468101d93d50aad085496b826c66e627689876c"
+  }
+}

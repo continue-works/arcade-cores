@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "system": {
+      "title": "System",
+      "description": "Console BIOS language preference used by Neo Geo Pocket and Neo Geo Pocket Color games."
+    }
+  },
+  "options": {
+    "ngp_language": {
+      "title": "System Language",
+      "description": "Select the BIOS display language for bilingual NGP/NGPC games. Requires restarting the core.",
+      "choices": {
+        "english": "English",
+        "japanese": "Japanese"
+      }
+    }
+  }
+}

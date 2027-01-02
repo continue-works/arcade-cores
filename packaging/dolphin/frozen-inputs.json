@@ -1,0 +1,263 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "community",
+  "publish_enabled": true,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.dolphin",
+      "version": "2612.0.158-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/macos-aarch64/dolphin-2612.0.158-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/dolphin/v2612.0.158-prebuilt.1/dolphin-2612.0.158-prebuilt.1-macos-aarch64.cart",
+      "sha256": "237170da1af331b14d4bdc259b3d7e4798eabec493b966d37b0a84f8b43dbedc",
+      "size_bytes": 6370020,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dolphin",
+        "version": "2612.0.158-snapshot.5340d34",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.gamecube",
+          "platform.wii"
+        ],
+        "entrypoint": "cores/dolphin/targets/macos-aarch64/dolphin.dylib",
+        "binary_sha256": "5d0868a03679fd67cdacdc22aa06979af059442125452f127053f8829dc0035c",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/dolphin_libretro.dylib.zip",
+        "archive_sha256": "8c4075fb5948a6257b850f0af116bff7cf8faa18907db3b2372146236705364d"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "continue-cart probe core --trust-local"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dolphin",
+      "version": "2612.0.158-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/linux-x86_64/dolphin-2612.0.158-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/dolphin/v2612.0.158-prebuilt.1/dolphin-2612.0.158-prebuilt.1-linux-x86_64.cart",
+      "sha256": "ac80318371b9076965105204ceed325a75b792df2b3056cec3e730cea24ba972",
+      "size_bytes": 6789563,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dolphin",
+        "version": "2612.0.158-snapshot.5340d34",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.gamecube",
+          "platform.wii"
+        ],
+        "entrypoint": "cores/dolphin/targets/linux-x86_64/dolphin.so",
+        "binary_sha256": "b11247c8f469b1e42682bf3335e3309473e1a7ad952c506f0635c0300fbc8f34",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dolphin_libretro.so.zip",
+        "archive_sha256": "7f190482574e054189bbafc0df461e6da2a47eb9ee91afed163b33163160b2e1"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dolphin",
+      "version": "2612.0.158-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/windows-x86_64/dolphin-2612.0.158-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/dolphin/v2612.0.158-prebuilt.1/dolphin-2612.0.158-prebuilt.1-windows-x86_64.cart",
+      "sha256": "46cb4e7006a28f740ae709f173ebb8a83e2c7e7f01f94469f04c71ad6908e95f",
+      "size_bytes": 7946040,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dolphin",
+        "version": "2612.0.158-snapshot.5340d34",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.gamecube",
+          "platform.wii"
+        ],
+        "entrypoint": "cores/dolphin/targets/windows-x86_64/dolphin.dll",
+        "binary_sha256": "1eed2b350a814f2778a3e0d9637b347d5d12d0ea7f947a16b747088bdd33a568",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/dolphin_libretro.dll.zip",
+        "archive_sha256": "ffc89494c5f7f5baffb1e08b5670b6efb2013d6e0eeafac36b9d1e3eb5e625ff"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dolphin",
+      "version": "2612.0.158-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/android-aarch64/dolphin-2612.0.158-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/dolphin/v2612.0.158-prebuilt.1/dolphin-2612.0.158-prebuilt.1-android-aarch64.cart",
+      "sha256": "15fc2acbea32ab7dd0f7afafa726c9884d42968a16622fd03d173cd19c469a84",
+      "size_bytes": 6641468,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dolphin",
+        "version": "2612.0.158-snapshot.5340d34",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.gamecube",
+          "platform.wii"
+        ],
+        "entrypoint": "cores/dolphin/targets/android-aarch64/dolphin.so",
+        "binary_sha256": "501c127c959e1d86a33a7f9131a7fe71288fc2577497b738e504be48f80ffe70",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/dolphin_libretro_android.so.zip",
+        "archive_sha256": "e55c5bde1d099bfd9bb27ca10f241bc10553b04b21044860715bca4b92f68fae"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dolphin",
+      "version": "2612.0.158-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "community",
+      "status": "verified-package",
+      "published": true,
+      "install_enabled": true,
+      "path": "/Volumes/GM9000/Continue/work/2027-01-02/community-cores-batch2/carts/ios-aarch64/dolphin-2612.0.158-prebuilt.1.cart",
+      "download_url": "https://github.com/continue-works/arcade-cores/releases/download/dolphin/v2612.0.158-prebuilt.1/dolphin-2612.0.158-prebuilt.1-ios-aarch64.cart",
+      "sha256": "b0e8caa592add6302ba7339f062de939120ba9fc4e2dfebff149ad19f4add627",
+      "size_bytes": 6177321,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dolphin",
+        "version": "2612.0.158-snapshot.5340d34",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.gamecube",
+          "platform.wii"
+        ],
+        "entrypoint": "cores/dolphin/targets/ios-aarch64/dolphin.dylib",
+        "binary_sha256": "4a4813dca7a1d5329321c5dc6ac82ab21610f15cd2055ba44092d4bafbe93ab4",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/dolphin_libretro.dylib.zip",
+        "archive_sha256": "918fad2d65912b4d06f0045ce2614aede7ebdec8f267191c5b2682832da8f1c9"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "streaming hot-zone layout verified",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not Ed25519 signed; verify SHA-256 checksums before install",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

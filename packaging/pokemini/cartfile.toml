@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.pokemini"
+version = "0.60.0-prebuilt.1"
+author = "JustBurn, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "pokemon-mini", "handheld", "nintendo"]
+targets = { include = ["platform.pokemon-mini"] }
+description = "Pokémon Mini 迷你掌机模拟核心，内置开源 FreeBIOS，支持点阵液晶滤镜、14 套单色配色、压电音效滤波与手柄震动反馈。"
+
+[name]
+en = "PokeMini"
+"zh-CN" = "PokeMini"
+"zh-TW" = "PokeMini"
+ja = "PokeMini"
+
+[summary]
+en = "Nintendo Pokémon Mini emulator core with built-in FreeBIOS, dot-matrix LCD filters, 14 palettes, rumble feedback, and 60Hz output."
+"zh-CN" = "Pokémon Mini 掌机模拟核心，内置开源 FreeBIOS，支持点阵液晶滤镜、多套配色与震动反馈。"
+"zh-TW" = "Pokémon Mini 掌機模擬核心，內建開源 FreeBIOS，支援點陣液晶濾鏡、多套配色與震動回饋。"
+ja = "ポケモンミニ向けエミュレーターコア。FreeBIOS 内蔵、ドットマトリクス LCD 表現、14 種のパレットや振動フィードバックに対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#2FA38A"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://docs.libretro.com/library/pokemini/"
+source = "https://github.com/libretro/PokeMini"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

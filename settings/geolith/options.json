@@ -1,0 +1,165 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "hacks"
+  ],
+  "options": {
+    "geolith_system_type": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "geolith_unibios_hw": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "geolith_cd_system_type": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "geolith_region": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "geolith_memcard": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off",
+        "featured": true
+      }
+    },
+    "geolith_memcard_wp": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "geolith_settingmode": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "geolith_4player": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "geolith_freeplay": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off",
+        "featured": true
+      }
+    },
+    "geolith_aspect": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "geolith_palette": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "geolith_overscan_t": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "geolith_overscan_b": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "geolith_overscan_l": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "geolith_overscan_r": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "geolith_cd_speed_hack": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "geolith_cd_skip_loading": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "geolith_cd_dma_len_limit": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "geolith_sprlimit": {
+      "group": "hacks",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "geolith_oc": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "geolith_disable_adpcm_wrap": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    }
+  }
+}

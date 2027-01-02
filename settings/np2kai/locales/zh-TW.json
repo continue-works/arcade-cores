@@ -1,0 +1,750 @@
+{
+  "groups": {
+    "system": {
+      "title": "系統與儲存",
+      "description": "設定 PC-98 機型、CPU 架構與時脈、記憶體容量，以及軟碟機、硬碟與光碟機行為。"
+    },
+    "video": {
+      "title": "畫面與顯示",
+      "description": "調整圖形顯示控制器（GDC）、掃描線補全、真實調色盤、黑白液晶模式與軟體視訊濾鏡。"
+    },
+    "audio": {
+      "title": "音訊與混音",
+      "description": "選擇 PC-98 音效卡型號、FM 合成引擎，並獨立調整各聲道音量、軟碟尋軌聲與蜂鳴器。"
+    },
+    "expansion": {
+      "title": "圖形加速卡與 PCI",
+      "description": "啟用 PC-9821 高彩圖形加速板（WAB）、PEGC 平面模式與 PCI 匯流排，供後期 9821 軟體使用。"
+    },
+    "input": {
+      "title": "鍵盤、滑鼠與手把",
+      "description": "設定 PC-98 鍵盤配置與連發延遲、滑鼠輸入，以及手把對應至滑鼠、方向鍵或內建選單快捷鍵。"
+    }
+  },
+  "options": {
+    "np2kai_model": {
+      "title": "主機型號（需重啟）",
+      "description": "選擇模擬的 PC-98 機型系列。多數作品使用 PC-9801VX 即可；部分早期對時序敏感的作品可嘗試 PC-9801VM 或 PC-286。",
+      "choices": {
+        "PC-9801VX": "PC-9801VX",
+        "PC-286": "PC-286",
+        "PC-9801VM": "PC-9801VM"
+      }
+    },
+    "np2kai_cpu_feature": {
+      "title": "CPU 架構（需重啟）",
+      "description": "選擇模擬的 x86 處理器世代。一般軟體保持 Intel 80386 相容性最佳；後期高規格 PC-9821 作品可選 i486DX 或 Pentium。",
+      "choices": {
+        "Intel 80386": "Intel 80386",
+        "(custom)": "自訂",
+        "Intel i486SX": "Intel i486SX",
+        "Intel i486DX": "Intel i486DX",
+        "Intel Pentium": "Intel Pentium",
+        "Intel MMX Pentium": "Intel MMX Pentium",
+        "Intel Pentium Pro": "Intel Pentium Pro",
+        "Intel Pentium II": "Intel Pentium II",
+        "Intel Pentium III": "Intel Pentium III",
+        "Intel Pentium M": "Intel Pentium M",
+        "Intel Pentium 4": "Intel Pentium 4",
+        "AMD K6-2": "AMD K6-2",
+        "AMD K6-III": "AMD K6-III",
+        "AMD K7 Athlon": "AMD K7 Athlon",
+        "AMD K7 Athlon XP": "AMD K7 Athlon XP",
+        "Neko Processor II": "Neko Processor II"
+      }
+    },
+    "np2kai_clk_base": {
+      "title": "CPU 基礎時脈（需重啟）",
+      "description": "與倍頻相乘得到實際主頻。2.4576 MHz 對應 10/20/40 MHz 系機型，1.9968 MHz 對應 8/16 MHz 系機型。",
+      "choices": {
+        "2.4576 MHz": "2.4576 MHz",
+        "1.9968 MHz": "1.9968 MHz"
+      }
+    },
+    "np2kai_clk_mult": {
+      "title": "CPU 時脈倍頻（需重啟）",
+      "description": "乘以基礎時脈以決定 CPU 執行速度。高負載遊戲卡頓時可調高；老遊戲執行過快時請調低。",
+      "choices": {
+        "4": "×4",
+        "2": "×2",
+        "5": "×5",
+        "6": "×6",
+        "8": "×8",
+        "10": "×10",
+        "12": "×12",
+        "16": "×16",
+        "20": "×20",
+        "24": "×24",
+        "30": "×30",
+        "36": "×36",
+        "40": "×40",
+        "42": "×42",
+        "52": "×52",
+        "64": "×64",
+        "76": "×76",
+        "88": "×88",
+        "100": "×100"
+      }
+    },
+    "np2kai_async_cpu": {
+      "title": "非同步 CPU（實驗性，需重啟）",
+      "description": "在高負載下動態調節 CPU 速度以維持幀率平穩。屬實驗功能，可能引發時序異常（Android 預編譯版不包含此項）。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_ExMemory": {
+      "title": "擴充記憶體容量（需重啟）",
+      "description": "基礎 640 KiB 之外的擴充記憶體（單位 MiB）。後期 DOS 或 Windows 軟體可調至 7–16 MiB；部分老遊戲在記憶體過大時可能報錯。",
+      "choices": {
+        "3": "3 MiB",
+        "1": "1 MiB",
+        "7": "7 MiB",
+        "11": "11 MiB",
+        "13": "13 MiB",
+        "16": "16 MiB",
+        "32": "32 MiB",
+        "64": "64 MiB",
+        "120": "120 MiB",
+        "230": "230 MiB",
+        "512": "512 MiB",
+        "1024": "1024 MiB"
+      }
+    },
+    "np2kai_FastMC": {
+      "title": "快速記憶體自檢",
+      "description": "略過開機時耗時的 BIOS 記憶體逐段計數，加快 PC-98 軟體啟動速度。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_drive": {
+      "title": "換碟目標軟碟機",
+      "description": "指定在宿主的換碟選單中切換軟碟映像時操作 FDD2（常見資料碟槽）還是 FDD1（系統啟動槽）。",
+      "choices": {
+        "FDD2": "FDD2（第二軟碟機）",
+        "FDD1": "FDD1（啟動軟碟機）"
+      }
+    },
+    "np2kai_uselasthddmount": {
+      "title": "記憶上次掛載的硬碟",
+      "description": "啟動新的軟碟或其他映像時，自動保持掛載上一次使用過的 PC-98 硬碟映像。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_usecdecc": {
+      "title": "CD-ROM 錯誤校正模擬",
+      "description": "模擬光碟機磁區的 EDC/ECC 校驗資料，提升 PC-98 光碟遊戲的讀取相容性。",
+      "choices": {
+        "ON": "開啟",
+        "OFF": "關閉"
+      }
+    },
+    "np2kai_gdc": {
+      "title": "圖形顯示控制器（GDC）",
+      "description": "選擇 NEC 圖形控制器型號。uPD7220 為經典標準型號，uPD72020 支援後期增強繪圖指令。",
+      "choices": {
+        "uPD7220": "uPD7220",
+        "uPD72020": "uPD72020"
+      }
+    },
+    "np2kai_skipline": {
+      "title": "掃描線補全模式",
+      "description": "決定 200 線低解析度畫面如何填充至 400 線顯示。全亮補全可消除黑紋；開啟則呈現傳統暗掃描線。",
+      "choices": {
+        "Full 255 lines": "全 255 線（無黑紋）",
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_realpal": {
+      "title": "即時調色盤（光柵特效）",
+      "description": "模擬幀內動態切換調色盤的光柵漸層效果。僅當個別作品缺少漸層或色帶效果時開啟。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_lcd": {
+      "title": "黑白液晶顯示模式",
+      "description": "以早期 PC-98Note 筆記型電腦的單色液晶灰階風格輸出畫面。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_vf1": {
+      "title": "內建視訊濾鏡",
+      "description": "套用 NP2kai 內建的軟體畫面濾波預設。偏好銳利像素或使用外部著色器時建議關閉。",
+      "choices": {
+        "OFF": "關閉",
+        "Profile 0": "預設 0",
+        "Profile 1": "預設 1",
+        "Profile 2": "預設 2"
+      }
+    },
+    "np2kai_SNDboard": {
+      "title": "音效卡型號（需重啟）",
+      "description": "選擇模擬的 PC-98 音效卡。PC9801-86（OPNA）涵蓋絕大多數 90 年代作品；部分 80 年代老遊戲需切換為 PC9801-26K（OPN）。",
+      "choices": {
+        "PC9801-86": "PC9801-86",
+        "PC9801-14": "PC9801-14",
+        "PC9801-86 + 118(B460)": "PC9801-86 + 118(B460)",
+        "PC9801-86 + Mate-X PCM(B460)": "PC9801-86 + Mate-X PCM(B460)",
+        "PC9801-86 + Chibi-oto": "PC9801-86 + Chibi-oto",
+        "PC9801-86 + Speak Board": "PC9801-86 + Speak Board",
+        "PC9801-26K": "PC9801-26K",
+        "PC9801-26K + 86": "PC9801-26K + 86",
+        "PC9801-118": "PC9801-118",
+        "Mate-X PCM": "Mate-X PCM",
+        "Chibi-oto": "Chibi-oto",
+        "Speak Board": "Speak Board",
+        "Spark Board": "Spark Board",
+        "Sound Orchestra": "Sound Orchestra",
+        "Sound Orchestra-V": "Sound Orchestra-V",
+        "Little Orchestra L": "Little Orchestra L",
+        "Multimedia Orchestra": "Multimedia Orchestra",
+        "Sound Blaster 16": "Sound Blaster 16",
+        "PC9801-86 + Sound Blaster 16": "PC9801-86 + Sound Blaster 16",
+        "Mate-X PCM + Sound Blaster 16": "Mate-X PCM + Sound Blaster 16",
+        "PC9801-118 + Sound Blaster 16": "PC9801-118 + Sound Blaster 16",
+        "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16": "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16",
+        "PC9801-86 + 118(B460) + Sound Blaster 16": "PC9801-86 + 118(B460) + Sound Blaster 16",
+        "AMD-98": "AMD-98",
+        "WaveStar": "WaveStar",
+        "Otomi-chanx2": "Otomi-chanx2",
+        "Otomi-chanx2 + 86": "Otomi-chanx2 + 86",
+        "None": "無"
+      }
+    },
+    "np2kai_usefmgen": {
+      "title": "FM 音源合成引擎",
+      "description": "選擇 OPN/OPNA 調頻合成引擎。fmgen 音色還原更準確；預設引擎負擔更低。",
+      "choices": {
+        "fmgen": "fmgen（高還原）",
+        "Default": "內建預設"
+      }
+    },
+    "np2kai_118ROM": {
+      "title": "啟用 PC-9801-118 音效卡 ROM",
+      "description": "在選用 118 系列音效卡組合時啟用對應的板載 ROM 支援。",
+      "choices": {
+        "ON": "開啟",
+        "OFF": "關閉"
+      }
+    },
+    "np2kai_jast_snd": {
+      "title": "JastSound 並列埠音效",
+      "description": "模擬接在印表機並列埠上的 JastSound 簡易 PCM 音訊裝置，僅少數特定作品使用。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_volume_M": {
+      "title": "主音量",
+      "description": "調整所有 PC-98 音訊通道的總輸出音量百分比。",
+      "choices": {
+        "100": "100%",
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      }
+    },
+    "np2kai_volume_F": {
+      "title": "FM 音源音量",
+      "description": "單獨調整 YM2203 / YM2608 FM 合成樂器通道的混音音量。",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_S": {
+      "title": "SSG 音量",
+      "description": "單獨調整 PSG / SSG 方波與雜訊通道的混音音量。",
+      "choices": {
+        "28": "28",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_A": {
+      "title": "ADPCM 音量",
+      "description": "單獨調整 YM2608 ADPCM 語音與取樣音效通道的音量。",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_P": {
+      "title": "PCM 音量",
+      "description": "單獨調整 86 音效卡或 CS4231 數位 PCM 音訊通道的音量。",
+      "choices": {
+        "92": "92",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_R": {
+      "title": "節奏鼓組音量",
+      "description": "單獨調整 YM2608 節奏打擊樂取樣音量（需於 system/np2kai 目錄放置 2608_*.WAV 取樣）。",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_C": {
+      "title": "CD-DA 音軌音量",
+      "description": "單獨調整 PC-98 光碟遊戲紅皮書 CD 音樂音軌的播放音量。",
+      "choices": {
+        "128": "128",
+        "0": "0",
+        "8": "8",
+        "16": "16",
+        "24": "24",
+        "32": "32",
+        "40": "40",
+        "48": "48",
+        "56": "56",
+        "64": "64",
+        "72": "72",
+        "80": "80",
+        "88": "88",
+        "96": "96",
+        "104": "104",
+        "112": "112",
+        "120": "120",
+        "136": "136",
+        "144": "144",
+        "154": "154",
+        "160": "160",
+        "168": "168",
+        "196": "196",
+        "184": "184",
+        "192": "192",
+        "200": "200",
+        "208": "208",
+        "216": "216",
+        "224": "224",
+        "232": "232",
+        "240": "240",
+        "248": "248",
+        "255": "255"
+      }
+    },
+    "np2kai_BEEP_vol": {
+      "title": "系統蜂鳴器音量",
+      "description": "調整 PC-98 主機內建蜂鳴器音量（0 為靜音，3 為最大）。",
+      "choices": {
+        "3": "3（高）",
+        "0": "0（靜音）",
+        "1": "1（低）",
+        "2": "2（中）"
+      }
+    },
+    "np2kai_Seek_Snd": {
+      "title": "軟碟尋軌音效",
+      "description": "讀取軟碟時播放模擬真實機械軟碟磁頭移動的喀噠聲。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_Seek_Vol": {
+      "title": "軟碟尋軌音量",
+      "description": "開啟軟碟尋軌音效後，控制機械讀碟聲的音量大小。",
+      "choices": {
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_CLGD_en": {
+      "title": "啟用圖形加速板 WAB（需重啟應用）",
+      "description": "模擬 Cirrus Logic GD54xx 圖形加速卡，供 Windows 3.1/95 與部分高彩 PC-9821 軟體使用。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_CLGD_type": {
+      "title": "圖形加速板型號",
+      "description": "啟用 WAB 後選擇具體模擬的 Cirrus Logic 加速卡型號或 PCI 自動匹配設定。",
+      "choices": {
+        "PC-9821Xe10,Xa7e,Xb10 built-in": "PC-9821Xe10,Xa7e,Xb10 內建",
+        "PC-9821Bp,Bs,Be,Bf built-in": "PC-9821Bp,Bs,Be,Bf 內建",
+        "PC-9821Xe built-in": "PC-9821Xe 內建",
+        "PC-9821Cb built-in": "PC-9821Cb 內建",
+        "PC-9821Cf built-in": "PC-9821Cf 內建",
+        "PC-9821Cb2 built-in": "PC-9821Cb2 內建",
+        "PC-9821Cx2 built-in": "PC-9821Cx2 內建",
+        "PC-9821 PCI CL-GD5446 built-in": "PC-9821 PCI CL-GD5446 內建",
+        "MELCO WAB-S": "MELCO WAB-S",
+        "MELCO WSN-A2F": "MELCO WSN-A2F",
+        "MELCO WSN-A4F": "MELCO WSN-A4F",
+        "I-O DATA GA-98NBI/C": "I-O DATA GA-98NBI/C",
+        "I-O DATA GA-98NBII": "I-O DATA GA-98NBII",
+        "I-O DATA GA-98NBIV": "I-O DATA GA-98NBIV",
+        "PC-9801-96(PC-9801B3-E02)": "PC-9801-96(PC-9801B3-E02）",
+        "Auto Select(Xe10, GA-98NBI/C), PCI": "自動選擇（Xe10, GA-98NBI/C）, PCI",
+        "Auto Select(Xe10, GA-98NBII), PCI": "自動選擇（Xe10, GA-98NBII）, PCI",
+        "Auto Select(Xe10, GA-98NBIV), PCI": "自動選擇（Xe10, GA-98NBIV）, PCI",
+        "Auto Select(Xe10, WAB-S), PCI": "自動選擇（Xe10, WAB-S）, PCI",
+        "Auto Select(Xe10, WSN-A2F), PCI": "自動選擇（Xe10, WSN-A2F）, PCI",
+        "Auto Select(Xe10, WSN-A4F), PCI": "自動選擇（Xe10, WSN-A4F）, PCI",
+        "Auto Select(Xe10, WAB-S)": "自動選擇（Xe10, WAB-S）",
+        "Auto Select(Xe10, WSN-A2F)": "自動選擇（Xe10, WSN-A2F）",
+        "Auto Select(Xe10, WSN-A4F)": "自動選擇（Xe10, WSN-A4F）"
+      }
+    },
+    "np2kai_CLGD_fc": {
+      "title": "使用模擬硬體游標",
+      "description": "在 Windows 下出現 WAB 滑鼠游標消失或花屏時，開啟此項以軟體繪製替代硬體游標。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_PEGC": {
+      "title": "啟用 PEGC 平面模式",
+      "description": "開啟 PC-9821 256 色 PEGC 平面顯存模式，供眾多 PC-9821 時代作品使用。",
+      "choices": {
+        "ON": "開啟",
+        "OFF": "關閉"
+      }
+    },
+    "np2kai_PCI_en": {
+      "title": "啟用 PCI 匯流排（需重啟應用）",
+      "description": "為後期 PC-9821 Windows 環境開啟 PCI 晶片組模擬；經典 DOS 遊戲保持關閉即可。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_PCI_type": {
+      "title": "PCI 主橋晶片類型（PCMC）",
+      "description": "啟用 PCI 匯流排後選擇模擬的主機板橋接晶片型號。",
+      "choices": {
+        "Intel 82434LX": "Intel 82434LX",
+        "Intel 82441FX": "Intel 82441FX",
+        "VLSI Wildcat": "VLSI Wildcat"
+      }
+    },
+    "np2kai_PCI_bios32": {
+      "title": "啟用 PCI BIOS32（不建議）",
+      "description": "暴露實驗性 32 位元 PCI BIOS 介面。除非測試明確依賴此介面的系統軟體，否則請保持關閉。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_keyboard": {
+      "title": "鍵盤配置（需重啟）",
+      "description": "符合實體鍵盤的按鍵配列（日式 JIS 或美式 US），讓標點符號與 PC-98 專用鍵對應準確。",
+      "choices": {
+        "Ja": "日語鍵盤（JIS）",
+        "Us": "美式鍵盤（US）"
+      }
+    },
+    "np2kai_xroll": {
+      "title": "對調 PageUp / PageDown",
+      "description": "將宿主的 PageUp 與 PageDown 對調，以符合 PC-98 鍵盤上 ROLL UP / ROLL DOWN 與現代相反的習慣。",
+      "choices": {
+        "ON": "開啟",
+        "OFF": "關閉"
+      }
+    },
+    "np2kai_keyrepeat": {
+      "title": "硬體按鍵連發",
+      "description": "長按鍵盤按鍵時啟用 PC-98 硬體級自動重複輸入。",
+      "choices": {
+        "OFF": "關閉",
+        "ON": "開啟"
+      }
+    },
+    "np2kai_keyrepeat_delay": {
+      "title": "按鍵連發啟動延遲",
+      "description": "開啟硬體按鍵連發後，長按按鍵開始重複前的等待時間。",
+      "choices": {
+        "500ms": "500ms",
+        "250ms": "250ms",
+        "1000ms": "1000ms"
+      }
+    },
+    "np2kai_keyrepeat_interval": {
+      "title": "按鍵連發間隔",
+      "description": "長按按鍵進入連發狀態後，兩次連續輸入之間的時間間隔。",
+      "choices": {
+        "50ms": "50ms",
+        "25ms": "25ms",
+        "100ms": "100ms"
+      }
+    },
+    "np2kai_inputmouse": {
+      "title": "啟用滑鼠與觸控指標輸入",
+      "description": "將宿主的滑鼠或觸控指標移動與點擊傳遞給模擬的 PC-98 匯流排滑鼠。",
+      "choices": {
+        "ON": "開啟",
+        "OFF": "關閉"
+      }
+    },
+    "np2kai_joymode": {
+      "title": "手把十字鍵對應模式",
+      "description": "將手把方向鍵與功能鍵對應為 PC-98 滑鼠、方向鍵、數字鍵盤或搖桿，方便脫離鍵盤遊玩。",
+      "choices": {
+        "OFF": "關閉",
+        "Mouse": "滑鼠",
+        "Arrows": "方向鍵",
+        "Arrows 3button": "方向鍵（3 鍵）",
+        "Keypad": "數字鍵盤方向",
+        "Keypad 3button": "數字鍵盤方向（3 鍵）",
+        "Manual Keyboard": "手動鍵盤對應",
+        "Atari Joypad": "Atari 規範搖桿",
+        "Keypad Fighting": "數字鍵盤（格鬥配置）"
+      }
+    },
+    "np2kai_stick2mouse": {
+      "title": "類比搖桿模擬滑鼠",
+      "description": "使用手把左搖桿或右搖桿控制 PC-98 滑鼠游標移動。",
+      "choices": {
+        "R-stick": "右搖桿",
+        "OFF": "關閉",
+        "L-stick": "左搖桿"
+      }
+    },
+    "np2kai_stick2mouse_shift": {
+      "title": "搖桿滑鼠點擊切換鍵",
+      "description": "使用類比搖桿模擬滑鼠時，按住該肩鍵可將手把功能鍵暫時切換為滑鼠左右鍵點擊。",
+      "choices": {
+        "R1": "R1",
+        "OFF": "關閉",
+        "L1": "L1",
+        "L2": "L2",
+        "R2": "R2"
+      }
+    },
+    "np2kai_joynp2menu": {
+      "title": "NP2 內建選單快捷鍵",
+      "description": "指定用於開啟 NP2kai 內建浮層選單（換碟、重啟等）的手把按鍵。",
+      "choices": {
+        "L2": "L2",
+        "OFF": "關閉",
+        "L1": "L1",
+        "L3": "L3",
+        "R1": "R1",
+        "R2": "R2",
+        "R3": "R3",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    }
+  }
+}

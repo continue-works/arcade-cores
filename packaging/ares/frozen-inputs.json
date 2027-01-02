@@ -1,0 +1,390 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.ares",
+      "version": "148.0.0-continue.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-continue-source-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/macos-aarch64/ares-148.0.0-continue.1.cart",
+      "sha256": "47c986117d4e0cab82009a4a659d19dc06e574e64be8079ec4bbfbdab68517f9",
+      "size_bytes": 2966514,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "244bff142123631bdf93beaba1d2c3e049af013276391f7f2bebb12b14480b40",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.ares",
+        "version": "148.0.0",
+        "license": "ISC",
+        "platforms": [
+          "platform.nes",
+          "platform.snes",
+          "platform.sega-mega-drive",
+          "platform.sega-cd",
+          "platform.sega-32x",
+          "platform.sega-master-system",
+          "platform.game-gear",
+          "platform.sg-1000",
+          "platform.pc-engine",
+          "platform.supergrafx",
+          "platform.pc-engine-cd",
+          "platform.game-boy",
+          "platform.game-boy-color",
+          "platform.game-boy-advance",
+          "platform.wonderswan",
+          "platform.wonderswan-color",
+          "platform.neo-geo-pocket",
+          "platform.neo-geo-pocket-color",
+          "platform.neo-geo",
+          "platform.atari-2600",
+          "platform.atari-5200",
+          "platform.colecovision",
+          "platform.msx",
+          "platform.msx2"
+        ],
+        "entrypoint": "cores/ares/targets/macos-aarch64/ares.dylib",
+        "binary_sha256": "9964a243438b4b25fc043da13aa8170e91b3891ff182cb78223773fc47deb092",
+        "binary_size_bytes": 10035216,
+        "upstream_url": "https://github.com/ares-emulator/ares",
+        "upstream_commit": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+        "adapter_path": "external/cores/adapters/ares"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "continue-cart probe core --trust-local",
+        "continue-cart test core --trust-local --frames 60 (NES, MD 320x224, GBC, SNES)",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "zero proprietary manufacturer firmware strings"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.ares",
+      "version": "148.0.0-continue.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-continue-source-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/android-aarch64/ares-148.0.0-continue.1.cart",
+      "sha256": "fd074895e0a86c8ffc1de9c5e23dc8235461c787dc9899b5cf197b09027b1c3e",
+      "size_bytes": 3406340,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "244bff142123631bdf93beaba1d2c3e049af013276391f7f2bebb12b14480b40",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.ares",
+        "version": "148.0.0",
+        "license": "ISC",
+        "platforms": [
+          "platform.nes",
+          "platform.snes",
+          "platform.sega-mega-drive",
+          "platform.sega-cd",
+          "platform.sega-32x",
+          "platform.sega-master-system",
+          "platform.game-gear",
+          "platform.sg-1000",
+          "platform.pc-engine",
+          "platform.supergrafx",
+          "platform.pc-engine-cd",
+          "platform.game-boy",
+          "platform.game-boy-color",
+          "platform.game-boy-advance",
+          "platform.wonderswan",
+          "platform.wonderswan-color",
+          "platform.neo-geo-pocket",
+          "platform.neo-geo-pocket-color",
+          "platform.neo-geo",
+          "platform.atari-2600",
+          "platform.atari-5200",
+          "platform.colecovision",
+          "platform.msx",
+          "platform.msx2"
+        ],
+        "entrypoint": "cores/ares/targets/android-aarch64/ares.so",
+        "binary_sha256": "62e30e9442d68ea800976bf7c2612eb3a5f894242cb3b77e9082cbe76bbe1516",
+        "binary_size_bytes": 9804984,
+        "upstream_url": "https://github.com/ares-emulator/ares",
+        "upstream_commit": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+        "adapter_path": "external/cores/adapters/ares"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "ELF64 AArch64 + 16KB LOAD alignment + GNU_PROPERTY BTI/PAC + non-exec GNU_STACK",
+        "NEEDED only libm.so/libdl.so/libc.so + 25 clean retro_* exports + zero missing symbols",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "zero proprietary manufacturer firmware strings"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "On-device Android runtime regression testing pending physical Android arm64 device"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.ares",
+      "version": "148.0.0-continue.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-continue-source-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/linux-x86_64/ares-148.0.0-continue.1.cart",
+      "sha256": "996de7577ba523ba0359533e50499b46fcb59d9f8b9228055bcf1925b0ceb140",
+      "size_bytes": 3200124,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "244bff142123631bdf93beaba1d2c3e049af013276391f7f2bebb12b14480b40",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.ares",
+        "version": "148.0.0",
+        "license": "ISC",
+        "platforms": [
+          "platform.nes",
+          "platform.snes",
+          "platform.sega-mega-drive",
+          "platform.sega-cd",
+          "platform.sega-32x",
+          "platform.sega-master-system",
+          "platform.game-gear",
+          "platform.sg-1000",
+          "platform.pc-engine",
+          "platform.supergrafx",
+          "platform.pc-engine-cd",
+          "platform.game-boy",
+          "platform.game-boy-color",
+          "platform.game-boy-advance",
+          "platform.wonderswan",
+          "platform.wonderswan-color",
+          "platform.neo-geo-pocket",
+          "platform.neo-geo-pocket-color",
+          "platform.neo-geo",
+          "platform.atari-2600",
+          "platform.atari-5200",
+          "platform.colecovision",
+          "platform.msx",
+          "platform.msx2"
+        ],
+        "entrypoint": "cores/ares/targets/linux-x86_64/ares.so",
+        "binary_sha256": "a75e86d492aed466037424be261703e84b5c62d783ceff9cc3c96cfc114e1cce",
+        "binary_size_bytes": 8913736,
+        "upstream_url": "https://github.com/ares-emulator/ares",
+        "upstream_commit": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+        "adapter_path": "external/cores/adapters/ares"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "ELF64 x86_64 + max GLIBC_2.25 (<= 2.28) + GNU_STACK RW + GNU_RELRO BIND_NOW",
+        "NEEDED only libm.so.6/libc.so.6/ld-linux-x86-64.so.2/libpthread.so.0/libdl.so.2 (zero libstdc++/libc++ dep)",
+        "25 clean retro_* exports + zero non-glibc undefined symbols",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "zero proprietary manufacturer firmware strings & zero dev.ares.screen"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Native Linux x86_64 runtime regression testing pending Linux x86_64 host"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.ares",
+      "version": "148.0.0-continue.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-continue-source-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/windows-x86_64/ares-148.0.0-continue.1.cart",
+      "sha256": "708ffb219aa39df44b959d9f32a9bbe25ff64c30e310b2ccfefe89b7cdc631b5",
+      "size_bytes": 3069373,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "244bff142123631bdf93beaba1d2c3e049af013276391f7f2bebb12b14480b40",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.ares",
+        "version": "148.0.0",
+        "license": "ISC",
+        "platforms": [
+          "platform.nes",
+          "platform.snes",
+          "platform.sega-mega-drive",
+          "platform.sega-cd",
+          "platform.sega-32x",
+          "platform.sega-master-system",
+          "platform.game-gear",
+          "platform.sg-1000",
+          "platform.pc-engine",
+          "platform.supergrafx",
+          "platform.pc-engine-cd",
+          "platform.game-boy",
+          "platform.game-boy-color",
+          "platform.game-boy-advance",
+          "platform.wonderswan",
+          "platform.wonderswan-color",
+          "platform.neo-geo-pocket",
+          "platform.neo-geo-pocket-color",
+          "platform.neo-geo",
+          "platform.atari-2600",
+          "platform.atari-5200",
+          "platform.colecovision",
+          "platform.msx",
+          "platform.msx2"
+        ],
+        "entrypoint": "cores/ares/targets/windows-x86_64/ares.dll",
+        "binary_sha256": "4db1467fba2babecb9e8eb2aa83167df74336c12fc0689dbd5a118567f3896f5",
+        "binary_size_bytes": 7943680,
+        "upstream_url": "https://github.com/ares-emulator/ares",
+        "upstream_commit": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+        "adapter_path": "external/cores/adapters/ares"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "PE32+ x86-64 DLL + DllCharacteristics 0x0160 (HIGH_ENTROPY_VA + DYNAMIC_BASE + NX_COMPAT)",
+        "Imports only standard Windows OS DLLs + UCRT (zero libstdc++/libgcc/libwinpthread/libc++ DLLs)",
+        "25 clean retro_* exports via ares_libretro.def",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "zero proprietary manufacturer firmware strings & zero dev.ares.screen"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Native Windows x86_64 runtime regression testing pending Windows x86_64 host"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.ares",
+      "version": "148.0.0-continue.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-continue-source-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/ios-aarch64/ares-148.0.0-continue.1.cart",
+      "sha256": "04b8a68e5a0909d90ecfccb32b7ef18d73f77298f2414fad3ae5f956a83ddafc",
+      "size_bytes": 2861464,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "244bff142123631bdf93beaba1d2c3e049af013276391f7f2bebb12b14480b40",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.ares",
+        "version": "148.0.0",
+        "license": "ISC",
+        "platforms": [
+          "platform.nes",
+          "platform.snes",
+          "platform.sega-mega-drive",
+          "platform.sega-cd",
+          "platform.sega-32x",
+          "platform.sega-master-system",
+          "platform.game-gear",
+          "platform.sg-1000",
+          "platform.pc-engine",
+          "platform.supergrafx",
+          "platform.pc-engine-cd",
+          "platform.game-boy",
+          "platform.game-boy-color",
+          "platform.game-boy-advance",
+          "platform.wonderswan",
+          "platform.wonderswan-color",
+          "platform.neo-geo-pocket",
+          "platform.neo-geo-pocket-color",
+          "platform.neo-geo",
+          "platform.atari-2600",
+          "platform.atari-5200",
+          "platform.colecovision",
+          "platform.msx",
+          "platform.msx2"
+        ],
+        "entrypoint": "cores/ares/targets/ios-aarch64/ares.dylib",
+        "binary_sha256": "a38587a59544985866904f959a45beae52006d16a0326703b7fc20a2dd158ff7",
+        "binary_size_bytes": 9924904,
+        "upstream_url": "https://github.com/ares-emulator/ares",
+        "upstream_commit": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+        "adapter_path": "external/cores/adapters/ares"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "Mach-O arm64 + LC_BUILD_VERSION platform=2 (IOS) minos=15.0 + @rpath/ares.dylib",
+        "ARES_DISABLE_JIT=ON no-JIT interpreter + zero RWX segments (maxprot/initprot clean)",
+        "Links only CoreFoundation + libc++.1.dylib + libSystem.B.dylib + 25 clean _retro_* exports",
+        "Zero mprotect/pthread_jit_write_protect_np/sljit/dlopen/dlsym/fork/exec/system/popen/private APIs",
+        "embedded cover exact 16:10 + icon exact 1:1",
+        "zero proprietary manufacturer firmware strings & zero dev.ares.screen"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "On-device iOS runtime & code-signed embedding verification pending iOS device/App Store review"
+      ]
+    }
+  ]
+}

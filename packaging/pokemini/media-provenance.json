@@ -1,0 +1,13 @@
+{
+  "core": "pokemini",
+  "source_cart_sha256": "c2e498dba93df7bc5bb50bf4fab878b2dd4a15bf50dc3162a91a0ff9dcf608b2",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+    "media/icon.png": "d50bc7ca5f31ed8dfabe023b008976d92f3b27ca856314811491f31f9005cb42",
+    "media/label.png": "3ee2ba1e694928165f33f9def499aa4fbf4f627f9bbabe57b61db6c32cb3e29b",
+    "media/provenance.json": "4925e21995eef9bc82efde831b20bed8f8b99af9f4d23d12ec61b0f8778dbac9"
+  }
+}

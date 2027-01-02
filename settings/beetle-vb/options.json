@@ -1,0 +1,76 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "display_3d",
+    "input",
+    "system"
+  ],
+  "options": {
+    "vb_3dmode": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "vb_anaglyph_preset": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "vb_color_mode": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "vb_sidebyside_separation": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "vb_vr": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "vb_vr_screen_distance": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "vb_vr_screen_width": {
+      "group": "display_3d",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "vb_right_analog_to_digital": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "vb_opposite_directions": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "vb_cpu_emulation": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    }
+  }
+}

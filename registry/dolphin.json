@@ -1,0 +1,66 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/dolphin",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:5340d34335548e43f7b72ba7e2ac4b0376333498",
+    "sha": "5340d34335548e43f7b72ba7e2ac4b0376333498",
+    "version": "2612.0.158",
+    "cart_version": "2612.0.158-prebuilt.1"
+  },
+  "name": "Dolphin",
+  "author": "Dolphin Emulator Project, Libretro Contributors",
+  "license": "GPL-2.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.gamecube",
+    "platform.wii"
+  ],
+  "license_files": [
+    "COPYING",
+    "LICENSES/GPL-2.0-or-later.txt"
+  ],
+  "abi_name": "dolphin-emu",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "dolphin",
+  "prebuilt_source_url": "https://github.com/libretro/dolphin",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#6356A8",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "core_files",
+    "screens": "single",
+    "renderer": "probe",
+    "disc_swap": false,
+    "bios_required": [
+      "dolphin-emu/Sys/codehandler.bin"
+    ],
+    "bios_optional": [
+      "dolphin-emu/Sys/GC/JAP/IPL.bin",
+      "dolphin-emu/Sys/GC/USA/IPL.bin",
+      "dolphin-emu/Sys/GC/EUR/IPL.bin"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/dolphin_libretro.info",
+    "https://github.com/libretro/dolphin/tree/5340d34335548e43f7b72ba7e2ac4b0376333498"
+  ]
+}

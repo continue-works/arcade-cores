@@ -1,0 +1,343 @@
+{
+  "groups": {
+    "video": {
+      "title": "Display & Orientation",
+      "description": "Adjust WonderSwan screen rotation, button layout orientation, monochrome color palette, and color depth."
+    },
+    "performance": {
+      "title": "Timing & Frameskip",
+      "description": "Match the native 75Hz handheld refresh rate to 60Hz screens and configure optional audio-driven frameskip."
+    },
+    "audio": {
+      "title": "Audio",
+      "description": "Configure WonderSwan audio output sample rate and low-pass smoothing filter."
+    },
+    "system": {
+      "title": "System & EEPROM Profile",
+      "description": "Configure the internal WonderSwan EEPROM owner profile (language, name, birthday, sex, blood type) read by select games. Changes apply on next game load."
+    }
+  },
+  "options": {
+    "wswan_rotate_display": {
+      "title": "Display Rotation",
+      "description": "Switch between Landscape, Portrait, or Manual (toggle orientation in-game with SELECT) for vertical WonderSwan titles.",
+      "choices": {
+        "manual": "Manual",
+        "landscape": "Landscape",
+        "portrait": "Portrait"
+      }
+    },
+    "wswan_rotate_keymap": {
+      "title": "Rotate Button Mappings",
+      "description": "Automatically rotate the dual D-pad button layout with the screen orientation, or lock it to Landscape or Portrait.",
+      "choices": {
+        "auto": "Auto",
+        "disabled": "Landscape",
+        "enabled": "Portrait"
+      }
+    },
+    "wswan_mono_palette": {
+      "title": "Monochrome Color Palette",
+      "description": "Choose a colorization palette for original monochrome WonderSwan games; WS presets mimic real hardware screens.",
+      "choices": {
+        "default": "Grayscale",
+        "wonderswan": "WS - WonderSwan",
+        "wondeswan_color": "WS - WonderSwan Color",
+        "swancrystal": "WS - SwanCrystal",
+        "gb_dmg": "Game Boy DMG",
+        "gb_pocket": "Game Boy Pocket",
+        "gb_light": "Game Boy Light",
+        "blossom_pink": "Blossom Pink",
+        "bubbles_blue": "Bubbles Blue",
+        "buttercup_green": "Buttercup Green",
+        "digivice": "Digivice",
+        "game_com": "Game.com",
+        "gameking": "GameKing",
+        "game_master": "Game Master",
+        "golden_wild": "Golden Wild",
+        "greenscale": "Greenscale",
+        "hokage_orange": "Hokage Orange",
+        "labo_fawn": "Labo Fawn",
+        "legendary_super_saiyan": "Legendary Super Saiyan",
+        "microvision": "Microvision",
+        "million_live_gold": "Million Live Gold",
+        "odyssey_gold": "Odyssey Gold",
+        "shiny_sky_blue": "Shiny Sky Blue",
+        "slime_blue": "Slime Blue",
+        "ti_83": "TI-83",
+        "travel_wood": "Travel Wood",
+        "virtual_boy": "Virtual Boy"
+      }
+    },
+    "wswan_gfx_colors": {
+      "title": "Color Depth",
+      "description": "Select 16-bit (faster, widest compatibility) or 24-bit color output. Requires restarting the core.",
+      "choices": {
+        "16bit": "16-bit (Thousands)",
+        "24bit": "24-bit (Millions)"
+      }
+    },
+    "wswan_60hz_mode": {
+      "title": "60Hz Display Mode",
+      "description": "Output at 60Hz instead of the native 75Hz by dropping every fifth frame to avoid tearing on 60Hz displays.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "wswan_frameskip": {
+      "title": "Frameskip",
+      "description": "Skip frames to prevent audio crackling on slow devices. Auto follows frontend hints; Manual uses the threshold below.",
+      "choices": {
+        "disabled": "Disabled",
+        "auto": "Auto",
+        "manual": "Manual"
+      }
+    },
+    "wswan_frameskip_threshold": {
+      "title": "Frameskip Threshold (%)",
+      "description": "Audio buffer fill percentage below which Manual frameskip drops frames; higher values skip more aggressively.",
+      "choices": {
+        "15": "15",
+        "18": "18",
+        "21": "21",
+        "24": "24",
+        "27": "27",
+        "30": "30",
+        "33": "33",
+        "36": "36",
+        "39": "39",
+        "42": "42",
+        "45": "45",
+        "48": "48",
+        "51": "51",
+        "54": "54",
+        "57": "57",
+        "60": "60"
+      }
+    },
+    "wswan_sound_sample_rate": {
+      "title": "Audio Sample Rate (Hz)",
+      "description": "Higher sample rates slightly improve audio clarity at a minor CPU cost; 44100 Hz is recommended.",
+      "choices": {
+        "11025": "11025",
+        "22050": "22050",
+        "44100": "44100",
+        "48000": "48000"
+      }
+    },
+    "wswan_sound_low_pass": {
+      "title": "Low-Pass Audio Filter",
+      "description": "Apply a low-pass filter to soften harsh high-pitched WonderSwan chiptune sound effects.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "wswan_language": {
+      "title": "Console Language",
+      "description": "EEPROM language flag checked by select games (such as Digimon Tamers: Battle Spirit). Requires restarting the core.",
+      "choices": {
+        "english": "English",
+        "japanese": "Japanese"
+      }
+    },
+    "wswan_name_source": {
+      "title": "Owner Name Source",
+      "description": "Choose whether the EEPROM owner name uses your Continue profile name or the default Mednafen placeholder. Requires restart.",
+      "choices": {
+        "frontend": "Frontend Username",
+        "default": "Default (Mednafen)"
+      }
+    },
+    "wswan_birth_year": {
+      "title": "Owner Birth Year",
+      "description": "Owner birth year stored in internal EEPROM for games with birthday events. Requires restart.",
+      "choices": {
+        "1920": "1920",
+        "1921": "1921",
+        "1922": "1922",
+        "1923": "1923",
+        "1924": "1924",
+        "1925": "1925",
+        "1926": "1926",
+        "1927": "1927",
+        "1928": "1928",
+        "1929": "1929",
+        "1930": "1930",
+        "1931": "1931",
+        "1932": "1932",
+        "1933": "1933",
+        "1934": "1934",
+        "1935": "1935",
+        "1936": "1936",
+        "1937": "1937",
+        "1938": "1938",
+        "1939": "1939",
+        "1940": "1940",
+        "1941": "1941",
+        "1942": "1942",
+        "1943": "1943",
+        "1944": "1944",
+        "1945": "1945",
+        "1946": "1946",
+        "1947": "1947",
+        "1948": "1948",
+        "1949": "1949",
+        "1950": "1950",
+        "1951": "1951",
+        "1952": "1952",
+        "1953": "1953",
+        "1954": "1954",
+        "1955": "1955",
+        "1956": "1956",
+        "1957": "1957",
+        "1958": "1958",
+        "1959": "1959",
+        "1960": "1960",
+        "1961": "1961",
+        "1962": "1962",
+        "1963": "1963",
+        "1964": "1964",
+        "1965": "1965",
+        "1966": "1966",
+        "1967": "1967",
+        "1968": "1968",
+        "1969": "1969",
+        "1970": "1970",
+        "1971": "1971",
+        "1972": "1972",
+        "1973": "1973",
+        "1974": "1974",
+        "1975": "1975",
+        "1976": "1976",
+        "1977": "1977",
+        "1978": "1978",
+        "1979": "1979",
+        "1980": "1980",
+        "1981": "1981",
+        "1982": "1982",
+        "1983": "1983",
+        "1984": "1984",
+        "1985": "1985",
+        "1986": "1986",
+        "1987": "1987",
+        "1988": "1988",
+        "1989": "1989",
+        "1990": "1990",
+        "1991": "1991",
+        "1992": "1992",
+        "1993": "1993",
+        "1994": "1994",
+        "1995": "1995",
+        "1996": "1996",
+        "1997": "1997",
+        "1998": "1998",
+        "1999": "1999",
+        "2000": "2000",
+        "2001": "2001",
+        "2002": "2002",
+        "2003": "2003",
+        "2004": "2004",
+        "2005": "2005",
+        "2006": "2006",
+        "2007": "2007",
+        "2008": "2008",
+        "2009": "2009",
+        "2010": "2010",
+        "2011": "2011",
+        "2012": "2012",
+        "2013": "2013",
+        "2014": "2014",
+        "2015": "2015",
+        "2016": "2016",
+        "2017": "2017",
+        "2018": "2018",
+        "2019": "2019",
+        "2020": "2020",
+        "2021": "2021",
+        "2022": "2022",
+        "2023": "2023",
+        "2024": "2024",
+        "2025": "2025",
+        "2026": "2026",
+        "2027": "2027",
+        "2028": "2028",
+        "2029": "2029"
+      }
+    },
+    "wswan_birth_month": {
+      "title": "Owner Birth Month",
+      "description": "Owner birth month stored in internal EEPROM. Requires restart.",
+      "choices": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+      }
+    },
+    "wswan_birth_day": {
+      "title": "Owner Birth Day",
+      "description": "Owner birth day stored in internal EEPROM. Requires restart.",
+      "choices": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "31"
+      }
+    },
+    "wswan_sex": {
+      "title": "Owner Sex",
+      "description": "Owner sex stored in internal EEPROM. Requires restart.",
+      "choices": {
+        "female": "Female",
+        "male": "Male"
+      }
+    },
+    "wswan_blood": {
+      "title": "Owner Blood Type",
+      "description": "Owner blood type stored in internal EEPROM. Requires restart.",
+      "choices": {
+        "o": "O",
+        "a": "A",
+        "b": "B",
+        "ab": "AB"
+      }
+    }
+  }
+}

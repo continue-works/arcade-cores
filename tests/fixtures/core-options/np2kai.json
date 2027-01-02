@@ -1,0 +1,3247 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [],
+  "settings": [
+    {
+      "id": "np2kai_drive",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Swap Disks on Drive"
+      },
+      "description": {},
+      "default": "FDD2",
+      "choices": [
+        {
+          "value": "FDD2",
+          "label": {
+            "en": "FDD2"
+          }
+        },
+        {
+          "value": "FDD1",
+          "label": {
+            "en": "FDD1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_keyboard",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Keyboard (Restart)"
+      },
+      "description": {},
+      "default": "Ja",
+      "choices": [
+        {
+          "value": "Ja",
+          "label": {
+            "en": "Ja"
+          }
+        },
+        {
+          "value": "Us",
+          "label": {
+            "en": "Us"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_keyrepeat",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Key-repeat"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_keyrepeat_delay",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Key-repeat delay"
+      },
+      "description": {},
+      "default": "500ms",
+      "choices": [
+        {
+          "value": "500ms",
+          "label": {
+            "en": "500ms"
+          }
+        },
+        {
+          "value": "250ms",
+          "label": {
+            "en": "250ms"
+          }
+        },
+        {
+          "value": "1000ms",
+          "label": {
+            "en": "1000ms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_keyrepeat_interval",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Key-repeat interval"
+      },
+      "description": {},
+      "default": "50ms",
+      "choices": [
+        {
+          "value": "50ms",
+          "label": {
+            "en": "50ms"
+          }
+        },
+        {
+          "value": "25ms",
+          "label": {
+            "en": "25ms"
+          }
+        },
+        {
+          "value": "100ms",
+          "label": {
+            "en": "100ms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_model",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "PC Model (Restart)"
+      },
+      "description": {},
+      "default": "PC-9801VX",
+      "choices": [
+        {
+          "value": "PC-9801VX",
+          "label": {
+            "en": "PC-9801VX"
+          }
+        },
+        {
+          "value": "PC-286",
+          "label": {
+            "en": "PC-286"
+          }
+        },
+        {
+          "value": "PC-9801VM",
+          "label": {
+            "en": "PC-9801VM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_clk_base",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU Base Clock (Restart)"
+      },
+      "description": {},
+      "default": "2.4576 MHz",
+      "choices": [
+        {
+          "value": "2.4576 MHz",
+          "label": {
+            "en": "2.4576 MHz"
+          }
+        },
+        {
+          "value": "1.9968 MHz",
+          "label": {
+            "en": "1.9968 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_cpu_feature",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU Feature (Restart)"
+      },
+      "description": {},
+      "default": "Intel 80386",
+      "choices": [
+        {
+          "value": "Intel 80386",
+          "label": {
+            "en": "Intel 80386"
+          }
+        },
+        {
+          "value": "(custom)",
+          "label": {
+            "en": "(custom)"
+          }
+        },
+        {
+          "value": "Intel i486SX",
+          "label": {
+            "en": "Intel i486SX"
+          }
+        },
+        {
+          "value": "Intel i486DX",
+          "label": {
+            "en": "Intel i486DX"
+          }
+        },
+        {
+          "value": "Intel Pentium",
+          "label": {
+            "en": "Intel Pentium"
+          }
+        },
+        {
+          "value": "Intel MMX Pentium",
+          "label": {
+            "en": "Intel MMX Pentium"
+          }
+        },
+        {
+          "value": "Intel Pentium Pro",
+          "label": {
+            "en": "Intel Pentium Pro"
+          }
+        },
+        {
+          "value": "Intel Pentium II",
+          "label": {
+            "en": "Intel Pentium II"
+          }
+        },
+        {
+          "value": "Intel Pentium III",
+          "label": {
+            "en": "Intel Pentium III"
+          }
+        },
+        {
+          "value": "Intel Pentium M",
+          "label": {
+            "en": "Intel Pentium M"
+          }
+        },
+        {
+          "value": "Intel Pentium 4",
+          "label": {
+            "en": "Intel Pentium 4"
+          }
+        },
+        {
+          "value": "AMD K6-2",
+          "label": {
+            "en": "AMD K6-2"
+          }
+        },
+        {
+          "value": "AMD K6-III",
+          "label": {
+            "en": "AMD K6-III"
+          }
+        },
+        {
+          "value": "AMD K7 Athlon",
+          "label": {
+            "en": "AMD K7 Athlon"
+          }
+        },
+        {
+          "value": "AMD K7 Athlon XP",
+          "label": {
+            "en": "AMD K7 Athlon XP"
+          }
+        },
+        {
+          "value": "Neko Processor II",
+          "label": {
+            "en": "Neko Processor II"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_clk_mult",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "CPU Clock Multiplier (Restart)"
+      },
+      "description": {},
+      "default": "4",
+      "choices": [
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_async_cpu",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Async CPU(experimental) (Restart)"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_ExMemory",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "RAM Size (Restart)"
+      },
+      "description": {},
+      "default": "3",
+      "choices": [
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "512",
+          "label": {
+            "en": "512"
+          }
+        },
+        {
+          "value": "1024",
+          "label": {
+            "en": "1024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_FastMC",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Fast memcheck"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_uselasthddmount",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Use last HDD mount"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_vf1",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Video filter"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "Profile 0",
+          "label": {
+            "en": "Profile 0"
+          }
+        },
+        {
+          "value": "Profile 1",
+          "label": {
+            "en": "Profile 1"
+          }
+        },
+        {
+          "value": "Profile 2",
+          "label": {
+            "en": "Profile 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_gdc",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "GDC"
+      },
+      "description": {},
+      "default": "uPD7220",
+      "choices": [
+        {
+          "value": "uPD7220",
+          "label": {
+            "en": "uPD7220"
+          }
+        },
+        {
+          "value": "uPD72020",
+          "label": {
+            "en": "uPD72020"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_skipline",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Skipline Revisions"
+      },
+      "description": {},
+      "default": "Full 255 lines",
+      "choices": [
+        {
+          "value": "Full 255 lines",
+          "label": {
+            "en": "Full 255 lines"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_realpal",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Real Palettes"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_lcd",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "LCD (old monochrome)"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_SNDboard",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Sound Board (Restart)"
+      },
+      "description": {},
+      "default": "PC9801-86",
+      "choices": [
+        {
+          "value": "PC9801-86",
+          "label": {
+            "en": "PC9801-86"
+          }
+        },
+        {
+          "value": "PC9801-14",
+          "label": {
+            "en": "PC9801-14"
+          }
+        },
+        {
+          "value": "PC9801-86 + 118(B460)",
+          "label": {
+            "en": "PC9801-86 + 118(B460)"
+          }
+        },
+        {
+          "value": "PC9801-86 + Mate-X PCM(B460)",
+          "label": {
+            "en": "PC9801-86 + Mate-X PCM(B460)"
+          }
+        },
+        {
+          "value": "PC9801-86 + Chibi-oto",
+          "label": {
+            "en": "PC9801-86 + Chibi-oto"
+          }
+        },
+        {
+          "value": "PC9801-86 + Speak Board",
+          "label": {
+            "en": "PC9801-86 + Speak Board"
+          }
+        },
+        {
+          "value": "PC9801-26K",
+          "label": {
+            "en": "PC9801-26K"
+          }
+        },
+        {
+          "value": "PC9801-26K + 86",
+          "label": {
+            "en": "PC9801-26K + 86"
+          }
+        },
+        {
+          "value": "PC9801-118",
+          "label": {
+            "en": "PC9801-118"
+          }
+        },
+        {
+          "value": "Mate-X PCM",
+          "label": {
+            "en": "Mate-X PCM"
+          }
+        },
+        {
+          "value": "Chibi-oto",
+          "label": {
+            "en": "Chibi-oto"
+          }
+        },
+        {
+          "value": "Speak Board",
+          "label": {
+            "en": "Speak Board"
+          }
+        },
+        {
+          "value": "Spark Board",
+          "label": {
+            "en": "Spark Board"
+          }
+        },
+        {
+          "value": "Sound Orchestra",
+          "label": {
+            "en": "Sound Orchestra"
+          }
+        },
+        {
+          "value": "Sound Orchestra-V",
+          "label": {
+            "en": "Sound Orchestra-V"
+          }
+        },
+        {
+          "value": "Little Orchestra L",
+          "label": {
+            "en": "Little Orchestra L"
+          }
+        },
+        {
+          "value": "Multimedia Orchestra",
+          "label": {
+            "en": "Multimedia Orchestra"
+          }
+        },
+        {
+          "value": "Sound Blaster 16",
+          "label": {
+            "en": "Sound Blaster 16"
+          }
+        },
+        {
+          "value": "PC9801-86 + Sound Blaster 16",
+          "label": {
+            "en": "PC9801-86 + Sound Blaster 16"
+          }
+        },
+        {
+          "value": "Mate-X PCM + Sound Blaster 16",
+          "label": {
+            "en": "Mate-X PCM + Sound Blaster 16"
+          }
+        },
+        {
+          "value": "PC9801-118 + Sound Blaster 16",
+          "label": {
+            "en": "PC9801-118 + Sound Blaster 16"
+          }
+        },
+        {
+          "value": "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16",
+          "label": {
+            "en": "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16"
+          }
+        },
+        {
+          "value": "PC9801-86 + 118(B460) + Sound Blaster 16",
+          "label": {
+            "en": "PC9801-86 + 118(B460) + Sound Blaster 16"
+          }
+        },
+        {
+          "value": "AMD-98",
+          "label": {
+            "en": "AMD-98"
+          }
+        },
+        {
+          "value": "WaveStar",
+          "label": {
+            "en": "WaveStar"
+          }
+        },
+        {
+          "value": "Otomi-chanx2",
+          "label": {
+            "en": "Otomi-chanx2"
+          }
+        },
+        {
+          "value": "Otomi-chanx2 + 86",
+          "label": {
+            "en": "Otomi-chanx2 + 86"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_118ROM",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "enable 118 ROM"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_jast_snd",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "JastSound"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_xroll",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Swap PageUp/PageDown"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_usefmgen",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Sound Generator"
+      },
+      "description": {},
+      "default": "fmgen",
+      "choices": [
+        {
+          "value": "fmgen",
+          "label": {
+            "en": "fmgen"
+          }
+        },
+        {
+          "value": "Default",
+          "label": {
+            "en": "Default"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_M",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume Master"
+      },
+      "description": {},
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "65",
+          "label": {
+            "en": "65"
+          }
+        },
+        {
+          "value": "70",
+          "label": {
+            "en": "70"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "75"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "85",
+          "label": {
+            "en": "85"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "en": "90"
+          }
+        },
+        {
+          "value": "95",
+          "label": {
+            "en": "95"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_F",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume FM"
+      },
+      "description": {},
+      "default": "64",
+      "choices": [
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "124",
+          "label": {
+            "en": "124"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_S",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume SSG"
+      },
+      "description": {},
+      "default": "28",
+      "choices": [
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "124",
+          "label": {
+            "en": "124"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_A",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume ADPCM"
+      },
+      "description": {},
+      "default": "64",
+      "choices": [
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "124",
+          "label": {
+            "en": "124"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_P",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume PCM"
+      },
+      "description": {},
+      "default": "92",
+      "choices": [
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "124",
+          "label": {
+            "en": "124"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_R",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume RHYTHM"
+      },
+      "description": {},
+      "default": "64",
+      "choices": [
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "124",
+          "label": {
+            "en": "124"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_volume_C",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume CD-DA"
+      },
+      "description": {},
+      "default": "128",
+      "choices": [
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "136",
+          "label": {
+            "en": "136"
+          }
+        },
+        {
+          "value": "144",
+          "label": {
+            "en": "144"
+          }
+        },
+        {
+          "value": "154",
+          "label": {
+            "en": "154"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160"
+          }
+        },
+        {
+          "value": "168",
+          "label": {
+            "en": "168"
+          }
+        },
+        {
+          "value": "196",
+          "label": {
+            "en": "196"
+          }
+        },
+        {
+          "value": "184",
+          "label": {
+            "en": "184"
+          }
+        },
+        {
+          "value": "192",
+          "label": {
+            "en": "192"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200"
+          }
+        },
+        {
+          "value": "208",
+          "label": {
+            "en": "208"
+          }
+        },
+        {
+          "value": "216",
+          "label": {
+            "en": "216"
+          }
+        },
+        {
+          "value": "224",
+          "label": {
+            "en": "224"
+          }
+        },
+        {
+          "value": "232",
+          "label": {
+            "en": "232"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "248",
+          "label": {
+            "en": "248"
+          }
+        },
+        {
+          "value": "255",
+          "label": {
+            "en": "255"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_Seek_Snd",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Floppy Seek Sound"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_Seek_Vol",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume Floppy Seek"
+      },
+      "description": {},
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "68",
+          "label": {
+            "en": "68"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72"
+          }
+        },
+        {
+          "value": "76",
+          "label": {
+            "en": "76"
+          }
+        },
+        {
+          "value": "80",
+          "label": {
+            "en": "80"
+          }
+        },
+        {
+          "value": "84",
+          "label": {
+            "en": "84"
+          }
+        },
+        {
+          "value": "88",
+          "label": {
+            "en": "88"
+          }
+        },
+        {
+          "value": "92",
+          "label": {
+            "en": "92"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100"
+          }
+        },
+        {
+          "value": "104",
+          "label": {
+            "en": "104"
+          }
+        },
+        {
+          "value": "108",
+          "label": {
+            "en": "108"
+          }
+        },
+        {
+          "value": "112",
+          "label": {
+            "en": "112"
+          }
+        },
+        {
+          "value": "116",
+          "label": {
+            "en": "116"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120"
+          }
+        },
+        {
+          "value": "124",
+          "label": {
+            "en": "124"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_BEEP_vol",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Volume Beep"
+      },
+      "description": {},
+      "default": "3",
+      "choices": [
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_CLGD_en",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Enable WAB (Restart App)"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_CLGD_type",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "WAB Type"
+      },
+      "description": {},
+      "default": "PC-9821Xe10,Xa7e,Xb10 built-in",
+      "choices": [
+        {
+          "value": "PC-9821Xe10,Xa7e,Xb10 built-in",
+          "label": {
+            "en": "PC-9821Xe10,Xa7e,Xb10 built-in"
+          }
+        },
+        {
+          "value": "PC-9821Bp,Bs,Be,Bf built-in",
+          "label": {
+            "en": "PC-9821Bp,Bs,Be,Bf built-in"
+          }
+        },
+        {
+          "value": "PC-9821Xe built-in",
+          "label": {
+            "en": "PC-9821Xe built-in"
+          }
+        },
+        {
+          "value": "PC-9821Cb built-in",
+          "label": {
+            "en": "PC-9821Cb built-in"
+          }
+        },
+        {
+          "value": "PC-9821Cf built-in",
+          "label": {
+            "en": "PC-9821Cf built-in"
+          }
+        },
+        {
+          "value": "PC-9821Cb2 built-in",
+          "label": {
+            "en": "PC-9821Cb2 built-in"
+          }
+        },
+        {
+          "value": "PC-9821Cx2 built-in",
+          "label": {
+            "en": "PC-9821Cx2 built-in"
+          }
+        },
+        {
+          "value": "PC-9821 PCI CL-GD5446 built-in",
+          "label": {
+            "en": "PC-9821 PCI CL-GD5446 built-in"
+          }
+        },
+        {
+          "value": "MELCO WAB-S",
+          "label": {
+            "en": "MELCO WAB-S"
+          }
+        },
+        {
+          "value": "MELCO WSN-A2F",
+          "label": {
+            "en": "MELCO WSN-A2F"
+          }
+        },
+        {
+          "value": "MELCO WSN-A4F",
+          "label": {
+            "en": "MELCO WSN-A4F"
+          }
+        },
+        {
+          "value": "I-O DATA GA-98NBI/C",
+          "label": {
+            "en": "I-O DATA GA-98NBI/C"
+          }
+        },
+        {
+          "value": "I-O DATA GA-98NBII",
+          "label": {
+            "en": "I-O DATA GA-98NBII"
+          }
+        },
+        {
+          "value": "I-O DATA GA-98NBIV",
+          "label": {
+            "en": "I-O DATA GA-98NBIV"
+          }
+        },
+        {
+          "value": "PC-9801-96(PC-9801B3-E02)",
+          "label": {
+            "en": "PC-9801-96(PC-9801B3-E02)"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, GA-98NBI/C), PCI",
+          "label": {
+            "en": "Auto Select(Xe10, GA-98NBI/C), PCI"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, GA-98NBII), PCI",
+          "label": {
+            "en": "Auto Select(Xe10, GA-98NBII), PCI"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, GA-98NBIV), PCI",
+          "label": {
+            "en": "Auto Select(Xe10, GA-98NBIV), PCI"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, WAB-S), PCI",
+          "label": {
+            "en": "Auto Select(Xe10, WAB-S), PCI"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, WSN-A2F), PCI",
+          "label": {
+            "en": "Auto Select(Xe10, WSN-A2F), PCI"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, WSN-A4F), PCI",
+          "label": {
+            "en": "Auto Select(Xe10, WSN-A4F), PCI"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, WAB-S)",
+          "label": {
+            "en": "Auto Select(Xe10, WAB-S)"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, WSN-A2F)",
+          "label": {
+            "en": "Auto Select(Xe10, WSN-A2F)"
+          }
+        },
+        {
+          "value": "Auto Select(Xe10, WSN-A4F)",
+          "label": {
+            "en": "Auto Select(Xe10, WSN-A4F)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_CLGD_fc",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Use Fake Hardware Cursor"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_PEGC",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Enable PEGC plane mode"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_PCI_en",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Enable PCI (Restart App)"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_PCI_type",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "PCMC Type"
+      },
+      "description": {},
+      "default": "Intel 82434LX",
+      "choices": [
+        {
+          "value": "Intel 82434LX",
+          "label": {
+            "en": "Intel 82434LX"
+          }
+        },
+        {
+          "value": "Intel 82441FX",
+          "label": {
+            "en": "Intel 82441FX"
+          }
+        },
+        {
+          "value": "VLSI Wildcat",
+          "label": {
+            "en": "VLSI Wildcat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_PCI_bios32",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Use BIOS32 (not recommended)"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_usecdecc",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Use CD-ROM EDC/ECC Emulation"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_inputmouse",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Use mouse or touchpanel to input mouse"
+      },
+      "description": {},
+      "default": "ON",
+      "choices": [
+        {
+          "value": "ON",
+          "label": {
+            "en": "ON"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_stick2mouse",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "S2M(Joypad Analog Stick to Mouse) Mapping"
+      },
+      "description": {},
+      "default": "R-stick",
+      "choices": [
+        {
+          "value": "R-stick",
+          "label": {
+            "en": "R-stick"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "L-stick",
+          "label": {
+            "en": "L-stick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_stick2mouse_shift",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "S2M Click Shift Button Mapping"
+      },
+      "description": {},
+      "default": "R1",
+      "choices": [
+        {
+          "value": "R1",
+          "label": {
+            "en": "R1"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "L1",
+          "label": {
+            "en": "L1"
+          }
+        },
+        {
+          "value": "L2",
+          "label": {
+            "en": "L2"
+          }
+        },
+        {
+          "value": "R2",
+          "label": {
+            "en": "R2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_joymode",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Joypad D-pad to Mouse/Keyboard/Joypad Mapping"
+      },
+      "description": {},
+      "default": "OFF",
+      "choices": [
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "Mouse",
+          "label": {
+            "en": "Mouse"
+          }
+        },
+        {
+          "value": "Arrows",
+          "label": {
+            "en": "Arrows"
+          }
+        },
+        {
+          "value": "Arrows 3button",
+          "label": {
+            "en": "Arrows 3button"
+          }
+        },
+        {
+          "value": "Keypad",
+          "label": {
+            "en": "Keypad"
+          }
+        },
+        {
+          "value": "Keypad 3button",
+          "label": {
+            "en": "Keypad 3button"
+          }
+        },
+        {
+          "value": "Manual Keyboard",
+          "label": {
+            "en": "Manual Keyboard"
+          }
+        },
+        {
+          "value": "Atari Joypad",
+          "label": {
+            "en": "Atari Joypad"
+          }
+        },
+        {
+          "value": "Keypad Fighting",
+          "label": {
+            "en": "Keypad Fighting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np2kai_joynp2menu",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Joypad to NP2 menu Mapping"
+      },
+      "description": {},
+      "default": "L2",
+      "choices": [
+        {
+          "value": "L2",
+          "label": {
+            "en": "L2"
+          }
+        },
+        {
+          "value": "OFF",
+          "label": {
+            "en": "OFF"
+          }
+        },
+        {
+          "value": "L1",
+          "label": {
+            "en": "L1"
+          }
+        },
+        {
+          "value": "L3",
+          "label": {
+            "en": "L3"
+          }
+        },
+        {
+          "value": "R1",
+          "label": {
+            "en": "R1"
+          }
+        },
+        {
+          "value": "R2",
+          "label": {
+            "en": "R2"
+          }
+        },
+        {
+          "value": "R3",
+          "label": {
+            "en": "R3"
+          }
+        },
+        {
+          "value": "A",
+          "label": {
+            "en": "A"
+          }
+        },
+        {
+          "value": "B",
+          "label": {
+            "en": "B"
+          }
+        },
+        {
+          "value": "X",
+          "label": {
+            "en": "X"
+          }
+        },
+        {
+          "value": "Y",
+          "label": {
+            "en": "Y"
+          }
+        },
+        {
+          "value": "Start",
+          "label": {
+            "en": "Start"
+          }
+        },
+        {
+          "value": "Select",
+          "label": {
+            "en": "Select"
+          }
+        }
+      ]
+    }
+  ]
+}

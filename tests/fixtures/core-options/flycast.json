@@ -1,0 +1,5452 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System",
+        "zh-CN": "系统"
+      },
+      "description": {
+        "en": "Configure region, language, BIOS and base hardware settings.",
+        "zh-CN": "配置区域、语言、BIOS 和基础硬件设置。"
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video",
+        "zh-CN": "视频"
+      },
+      "description": {
+        "en": "Configure resolution, order-independent transparency and visual effect settings.",
+        "zh-CN": "配置分辨率、与顺序无关的透明度和视觉效果设置。"
+      }
+    },
+    {
+      "id": "performance",
+      "title": {
+        "en": "Performance",
+        "zh-CN": "性能"
+      },
+      "description": {
+        "en": "Configure threaded rendering and frame skip settings.",
+        "zh-CN": "配置多线程渲染和跳帧设置。"
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation Hacks",
+        "zh-CN": "模拟作弊"
+      },
+      "description": {
+        "en": "Configure widescreen overrides, GD-ROM loading speed and texture replacement settings.",
+        "zh-CN": "配置宽屏覆盖、GD-ROM 加载速度和纹理替换设置。"
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input",
+        "zh-CN": "输入"
+      },
+      "description": {
+        "en": "Configure gamepad and light gun settings.",
+        "zh-CN": "配置手柄和光枪设置。"
+      }
+    },
+    {
+      "id": "expansions",
+      "title": {
+        "en": "Controller Expansion Slots",
+        "zh-CN": "控制器扩展插槽"
+      },
+      "description": {
+        "en": "Select the device (VMU, rumble device) plugged in each controller expansion slot.",
+        "zh-CN": "选择插入每个控制器扩展插槽中的设备（VMU、震动设备）。"
+      }
+    },
+    {
+      "id": "vmu",
+      "title": {
+        "en": "Visual Memory Unit",
+        "zh-CN": "视觉内存单元（VMU）"
+      },
+      "description": {
+        "en": "Configure per-game VMU save files and on-screen VMU visibility settings.",
+        "zh-CN": "配置每款游戏的 VMU 存档文件和屏幕上的 VMU 可见性设置。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "reicast_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Region",
+        "zh-CN": "区域"
+      },
+      "description": {},
+      "default": "USA",
+      "choices": [
+        {
+          "value": "Japan",
+          "label": {
+            "en": "Japan",
+            "zh-CN": "日本"
+          }
+        },
+        {
+          "value": "USA",
+          "label": {
+            "en": "USA",
+            "zh-CN": "美国"
+          }
+        },
+        {
+          "value": "Europe",
+          "label": {
+            "en": "Europe",
+            "zh-CN": "欧洲"
+          }
+        },
+        {
+          "value": "Default",
+          "label": {
+            "en": "Default",
+            "zh-CN": "默认"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_language",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Language",
+        "zh-CN": "语言"
+      },
+      "description": {
+        "en": "Changes the language used by the BIOS and by any games that contain multiple languages.",
+        "zh-CN": "更改 BIOS 以及包含多种语言的游戏所使用的语言。"
+      },
+      "default": "English",
+      "choices": [
+        {
+          "value": "Japanese",
+          "label": {
+            "en": "Japanese",
+            "zh-CN": "日语"
+          }
+        },
+        {
+          "value": "English",
+          "label": {
+            "en": "English",
+            "zh-CN": "英语"
+          }
+        },
+        {
+          "value": "German",
+          "label": {
+            "en": "German",
+            "zh-CN": "德语"
+          }
+        },
+        {
+          "value": "French",
+          "label": {
+            "en": "French",
+            "zh-CN": "法语"
+          }
+        },
+        {
+          "value": "Spanish",
+          "label": {
+            "en": "Spanish",
+            "zh-CN": "西班牙语"
+          }
+        },
+        {
+          "value": "Italian",
+          "label": {
+            "en": "Italian",
+            "zh-CN": "意大利语"
+          }
+        },
+        {
+          "value": "Default",
+          "label": {
+            "en": "Default",
+            "zh-CN": "默认"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_hle_bios",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "HLE BIOS (Restart Required)",
+        "zh-CN": "HLE BIOS（需重启）"
+      },
+      "description": {
+        "en": "Force use of high-level emulation BIOS.",
+        "zh-CN": "强制使用高级模拟 BIOS。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_enable_dsp",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Enable DSP",
+        "zh-CN": "启用 DSP"
+      },
+      "description": {
+        "en": "Enable emulation of the Dreamcast's audio DSP (digital signal processor). Improves the accuracy of generated sound, but increases performance requirements.",
+        "zh-CN": "启用 Dreamcast 音频 DSP（数字信号处理器）的模拟。可提升生成声音的准确性，但会增加性能需求。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_allow_service_buttons",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Allow Arcade Service Buttons",
+        "zh-CN": "允许街机服务按钮"
+      },
+      "description": {
+        "en": "Enables SERVICE button for arcade games, to enter cabinet settings.",
+        "zh-CN": "为街机游戏启用 SERVICE 按钮，以进入机柜设置。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_force_freeplay",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Set NAOMI Games to Free Play",
+        "zh-CN": "将 NAOMI 游戏设为免费游玩"
+      },
+      "description": {
+        "en": "Modify to coin settings of the game to free play.",
+        "zh-CN": "修改游戏的投币设置，使其变为免费游玩模式。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_coin_limit",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Coin Limit",
+        "zh-CN": "硬币数量限制"
+      },
+      "description": {
+        "en": "Disable coin insertion after defined limit.",
+        "zh-CN": "在达到硬币数量限制后禁用插入硬币。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "disabled",
+            "zh-CN": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_emulate_bba",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Broadband Adapter Emulation",
+        "zh-CN": "宽带适配器模拟"
+      },
+      "description": {
+        "en": "Emulate the Ethernet broadband adapter instead of the modem. (Restart Required)",
+        "zh-CN": "模拟以太网宽带适配器而非调制解调器。（需重启）"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_upnp",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Enable UPnP",
+        "zh-CN": "启用 UPnP"
+      },
+      "description": {
+        "en": "Use UPnP to automatically configure your Internet router for online games.",
+        "zh-CN": "使用 UPnP 自动配置您的互联网路由器，以便进行在线游戏。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_dcnet",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Use DCNet",
+        "zh-CN": "使用 DCNet"
+      },
+      "description": {
+        "en": "Use the DCNet cloud service for Dreamcast Internet access.",
+        "zh-CN": "使用 DCNet 云服务访问 Dreamcast 网络。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_internal_resolution",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Internal Resolution",
+        "zh-CN": "内部分辨率"
+      },
+      "description": {
+        "en": "Modify rendering resolution.",
+        "zh-CN": "修改渲染分辨率。"
+      },
+      "default": "640x480",
+      "choices": [
+        {
+          "value": "320x240",
+          "label": {
+            "en": "320x240 (Half)",
+            "zh-CN": "320x240（一半）"
+          }
+        },
+        {
+          "value": "640x480",
+          "label": {
+            "en": "640x480 (Native)",
+            "zh-CN": "640x480（原生）"
+          }
+        },
+        {
+          "value": "800x600",
+          "label": {
+            "en": "800x600 (x1.25)",
+            "zh-CN": "800x600（x1.25）"
+          }
+        },
+        {
+          "value": "960x720",
+          "label": {
+            "en": "960x720 (x1.5)",
+            "zh-CN": "960x720（x1.5）"
+          }
+        },
+        {
+          "value": "1024x768",
+          "label": {
+            "en": "1024x768 (x1.6)",
+            "zh-CN": "1024x768（x1.6）"
+          }
+        },
+        {
+          "value": "1280x960",
+          "label": {
+            "en": "1280x960 (x2)",
+            "zh-CN": "1280x960（x2）"
+          }
+        },
+        {
+          "value": "1440x1080",
+          "label": {
+            "en": "1440x1080 (x2.25)",
+            "zh-CN": "1440x1080（x2.25）"
+          }
+        },
+        {
+          "value": "1600x1200",
+          "label": {
+            "en": "1600x1200 (x2.5)",
+            "zh-CN": "1600x1200（x2.5）"
+          }
+        },
+        {
+          "value": "1920x1440",
+          "label": {
+            "en": "1920x1440 (x3)",
+            "zh-CN": "1920x1440（x3）"
+          }
+        },
+        {
+          "value": "2560x1920",
+          "label": {
+            "en": "2560x1920 (x4)",
+            "zh-CN": "2560x1920（x4）"
+          }
+        },
+        {
+          "value": "2880x2160",
+          "label": {
+            "en": "2880x2160 (x4.5)",
+            "zh-CN": "2880x2160（x4.5）"
+          }
+        },
+        {
+          "value": "3200x2400",
+          "label": {
+            "en": "3200x2400 (x5)",
+            "zh-CN": "3200x2400（x5）"
+          }
+        },
+        {
+          "value": "3840x2880",
+          "label": {
+            "en": "3840x2880 (x6)",
+            "zh-CN": "3840x2880（x6）"
+          }
+        },
+        {
+          "value": "4480x3360",
+          "label": {
+            "en": "4480x3360 (x7)",
+            "zh-CN": "4480x3360（x7）"
+          }
+        },
+        {
+          "value": "5120x3840",
+          "label": {
+            "en": "5120x3840 (x8)",
+            "zh-CN": "5120x3840（x8）"
+          }
+        },
+        {
+          "value": "5760x4320",
+          "label": {
+            "en": "5760x4320 (x9)",
+            "zh-CN": "5760x4320（x9）"
+          }
+        },
+        {
+          "value": "6400x4800",
+          "label": {
+            "en": "6400x4800 (x10)",
+            "zh-CN": "6400x4800（x10）"
+          }
+        },
+        {
+          "value": "7040x5280",
+          "label": {
+            "en": "7040x5280 (x11)",
+            "zh-CN": "7040x5280（x11）"
+          }
+        },
+        {
+          "value": "7680x5760",
+          "label": {
+            "en": "7680x5760 (x12)",
+            "zh-CN": "7680x5760（x12）"
+          }
+        },
+        {
+          "value": "8320x6240",
+          "label": {
+            "en": "8320x6240 (x13)",
+            "zh-CN": "8320x6240（x13）"
+          }
+        },
+        {
+          "value": "8960x6720",
+          "label": {
+            "en": "8960x6720 (x14)",
+            "zh-CN": "8960x6720（x14）"
+          }
+        },
+        {
+          "value": "9600x7200",
+          "label": {
+            "en": "9600x7200 (x15)",
+            "zh-CN": "9600x7200（x15）"
+          }
+        },
+        {
+          "value": "10240x7680",
+          "label": {
+            "en": "10240x7680 (x16)",
+            "zh-CN": "10240x7680（x16）"
+          }
+        },
+        {
+          "value": "10880x8160",
+          "label": {
+            "en": "10880x8160 (x17)",
+            "zh-CN": "10880x8160（x17）"
+          }
+        },
+        {
+          "value": "11520x8640",
+          "label": {
+            "en": "11520x8640 (x18)",
+            "zh-CN": "11520x8640（x18）"
+          }
+        },
+        {
+          "value": "12160x9120",
+          "label": {
+            "en": "12160x9120 (x19)",
+            "zh-CN": "12160x9120（x19）"
+          }
+        },
+        {
+          "value": "12800x9600",
+          "label": {
+            "en": "12800x9600 (x20)",
+            "zh-CN": "12800x9600（x20）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_cable_type",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Cable Type",
+        "zh-CN": "线缆类型"
+      },
+      "description": {
+        "en": "The output signal type. 'TV (Composite)' is the most widely supported.",
+        "zh-CN": "输出信号类型。“电脑复合（Composite）” 是最广泛支持的。"
+      },
+      "default": "TV (Composite)",
+      "choices": [
+        {
+          "value": "VGA",
+          "label": {
+            "en": "VGA"
+          }
+        },
+        {
+          "value": "TV (RGB)",
+          "label": {
+            "en": "TV (RGB)",
+            "zh-CN": "电视 (RGB)"
+          }
+        },
+        {
+          "value": "TV (Composite)",
+          "label": {
+            "en": "TV (Composite)",
+            "zh-CN": "电视（复合）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_broadcast",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Broadcast Standard",
+        "zh-CN": "广播制式"
+      },
+      "description": {},
+      "default": "NTSC",
+      "choices": [
+        {
+          "value": "NTSC",
+          "label": {
+            "en": "NTSC"
+          }
+        },
+        {
+          "value": "PAL",
+          "label": {
+            "en": "PAL (World)",
+            "zh-CN": "PAL（全球）"
+          }
+        },
+        {
+          "value": "PAL_N",
+          "label": {
+            "en": "PAL-N (Argentina, Paraguay, Uruguay)",
+            "zh-CN": "PAL-N（阿根廷，巴拉圭，乌拉圭）"
+          }
+        },
+        {
+          "value": "PAL_M",
+          "label": {
+            "en": "PAL-M (Brazil)",
+            "zh-CN": "PAL-M（巴西）"
+          }
+        },
+        {
+          "value": "Default",
+          "label": {
+            "en": "Default",
+            "zh-CN": "默认"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_screen_rotation",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Screen Orientation",
+        "zh-CN": "屏幕方向"
+      },
+      "description": {},
+      "default": "horizontal",
+      "choices": [
+        {
+          "value": "horizontal",
+          "label": {
+            "en": "Horizontal",
+            "zh-CN": "水平"
+          }
+        },
+        {
+          "value": "vertical",
+          "label": {
+            "en": "Vertical",
+            "zh-CN": "垂直"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_alpha_sorting",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Alpha Sorting",
+        "zh-CN": "阿尔法排序"
+      },
+      "description": {
+        "en": "Select how the transparent polygons are sorted.",
+        "zh-CN": "选择如何对透明多边形进行排序。"
+      },
+      "default": "per-triangle (normal)",
+      "choices": [
+        {
+          "value": "per-strip (fast, least accurate)",
+          "label": {
+            "en": "Per-Strip (fast, least accurate)",
+            "zh-CN": "按条带（快速，最不精确）"
+          }
+        },
+        {
+          "value": "per-triangle (normal)",
+          "label": {
+            "en": "Per-Triangle (normal)",
+            "zh-CN": "按三角形（正常）"
+          }
+        },
+        {
+          "value": "per-pixel (accurate)",
+          "label": {
+            "en": "Per-Pixel (accurate, but slowest)",
+            "zh-CN": "按像素（精确，但最慢）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_oit_abuffer_size",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Accumulation Pixel Buffer Size",
+        "zh-CN": "累积像素缓冲区大小"
+      },
+      "description": {
+        "en": "Higher values might be required for higher resolutions to output correctly.",
+        "zh-CN": "更高的值可能在更高分辨率下才能正确输出。"
+      },
+      "default": "512MB",
+      "choices": [
+        {
+          "value": "512MB",
+          "label": {
+            "en": "512MB"
+          }
+        },
+        {
+          "value": "1GB",
+          "label": {
+            "en": "1GB"
+          }
+        },
+        {
+          "value": "2GB",
+          "label": {
+            "en": "2GB"
+          }
+        },
+        {
+          "value": "4GB",
+          "label": {
+            "en": "4GB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_oit_layers",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Maximum Transparent Layers",
+        "zh-CN": "最大透明图层"
+      },
+      "description": {
+        "en": "Higher values might be required for complex scenes.",
+        "zh-CN": "复杂场景可能需要更高的值。"
+      },
+      "default": "32",
+      "choices": [
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "64",
+          "label": {
+            "en": "64"
+          }
+        },
+        {
+          "value": "96",
+          "label": {
+            "en": "96"
+          }
+        },
+        {
+          "value": "128",
+          "label": {
+            "en": "128"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_emulate_framebuffer",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Full framebuffer emulation",
+        "zh-CN": "完整帧缓冲区模拟"
+      },
+      "description": {
+        "en": "Enable full framebuffer emulation in VRAM. This is useful for games that directly read or write the framebuffer in VRAM. When enabled, Internal Resolution is forced to 640x480 and performance may be severely impacted.",
+        "zh-CN": "在 VRAM 中启用完整的帧缓冲区模拟。这对于直接读取或写入 VRAM 帧缓冲区的游戏很有用。启用后，内部分辨率将被强制设为 640x480，且性能可能会受到严重影响。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_enable_rttb",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Enable RTT (Render To Texture) Buffer",
+        "zh-CN": "启用 RTT（渲染到纹理）缓冲区"
+      },
+      "description": {
+        "en": "Copy rendered textures back from the GPU to VRAM. This option is normally enabled for games that require it. When enabled, texture rendering upscaling is disabled and performance may be impacted.",
+        "zh-CN": "将渲染的纹理从 GPU 复制回 VRAM。此选项通常为需要它的游戏启用。启用后，纹理渲染上采样将被禁用，且性能可能会受到影响。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_mipmapping",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mipmapping"
+      },
+      "description": {
+        "en": "When enabled textures will use smaller version of themselves when they appear farther away, it can increase performances and reduce shimmering.",
+        "zh-CN": "启用后，纹理在远离视角时会使用更小的版本，这可以提升性能并减少闪烁。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_fog",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Fog Effects",
+        "zh-CN": "雾效"
+      },
+      "description": {},
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_volume_modifier_enable",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Volume Modifier",
+        "zh-CN": "体积修正器"
+      },
+      "description": {
+        "en": "A Dreamcast GPU feature that is typically used by games to draw object shadows. This should normally be enabled - the performance impact is usually minimal to negligible.",
+        "zh-CN": "一项 Dreamcast GPU 特性，通常用于游戏绘制物体阴影。通常应保持启用状态——其对性能的影响通常微乎其微或可忽略不计。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_anisotropic_filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Anisotropic Filtering",
+        "zh-CN": "各向异性过滤"
+      },
+      "description": {
+        "en": "Enhance the quality of textures on surfaces that are at oblique viewing angles with respect to the camera. Higher values are more demanding on the GPU. Changes to this setting only apply after restarting.",
+        "zh-CN": "提升相对于相机呈倾斜角度的表面纹理质量。更高的值对 GPU 要求更高。更改此设置需重启后才生效。"
+      },
+      "default": "4",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "disabled",
+            "zh-CN": "disabled"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_texture_filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Texture Filtering",
+        "zh-CN": "纹理过滤"
+      },
+      "description": {
+        "en": "The texture filtering mode to use. This can be used to force a certain texture filtering mode on all textures to get a crisper (or smoother) appearance than Default. Values other than Default may cause various rendering issues. Changes to this setting only apply after restarting.",
+        "zh-CN": "要使用的纹理过滤模式。可用于强制所有纹理使用特定的过滤模式，以获得比默认模式更清晰（或更平滑）的外观。除“默认”外的其他值可能导致各种渲染问题。更改此设置需重启后才生效。"
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "Default",
+            "zh-CN": "默认"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "Force Nearest-Neighbor",
+            "zh-CN": "强制最近邻"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "Force Linear",
+            "zh-CN": "强制线性"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_delay_frame_swapping",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Delay Frame Swapping",
+        "zh-CN": "延迟帧交换"
+      },
+      "description": {
+        "en": "Useful to avoid flashing screens or glitchy videos. Not recommended on slow platforms.",
+        "zh-CN": "有助于避免闪屏或画面故障。不推荐在性能较慢的平台上使用。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_detect_vsync_swap_interval",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Detect Frame Rate Changes",
+        "zh-CN": "检测帧率变化"
+      },
+      "description": {
+        "en": "Notify frontend when internal frame rate changes (e.g. from 60 fps to 30 fps). Improves frame pacing in games that run at a locked 30 fps or 20 fps, but should be disabled for games with unlocked (unstable) frame rates (e.g. Ecco the Dolphin, Unreal Tournament). Note: Unavailable when 'Auto Skip Frame' is enabled.",
+        "zh-CN": "当内部帧率发生变化时（例如从 60 fps 变为 30 fps），通知前端。可改善以锁定 30 fps 或 20 fps 运行的游戏的帧速率稳定性，但应在帧率未锁定（不稳定）的游戏（如《海豚历险记》、《虚幻竞技场》）中禁用。注意：当“自动跳帧”启用时，此项不可用。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_pvr2_filtering",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "PowerVR2 Post-processing Filter",
+        "zh-CN": "PowerVR2 后处理滤镜"
+      },
+      "description": {
+        "en": "Post-process the rendered image to simulate effects specific to the PowerVR2 GPU and analog video signals.",
+        "zh-CN": "对渲染图像进行后处理，以模拟 PowerVR2 GPU 和模拟视频信号特有的效果。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_scale_vertex_position",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Scale Vertex Position"
+      },
+      "description": {
+        "en": "Helps with texture corruption and depth issues on AMD and Mali GPUs. Can also help other GPUs in some cases."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_fix_upscale_bleeding_edge",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Fix Upscale Bleeding Edge",
+        "zh-CN": "修复放大边缘渗色"
+      },
+      "description": {
+        "en": "Helps with texture bleeding case when upscaling. Disabling it can help if pixels are warping when upscaling in 2D games (MVC2, CVS, KOF, etc.)",
+        "zh-CN": "在放大时有助于解决纹理渗色问题。如果在 2D 游戏（如 MVC2、CVS、KOF 等）放大时像素出现扭曲，禁用它可能会有所帮助"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_threaded_rendering",
+      "group": "performance",
+      "type": "choice",
+      "title": {
+        "en": "Threaded Rendering",
+        "zh-CN": "多线程渲染"
+      },
+      "description": {
+        "en": "Runs the GPU and CPU on different threads. Highly recommended.",
+        "zh-CN": "在不同线程上运行 GPU 和 CPU。强烈推荐。"
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vblank_pacing",
+      "group": "performance",
+      "type": "choice",
+      "title": {
+        "en": "Vblank Pacing"
+      },
+      "description": {
+        "en": "Each frame the frontend runs emulates exactly one vblank, whether or not the game drew. For frontends that pace the core by its frame rate rather than by blocking on audio; without it, loading screens that draw nothing run several vblanks per frame and their sound arrives in bursts, and with Threaded Rendering a game drawing at 30 fps runs at double speed."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_auto_skip_frame",
+      "group": "performance",
+      "type": "choice",
+      "title": {
+        "en": "Auto Skip Frame",
+        "zh-CN": "自动跳帧"
+      },
+      "description": {
+        "en": "Automatically skip frames when the emulator is running slow. Note: This setting only applies when 'Threaded Rendering' is enabled.",
+        "zh-CN": "当模拟器运行缓慢时自动跳过帧。注意：此设置仅在“多线程渲染”启用时才生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "some",
+          "label": {
+            "en": "Normal",
+            "zh-CN": "正常"
+          }
+        },
+        {
+          "value": "more",
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_frame_skipping",
+      "group": "performance",
+      "type": "choice",
+      "title": {
+        "en": "Frame Skipping",
+        "zh-CN": "帧跳过"
+      },
+      "description": {
+        "en": "Sets the number of frames to skip between each displayed frame.",
+        "zh-CN": "设置每显示一帧之间要跳过的帧数。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_widescreen_cheats",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Widescreen Cheats (Restart Required)",
+        "zh-CN": "宽屏作弊（需重启）"
+      },
+      "description": {
+        "en": "Activates cheats that allow certain games to display in widescreen format.",
+        "zh-CN": "启用允许某些游戏以宽屏格式显示的作弊码。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_widescreen_hack",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Widescreen Hack",
+        "zh-CN": "宽屏破解"
+      },
+      "description": {
+        "en": "Draw geometry outside of the normal 4:3 aspect ratio. May produce graphical glitches in the revealed areas.",
+        "zh-CN": "在正常的 4:3 宽高比之外绘制几何图形。可能在暴露的区域产生图形故障。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_gdrom_fast_loading",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "GD-ROM Fast Loading (inaccurate)",
+        "zh-CN": "GD-ROM 快速加载（不准确）"
+      },
+      "description": {
+        "en": "Speeds up GD-ROM loading.",
+        "zh-CN": "加快 GD-ROM 的加载速度。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_dc_32mb_mod",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dreamcast 32MB RAM Mod",
+        "zh-CN": "Dreamcast 32M 内存模块"
+      },
+      "description": {
+        "en": "Enables 32MB RAM Mod for Dreamcast. May affect compatibility",
+        "zh-CN": "为 Dreamcast 启用 32MB RAM 模组。可能影响兼容性"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_sh4clock",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "SH4 CPU under/overclock",
+        "zh-CN": "SH4 CPU 降频/超频"
+      },
+      "description": {
+        "en": "Change the SH4 main CPU clock from the default 200 MHz. Underclocking may help slow platforms. Overclocking may increase the frame rate for some games. Use with caution.",
+        "zh-CN": "将 SH4 主 CPU 时钟从默认的 200 MHz 更改。降频可能有助于性能较慢的平台。超频可能会提高某些游戏的帧率，请谨慎使用。"
+      },
+      "default": "200",
+      "choices": [
+        {
+          "value": "100",
+          "label": {
+            "en": "100 MHz"
+          }
+        },
+        {
+          "value": "110",
+          "label": {
+            "en": "110 MHz"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "120 MHz"
+          }
+        },
+        {
+          "value": "130",
+          "label": {
+            "en": "130 MHz"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "en": "140 MHz"
+          }
+        },
+        {
+          "value": "150",
+          "label": {
+            "en": "150 MHz"
+          }
+        },
+        {
+          "value": "160",
+          "label": {
+            "en": "160 MHz"
+          }
+        },
+        {
+          "value": "170",
+          "label": {
+            "en": "170 MHz"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "180 MHz"
+          }
+        },
+        {
+          "value": "190",
+          "label": {
+            "en": "190 MHz"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200 MHz"
+          }
+        },
+        {
+          "value": "210",
+          "label": {
+            "en": "210 MHz"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220 MHz"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230 MHz"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240 MHz"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250 MHz"
+          }
+        },
+        {
+          "value": "260",
+          "label": {
+            "en": "260 MHz"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270 MHz"
+          }
+        },
+        {
+          "value": "280",
+          "label": {
+            "en": "280 MHz"
+          }
+        },
+        {
+          "value": "290",
+          "label": {
+            "en": "290 MHz"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300 MHz"
+          }
+        },
+        {
+          "value": "310",
+          "label": {
+            "en": "310 MHz"
+          }
+        },
+        {
+          "value": "320",
+          "label": {
+            "en": "320 MHz"
+          }
+        },
+        {
+          "value": "330",
+          "label": {
+            "en": "330 MHz"
+          }
+        },
+        {
+          "value": "340",
+          "label": {
+            "en": "340 MHz"
+          }
+        },
+        {
+          "value": "350",
+          "label": {
+            "en": "350 MHz"
+          }
+        },
+        {
+          "value": "360",
+          "label": {
+            "en": "360 MHz"
+          }
+        },
+        {
+          "value": "370",
+          "label": {
+            "en": "370 MHz"
+          }
+        },
+        {
+          "value": "380",
+          "label": {
+            "en": "380 MHz"
+          }
+        },
+        {
+          "value": "390",
+          "label": {
+            "en": "390 MHz"
+          }
+        },
+        {
+          "value": "400",
+          "label": {
+            "en": "400 MHz"
+          }
+        },
+        {
+          "value": "410",
+          "label": {
+            "en": "410 MHz"
+          }
+        },
+        {
+          "value": "420",
+          "label": {
+            "en": "420 MHz"
+          }
+        },
+        {
+          "value": "430",
+          "label": {
+            "en": "430 MHz"
+          }
+        },
+        {
+          "value": "440",
+          "label": {
+            "en": "440 MHz"
+          }
+        },
+        {
+          "value": "450",
+          "label": {
+            "en": "450 MHz"
+          }
+        },
+        {
+          "value": "460",
+          "label": {
+            "en": "460 MHz"
+          }
+        },
+        {
+          "value": "470",
+          "label": {
+            "en": "470 MHz"
+          }
+        },
+        {
+          "value": "480",
+          "label": {
+            "en": "480 MHz"
+          }
+        },
+        {
+          "value": "490",
+          "label": {
+            "en": "490 MHz"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_custom_textures",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Load Custom Textures",
+        "zh-CN": "加载自定义纹理"
+      },
+      "description": {
+        "en": "Load custom textures located in the 'system/dc/textures/<game-id>/' folder.",
+        "zh-CN": "加载位于 'system/dc/textures/<游戏ID>/' 文件夹中的自定义纹理。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_preload_custom_textures",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Preload Custom Textures",
+        "zh-CN": "预加载自定义纹理"
+      },
+      "description": {
+        "en": "Choose where custom textures are preloaded at game start. System Memory reduces texture popping but uses more system memory. Video Memory preloads directly to the GPU and requires a supported renderer.",
+        "zh-CN": "游戏启动时预先加载自定义纹理贴图。这可能提升性能，但会增加内存占用。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "System Memory"
+          }
+        },
+        {
+          "value": "video_memory",
+          "label": {
+            "en": "Video Memory"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_dump_textures",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dump Textures",
+        "zh-CN": "转储纹理"
+      },
+      "description": {
+        "en": "Every time a new texture is used by the game, it will be saved as a .png file in the 'system/dc/texdump/<game-id>/' folder.",
+        "zh-CN": "每当游戏使用一个新纹理时，它将被保存为一个 .png 文件，存放于 'system/dc/texdump/<游戏ID>/' 文件夹中。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_dump_unique_textures",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Discard Video and Animated Textures",
+        "zh-CN": "丢弃视频和动画纹理"
+      },
+      "description": {
+        "en": "Skip dumping video (YUV) and already updated textures.",
+        "zh-CN": "跳过转储视频的 YUV 数据和已更新纹理。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_dump_replaced_textures",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Dump Replaced Textures",
+        "zh-CN": "转储已被替换的纹理"
+      },
+      "description": {
+        "en": "Always dump textures that are already replaced by custom textures.",
+        "zh-CN": "总是转储已经被自定义纹理替换的原始纹理"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_analog_stick_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Stick Deadzone",
+        "zh-CN": "模拟摇杆死区"
+      },
+      "description": {
+        "en": "Select how far you have to push the analog stick before it starts being processed.",
+        "zh-CN": "选择在摇杆开始被处理前需要推动多远的距离。"
+      },
+      "default": "15%",
+      "choices": [
+        {
+          "value": "0%",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_trigger_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Trigger Deadzone",
+        "zh-CN": "扳机死区"
+      },
+      "description": {
+        "en": "Select how much you have to press the trigger before it starts being processed.",
+        "zh-CN": "选择在开始处理之前，你需要将扳机按下的程度。"
+      },
+      "default": "0%",
+      "choices": [
+        {
+          "value": "0%",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_digital_triggers",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Digital Triggers",
+        "zh-CN": "数字扳机"
+      },
+      "description": {
+        "en": "When enabled the triggers will act as regular buttons, meaning they will be processed as either fully pressed or not pressed at all, with no in-between.",
+        "zh-CN": "启用后，扳机会像普通按钮一样工作，即它们将被处理为完全按下或完全未按下，没有中间状态。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_network_output",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Broadcast Digital Outputs",
+        "zh-CN": "广播数字输出"
+      },
+      "description": {
+        "en": "Broadcast digital outputs and force-feedback state on TCP port 8000. Compatible with the \"-output network\" MAME option.",
+        "zh-CN": "在 TCP 端口 8000 上广播数字输出和力反馈状态。与 MAME 的 “-output network” 选项兼容。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_show_lightgun_settings",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Show Light Gun Settings",
+        "zh-CN": "显示光枪设置"
+      },
+      "description": {
+        "en": "Enable configuration of light gun crosshair display options. NOTE: Quick Menu may need to be toggled for this setting to take effect.",
+        "zh-CN": "启用光枪准星显示选项的配置。注意：快速菜单可能需要切换才能使此设置生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_lightgun_crosshair_size_scaling",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair Size Scaling",
+        "zh-CN": "光枪准星大小缩放"
+      },
+      "description": {},
+      "default": "100%",
+      "choices": [
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "110%",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "120%",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "130%",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "140%",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "160%",
+          "label": {
+            "en": "160%"
+          }
+        },
+        {
+          "value": "170%",
+          "label": {
+            "en": "170%"
+          }
+        },
+        {
+          "value": "180%",
+          "label": {
+            "en": "180%"
+          }
+        },
+        {
+          "value": "190%",
+          "label": {
+            "en": "190%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        },
+        {
+          "value": "210%",
+          "label": {
+            "en": "210%"
+          }
+        },
+        {
+          "value": "220%",
+          "label": {
+            "en": "220%"
+          }
+        },
+        {
+          "value": "230%",
+          "label": {
+            "en": "230%"
+          }
+        },
+        {
+          "value": "240%",
+          "label": {
+            "en": "240%"
+          }
+        },
+        {
+          "value": "250%",
+          "label": {
+            "en": "250%"
+          }
+        },
+        {
+          "value": "260%",
+          "label": {
+            "en": "260%"
+          }
+        },
+        {
+          "value": "270%",
+          "label": {
+            "en": "270%"
+          }
+        },
+        {
+          "value": "280%",
+          "label": {
+            "en": "280%"
+          }
+        },
+        {
+          "value": "290%",
+          "label": {
+            "en": "290%"
+          }
+        },
+        {
+          "value": "300%",
+          "label": {
+            "en": "300%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_lightgun1_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair 1 Display",
+        "zh-CN": "光枪 1 准星显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "White",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_lightgun2_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair 2 Display",
+        "zh-CN": "光枪 2 准星显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "White",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_lightgun3_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair 3 Display",
+        "zh-CN": "光枪 3 准星显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "White",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_lightgun4_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair 4 Display",
+        "zh-CN": "光枪 4 准星显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "White",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        },
+        {
+          "value": "Red",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "Green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "Blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port1_slot1",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot A1",
+        "zh-CN": "A1 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot A1 (port A slot 1).",
+        "zh-CN": "选择插入 A1 扩展插槽（端口 A 插槽 1）中的设备。"
+      },
+      "default": "VMU",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "DreamPotato",
+          "label": {
+            "en": "DreamPotato"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port1_slot2",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot A2",
+        "zh-CN": "A2 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot A2 (port A slot 2).",
+        "zh-CN": "选择插入 A2 扩展插槽（端口 A 插槽 2）中的设备。"
+      },
+      "default": "Purupuru",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port2_slot1",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot B1",
+        "zh-CN": "B1 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot B1 (port B slot 1).",
+        "zh-CN": "选择插入 B1 扩展插槽（端口 B 插槽 1）中的设备。"
+      },
+      "default": "VMU",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "DreamPotato",
+          "label": {
+            "en": "DreamPotato"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port2_slot2",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot B2",
+        "zh-CN": "B2 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot B2 (port B slot 2).",
+        "zh-CN": "选择插入 B2 扩展插槽（端口 B 插槽 2）中的设备。"
+      },
+      "default": "Purupuru",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port3_slot1",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot C1",
+        "zh-CN": "C1 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot C1 (port C slot 1).",
+        "zh-CN": "选择插入 C1 扩展插槽（端口 C 插槽 1）中的设备。"
+      },
+      "default": "VMU",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "DreamPotato",
+          "label": {
+            "en": "DreamPotato"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port3_slot2",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot C2",
+        "zh-CN": "C2 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot C2 (port C slot 2).",
+        "zh-CN": "选择插入 C2 扩展插槽（端口 C 插槽 2）中的设备。"
+      },
+      "default": "Purupuru",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port4_slot1",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot D1",
+        "zh-CN": "D1 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot D1 (port D slot 1).",
+        "zh-CN": "选择插入 D1 扩展插槽（端口 D 插槽 1）中的设备。"
+      },
+      "default": "VMU",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "DreamPotato",
+          "label": {
+            "en": "DreamPotato"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_device_port4_slot2",
+      "group": "expansions",
+      "type": "choice",
+      "title": {
+        "en": "Device in Expansion Slot D2",
+        "zh-CN": "D2 扩展插槽设备"
+      },
+      "description": {
+        "en": "Select the device plugged in the expansion slot D2 (port D slot 2).",
+        "zh-CN": "选择插入 D2 扩展插槽（端口 D 插槽 2）中的设备。"
+      },
+      "default": "Purupuru",
+      "choices": [
+        {
+          "value": "VMU",
+          "label": {
+            "en": "VMU"
+          }
+        },
+        {
+          "value": "Purupuru",
+          "label": {
+            "en": "Vibration Pack",
+            "zh-CN": "震动包"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_per_content_vmus",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "Per-Game Visual Memory Units/Systems (VMU)",
+        "zh-CN": "按游戏区分的视觉内存单元/系统（VMU）"
+      },
+      "description": {
+        "en": "When disabled, all games share up to 8 VMU save files (A1/A2/B1/B2/C1/C2/D1/D2) located in RetroArch's system folder.\nThe 'VMU A1' setting creates a unique VMU 'A1' file in RetroArch's save folder for each game that is launched.\nThe 'All VMUs' setting creates up to 8 unique VMU files (A1/A2/B1/B2/C1/C2/D1/D2) for each game that is launched.",
+        "zh-CN": "当禁用时，所有游戏共享最多 8 个 VMU 存档文件（A1/A2/B1/B2/C1/C2/D1/D2），这些文件位于 RetroArch 的系统文件夹中。\n“VMU A1” 设置会在 RetroArch 的存档文件夹中为每个启动的游戏创建一个唯一的 VMU 'A1' 文件。\n“所有 VMU” 设置会为每个启动的游戏创建最多 8 个唯一的 VMU 文件（A1/A2/B1/B2/C1/C2/D1/D2）。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "VMU A1",
+          "label": {
+            "en": "VMU A1"
+          }
+        },
+        {
+          "value": "All VMUs",
+          "label": {
+            "en": "All VMUs",
+            "zh-CN": "所有 VMU"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu_sound",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "Visual Memory Units/Systems (VMU) Sounds",
+        "zh-CN": "视觉内存单元/系统（VMU）声音"
+      },
+      "description": {
+        "en": "When enabled, VMU beeps are played.",
+        "zh-CN": "启用时，会播放 VMU 的“哔”声。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_linked_vmu_storage",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "DreamPotato VMU storage",
+        "zh-CN": "DreamPotato VMU 存储"
+      },
+      "description": {
+        "en": "Enable storage of VMU data on the connected DreamPotato emulator. When enabled, the local VMU save file is not used.",
+        "zh-CN": "在已连接的 DreamPotato 仿真器上启用VMU 数据存储。启用时，不使用本地VMU 保存文件。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_show_vmu_screen_settings",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "Show Visual Memory Unit/System (VMU) Display Settings",
+        "zh-CN": "显示视觉内存单元/系统（VMU）屏幕设置"
+      },
+      "description": {
+        "en": "Enable configuration of emulated VMU LCD screen visibility, size, position and color. NOTE: Quick Menu may need to be toggled for this setting to take effect.",
+        "zh-CN": "启用对模拟 VMU LCD 屏幕可见性、大小、位置和颜色的配置。注意：快速菜单可能需要切换才能使此设置生效。"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu1_screen_display",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 1 Display",
+        "zh-CN": "VMU 屏幕 1 显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu1_screen_position",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 1 Position",
+        "zh-CN": "VMU 屏幕 1 位置"
+      },
+      "description": {},
+      "default": "Upper Left",
+      "choices": [
+        {
+          "value": "Upper Left",
+          "label": {
+            "en": "Upper Left",
+            "zh-CN": "左上角"
+          }
+        },
+        {
+          "value": "Upper Right",
+          "label": {
+            "en": "Upper Right",
+            "zh-CN": "右上角"
+          }
+        },
+        {
+          "value": "Lower Left",
+          "label": {
+            "en": "Lower Left",
+            "zh-CN": "左下角"
+          }
+        },
+        {
+          "value": "Lower Right",
+          "label": {
+            "en": "Lower Right",
+            "zh-CN": "右下角"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu1_screen_size_mult",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 1 Size",
+        "zh-CN": "VMU 屏幕 1 大小"
+      },
+      "description": {},
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x",
+            "zh-CN": "1倍"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3x",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5x",
+          "label": {
+            "en": "5x",
+            "zh-CN": "5倍"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu1_pixel_on_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 1 Pixel On Color",
+        "zh-CN": "VMU 屏幕 1 像素点亮颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_ON 00",
+      "choices": [
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu1_pixel_off_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 1 Pixel Off Color",
+        "zh-CN": "VMU 屏幕 1 像素关闭颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_OFF 01",
+      "choices": [
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu1_screen_opacity",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 1 Opacity",
+        "zh-CN": "VMU 屏幕 1 不透明度"
+      },
+      "description": {},
+      "default": "100%",
+      "choices": [
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu2_screen_display",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 2 Display",
+        "zh-CN": "VMU 屏幕 2 显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu2_screen_position",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 2 Position",
+        "zh-CN": "VMU 屏幕 2 位置"
+      },
+      "description": {},
+      "default": "Upper Right",
+      "choices": [
+        {
+          "value": "Upper Left",
+          "label": {
+            "en": "Upper Left",
+            "zh-CN": "左上角"
+          }
+        },
+        {
+          "value": "Upper Right",
+          "label": {
+            "en": "Upper Right",
+            "zh-CN": "右上角"
+          }
+        },
+        {
+          "value": "Lower Left",
+          "label": {
+            "en": "Lower Left",
+            "zh-CN": "左下角"
+          }
+        },
+        {
+          "value": "Lower Right",
+          "label": {
+            "en": "Lower Right",
+            "zh-CN": "右下角"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu2_screen_size_mult",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 2 Size",
+        "zh-CN": "VMU 屏幕 2 尺寸"
+      },
+      "description": {},
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x",
+            "zh-CN": "1倍"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3x",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5x",
+          "label": {
+            "en": "5x",
+            "zh-CN": "5倍"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu2_pixel_on_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 2 Pixel On Color",
+        "zh-CN": "VMU 屏幕 2 像素开启颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_ON 00",
+      "choices": [
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu2_pixel_off_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 2 Pixel Off Color",
+        "zh-CN": "VMU 屏幕 2 像素关闭颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_OFF 01",
+      "choices": [
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu2_screen_opacity",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 2 Opacity",
+        "zh-CN": "VMU 屏幕 2 不透明度"
+      },
+      "description": {},
+      "default": "100%",
+      "choices": [
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu3_screen_display",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 3 Display",
+        "zh-CN": "VMU 屏幕 3 显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu3_screen_position",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 3 Position",
+        "zh-CN": "VMU 屏幕 3 位置"
+      },
+      "description": {},
+      "default": "Lower Left",
+      "choices": [
+        {
+          "value": "Upper Left",
+          "label": {
+            "en": "Upper Left",
+            "zh-CN": "左上角"
+          }
+        },
+        {
+          "value": "Upper Right",
+          "label": {
+            "en": "Upper Right",
+            "zh-CN": "右上角"
+          }
+        },
+        {
+          "value": "Lower Left",
+          "label": {
+            "en": "Lower Left",
+            "zh-CN": "左下角"
+          }
+        },
+        {
+          "value": "Lower Right",
+          "label": {
+            "en": "Lower Right",
+            "zh-CN": "右下角"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu3_screen_size_mult",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 3 Size",
+        "zh-CN": "VMU 屏幕 3 尺寸"
+      },
+      "description": {},
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x",
+            "zh-CN": "1倍"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3x",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5x",
+          "label": {
+            "en": "5x",
+            "zh-CN": "5倍"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu3_pixel_on_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 3 Pixel On Color",
+        "zh-CN": "VMU 屏幕 3 像素开启颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_ON 00",
+      "choices": [
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu3_pixel_off_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 3 Pixel Off Color",
+        "zh-CN": "VMU 屏幕 3 像素关闭颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_OFF 01",
+      "choices": [
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu3_screen_opacity",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 3 Opacity",
+        "zh-CN": "VMU 屏幕 3 不透明度"
+      },
+      "description": {},
+      "default": "100%",
+      "choices": [
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu4_screen_display",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 4 Display",
+        "zh-CN": "VMU 屏幕 4 显示"
+      },
+      "description": {},
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu4_screen_position",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 4 Position",
+        "zh-CN": "VMU 屏幕 4 位置"
+      },
+      "description": {},
+      "default": "Lower Right",
+      "choices": [
+        {
+          "value": "Upper Left",
+          "label": {
+            "en": "Upper Left",
+            "zh-CN": "左上角"
+          }
+        },
+        {
+          "value": "Upper Right",
+          "label": {
+            "en": "Upper Right",
+            "zh-CN": "右上角"
+          }
+        },
+        {
+          "value": "Lower Left",
+          "label": {
+            "en": "Lower Left",
+            "zh-CN": "左下角"
+          }
+        },
+        {
+          "value": "Lower Right",
+          "label": {
+            "en": "Lower Right",
+            "zh-CN": "右下角"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu4_screen_size_mult",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 4 Size",
+        "zh-CN": "VMU 屏幕 4 尺寸"
+      },
+      "description": {},
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x",
+            "zh-CN": "1倍"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "3x",
+          "label": {
+            "en": "3x"
+          }
+        },
+        {
+          "value": "4x",
+          "label": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "5x",
+          "label": {
+            "en": "5x",
+            "zh-CN": "5倍"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu4_pixel_on_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 4 Pixel On Color",
+        "zh-CN": "VMU 屏幕 4 像素开启颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_ON 00",
+      "choices": [
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu4_pixel_off_color",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 4 Pixel Off Color",
+        "zh-CN": "VMU 屏幕 4 像素关闭颜色"
+      },
+      "description": {},
+      "default": "DEFAULT_OFF 01",
+      "choices": [
+        {
+          "value": "DEFAULT_OFF 01",
+          "label": {
+            "en": "Default OFF",
+            "zh-CN": "默认关闭"
+          }
+        },
+        {
+          "value": "DEFAULT_ON 00",
+          "label": {
+            "en": "Default ON",
+            "zh-CN": "默认开启"
+          }
+        },
+        {
+          "value": "BLACK 02",
+          "label": {
+            "en": "Black",
+            "zh-CN": "黑色"
+          }
+        },
+        {
+          "value": "BLUE 03",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_BLUE 04",
+          "label": {
+            "en": "Light Blue",
+            "zh-CN": "浅蓝色"
+          }
+        },
+        {
+          "value": "GREEN 05",
+          "label": {
+            "en": "Green",
+            "zh-CN": "绿色"
+          }
+        },
+        {
+          "value": "CYAN 06",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "青色"
+          }
+        },
+        {
+          "value": "CYAN_BLUE 07",
+          "label": {
+            "en": "Cyan Blue",
+            "zh-CN": "青蓝色"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN 08",
+          "label": {
+            "en": "Light Green",
+            "zh-CN": "浅绿色"
+          }
+        },
+        {
+          "value": "CYAN_GREEN 09",
+          "label": {
+            "en": "Cyan Green",
+            "zh-CN": "青绿色"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN 10",
+          "label": {
+            "en": "Light Cyan",
+            "zh-CN": "浅青色"
+          }
+        },
+        {
+          "value": "RED 11",
+          "label": {
+            "en": "Red",
+            "zh-CN": "红色"
+          }
+        },
+        {
+          "value": "PURPLE 12",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE 13",
+          "label": {
+            "en": "Light Purple",
+            "zh-CN": "紫色"
+          }
+        },
+        {
+          "value": "YELLOW 14",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "黄色"
+          }
+        },
+        {
+          "value": "GRAY 15",
+          "label": {
+            "en": "Gray",
+            "zh-CN": "灰色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_2 16",
+          "label": {
+            "en": "Light Purple (2)",
+            "zh-CN": "浅紫色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_2 17",
+          "label": {
+            "en": "Light Green (2)",
+            "zh-CN": "浅绿色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_GREEN_3 18",
+          "label": {
+            "en": "Light Green (3)",
+            "zh-CN": "浅绿色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_CYAN_2 19",
+          "label": {
+            "en": "Light Cyan (2)",
+            "zh-CN": "浅青色（2）"
+          }
+        },
+        {
+          "value": "LIGHT_RED_2 20",
+          "label": {
+            "en": "Light Red (2)",
+            "zh-CN": "浅红色（2）"
+          }
+        },
+        {
+          "value": "MAGENTA 21",
+          "label": {
+            "en": "Magenta",
+            "zh-CN": "品红色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_3 22",
+          "label": {
+            "en": "Light Purple (3)",
+            "zh-CN": "浅紫色（3）"
+          }
+        },
+        {
+          "value": "LIGHT_ORANGE 23",
+          "label": {
+            "en": "Light Orange",
+            "zh-CN": "浅橙色"
+          }
+        },
+        {
+          "value": "ORANGE 24",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "橙色"
+          }
+        },
+        {
+          "value": "LIGHT_PURPLE_4 25",
+          "label": {
+            "en": "Light Purple (4)",
+            "zh-CN": "浅紫色（4）"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW 26",
+          "label": {
+            "en": "Light Yellow",
+            "zh-CN": "浅黄色"
+          }
+        },
+        {
+          "value": "LIGHT_YELLOW_2 27",
+          "label": {
+            "en": "Light Yellow (2)",
+            "zh-CN": "浅黄色（2）"
+          }
+        },
+        {
+          "value": "WHITE 28",
+          "label": {
+            "en": "White",
+            "zh-CN": "白色"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reicast_vmu4_screen_opacity",
+      "group": "vmu",
+      "type": "choice",
+      "title": {
+        "en": "VMU Screen 4 Opacity",
+        "zh-CN": "VMU 屏幕 4 不透明度"
+      },
+      "description": {},
+      "default": "100%",
+      "choices": [
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        }
+      ]
+    }
+  ]
+}

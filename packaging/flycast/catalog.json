@@ -1,0 +1,30 @@
+{
+  "name": {
+    "en": "Flycast",
+    "zh-CN": "Flycast",
+    "zh-TW": "Flycast",
+    "ja": "Flycast"
+  },
+  "summary": {
+    "en": "Hardware-accelerated Sega Dreamcast, NAOMI, and Atomiswave emulator core with VMU support, disc swapping, and configurable options.",
+    "zh-CN": "支持硬件加速的 Sega Dreamcast、NAOMI 与 Atomiswave 模拟核心，提供 VMU 记忆卡、多盘切换与核心设置。",
+    "zh-TW": "支援硬體加速的 Sega Dreamcast、NAOMI 與 Atomiswave 模擬核心，提供 VMU 記憶卡、多碟切換與核心設定。",
+    "ja": "ハードウェア描画対応の Sega Dreamcast・NAOMI・Atomiswave 向けエミュレーターコア。VMU・ディスク交換・コア設定に対応。"
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "dreamcast",
+    "naomi",
+    "atomiswave"
+  ],
+  "targets": {
+    "include": [
+      "platform.dreamcast",
+      "platform.naomi",
+      "platform.atomiswave"
+    ]
+  },
+  "description": "支持硬件加速渲染的 Sega Dreamcast、NAOMI 与 Atomiswave 模拟核心，支持多光盘切换、VMU 记忆卡与核心设置。",
+  "publisher": "Continue"
+}

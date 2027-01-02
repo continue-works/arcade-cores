@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "v1.32.1",
+  "binarySha256": "d5832395d29a007f2bba6f978eacfd819cf9a16cbce88bbad72d41edd79d5ef7",
+  "referenceCommit": "863e8760cc0a5017419b693821b18b1279f52272",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/mednafen_saturn_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/beetle-saturn-libretro/blob/863e8760cc0a5017419b693821b18b1279f52272/libretro_core_options.h",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mednafen_saturn_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对包含全部 35 个相同选项键。分组（含将原无分组的 beetle_saturn_link_cable 归入系统组、将 CPU/JIT 项独立为 CPU 与时序组）、控件提示与 en / zh-CN / zh-TW / ja 玩家向说明均由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

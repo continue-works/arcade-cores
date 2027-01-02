@@ -1,0 +1,363 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "general",
+    "performance",
+    "system",
+    "video",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "dosbox_pure_force60fps": {
+      "group": "general",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_savestate": {
+      "group": "general",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "dosbox_pure_menu_time": {
+      "group": "general",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_menu_transparency": {
+      "group": "general",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_conf": {
+      "group": "general",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_strict_mode": {
+      "group": "general",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "dosbox_pure_cycles": {
+      "group": "performance",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_cycles_max": {
+      "group": "performance",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_cycles_scale": {
+      "group": "performance",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_cycle_limit": {
+      "group": "performance",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_perfstats": {
+      "group": "performance",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dosbox_pure_cpu_type": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_cpu_core": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dosbox_pure_memory_size": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_modem": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dosbox_pure_bootos_ramdisk": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dosbox_pure_bootos_dfreespace": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_bootos_forcenormal": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "dosbox_pure_machine": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_svga": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_svgamem": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_cga": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_hercules": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dosbox_pure_voodoo": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_voodoo_perf": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_voodoo_scale": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_voodoo_gamma": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_aspect_correction": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_overscan": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dosbox_pure_audiorate": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_sblaster_type": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_sblaster_conf": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_sblaster_adlib_mode": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_sblaster_adlib_emu": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "dosbox_pure_midi": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "dosbox_pure_gus": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "dosbox_pure_tandysound": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "auto"
+      }
+    },
+    "dosbox_pure_swapstereo": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    },
+    "dosbox_pure_volume_sb": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_volume_midi": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_volume_adlib": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_volume_speaker": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_volume_cdrom": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_volume_other": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_on_screen_keyboard": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_mouse_input": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dosbox_pure_mouse_speed_factor": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_mouse_speed_factor_x": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_mouse_wheel": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_actionwheel_inputs": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_auto_mapping": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "dosbox_pure_keyboard_layout": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_joystick_analog_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dosbox_pure_joystick_timed": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "true",
+        "offValue": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/PokeMini",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:132111b76343559860532a1ccc094f93f1ed5650",
+    "sha": "132111b76343559860532a1ccc094f93f1ed5650",
+    "version": "0.60.0",
+    "cart_version": "0.60.0-prebuilt.1"
+  },
+  "name": "PokeMini",
+  "author": "JustBurn, Libretro Contributors",
+  "license": "GPL-3.0-or-later",
+  "license_marker": "GNU General Public License",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.pokemon-mini"
+  ],
+  "license_files": [
+    "LICENSE"
+  ],
+  "abi_name": "PokeMini",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "pokemini",
+  "prebuilt_source_url": "https://github.com/libretro/PokeMini",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#2FA38A",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software",
+    "bios_optional": [
+      "bios.min"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/pokemini_libretro.info",
+    "https://github.com/libretro/PokeMini/tree/132111b76343559860532a1ccc094f93f1ed5650"
+  ]
+}

@@ -1,0 +1,1169 @@
+{
+  "groups": {
+    "system": {
+      "title": "System & Arcade",
+      "description": "Configure Dreamcast region, BIOS language, audio DSP, NAOMI/Atomiswave arcade cabinet behavior, and network adapters."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Control internal rendering resolution, cable signal, transparency sorting, texture filtering, and PowerVR2 compatibility features."
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "Tune multi-threaded rendering, frame pacing, and frame skipping for smooth playback on different hardware."
+    },
+    "hacks": {
+      "title": "Enhancements & Hacks",
+      "description": "Enable widescreen modes, faster GD-ROM loading, SH4 CPU clock overrides, 32 MB RAM mod, and custom texture packs."
+    },
+    "input": {
+      "title": "Input & Light Guns",
+      "description": "Adjust analog stick and trigger deadzones, digital triggers, cabinet network output, and light gun crosshairs."
+    },
+    "expansions": {
+      "title": "Controller Expansion Slots",
+      "description": "Choose whether each Dreamcast controller slot holds a VMU memory card, Vibration Pack, DreamPotato link, or stays empty."
+    },
+    "vmu": {
+      "title": "Visual Memory Unit (VMU)",
+      "description": "Configure per-game VMU saves, VMU beep sounds, and the on-screen LCD display for VMUs 1–4."
+    }
+  },
+  "options": {
+    "reicast_region": {
+      "title": "Console Region",
+      "description": "Region reported to Dreamcast BIOS and games. Switch if a region-locked title refuses to boot or selects the wrong regional release behavior.",
+      "choices": {
+        "Japan": "Japan",
+        "USA": "USA",
+        "Europe": "Europe",
+        "Default": "Default"
+      }
+    },
+    "reicast_language": {
+      "title": "System Language",
+      "description": "Language used by the Dreamcast BIOS and multi-language games.",
+      "choices": {
+        "Japanese": "Japanese",
+        "English": "English",
+        "German": "German",
+        "French": "French",
+        "Spanish": "Spanish",
+        "Italian": "Italian",
+        "Default": "Default"
+      }
+    },
+    "reicast_hle_bios": {
+      "title": "Force HLE BIOS (Restart)",
+      "description": "Force built-in high-level BIOS emulation even when dc/dc_boot.bin is present. Real BIOS offers higher compatibility; restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_enable_dsp": {
+      "title": "Audio DSP Emulation",
+      "description": "Emulate the Dreamcast AICA audio DSP for accurate reverb and sound effects. Disable only on very slow devices to save CPU time.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_allow_service_buttons": {
+      "title": "Arcade Service Buttons",
+      "description": "Enable the NAOMI / Atomiswave SERVICE and TEST buttons so you can enter arcade cabinet test menus.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_force_freeplay": {
+      "title": "NAOMI Free Play Mode",
+      "description": "Automatically patch supported NAOMI arcade games to Free Play so you can start without inserting virtual coins.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_coin_limit": {
+      "title": "Arcade Coin Limit",
+      "description": "Cap the maximum number of credits that can be inserted in NAOMI / Atomiswave arcade games. Choose Unlimited for no cap.",
+      "choices": {
+        "0": "Unlimited",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20"
+      }
+    },
+    "reicast_emulate_bba": {
+      "title": "Broadband Adapter Emulation (Restart)",
+      "description": "Emulate the Dreamcast Ethernet Broadband Adapter instead of the dial-up modem for games that support BBA networking. Restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_upnp": {
+      "title": "UPnP Port Forwarding",
+      "description": "Use UPnP to open router ports automatically for Dreamcast online multiplayer services.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_dcnet": {
+      "title": "Use DCNet Cloud Service",
+      "description": "Route emulated Dreamcast modem/BBA traffic through the community DCNet online service for supported titles.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_internal_resolution": {
+      "title": "Internal Resolution",
+      "description": "3D rendering resolution. Higher values make polygons much sharper at increased GPU cost; native 640x480 matches original hardware.",
+      "choices": {
+        "320x240": "320x240 (Half)",
+        "640x480": "640x480 (Native)",
+        "800x600": "800x600 (x1.25)",
+        "960x720": "960x720 (x1.5)",
+        "1024x768": "1024x768 (x1.6)",
+        "1280x960": "1280x960 (x2)",
+        "1440x1080": "1440x1080 (x2.25)",
+        "1600x1200": "1600x1200 (x2.5)",
+        "1920x1440": "1920x1440 (x3)",
+        "2560x1920": "2560x1920 (x4)",
+        "2880x2160": "2880x2160 (x4.5)",
+        "3200x2400": "3200x2400 (x5)",
+        "3840x2880": "3840x2880 (x6)",
+        "4480x3360": "4480x3360 (x7)",
+        "5120x3840": "5120x3840 (x8)",
+        "5760x4320": "5760x4320 (x9)",
+        "6400x4800": "6400x4800 (x10)",
+        "7040x5280": "7040x5280 (x11)",
+        "7680x5760": "7680x5760 (x12)",
+        "8320x6240": "8320x6240 (x13)",
+        "8960x6720": "8960x6720 (x14)",
+        "9600x7200": "9600x7200 (x15)",
+        "10240x7680": "10240x7680 (x16)",
+        "10880x8160": "10880x8160 (x17)",
+        "11520x8640": "11520x8640 (x18)",
+        "12160x9120": "12160x9120 (x19)",
+        "12800x9600": "12800x9600 (x20)"
+      }
+    },
+    "reicast_cable_type": {
+      "title": "Video Cable Type",
+      "description": "Output cable reported to games. VGA gives progressive 480p where supported; TV (Composite) has the broadest compatibility with games that refuse VGA.",
+      "choices": {
+        "VGA": "VGA (480p)",
+        "TV (RGB)": "TV (RGB)",
+        "TV (Composite)": "TV (Composite)"
+      }
+    },
+    "reicast_broadcast": {
+      "title": "Broadcast Standard",
+      "description": "TV color and refresh standard reported when using TV cables. Keep NTSC for 60 Hz games or PAL for 50 Hz European titles.",
+      "choices": {
+        "NTSC": "NTSC",
+        "PAL": "PAL (World)",
+        "PAL_N": "PAL-N (Argentina/Paraguay/Uruguay)",
+        "PAL_M": "PAL-M (Brazil)",
+        "Default": "Default"
+      }
+    },
+    "reicast_screen_rotation": {
+      "title": "Screen Orientation",
+      "description": "Rotate video output 90 degrees for vertical arcade shoot-em-ups (TATE mode) on NAOMI / Dreamcast.",
+      "choices": {
+        "horizontal": "Horizontal",
+        "vertical": "Vertical (TATE)"
+      }
+    },
+    "reicast_alpha_sorting": {
+      "title": "Transparency Sorting (Alpha)",
+      "description": "Method used to sort transparent polygons. Per-Triangle balances speed and quality; Per-Pixel (OIT) fixes transparency glitches accurately but requires a stronger GPU.",
+      "choices": {
+        "per-strip (fast, least accurate)": "Per-Strip (Fastest)",
+        "per-triangle (normal)": "Per-Triangle (Balanced)",
+        "per-pixel (accurate)": "Per-Pixel / OIT (Accurate, Heavy)"
+      }
+    },
+    "reicast_oit_abuffer_size": {
+      "title": "OIT Pixel Buffer Size",
+      "description": "VRAM allocated for Per-Pixel (OIT) transparency sorting. Increase if high resolutions show missing or clipped transparent layers.",
+      "choices": {
+        "512MB": "512MB",
+        "1GB": "1GB",
+        "2GB": "2GB",
+        "4GB": "4GB"
+      }
+    },
+    "reicast_oit_layers": {
+      "title": "OIT Max Transparent Layers",
+      "description": "Maximum overlapping transparent layers tracked per pixel in Per-Pixel mode. Increase for dense smoke/foliage scenes at extra GPU cost.",
+      "choices": {
+        "8": "8",
+        "16": "16",
+        "32": "32",
+        "64": "64",
+        "96": "96",
+        "128": "128"
+      }
+    },
+    "reicast_anisotropic_filtering": {
+      "title": "Anisotropic Filtering (Restart)",
+      "description": "Sharpen angled floor and wall textures in 3D scenes. Higher levels look crisper with modest GPU cost; restart required.",
+      "choices": {
+        "off": "Off",
+        "2": "2x",
+        "4": "4x",
+        "8": "8x",
+        "16": "16x"
+      }
+    },
+    "reicast_texture_filtering": {
+      "title": "Texture Filtering (Restart)",
+      "description": "Override game texture filtering. Keep Default for accurate graphics; Nearest gives crisp pixels while Linear smooths textures. Restart required.",
+      "choices": {
+        "0": "Default",
+        "1": "Nearest",
+        "2": "Linear"
+      }
+    },
+    "reicast_mipmapping": {
+      "title": "Mipmapping",
+      "description": "Use pre-scaled texture levels on distant objects to reduce shimmering and improve texture cache efficiency.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_fog": {
+      "title": "Fog Effects",
+      "description": "Render PowerVR2 hardware fog used for atmospheric depth and draw-distance blending. Keep On for original presentation.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_volume_modifier_enable": {
+      "title": "Shadow Volumes (Volume Modifier)",
+      "description": "Emulate PowerVR2 modifier volumes used for dynamic shadows and spotlight effects with negligible performance cost.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_pvr2_filtering": {
+      "title": "PowerVR2 Post-Processing Filter",
+      "description": "Apply subtle post-processing matching the Dreamcast PowerVR2 video encoder and analog output characteristics.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_fix_upscale_bleeding_edge": {
+      "title": "Fix Upscaled Texture Bleeding",
+      "description": "Reduce seam lines between upscaled 3D textures. Disable if 2D sprites warp slightly at high resolution (e.g. MVC2, CVS, KOF).",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_scale_vertex_position": {
+      "title": "Scale Vertex Positions",
+      "description": "Workaround for depth or texture corruption seen on certain AMD and Mali GPUs. Leave Off unless you observe polygon glitches.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_emulate_framebuffer": {
+      "title": "Full VRAM Framebuffer Emulation",
+      "description": "Emulate direct CPU reads and writes to the VRAM framebuffer for special effects. Forces 640x480 resolution and heavily reduces speed.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_enable_rttb": {
+      "title": "Copy Render-to-Texture to VRAM",
+      "description": "Copy GPU render-to-texture buffers back into emulated VRAM for games that read rendered frames back. Disables texture upscaling and costs performance.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_delay_frame_swapping": {
+      "title": "Delay Frame Swapping",
+      "description": "Wait until rendering completes before presenting frames to prevent flickering or broken video cutscenes. Disable on slow devices if framerate drops.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_detect_vsync_swap_interval": {
+      "title": "Detect Frame Rate Changes",
+      "description": "Inform the host when a game runs at a locked 30 or 20 fps for smoother pacing. Keep Off for unlocked-framerate games and when Auto Skip Frame is on.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_threaded_rendering": {
+      "title": "Threaded Rendering",
+      "description": "Run GPU rendering on a separate thread from CPU emulation. Strongly recommended for full speed on all platforms.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_vblank_pacing": {
+      "title": "VBlank Frame Pacing",
+      "description": "Emulate exactly one vertical blank per host frame even on silent loading screens. Enable if a frame-paced host speeds up 30 fps games or bursts audio during loads.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_auto_skip_frame": {
+      "title": "Auto Frame Skip",
+      "description": "Automatically skip rendering frames when the device falls behind full speed. Works only when Threaded Rendering is enabled.",
+      "choices": {
+        "disabled": "Off",
+        "some": "Normal",
+        "more": "Aggressive"
+      }
+    },
+    "reicast_frame_skipping": {
+      "title": "Fixed Frame Skipping",
+      "description": "Always skip a fixed number of rendered frames between each displayed frame. Keep Off unless playing on severely constrained hardware.",
+      "choices": {
+        "disabled": "Off",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      }
+    },
+    "reicast_widescreen_cheats": {
+      "title": "Widescreen Cheats (Restart)",
+      "description": "Apply built-in per-game widescreen patches for clean 16:9 presentation on supported titles. Restart required.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_widescreen_hack": {
+      "title": "Widescreen Geometry Hack",
+      "description": "Extend 3D rendering beyond the native 4:3 frame without per-game patches. May show object pop-in or HUD clipping at screen edges.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_gdrom_fast_loading": {
+      "title": "Fast GD-ROM Loading",
+      "description": "Accelerate optical disc reads to shorten loading screens. Slightly inaccurate and may break timing in a few titles.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_dc_32mb_mod": {
+      "title": "Dreamcast 32 MB RAM Mod",
+      "description": "Expand emulated Dreamcast main memory from 16 MB to 32 MB for homebrew and mod patches that require extra RAM. May break retail titles.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_sh4clock": {
+      "title": "SH4 CPU Clock Speed",
+      "description": "Adjust the Dreamcast SH4 main CPU clock (200 MHz native). Overclocking can smooth framerate dips; underclocking saves host CPU but may cause slowdown or glitches.",
+      "choices": {
+        "100": "100 MHz",
+        "110": "110 MHz",
+        "120": "120 MHz",
+        "130": "130 MHz",
+        "140": "140 MHz",
+        "150": "150 MHz",
+        "160": "160 MHz",
+        "170": "170 MHz",
+        "180": "180 MHz",
+        "190": "190 MHz",
+        "200": "200 MHz (Native)",
+        "210": "210 MHz",
+        "220": "220 MHz",
+        "230": "230 MHz",
+        "240": "240 MHz",
+        "250": "250 MHz",
+        "260": "260 MHz",
+        "270": "270 MHz",
+        "280": "280 MHz",
+        "290": "290 MHz",
+        "300": "300 MHz",
+        "310": "310 MHz",
+        "320": "320 MHz",
+        "330": "330 MHz",
+        "340": "340 MHz",
+        "350": "350 MHz",
+        "360": "360 MHz",
+        "370": "370 MHz",
+        "380": "380 MHz",
+        "390": "390 MHz",
+        "400": "400 MHz",
+        "410": "410 MHz",
+        "420": "420 MHz",
+        "430": "430 MHz",
+        "440": "440 MHz",
+        "450": "450 MHz",
+        "460": "460 MHz",
+        "470": "470 MHz",
+        "480": "480 MHz",
+        "490": "490 MHz",
+        "500": "500 MHz"
+      }
+    },
+    "reicast_custom_textures": {
+      "title": "Load Custom Textures",
+      "description": "Load replacement HD texture packs placed in the core system directory under dc/textures/<game-id>/.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_preload_custom_textures": {
+      "title": "Preload Custom Textures",
+      "description": "Preload custom texture packs at startup into RAM or GPU VRAM to prevent hitching during gameplay. Increases memory usage.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "System RAM",
+        "video_memory": "Video Memory"
+      }
+    },
+    "reicast_dump_textures": {
+      "title": "Dump Textures to Disk",
+      "description": "Export every game texture encountered as PNG files into dc/texdump/<game-id>/ for creating texture packs. Leave Off during normal play.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_dump_unique_textures": {
+      "title": "Skip Video & Animated Texture Dumps",
+      "description": "When texture dumping is enabled, skip YUV video frames and frequently updated animated textures to save disk space.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_dump_replaced_textures": {
+      "title": "Dump Already-Replaced Textures",
+      "description": "When both custom textures and dumping are active, continue dumping original textures even if a replacement already exists.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_analog_stick_deadzone": {
+      "title": "Analog Stick Deadzone",
+      "description": "Center deadzone applied to the Dreamcast analog thumbstick. Increase if the stick drifts; lower for finer precision.",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "reicast_trigger_deadzone": {
+      "title": "Analog Trigger Deadzone",
+      "description": "Threshold before L/R analog triggers start registering input. Raise if worn triggers register unintended presses.",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "reicast_digital_triggers": {
+      "title": "Digital Triggers",
+      "description": "Treat L/R triggers as instant on/off buttons with no half-press analog travel. Helpful for fighting or arcade games on digital shoulder buttons.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_network_output": {
+      "title": "Broadcast Arcade Digital Outputs",
+      "description": "Broadcast cabinet lamp and force-feedback telemetry over local TCP port 8000 (MAME -output network protocol) for external arcade hardware.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_lightgun_crosshair_size_scaling": {
+      "title": "Light Gun Crosshair Scale",
+      "description": "Adjust the display size of on-screen light gun crosshairs across all 4 player ports.",
+      "choices": {
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%",
+        "110%": "110%",
+        "120%": "120%",
+        "130%": "130%",
+        "140%": "140%",
+        "150%": "150%",
+        "160%": "160%",
+        "170%": "170%",
+        "180%": "180%",
+        "190%": "190%",
+        "200%": "200%",
+        "210%": "210%",
+        "220%": "220%",
+        "230%": "230%",
+        "240%": "240%",
+        "250%": "250%",
+        "260%": "260%",
+        "270%": "270%",
+        "280%": "280%",
+        "290%": "290%",
+        "300%": "300%"
+      }
+    },
+    "reicast_lightgun1_crosshair": {
+      "title": "Light Gun 1 Crosshair",
+      "description": "Choose the on-screen aiming reticle color for Player 1 light gun, or turn it off.",
+      "choices": {
+        "disabled": "Off",
+        "White": "White",
+        "Red": "Red",
+        "Green": "Green",
+        "Blue": "Blue"
+      }
+    },
+    "reicast_lightgun2_crosshair": {
+      "title": "Light Gun 2 Crosshair",
+      "description": "Choose the on-screen aiming reticle color for Player 2 light gun, or turn it off.",
+      "choices": {
+        "disabled": "Off",
+        "White": "White",
+        "Red": "Red",
+        "Green": "Green",
+        "Blue": "Blue"
+      }
+    },
+    "reicast_lightgun3_crosshair": {
+      "title": "Light Gun 3 Crosshair",
+      "description": "Choose the on-screen aiming reticle color for Player 3 light gun, or turn it off.",
+      "choices": {
+        "disabled": "Off",
+        "White": "White",
+        "Red": "Red",
+        "Green": "Green",
+        "Blue": "Blue"
+      }
+    },
+    "reicast_lightgun4_crosshair": {
+      "title": "Light Gun 4 Crosshair",
+      "description": "Choose the on-screen aiming reticle color for Player 4 light gun, or turn it off.",
+      "choices": {
+        "disabled": "Off",
+        "White": "White",
+        "Red": "Red",
+        "Green": "Green",
+        "Blue": "Blue"
+      }
+    },
+    "reicast_device_port1_slot1": {
+      "title": "Port A Slot 1 Device",
+      "description": "Peripheral inserted into controller port A, expansion slot 1. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "DreamPotato": "DreamPotato",
+        "None": "None"
+      }
+    },
+    "reicast_device_port1_slot2": {
+      "title": "Port A Slot 2 Device",
+      "description": "Peripheral inserted into controller port A, expansion slot 2. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "None": "None"
+      }
+    },
+    "reicast_device_port2_slot1": {
+      "title": "Port B Slot 1 Device",
+      "description": "Peripheral inserted into controller port B, expansion slot 1. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "DreamPotato": "DreamPotato",
+        "None": "None"
+      }
+    },
+    "reicast_device_port2_slot2": {
+      "title": "Port B Slot 2 Device",
+      "description": "Peripheral inserted into controller port B, expansion slot 2. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "None": "None"
+      }
+    },
+    "reicast_device_port3_slot1": {
+      "title": "Port C Slot 1 Device",
+      "description": "Peripheral inserted into controller port C, expansion slot 1. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "DreamPotato": "DreamPotato",
+        "None": "None"
+      }
+    },
+    "reicast_device_port3_slot2": {
+      "title": "Port C Slot 2 Device",
+      "description": "Peripheral inserted into controller port C, expansion slot 2. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "None": "None"
+      }
+    },
+    "reicast_device_port4_slot1": {
+      "title": "Port D Slot 1 Device",
+      "description": "Peripheral inserted into controller port D, expansion slot 1. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "DreamPotato": "DreamPotato",
+        "None": "None"
+      }
+    },
+    "reicast_device_port4_slot2": {
+      "title": "Port D Slot 2 Device",
+      "description": "Peripheral inserted into controller port D, expansion slot 2. Standard Dreamcast setup uses a VMU in slot 1 and a Vibration Pack in slot 2.",
+      "choices": {
+        "VMU": "VMU",
+        "Purupuru": "Vibration Pack",
+        "None": "None"
+      }
+    },
+    "reicast_per_content_vmus": {
+      "title": "Per-Game VMU Save Files",
+      "description": "Choose whether games share global VMU cards (up to 8 shared files) or receive dedicated per-game VMU files in the save folder so cards never run out of blocks.",
+      "choices": {
+        "disabled": "Shared VMUs",
+        "VMU A1": "Per-Game A1",
+        "All VMUs": "Per-Game All"
+      }
+    },
+    "reicast_vmu_sound": {
+      "title": "VMU Beep Sounds",
+      "description": "Play the classic Dreamcast VMU piezo speaker beeps triggered by games and low-battery alerts.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_linked_vmu_storage": {
+      "title": "DreamPotato Linked VMU Storage",
+      "description": "Store VMU data on an externally connected DreamPotato VMU emulator instead of local VMU save files.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_vmu1_screen_display": {
+      "title": "VMU 1 On-Screen LCD",
+      "description": "Overlay the 48×32 monochrome LCD display of VMU 1 onto the game screen.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_vmu1_screen_position": {
+      "title": "VMU 1 Screen Corner",
+      "description": "Screen corner where VMU 1 LCD overlay is anchored.",
+      "choices": {
+        "Upper Left": "Upper Left",
+        "Upper Right": "Upper Right",
+        "Lower Left": "Lower Left",
+        "Lower Right": "Lower Right"
+      }
+    },
+    "reicast_vmu1_screen_size_mult": {
+      "title": "VMU 1 Screen Scale",
+      "description": "Integer size multiplier for the VMU 1 on-screen LCD.",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu1_pixel_on_color": {
+      "title": "VMU 1 Lit Pixel Color",
+      "description": "Foreground color used for active (lit) LCD pixels on VMU 1.",
+      "choices": {
+        "DEFAULT_ON 00": "Default On",
+        "DEFAULT_OFF 01": "Default Off",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu1_pixel_off_color": {
+      "title": "VMU 1 Unlit Pixel Color",
+      "description": "Background color used for inactive (unlit) LCD pixels on VMU 1.",
+      "choices": {
+        "DEFAULT_OFF 01": "Default Off",
+        "DEFAULT_ON 00": "Default On",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu1_screen_opacity": {
+      "title": "VMU 1 Screen Opacity",
+      "description": "Transparency level of the VMU 1 LCD overlay.",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu2_screen_display": {
+      "title": "VMU 2 On-Screen LCD",
+      "description": "Overlay the 48×32 monochrome LCD display of VMU 2 onto the game screen.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_vmu2_screen_position": {
+      "title": "VMU 2 Screen Corner",
+      "description": "Screen corner where VMU 2 LCD overlay is anchored.",
+      "choices": {
+        "Upper Left": "Upper Left",
+        "Upper Right": "Upper Right",
+        "Lower Left": "Lower Left",
+        "Lower Right": "Lower Right"
+      }
+    },
+    "reicast_vmu2_screen_size_mult": {
+      "title": "VMU 2 Screen Scale",
+      "description": "Integer size multiplier for the VMU 2 on-screen LCD.",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu2_pixel_on_color": {
+      "title": "VMU 2 Lit Pixel Color",
+      "description": "Foreground color used for active (lit) LCD pixels on VMU 2.",
+      "choices": {
+        "DEFAULT_ON 00": "Default On",
+        "DEFAULT_OFF 01": "Default Off",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu2_pixel_off_color": {
+      "title": "VMU 2 Unlit Pixel Color",
+      "description": "Background color used for inactive (unlit) LCD pixels on VMU 2.",
+      "choices": {
+        "DEFAULT_OFF 01": "Default Off",
+        "DEFAULT_ON 00": "Default On",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu2_screen_opacity": {
+      "title": "VMU 2 Screen Opacity",
+      "description": "Transparency level of the VMU 2 LCD overlay.",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu3_screen_display": {
+      "title": "VMU 3 On-Screen LCD",
+      "description": "Overlay the 48×32 monochrome LCD display of VMU 3 onto the game screen.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_vmu3_screen_position": {
+      "title": "VMU 3 Screen Corner",
+      "description": "Screen corner where VMU 3 LCD overlay is anchored.",
+      "choices": {
+        "Upper Left": "Upper Left",
+        "Upper Right": "Upper Right",
+        "Lower Left": "Lower Left",
+        "Lower Right": "Lower Right"
+      }
+    },
+    "reicast_vmu3_screen_size_mult": {
+      "title": "VMU 3 Screen Scale",
+      "description": "Integer size multiplier for the VMU 3 on-screen LCD.",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu3_pixel_on_color": {
+      "title": "VMU 3 Lit Pixel Color",
+      "description": "Foreground color used for active (lit) LCD pixels on VMU 3.",
+      "choices": {
+        "DEFAULT_ON 00": "Default On",
+        "DEFAULT_OFF 01": "Default Off",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu3_pixel_off_color": {
+      "title": "VMU 3 Unlit Pixel Color",
+      "description": "Background color used for inactive (unlit) LCD pixels on VMU 3.",
+      "choices": {
+        "DEFAULT_OFF 01": "Default Off",
+        "DEFAULT_ON 00": "Default On",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu3_screen_opacity": {
+      "title": "VMU 3 Screen Opacity",
+      "description": "Transparency level of the VMU 3 LCD overlay.",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu4_screen_display": {
+      "title": "VMU 4 On-Screen LCD",
+      "description": "Overlay the 48×32 monochrome LCD display of VMU 4 onto the game screen.",
+      "choices": {
+        "disabled": "Off",
+        "enabled": "On"
+      }
+    },
+    "reicast_vmu4_screen_position": {
+      "title": "VMU 4 Screen Corner",
+      "description": "Screen corner where VMU 4 LCD overlay is anchored.",
+      "choices": {
+        "Upper Left": "Upper Left",
+        "Upper Right": "Upper Right",
+        "Lower Left": "Lower Left",
+        "Lower Right": "Lower Right"
+      }
+    },
+    "reicast_vmu4_screen_size_mult": {
+      "title": "VMU 4 Screen Scale",
+      "description": "Integer size multiplier for the VMU 4 on-screen LCD.",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu4_pixel_on_color": {
+      "title": "VMU 4 Lit Pixel Color",
+      "description": "Foreground color used for active (lit) LCD pixels on VMU 4.",
+      "choices": {
+        "DEFAULT_ON 00": "Default On",
+        "DEFAULT_OFF 01": "Default Off",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu4_pixel_off_color": {
+      "title": "VMU 4 Unlit Pixel Color",
+      "description": "Background color used for inactive (unlit) LCD pixels on VMU 4.",
+      "choices": {
+        "DEFAULT_OFF 01": "Default Off",
+        "DEFAULT_ON 00": "Default On",
+        "BLACK 02": "Black",
+        "BLUE 03": "Blue",
+        "LIGHT_BLUE 04": "Light Blue",
+        "GREEN 05": "Green",
+        "CYAN 06": "Cyan",
+        "CYAN_BLUE 07": "Cyan Blue",
+        "LIGHT_GREEN 08": "Light Green",
+        "CYAN_GREEN 09": "Cyan Green",
+        "LIGHT_CYAN 10": "Light Cyan",
+        "RED 11": "Red",
+        "PURPLE 12": "Purple",
+        "LIGHT_PURPLE 13": "Light Purple",
+        "YELLOW 14": "Yellow",
+        "GRAY 15": "Gray",
+        "LIGHT_PURPLE_2 16": "Light Purple (2)",
+        "LIGHT_GREEN_2 17": "Light Green (2)",
+        "LIGHT_GREEN_3 18": "Light Green (3)",
+        "LIGHT_CYAN_2 19": "Light Cyan (2)",
+        "LIGHT_RED_2 20": "Light Red (2)",
+        "MAGENTA 21": "Magenta",
+        "LIGHT_PURPLE_3 22": "Light Purple (3)",
+        "LIGHT_ORANGE 23": "Light Orange",
+        "ORANGE 24": "Orange",
+        "LIGHT_PURPLE_4 25": "Light Purple (4)",
+        "LIGHT_YELLOW 26": "Light Yellow",
+        "LIGHT_YELLOW_2 27": "Light Yellow (2)",
+        "WHITE 28": "White"
+      }
+    },
+    "reicast_vmu4_screen_opacity": {
+      "title": "VMU 4 Screen Opacity",
+      "description": "Transparency level of the VMU 4 LCD overlay.",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    }
+  }
+}

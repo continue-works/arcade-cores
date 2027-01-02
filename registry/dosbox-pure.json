@@ -1,0 +1,57 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "schellingb/dosbox-pure",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:99ddb85158f96c7b769b54ef4230beb2e59a4d67",
+    "sha": "99ddb85158f96c7b769b54ef4230beb2e59a4d67",
+    "version": "1.0.0",
+    "cart_version": "1.0.0-prebuilt.1"
+  },
+  "name": "DOSBox-Pure",
+  "author": "DOSBox Team & Bernhard Schelling",
+  "license": "GPL-2.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.dos"
+  ],
+  "license_files": [
+    "LICENSE"
+  ],
+  "abi_name": "DOSBox-pure",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "dosbox_pure",
+  "prebuilt_source_url": "https://github.com/schellingb/dosbox-pure",
+  "settings_probe_stage": "retro_init",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#5E7A52",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "core_files",
+    "screens": "single",
+    "renderer": "software",
+    "disc_swap": true
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/dosbox_pure_libretro.info",
+    "https://codeberg.org/schelling/dosbox-pure/src/tag/1.0-preview8"
+  ]
+}

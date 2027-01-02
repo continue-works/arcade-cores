@@ -1,0 +1,57 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/beetle-ngp-libretro",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:a50d5ac288a81f2104ddf43195a4efdd15c72227",
+    "sha": "a50d5ac288a81f2104ddf43195a4efdd15c72227",
+    "version": "1.29.0",
+    "cart_version": "1.29.0-prebuilt.1"
+  },
+  "name": "Beetle NeoPop",
+  "author": "neopop_uk, Mednafen Team, Libretro Contributors",
+  "license": "GPL-2.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.neo-geo-pocket",
+    "platform.neo-geo-pocket-color"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "Beetle NeoPop",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "mednafen_ngp",
+  "prebuilt_source_url": "https://github.com/libretro/beetle-ngp-libretro",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#C97E2E",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software",
+    "achievements": true
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mednafen_ngp_libretro.info",
+    "https://github.com/libretro/beetle-ngp-libretro/tree/a50d5ac288a81f2104ddf43195a4efdd15c72227"
+  ]
+}

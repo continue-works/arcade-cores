@@ -1,0 +1,13 @@
+{
+  "core": "np2kai",
+  "source_cart_sha256": "926fb3439337ca05598cead226bc77c01d765e0126e22a25807d8f521d38db7b",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+    "media/icon.png": "804f9df2a14d6e0ed3d904863d2a2e55081d9fe02a1c322ae223320f56ba887f",
+    "media/label.png": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+    "media/provenance.json": "b3274c7ddc9742e9b7e844924ac39370339777fddd6f859a046d10efb1463609"
+  }
+}

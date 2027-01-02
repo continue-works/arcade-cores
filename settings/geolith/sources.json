@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "0.5.1",
+  "binarySha256": "906f2c1411d32f9eafcdc1e63b032849e1fb4ecb304247801d652b4d33d7cc73",
+  "referenceCommit": "b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/geolith_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/geolith-libretro/blob/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43/libretro/libretro_core_options.h",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/geolith_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对含完全相同的 21 个选项键与 0.5.1 版本号。分组、控件提示与 en / zh-CN / zh-TW / ja 玩家向说明由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

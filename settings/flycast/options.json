@@ -1,0 +1,620 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "performance",
+    "hacks",
+    "input",
+    "expansions",
+    "vmu"
+  ],
+  "options": {
+    "reicast_region": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "reicast_language": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "reicast_hle_bios": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_enable_dsp": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_allow_service_buttons": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_force_freeplay": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_coin_limit": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_emulate_bba": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_upnp": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_dcnet": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_internal_resolution": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "reicast_cable_type": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "reicast_broadcast": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_screen_rotation": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_alpha_sorting": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "reicast_oit_abuffer_size": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_oit_layers": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_anisotropic_filtering": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_texture_filtering": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_mipmapping": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_fog": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_volume_modifier_enable": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_pvr2_filtering": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_fix_upscale_bleeding_edge": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_scale_vertex_position": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_emulate_framebuffer": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_enable_rttb": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_delay_frame_swapping": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_detect_vsync_swap_interval": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_threaded_rendering": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "reicast_vblank_pacing": {
+      "group": "performance",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_auto_skip_frame": {
+      "group": "performance",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_frame_skipping": {
+      "group": "performance",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_widescreen_cheats": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "reicast_widescreen_hack": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_gdrom_fast_loading": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_dc_32mb_mod": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_sh4clock": {
+      "group": "hacks",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_custom_textures": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_preload_custom_textures": {
+      "group": "hacks",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_dump_textures": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_dump_unique_textures": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_dump_replaced_textures": {
+      "group": "hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_analog_stick_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "reicast_trigger_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_digital_triggers": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_network_output": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_lightgun_crosshair_size_scaling": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_lightgun1_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_lightgun2_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_lightgun3_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_lightgun4_crosshair": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_device_port1_slot1": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "reicast_device_port1_slot2": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_device_port2_slot1": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_device_port2_slot2": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_device_port3_slot1": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_device_port3_slot2": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_device_port4_slot1": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_device_port4_slot2": {
+      "group": "expansions",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_per_content_vmus": {
+      "group": "vmu",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "reicast_vmu_sound": {
+      "group": "vmu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_linked_vmu_storage": {
+      "group": "vmu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_vmu1_screen_display": {
+      "group": "vmu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_vmu1_screen_position": {
+      "group": "vmu",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_vmu1_screen_size_mult": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu1_pixel_on_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu1_pixel_off_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu1_screen_opacity": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu2_screen_display": {
+      "group": "vmu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_vmu2_screen_position": {
+      "group": "vmu",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_vmu2_screen_size_mult": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu2_pixel_on_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu2_pixel_off_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu2_screen_opacity": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu3_screen_display": {
+      "group": "vmu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_vmu3_screen_position": {
+      "group": "vmu",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_vmu3_screen_size_mult": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu3_pixel_on_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu3_pixel_off_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu3_screen_opacity": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu4_screen_display": {
+      "group": "vmu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "reicast_vmu4_screen_position": {
+      "group": "vmu",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "reicast_vmu4_screen_size_mult": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu4_pixel_on_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu4_pixel_off_color": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "reicast_vmu4_screen_opacity": {
+      "group": "vmu",
+      "presentation": {
+        "control": "select"
+      }
+    }
+  },
+  "excludedOptions": {
+    "reicast_show_lightgun_settings": "上游 shell/libretro/libretro.cpp 仅在不支持分类的旧式 RetroArch 菜单中用作光枪子选项可见性开关；Continue 已按分组直接展示光枪设置，不作为运行选项暴露。",
+    "reicast_show_vmu_screen_settings": "上游 shell/libretro/libretro.cpp 仅在不支持分类的旧式 RetroArch 菜单中用作 VMU 副屏子选项可见性开关；Continue 已在 VMU 分组中直接展示相关设置，不作为运行选项暴露。"
+  }
+}

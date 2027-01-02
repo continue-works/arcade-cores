@@ -1,0 +1,1169 @@
+{
+  "groups": {
+    "system": {
+      "title": "系统与街机",
+      "description": "配置 Dreamcast 地区、BIOS 语言、音频 DSP、NAOMI / Atomiswave 街机投币与网络适配器。"
+    },
+    "video": {
+      "title": "画面",
+      "description": "调整内部分辨率、视频输出信号、半透明排序、纹理过滤与 PowerVR2 图形兼容项。"
+    },
+    "performance": {
+      "title": "性能",
+      "description": "调整多线程渲染、垂直同步节拍与跳帧策略，以在不同设备上保持流畅。"
+    },
+    "hacks": {
+      "title": "增强与修改",
+      "description": "配置宽屏补丁、GD-ROM 快速读取、SH4 CPU 频率、32 MB 内存模组与自定义纹理包。"
+    },
+    "input": {
+      "title": "输入与光枪",
+      "description": "配置模拟摇杆与扳机死区、数字扳机、街机力反馈输出以及 1–4 号光枪准星。"
+    },
+    "expansions": {
+      "title": "手柄扩展槽",
+      "description": "为每个 Dreamcast 手柄插槽选择插入 VMU 记忆卡、震动包、DreamPotato 或留空。"
+    },
+    "vmu": {
+      "title": "VMU 记忆卡与副屏",
+      "description": "设置按游戏隔离的 VMU 存档、蜂鸣音效以及 1–4 号 VMU 的屏幕叠加显示样式。"
+    }
+  },
+  "options": {
+    "reicast_region": {
+      "title": "主机地区",
+      "description": "向 Dreamcast BIOS 与游戏报告的主机地区。若锁区游戏无法启动或识别地区有误，可切换此项。",
+      "choices": {
+        "Japan": "日本",
+        "USA": "美国",
+        "Europe": "欧洲",
+        "Default": "默认"
+      }
+    },
+    "reicast_language": {
+      "title": "系统语言",
+      "description": "Dreamcast BIOS 与支持多语言的游戏默认使用的界面语言。",
+      "choices": {
+        "Japanese": "日语",
+        "English": "英语",
+        "German": "德语",
+        "French": "法语",
+        "Spanish": "西班牙语",
+        "Italian": "意大利语",
+        "Default": "默认"
+      }
+    },
+    "reicast_hle_bios": {
+      "title": "强制使用内置 HLE BIOS（需重启）",
+      "description": "即使系统目录已有原机 dc/dc_boot.bin，也强制使用核心内置高级模拟 BIOS。原机 BIOS 兼容性更高，修改后需重启生效。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_enable_dsp": {
+      "title": "音频 DSP 模拟",
+      "description": "模拟 Dreamcast AICA 音频 DSP 以准确还原混响与音效。仅在低性能设备上需要节省 CPU 时关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_allow_service_buttons": {
+      "title": "街机服务按键",
+      "description": "为 NAOMI / Atomiswave 街机游戏启用 SERVICE 与 TEST 键，用于进入机台测试与难度设置菜单。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_force_freeplay": {
+      "title": "NAOMI 自动设为免费游玩",
+      "description": "自动将支持的 NAOMI 街机游戏设为免费游玩（Free Play），无需反复投币即可开始。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_coin_limit": {
+      "title": "街机投币上限",
+      "description": "限制 NAOMI / Atomiswave 街机单局可投入的最大币数；设为“不限”则不做限制。",
+      "choices": {
+        "0": "不限",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20"
+      }
+    },
+    "reicast_emulate_bba": {
+      "title": "宽带适配器模拟（需重启）",
+      "description": "用以太网宽带适配器（BBA）替代原装拨号调制解调器，供支持 BBA 联网的游戏使用。修改后需重启生效。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_upnp": {
+      "title": "启用 UPnP 端口映射",
+      "description": "在 Dreamcast 联机游戏时尝试通过路由器 UPnP 自动映射端口。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_dcnet": {
+      "title": "使用 DCNet 联机服务",
+      "description": "将 Dreamcast 模拟网络流量接入社区 DCNet 云端服务，便于支持该服务的游戏联网。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_internal_resolution": {
+      "title": "内部分辨率",
+      "description": "设置 3D 场景内部渲染分辨率。提高倍数可显著增强清晰度，但会增加 GPU 负担；640x480 为原机原生分辨率。",
+      "choices": {
+        "320x240": "320x240（半分辨率）",
+        "640x480": "640x480（原生）",
+        "800x600": "800x600（x1.25）",
+        "960x720": "960x720（x1.5）",
+        "1024x768": "1024x768（x1.6）",
+        "1280x960": "1280x960（x2）",
+        "1440x1080": "1440x1080（x2.25）",
+        "1600x1200": "1600x1200（x2.5）",
+        "1920x1440": "1920x1440（x3）",
+        "2560x1920": "2560x1920（x4）",
+        "2880x2160": "2880x2160（x4.5）",
+        "3200x2400": "3200x2400（x5）",
+        "3840x2880": "3840x2880（x6）",
+        "4480x3360": "4480x3360（x7）",
+        "5120x3840": "5120x3840（x8）",
+        "5760x4320": "5760x4320（x9）",
+        "6400x4800": "6400x4800（x10）",
+        "7040x5280": "7040x5280（x11）",
+        "7680x5760": "7680x5760（x12）",
+        "8320x6240": "8320x6240（x13）",
+        "8960x6720": "8960x6720（x14）",
+        "9600x7200": "9600x7200（x15）",
+        "10240x7680": "10240x7680（x16）",
+        "10880x8160": "10880x8160（x17）",
+        "11520x8640": "11520x8640（x18）",
+        "12160x9120": "12160x9120（x19）",
+        "12800x9600": "12800x9600（x20）"
+      }
+    },
+    "reicast_cable_type": {
+      "title": "视频线缆类型",
+      "description": "向游戏报告的输出信号类型。VGA 支持更清晰的 480p 逐行输出；“电视（复合）”对拒绝 VGA 的游戏兼容性最广。",
+      "choices": {
+        "VGA": "VGA（480p）",
+        "TV (RGB)": "电视（RGB）",
+        "TV (Composite)": "电视（复合）"
+      }
+    },
+    "reicast_broadcast": {
+      "title": "电视广播制式",
+      "description": "使用电视线缆时报告的制式标准。日美 60 Hz 游戏保持 NTSC，部分欧版 50 Hz 游戏可选 PAL。",
+      "choices": {
+        "NTSC": "NTSC",
+        "PAL": "PAL（欧洲/国际）",
+        "PAL_N": "PAL-N（阿根廷/巴拉圭/乌拉圭）",
+        "PAL_M": "PAL-M（巴西）",
+        "Default": "默认"
+      }
+    },
+    "reicast_screen_rotation": {
+      "title": "屏幕方向",
+      "description": "为纵版街机射击游戏（如部分 NAOMI / Dreamcast 纵屏作品）将画面旋转为竖屏显示。",
+      "choices": {
+        "horizontal": "横屏",
+        "vertical": "竖屏"
+      }
+    },
+    "reicast_alpha_sorting": {
+      "title": "半透明多边形排序",
+      "description": "控制半透明材质的绘制顺序。“按三角形”兼顾画质与速度；“按像素（OIT）”可彻底修复复杂透明穿帮，但对 GPU 性能要求较高。",
+      "choices": {
+        "per-strip (fast, least accurate)": "按条带（最快，精度较低）",
+        "per-triangle (normal)": "按三角形（均衡）",
+        "per-pixel (accurate)": "按像素 / OIT（最准确，负载高）"
+      }
+    },
+    "reicast_oit_abuffer_size": {
+      "title": "OIT 累积像素缓冲区",
+      "description": "为按像素透明排序（OIT）预留的显存缓冲大小。高分辨率下若透明图层缺失或裁切，可适当调大。",
+      "choices": {
+        "512MB": "512MB",
+        "1GB": "1GB",
+        "2GB": "2GB",
+        "4GB": "4GB"
+      }
+    },
+    "reicast_oit_layers": {
+      "title": "OIT 最大透明层数",
+      "description": "按像素透明模式下单像素最多跟踪的重叠透明层数。烟雾、树叶密集的场景可调大，但会增加 GPU 开销。",
+      "choices": {
+        "8": "8",
+        "16": "16",
+        "32": "32",
+        "64": "64",
+        "96": "96",
+        "128": "128"
+      }
+    },
+    "reicast_anisotropic_filtering": {
+      "title": "各向异性过滤（需重启）",
+      "description": "提升 3D 地面与墙面在斜视角下的纹理清晰度。倍数越高越锐利，对 GPU 负担较小，修改后需重启生效。",
+      "choices": {
+        "off": "关闭",
+        "2": "2x",
+        "4": "4x",
+        "8": "8x",
+        "16": "16x"
+      }
+    },
+    "reicast_texture_filtering": {
+      "title": "纹理过滤模式（需重启）",
+      "description": "覆盖游戏自身的纹理采样方式。默认最忠实原貌；最近邻更锐利像素化，线性更平滑，但非默认项可能引发贴图边缘瑕疵。需重启生效。",
+      "choices": {
+        "0": "默认",
+        "1": "强制最近邻",
+        "2": "强制线性"
+      }
+    },
+    "reicast_mipmapping": {
+      "title": "多级渐远纹理（Mipmapping）",
+      "description": "对远处物体使用缩小的纹理层级，可减少远景贴图闪烁并减轻显存带宽压力。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_fog": {
+      "title": "雾化效果",
+      "description": "渲染 PowerVR2 硬件雾效，用于营造氛围景深和远景过渡。建议保持开启以维持原版观感。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_volume_modifier_enable": {
+      "title": "体积阴影（Volume Modifier）",
+      "description": "模拟 PowerVR2 用于动态阴影与聚光灯的体积修正功能，对性能影响极小，建议保持开启。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_pvr2_filtering": {
+      "title": "PowerVR2 后处理滤镜",
+      "description": "施加模拟 Dreamcast PowerVR2 输出芯片与模拟视频信号特性的画面后处理。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_fix_upscale_bleeding_edge": {
+      "title": "修复高分放大边缘渗色",
+      "description": "减少高分辨率放大时的贴图接缝渗色；若 2D 格斗游戏（如 MVC2、CVS、KOF）在放大后像素轻微变形，可尝试关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_scale_vertex_position": {
+      "title": "顶点坐标缩放兼容",
+      "description": "用于缓解部分 AMD 与 Mali GPU 上的深度排序异常或贴图错乱；画面正常时保持关闭即可。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_emulate_framebuffer": {
+      "title": "完整显存帧缓冲模拟",
+      "description": "完整模拟 CPU 直接读写显存帧缓冲的特效。开启后会强制锁定 640x480 分辨率并大幅降低性能，仅在特定游戏必需时开启。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_enable_rttb": {
+      "title": "启用 RTT 回写显存缓冲",
+      "description": "将 GPU 渲染到纹理（RTT）的结果回写至模拟显存，供读取动态画面作为贴图的游戏使用；会关闭纹理放大并增加开销。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_delay_frame_swapping": {
+      "title": "延迟帧交换",
+      "description": "等待画面渲染完成后再交换显示，可避免闪烁或播片花屏；在低性能设备上若掉帧明显可关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_detect_vsync_swap_interval": {
+      "title": "检测游戏帧率切换",
+      "description": "当游戏锁定在 30 fps 或 20 fps 时通知宿主以优化帧节奏。帧率不固定的游戏及开启自动跳帧时请保持关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_threaded_rendering": {
+      "title": "多线程渲染",
+      "description": "将 GPU 渲染与 CPU 模拟分离到独立线程运行，可显著提升流畅度，强烈建议保持开启。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_vblank_pacing": {
+      "title": "垂直消隐帧节拍（VBlank Pacing）",
+      "description": "强制宿主每帧只推进一次垂直消隐，避免按帧率驱动的宿主在黑屏读盘时爆音或令 30 fps 游戏倍速运行。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_auto_skip_frame": {
+      "title": "自动跳帧",
+      "description": "当设备无法满速运行时自动跳过部分渲染帧以维持游戏速度；仅在开启“多线程渲染”时生效。",
+      "choices": {
+        "disabled": "关闭",
+        "some": "标准",
+        "more": "积极"
+      }
+    },
+    "reicast_frame_skipping": {
+      "title": "固定跳帧数",
+      "description": "在每显示一帧之间固定跳过指定数量的渲染帧。除非设备性能明显不足，否则保持关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      }
+    },
+    "reicast_widescreen_cheats": {
+      "title": "内置宽屏补丁（需重启）",
+      "description": "为支持的游戏自动启用内置宽屏代码，获得更自然的 16:9 宽屏视野。修改后需重启生效。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_widescreen_hack": {
+      "title": "通用宽屏几何扩展",
+      "description": "在原版 4:3 画面之外强行绘制 3D 场景几何。适用于无宽屏补丁的游戏，但画面边缘可能出现物体闪烁或裁切。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_gdrom_fast_loading": {
+      "title": "GD-ROM 快速读取",
+      "description": "加快模拟光驱读取速度以缩短过场载入时间，但精度略低，少数依赖光驱时序的游戏可能异常。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_dc_32mb_mod": {
+      "title": "Dreamcast 32 MB 内存扩展",
+      "description": "将模拟主内存由 16 MB 扩展至 32 MB，仅供需要大内存的自制软件或改版使用；普通商业游戏请保持关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_sh4clock": {
+      "title": "SH4 主 CPU 频率",
+      "description": "调整 Dreamcast SH4 主处理器时钟频率（原机为 200 MHz）。适当超频可缓解部分游戏掉帧，但过高或过低都可能破坏时序。",
+      "choices": {
+        "100": "100 MHz",
+        "110": "110 MHz",
+        "120": "120 MHz",
+        "130": "130 MHz",
+        "140": "140 MHz",
+        "150": "150 MHz",
+        "160": "160 MHz",
+        "170": "170 MHz",
+        "180": "180 MHz",
+        "190": "190 MHz",
+        "200": "200 MHz（原生）",
+        "210": "210 MHz",
+        "220": "220 MHz",
+        "230": "230 MHz",
+        "240": "240 MHz",
+        "250": "250 MHz",
+        "260": "260 MHz",
+        "270": "270 MHz",
+        "280": "280 MHz",
+        "290": "290 MHz",
+        "300": "300 MHz",
+        "310": "310 MHz",
+        "320": "320 MHz",
+        "330": "330 MHz",
+        "340": "340 MHz",
+        "350": "350 MHz",
+        "360": "360 MHz",
+        "370": "370 MHz",
+        "380": "380 MHz",
+        "390": "390 MHz",
+        "400": "400 MHz",
+        "410": "410 MHz",
+        "420": "420 MHz",
+        "430": "430 MHz",
+        "440": "440 MHz",
+        "450": "450 MHz",
+        "460": "460 MHz",
+        "470": "470 MHz",
+        "480": "480 MHz",
+        "490": "490 MHz",
+        "500": "500 MHz"
+      }
+    },
+    "reicast_custom_textures": {
+      "title": "加载自定义纹理包",
+      "description": "从核心系统目录的 dc/textures/<game-id>/ 中读取高清替换纹理包。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_preload_custom_textures": {
+      "title": "预加载自定义纹理",
+      "description": "在游戏启动时预先将自定义纹理载入系统内存或显存，可减少游玩时的贴图卡顿，但会增加内存/显存占用。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "系统内存",
+        "video_memory": "显存（VRAM）"
+      }
+    },
+    "reicast_dump_textures": {
+      "title": "导出游戏纹理",
+      "description": "将游戏加载到的纹理以 PNG 形式导出到 dc/texdump/<game-id>/，仅供制作纹理包使用；正常游玩请保持关闭。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_dump_unique_textures": {
+      "title": "导出时跳过视频与动态纹理",
+      "description": "开启纹理导出时，自动跳过 YUV 视频帧和已更新过的动态纹理，减少冗余文件。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_dump_replaced_textures": {
+      "title": "同时导出已替换的原始纹理",
+      "description": "同时开启自定义纹理和纹理导出时，仍继续导出已被替换的原始游戏纹理。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_analog_stick_deadzone": {
+      "title": "模拟摇杆死区",
+      "description": "设置 Dreamcast 手柄模拟摇杆的中心死区。摇杆轻微漂移时可调大，需要精细微操时可调小。",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "reicast_trigger_deadzone": {
+      "title": "线性扳机死区",
+      "description": "设置 L/R 线性扳机开始响应前的按压阈值；扳机容易误触时可适当调大。",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "reicast_digital_triggers": {
+      "title": "数字扳机模式",
+      "description": "将 L/R 扳机按普通开关按键处理（仅有完全按下/松开两种状态），适合格斗或街机游戏及无线性扳机的手柄。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_network_output": {
+      "title": "广播街机数字输出信号",
+      "description": "通过本地 TCP 8000 端口广播街机灯效与力反馈状态（兼容 MAME 网络输出协议），供外接街机控制盒使用。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_lightgun_crosshair_size_scaling": {
+      "title": "光枪准星缩放比例",
+      "description": "统一调整 1–4 号光枪在屏幕上显示的准星尺寸比例。",
+      "choices": {
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%",
+        "110%": "110%",
+        "120%": "120%",
+        "130%": "130%",
+        "140%": "140%",
+        "150%": "150%",
+        "160%": "160%",
+        "170%": "170%",
+        "180%": "180%",
+        "190%": "190%",
+        "200%": "200%",
+        "210%": "210%",
+        "220%": "220%",
+        "230%": "230%",
+        "240%": "240%",
+        "250%": "250%",
+        "260%": "260%",
+        "270%": "270%",
+        "280%": "280%",
+        "290%": "290%",
+        "300%": "300%"
+      }
+    },
+    "reicast_lightgun1_crosshair": {
+      "title": "光枪 1 准星显示",
+      "description": "选择 1 号玩家光枪在屏幕上的准星颜色，或关闭准星显示。",
+      "choices": {
+        "disabled": "关闭",
+        "White": "白色",
+        "Red": "红色",
+        "Green": "绿色",
+        "Blue": "蓝色"
+      }
+    },
+    "reicast_lightgun2_crosshair": {
+      "title": "光枪 2 准星显示",
+      "description": "选择 2 号玩家光枪在屏幕上的准星颜色，或关闭准星显示。",
+      "choices": {
+        "disabled": "关闭",
+        "White": "白色",
+        "Red": "红色",
+        "Green": "绿色",
+        "Blue": "蓝色"
+      }
+    },
+    "reicast_lightgun3_crosshair": {
+      "title": "光枪 3 准星显示",
+      "description": "选择 3 号玩家光枪在屏幕上的准星颜色，或关闭准星显示。",
+      "choices": {
+        "disabled": "关闭",
+        "White": "白色",
+        "Red": "红色",
+        "Green": "绿色",
+        "Blue": "蓝色"
+      }
+    },
+    "reicast_lightgun4_crosshair": {
+      "title": "光枪 4 准星显示",
+      "description": "选择 4 号玩家光枪在屏幕上的准星颜色，或关闭准星显示。",
+      "choices": {
+        "disabled": "关闭",
+        "White": "白色",
+        "Red": "红色",
+        "Green": "绿色",
+        "Blue": "蓝色"
+      }
+    },
+    "reicast_device_port1_slot1": {
+      "title": "手柄 A 插槽 1 设备",
+      "description": "选择插入端口 A 第 1 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "DreamPotato": "DreamPotato",
+        "None": "无"
+      }
+    },
+    "reicast_device_port1_slot2": {
+      "title": "手柄 A 插槽 2 设备",
+      "description": "选择插入端口 A 第 2 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "None": "无"
+      }
+    },
+    "reicast_device_port2_slot1": {
+      "title": "手柄 B 插槽 1 设备",
+      "description": "选择插入端口 B 第 1 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "DreamPotato": "DreamPotato",
+        "None": "无"
+      }
+    },
+    "reicast_device_port2_slot2": {
+      "title": "手柄 B 插槽 2 设备",
+      "description": "选择插入端口 B 第 2 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "None": "无"
+      }
+    },
+    "reicast_device_port3_slot1": {
+      "title": "手柄 C 插槽 1 设备",
+      "description": "选择插入端口 C 第 1 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "DreamPotato": "DreamPotato",
+        "None": "无"
+      }
+    },
+    "reicast_device_port3_slot2": {
+      "title": "手柄 C 插槽 2 设备",
+      "description": "选择插入端口 C 第 2 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "None": "无"
+      }
+    },
+    "reicast_device_port4_slot1": {
+      "title": "手柄 D 插槽 1 设备",
+      "description": "选择插入端口 D 第 1 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "DreamPotato": "DreamPotato",
+        "None": "无"
+      }
+    },
+    "reicast_device_port4_slot2": {
+      "title": "手柄 D 插槽 2 设备",
+      "description": "选择插入端口 D 第 2 个扩展槽的外设。标准配置为插槽 1 接 VMU 记忆卡、插槽 2 接震动包。",
+      "choices": {
+        "VMU": "VMU 记忆卡",
+        "Purupuru": "震动包",
+        "None": "无"
+      }
+    },
+    "reicast_per_content_vmus": {
+      "title": "按游戏隔离 VMU 存档",
+      "description": "选择所有游戏共用全局 VMU 记忆卡，还是为每款游戏分配独立的 A1 或全部 VMU 文件以避免 200 格容量写满。",
+      "choices": {
+        "disabled": "全局共享",
+        "VMU A1": "独立 VMU A1",
+        "All VMUs": "全部独立"
+      }
+    },
+    "reicast_vmu_sound": {
+      "title": "VMU 蜂鸣提示音",
+      "description": "开启后播放由游戏触发的经典 Dreamcast VMU 记忆卡蜂鸣提示音。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_linked_vmu_storage": {
+      "title": "DreamPotato 联动 VMU 存储",
+      "description": "将 VMU 存档直接读写到外部连接的 DreamPotato 模拟器，开启后不使用本地 VMU 存档文件。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_vmu1_screen_display": {
+      "title": "VMU 1 屏幕叠加显示",
+      "description": "在游戏画面上叠加显示 1 号 VMU 的 48×32 单色液晶副屏。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_vmu1_screen_position": {
+      "title": "VMU 1 副屏位置",
+      "description": "选择 1 号 VMU 副屏在画面中的停靠角落。",
+      "choices": {
+        "Upper Left": "左上角",
+        "Upper Right": "右上角",
+        "Lower Left": "左下角",
+        "Lower Right": "右下角"
+      }
+    },
+    "reicast_vmu1_screen_size_mult": {
+      "title": "VMU 1 副屏缩放",
+      "description": "设置 1 号 VMU 副屏的整数倍显示尺寸。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu1_pixel_on_color": {
+      "title": "VMU 1 点亮像素颜色",
+      "description": "设置 1 号 VMU 副屏中点亮像素的前景色。",
+      "choices": {
+        "DEFAULT_ON 00": "默认点亮色",
+        "DEFAULT_OFF 01": "默认底色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu1_pixel_off_color": {
+      "title": "VMU 1 背景像素颜色",
+      "description": "设置 1 号 VMU 副屏中未点亮像素的背景色。",
+      "choices": {
+        "DEFAULT_OFF 01": "默认底色",
+        "DEFAULT_ON 00": "默认点亮色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu1_screen_opacity": {
+      "title": "VMU 1 副屏不透明度",
+      "description": "调整 1 号 VMU 副屏叠加显示的不透明度。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu2_screen_display": {
+      "title": "VMU 2 屏幕叠加显示",
+      "description": "在游戏画面上叠加显示 2 号 VMU 的 48×32 单色液晶副屏。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_vmu2_screen_position": {
+      "title": "VMU 2 副屏位置",
+      "description": "选择 2 号 VMU 副屏在画面中的停靠角落。",
+      "choices": {
+        "Upper Left": "左上角",
+        "Upper Right": "右上角",
+        "Lower Left": "左下角",
+        "Lower Right": "右下角"
+      }
+    },
+    "reicast_vmu2_screen_size_mult": {
+      "title": "VMU 2 副屏缩放",
+      "description": "设置 2 号 VMU 副屏的整数倍显示尺寸。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu2_pixel_on_color": {
+      "title": "VMU 2 点亮像素颜色",
+      "description": "设置 2 号 VMU 副屏中点亮像素的前景色。",
+      "choices": {
+        "DEFAULT_ON 00": "默认点亮色",
+        "DEFAULT_OFF 01": "默认底色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu2_pixel_off_color": {
+      "title": "VMU 2 背景像素颜色",
+      "description": "设置 2 号 VMU 副屏中未点亮像素的背景色。",
+      "choices": {
+        "DEFAULT_OFF 01": "默认底色",
+        "DEFAULT_ON 00": "默认点亮色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu2_screen_opacity": {
+      "title": "VMU 2 副屏不透明度",
+      "description": "调整 2 号 VMU 副屏叠加显示的不透明度。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu3_screen_display": {
+      "title": "VMU 3 屏幕叠加显示",
+      "description": "在游戏画面上叠加显示 3 号 VMU 的 48×32 单色液晶副屏。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_vmu3_screen_position": {
+      "title": "VMU 3 副屏位置",
+      "description": "选择 3 号 VMU 副屏在画面中的停靠角落。",
+      "choices": {
+        "Upper Left": "左上角",
+        "Upper Right": "右上角",
+        "Lower Left": "左下角",
+        "Lower Right": "右下角"
+      }
+    },
+    "reicast_vmu3_screen_size_mult": {
+      "title": "VMU 3 副屏缩放",
+      "description": "设置 3 号 VMU 副屏的整数倍显示尺寸。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu3_pixel_on_color": {
+      "title": "VMU 3 点亮像素颜色",
+      "description": "设置 3 号 VMU 副屏中点亮像素的前景色。",
+      "choices": {
+        "DEFAULT_ON 00": "默认点亮色",
+        "DEFAULT_OFF 01": "默认底色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu3_pixel_off_color": {
+      "title": "VMU 3 背景像素颜色",
+      "description": "设置 3 号 VMU 副屏中未点亮像素的背景色。",
+      "choices": {
+        "DEFAULT_OFF 01": "默认底色",
+        "DEFAULT_ON 00": "默认点亮色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu3_screen_opacity": {
+      "title": "VMU 3 副屏不透明度",
+      "description": "调整 3 号 VMU 副屏叠加显示的不透明度。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu4_screen_display": {
+      "title": "VMU 4 屏幕叠加显示",
+      "description": "在游戏画面上叠加显示 4 号 VMU 的 48×32 单色液晶副屏。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "reicast_vmu4_screen_position": {
+      "title": "VMU 4 副屏位置",
+      "description": "选择 4 号 VMU 副屏在画面中的停靠角落。",
+      "choices": {
+        "Upper Left": "左上角",
+        "Upper Right": "右上角",
+        "Lower Left": "左下角",
+        "Lower Right": "右下角"
+      }
+    },
+    "reicast_vmu4_screen_size_mult": {
+      "title": "VMU 4 副屏缩放",
+      "description": "设置 4 号 VMU 副屏的整数倍显示尺寸。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu4_pixel_on_color": {
+      "title": "VMU 4 点亮像素颜色",
+      "description": "设置 4 号 VMU 副屏中点亮像素的前景色。",
+      "choices": {
+        "DEFAULT_ON 00": "默认点亮色",
+        "DEFAULT_OFF 01": "默认底色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu4_pixel_off_color": {
+      "title": "VMU 4 背景像素颜色",
+      "description": "设置 4 号 VMU 副屏中未点亮像素的背景色。",
+      "choices": {
+        "DEFAULT_OFF 01": "默认底色",
+        "DEFAULT_ON 00": "默认点亮色",
+        "BLACK 02": "黑色",
+        "BLUE 03": "蓝色",
+        "LIGHT_BLUE 04": "浅蓝色",
+        "GREEN 05": "绿色",
+        "CYAN 06": "青色",
+        "CYAN_BLUE 07": "青蓝色",
+        "LIGHT_GREEN 08": "浅绿色",
+        "CYAN_GREEN 09": "青绿色",
+        "LIGHT_CYAN 10": "浅青色",
+        "RED 11": "红色",
+        "PURPLE 12": "紫色",
+        "LIGHT_PURPLE 13": "浅紫色",
+        "YELLOW 14": "黄色",
+        "GRAY 15": "灰色",
+        "LIGHT_PURPLE_2 16": "浅紫色（2）",
+        "LIGHT_GREEN_2 17": "浅绿色（2）",
+        "LIGHT_GREEN_3 18": "浅绿色（3）",
+        "LIGHT_CYAN_2 19": "浅青色（2）",
+        "LIGHT_RED_2 20": "浅红色（2）",
+        "MAGENTA 21": "洋红色",
+        "LIGHT_PURPLE_3 22": "浅紫色（3）",
+        "LIGHT_ORANGE 23": "浅橙色",
+        "ORANGE 24": "橙色",
+        "LIGHT_PURPLE_4 25": "浅紫色（4）",
+        "LIGHT_YELLOW 26": "浅黄色",
+        "LIGHT_YELLOW_2 27": "浅黄色（2）",
+        "WHITE 28": "白色"
+      }
+    },
+    "reicast_vmu4_screen_opacity": {
+      "title": "VMU 4 副屏不透明度",
+      "description": "调整 4 号 VMU 副屏叠加显示的不透明度。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    }
+  }
+}

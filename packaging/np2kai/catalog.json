@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Neko Project II Kai",
+    "zh-CN": "Neko Project II Kai",
+    "zh-TW": "Neko Project II Kai",
+    "ja": "Neko Project II Kai"
+  },
+  "summary": {
+    "en": "NEC PC-9801 / PC-9821 personal computer emulator core with sound board, CPU, graphics, and input configuration.",
+    "zh-CN": "NEC PC-9801 / PC-9821 个人电脑模拟核心，支持机型、CPU、声卡、图形加速与键鼠手柄核心设置。",
+    "zh-TW": "NEC PC-9801 / PC-9821 個人電腦模擬核心，支援機型、CPU、音效卡、圖形加速與鍵鼠手把核心設定。",
+    "ja": "NEC PC-9801 / PC-9821 向けエミュレーターコア。機種・CPU・音源ボード・入力設定に対応。"
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "pc-98",
+    "nec",
+    "retro-pc"
+  ],
+  "description": "经典的 NEC PC-9801 / PC-9821 个人电脑模拟核心，支持软盘、硬盘与光盘镜像及声卡、图形加速卡与键鼠手柄配置。",
+  "publisher": "Continue"
+}

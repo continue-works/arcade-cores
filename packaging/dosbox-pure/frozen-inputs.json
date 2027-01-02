@@ -1,0 +1,247 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.dosbox-pure",
+      "version": "1.0.0-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/macos-aarch64/dosbox-pure-1.0.0-prebuilt.1.cart",
+      "sha256": "283006e5b021114c513fa92d06b3119b9afee7aa3e3c03b0da204814b9c9e921",
+      "size_bytes": 1459693,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dosbox-pure",
+        "version": "1.0.0-snapshot",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.dos"
+        ],
+        "entrypoint": "cores/dosbox-pure/targets/macos-aarch64/dosbox-pure.dylib",
+        "binary_sha256": "8bbbbd18c6d13dcbff13e82816c6b0eac23058137f5ff7985a09c6af7afacc8a",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/dosbox_pure_libretro.dylib.zip",
+        "archive_sha256": "c02c30f3b75afa238f89b46009218ff6e274d0337bf6b4c010fee3b37c419c24"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dosbox-pure",
+      "version": "1.0.0-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/linux-x86_64/dosbox-pure-1.0.0-prebuilt.1.cart",
+      "sha256": "9cab2b29e5ab897c9866100c7ce472061d21b2fbe1449985d5a9652e8f46261f",
+      "size_bytes": 1735911,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dosbox-pure",
+        "version": "1.0.0-snapshot",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.dos"
+        ],
+        "entrypoint": "cores/dosbox-pure/targets/linux-x86_64/dosbox-pure.so",
+        "binary_sha256": "37e7f282e3d99f3a7536fed1ede483dd3538ed90476c9cbe127f01bab3930955",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dosbox_pure_libretro.so.zip",
+        "archive_sha256": "140372f15e2cd62962fbe6fc3a2a8c6b90fddc767f60a74abbaea1825c29a620"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dosbox-pure",
+      "version": "1.0.0-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/windows-x86_64/dosbox-pure-1.0.0-prebuilt.1.cart",
+      "sha256": "fc4f4d1a64f62d4b378334bad5a0ec8514ef7262d9fbf0cbbe5a9e6840348a09",
+      "size_bytes": 2098282,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dosbox-pure",
+        "version": "1.0.0-snapshot",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.dos"
+        ],
+        "entrypoint": "cores/dosbox-pure/targets/windows-x86_64/dosbox-pure.dll",
+        "binary_sha256": "bf52d4a043540e6ffc6aa837f8ff53031ff6cfc425c5e4b8c06c25bc661feabe",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/dosbox_pure_libretro.dll.zip",
+        "archive_sha256": "c463240301c318850633e5ce6bb960164dababcd4908467b66369e03d87044f4"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dosbox-pure",
+      "version": "1.0.0-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/android-aarch64/dosbox-pure-1.0.0-prebuilt.1.cart",
+      "sha256": "4ef8f5de8fe92152232168c99e20b7e4e46a243877da669394ee16f9ea82513a",
+      "size_bytes": 1870517,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dosbox-pure",
+        "version": "1.0.0-snapshot",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.dos"
+        ],
+        "entrypoint": "cores/dosbox-pure/targets/android-aarch64/dosbox-pure.so",
+        "binary_sha256": "0f34ce6152fce1dc6cf90492a1f20da7371f59d0a51c652e92d9d47d2f297aaf",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/dosbox_pure_libretro_android.so.zip",
+        "archive_sha256": "9dfdc21118139583a43d9d1081d635644209947a8fd9a566afeffc60e267a0bb"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.dosbox-pure",
+      "version": "1.0.0-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/ios-aarch64/dosbox-pure-1.0.0-prebuilt.1.cart",
+      "sha256": "e6fe691156f94b9360c20dea28259d07a3445548ff16027ce5a7731cba556122",
+      "size_bytes": 1436878,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.dosbox-pure",
+        "version": "1.0.0-snapshot",
+        "license": "GPL-2.0-or-later",
+        "platforms": [
+          "platform.dos"
+        ],
+        "entrypoint": "cores/dosbox-pure/targets/ios-aarch64/dosbox-pure.dylib",
+        "binary_sha256": "ee17e5742a791519d7775ee8add1d0661440797209d6f86546c206f0fb82543c",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/dosbox_pure_libretro_ios.dylib.zip",
+        "archive_sha256": "9ce2ca6ba2d3ee5f1eb2627ab1183148e9e8299f3e45107b9f8cfb488990a162"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

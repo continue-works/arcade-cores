@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "5.3.1 5f08f5b",
+  "binarySha256": "abba2697890eca638d66cc44f2ae7bbf4bf02f61de8cd232969ddb3f174a0a51",
+  "referenceCommit": "5f08f5b3f54f30417d88485f37a9bccb2cb2201c",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/puae_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/libretro-uae/tree/5f08f5b3f54f30417d88485f37a9bccb2cb2201c",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/puae_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对含相同 111 个选项键。共整理 6 组 74 项玩家向硬件、介质、视频、OSD、音频与输入设置并补齐 en / zh-CN / zh-TW / ja 四语文案；37 项按规范显式排除（4 项上游菜单可见性开关、3 项上游默认值不在候选列表中的选项，以及 30 项 RetroArch 专用 107–122 键 RETROK 下拉映射表），不篡改核心原始键值与默认值。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

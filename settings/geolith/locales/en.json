@@ -1,0 +1,206 @@
+{
+  "groups": {
+    "system": {
+      "title": "System",
+      "description": "Choose Neo Geo AES/MVS/CD hardware model, region, memory card behavior, and arcade DIP switches."
+    },
+    "video": {
+      "title": "Video",
+      "description": "Configure aspect ratio, color DAC palette accuracy, and CRT overscan masking."
+    },
+    "hacks": {
+      "title": "Enhancements & Hacks",
+      "description": "Optional CD loading accelerators and non-hardware hacks for sprite limits, CPU speed, and game-specific quirks."
+    }
+  },
+  "options": {
+    "geolith_system_type": {
+      "title": "System Type (Restart Required)",
+      "description": "Select the cartridge console mode: AES home console, MVS arcade board, or community Universe BIOS. Requires the corresponding BIOS archive (aes.zip or neogeo.zip) in the system directory.",
+      "choices": {
+        "aes": "Neo Geo AES (Home Console)",
+        "mvs": "Neo Geo MVS (Arcade)",
+        "uni": "Universe BIOS"
+      }
+    },
+    "geolith_unibios_hw": {
+      "title": "Universe BIOS Hardware (Restart Required)",
+      "description": "Choose whether the Universe BIOS boots as an AES home console or an MVS arcade system when Universe BIOS mode is active.",
+      "choices": {
+        "aes": "Neo Geo AES (Home Console)",
+        "mvs": "Neo Geo MVS (Arcade)"
+      }
+    },
+    "geolith_cd_system_type": {
+      "title": "CD System Type (Restart Required)",
+      "description": "Select the Neo Geo CD hardware model when running .cue or .chd disc images. CDZ loads faster than the original Front/Top Loader units and requires neocdz.zip.",
+      "choices": {
+        "cd_front": "Neo Geo CD (Front Loader)",
+        "cd_top": "Neo Geo CD (Top Loader)",
+        "cdz": "Neo Geo CDZ",
+        "cdz_unibios": "Neo Geo CDZ (Universe BIOS)"
+      }
+    },
+    "geolith_region": {
+      "title": "Region (Restart Required)",
+      "description": "Choose the console region BIOS variant. Affects game language, title screens, and regional censorship on both cartridge and CD titles.",
+      "choices": {
+        "us": "USA",
+        "jp": "Japan",
+        "as": "Asia",
+        "eu": "Europe"
+      }
+    },
+    "geolith_memcard": {
+      "title": "Memory Card",
+      "description": "Insert or remove the virtual Neo Geo memory card used to store high scores, continues, and progress across supported games.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "geolith_memcard_wp": {
+      "title": "Memory Card Write Protect",
+      "description": "Flip the physical write-protect switch on the memory card to prevent games from modifying existing saves.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "geolith_settingmode": {
+      "title": "Arcade Test / Setting Mode (Restart Required)",
+      "description": "Toggle the MVS hardware Setting Mode DIP switch to boot directly into the arcade operator menu for soft DIPs and diagnostics.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "geolith_4player": {
+      "title": "Four Player Mode (Restart Required)",
+      "description": "Enable the dual-cabinet 4-player extension board (NEO-FTC1B) on Asia and Japan MVS systems for supported 4-player arcade titles.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "geolith_freeplay": {
+      "title": "MVS Freeplay (DIP Switch)",
+      "description": "Toggle the arcade Freeplay DIP switch so MVS games can be started without inserting virtual coins.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "geolith_aspect": {
+      "title": "Aspect Ratio",
+      "description": "Choose how pixels are shaped on screen. 1:1 gives razor-sharp square pixels, 45:44 matches NTSC pixel aspect, and 4:3 stretches to traditional CRT display proportions.",
+      "choices": {
+        "1:1": "Square Pixels (1:1 PAR)",
+        "45:44": "NTSC Pixel Aspect (45:44 PAR)",
+        "4:3": "Traditional CRT (4:3 DAR)"
+      }
+    },
+    "geolith_palette": {
+      "title": "Color Palette",
+      "description": "Resistor Network models the real Neo Geo analog resistor-ladder DAC for authentic colors; Raw outputs direct uncorrected RGB values.",
+      "choices": {
+        "resnet": "Resistor Network (Accurate)",
+        "raw": "Raw RGB"
+      }
+    },
+    "geolith_overscan_t": {
+      "title": "Mask Overscan (Top)",
+      "description": "Hide scanlines along the top edge that were normally covered by a CRT bezel. Reduce to 0 px to reveal the full uncropped frame.",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_b": {
+      "title": "Mask Overscan (Bottom)",
+      "description": "Hide scanlines along the bottom edge that were normally covered by a CRT bezel. Reduce to 0 px to reveal the full uncropped frame.",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_l": {
+      "title": "Mask Overscan (Left)",
+      "description": "Hide pixel columns on the left edge where scrolling artifacts often appear on Neo Geo games. Default 8 px hides typical edge garbage.",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_r": {
+      "title": "Mask Overscan (Right)",
+      "description": "Hide pixel columns on the right edge where scrolling artifacts often appear on Neo Geo games. Default 8 px hides typical edge garbage.",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_cd_speed_hack": {
+      "title": "CD Speed Hack",
+      "description": "Patch standard Neo Geo CD BIOS wait loops to shorten disc loading times. Does not apply when running the CD Universe BIOS.",
+      "choices": {
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      }
+    },
+    "geolith_cd_skip_loading": {
+      "title": "Skip CD Loading",
+      "description": "Automatically fast-forward through Neo Geo CD loading screens so you spend less time waiting between stages.",
+      "choices": {
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      }
+    },
+    "geolith_cd_dma_len_limit": {
+      "title": "CD DMA Length Limit",
+      "description": "Work around multi-sector CD DMA pointer bugs that cause corrupted audio in titles such as Art of Fighting's bonus stage. Keep disabled unless needed.",
+      "choices": {
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      }
+    },
+    "geolith_sprlimit": {
+      "title": "Sprites-Per-Line Limit (Hack)",
+      "description": "Raise the hardware 96-sprite-per-scanline cap to reduce flicker in busy scenes. Higher values can break games that rely on sprite masking.",
+      "choices": {
+        "96": "Hardware Accurate (96)",
+        "192": "Double (192)",
+        "288": "Triple (288)",
+        "381": "Maximum (381)"
+      }
+    },
+    "geolith_oc": {
+      "title": "CPU Overclocking 24 MHz (Hack)",
+      "description": "Double the main 68000 CPU clock to 24 MHz to reduce slowdown in demanding games. Trade-off: may break raster timing or cause graphical glitches.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    },
+    "geolith_disable_adpcm_wrap": {
+      "title": "Disable ADPCM Accumulator Wrap (Hack)",
+      "description": "Prevent ADPCM accumulator wraparound to fix distorted sound effects in buggy games like Ganryu and Nightmare in the Dark. Keep off for normal play.",
+      "choices": {
+        "off": "Off",
+        "on": "On"
+      }
+    }
+  }
+}

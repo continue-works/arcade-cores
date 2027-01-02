@@ -1,0 +1,327 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "System selection, region, and hardware configuration."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Overscan and color emulation settings."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Controller type preferences."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "ares_system",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Emulated System"
+      },
+      "description": {
+        "en": "Select system manually or detect automatically from file extension and ROM header."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto-detect"
+          }
+        },
+        {
+          "value": "fc",
+          "label": {
+            "en": "NES / Famicom"
+          }
+        },
+        {
+          "value": "sfc",
+          "label": {
+            "en": "SNES / Super Famicom"
+          }
+        },
+        {
+          "value": "md",
+          "label": {
+            "en": "Sega Mega Drive / Genesis"
+          }
+        },
+        {
+          "value": "mcd",
+          "label": {
+            "en": "Sega Mega CD / Sega CD"
+          }
+        },
+        {
+          "value": "m32x",
+          "label": {
+            "en": "Sega 32X"
+          }
+        },
+        {
+          "value": "ms",
+          "label": {
+            "en": "Sega Master System"
+          }
+        },
+        {
+          "value": "gg",
+          "label": {
+            "en": "Sega Game Gear"
+          }
+        },
+        {
+          "value": "sg",
+          "label": {
+            "en": "Sega SG-1000"
+          }
+        },
+        {
+          "value": "pce",
+          "label": {
+            "en": "PC Engine / TurboGrafx-16"
+          }
+        },
+        {
+          "value": "sgx",
+          "label": {
+            "en": "PC Engine SuperGrafx"
+          }
+        },
+        {
+          "value": "pcecd",
+          "label": {
+            "en": "PC Engine CD / TurboGrafx-CD"
+          }
+        },
+        {
+          "value": "gb",
+          "label": {
+            "en": "Game Boy"
+          }
+        },
+        {
+          "value": "gbc",
+          "label": {
+            "en": "Game Boy Color"
+          }
+        },
+        {
+          "value": "gba",
+          "label": {
+            "en": "Game Boy Advance"
+          }
+        },
+        {
+          "value": "ws",
+          "label": {
+            "en": "WonderSwan"
+          }
+        },
+        {
+          "value": "wsc",
+          "label": {
+            "en": "WonderSwan Color"
+          }
+        },
+        {
+          "value": "ngp",
+          "label": {
+            "en": "Neo Geo Pocket"
+          }
+        },
+        {
+          "value": "ngpc",
+          "label": {
+            "en": "Neo Geo Pocket Color"
+          }
+        },
+        {
+          "value": "ng",
+          "label": {
+            "en": "Neo Geo AES"
+          }
+        },
+        {
+          "value": "a26",
+          "label": {
+            "en": "Atari 2600"
+          }
+        },
+        {
+          "value": "a52",
+          "label": {
+            "en": "Atari 5200"
+          }
+        },
+        {
+          "value": "cv",
+          "label": {
+            "en": "ColecoVision"
+          }
+        },
+        {
+          "value": "msx",
+          "label": {
+            "en": "MSX"
+          }
+        },
+        {
+          "value": "msx2",
+          "label": {
+            "en": "MSX2"
+          }
+        },
+        {
+          "value": "myvision",
+          "label": {
+            "en": "Nichibutsu My Vision"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ares_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Region Preference"
+      },
+      "description": {
+        "en": "Preferred hardware region when a game supports multiple regions."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (NTSC-U > NTSC-J > PAL)"
+          }
+        },
+        {
+          "value": "NTSC-U",
+          "label": {
+            "en": "NTSC-U (North America)"
+          }
+        },
+        {
+          "value": "NTSC-J",
+          "label": {
+            "en": "NTSC-J (Japan)"
+          }
+        },
+        {
+          "value": "PAL",
+          "label": {
+            "en": "PAL (Europe)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ares_overscan",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Show Overscan"
+      },
+      "description": {
+        "en": "Display full overscan border pixels instead of cropping to visible safe area."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ares_color_emulation",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Color Emulation"
+      },
+      "description": {
+        "en": "Enable authentic hardware color palette / LCD color response emulation."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ares_md_pad",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mega Drive Controller"
+      },
+      "description": {
+        "en": "Choose 6-button Fighting Pad or 3-button Control Pad on Mega Drive."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (6-Button with compatibility fallback)"
+          }
+        },
+        {
+          "value": "6button",
+          "label": {
+            "en": "6-Button Fighting Pad"
+          }
+        },
+        {
+          "value": "3button",
+          "label": {
+            "en": "3-Button Control Pad"
+          }
+        }
+      ]
+    }
+  ]
+}

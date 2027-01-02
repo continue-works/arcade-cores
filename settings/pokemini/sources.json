@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "v0.60",
+  "binarySha256": "0ae11c129a0e6a0014589399b3bf4a53f19ad724223431dc7e9483a4d40450b5",
+  "referenceCommit": "132111b76343559860532a1ccc094f93f1ed5650",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/pokemini_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/PokeMini/blob/132111b76343559860532a1ccc094f93f1ed5650/libretro/libretro_core_options.h",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/pokemini_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对包含全部 13 个相同选项键。分组、控件提示与 en / zh-CN / zh-TW / ja 玩家向说明均由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

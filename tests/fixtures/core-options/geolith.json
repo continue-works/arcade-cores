@@ -1,0 +1,701 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "System hardware and region settings"
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Display and rendering settings"
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Hacks"
+      },
+      "description": {
+        "en": "Performance hacks and accuracy trade-offs"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "geolith_system_type",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System Type (Restart)"
+      },
+      "description": {
+        "en": "Specify the System Type: AES, MVS, or Universe BIOS System"
+      },
+      "default": "aes",
+      "choices": [
+        {
+          "value": "aes",
+          "label": {
+            "en": "Neo Geo AES (Home Console)"
+          }
+        },
+        {
+          "value": "mvs",
+          "label": {
+            "en": "Neo Geo MVS (Arcade)"
+          }
+        },
+        {
+          "value": "uni",
+          "label": {
+            "en": "Universe BIOS (Community-enhanced BIOS)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_unibios_hw",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Universe BIOS Hardware (Restart)"
+      },
+      "description": {
+        "en": "Specify the hardware the Universe BIOS should detect"
+      },
+      "default": "mvs",
+      "choices": [
+        {
+          "value": "aes",
+          "label": {
+            "en": "Neo Geo AES (Home Console)"
+          }
+        },
+        {
+          "value": "mvs",
+          "label": {
+            "en": "Neo Geo MVS (Arcade)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_cd_system_type",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD System Type (Restart)"
+      },
+      "description": {
+        "en": "Specify the CD System Type when loading Neo Geo CD disc images"
+      },
+      "default": "cdz",
+      "choices": [
+        {
+          "value": "cd_front",
+          "label": {
+            "en": "Neo Geo CD (Front Loader)"
+          }
+        },
+        {
+          "value": "cd_top",
+          "label": {
+            "en": "Neo Geo CD (Top Loader)"
+          }
+        },
+        {
+          "value": "cdz",
+          "label": {
+            "en": "Neo Geo CDZ"
+          }
+        },
+        {
+          "value": "cdz_unibios",
+          "label": {
+            "en": "Neo Geo CDZ (Universe BIOS)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Region (Restart)"
+      },
+      "description": {
+        "en": "Specify the Region: USA, Japan, Asia, Europe"
+      },
+      "default": "us",
+      "choices": [
+        {
+          "value": "us",
+          "label": {
+            "en": "USA"
+          }
+        },
+        {
+          "value": "jp",
+          "label": {
+            "en": "Japan"
+          }
+        },
+        {
+          "value": "as",
+          "label": {
+            "en": "Asia"
+          }
+        },
+        {
+          "value": "eu",
+          "label": {
+            "en": "Europe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_memcard",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Memory Card"
+      },
+      "description": {
+        "en": "Enable or Disable the Memory Card"
+      },
+      "default": "on",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_memcard_wp",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Memory Card Write Protect"
+      },
+      "description": {
+        "en": "Enable or Disable the Memory Card Write Protect pin"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_settingmode",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Setting Mode (Restart, DIP Switch)"
+      },
+      "description": {
+        "en": "Bring up the System ROM menu at boot on arcade systems"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_4player",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Four Player Mode (Restart, Asia/Japan MVS Only)"
+      },
+      "description": {
+        "en": "Set Four Player (dual MVS cabinet) mode for Asia/Japan MVS systems"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_freeplay",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Freeplay (DIP Switch)"
+      },
+      "description": {
+        "en": "Play MVS games without the need to insert coins"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_overscan_t",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Top)"
+      },
+      "description": {
+        "en": "Mask off pixels hidden by a bezel or border on original CRTs (top)"
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_overscan_b",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Bottom)"
+      },
+      "description": {
+        "en": "Mask off pixels hidden by a bezel or border on original CRTs (bottom)"
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_overscan_l",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Left)"
+      },
+      "description": {
+        "en": "Mask off pixels hidden by a bezel or border on original CRTs (left)"
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_overscan_r",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Mask Overscan (Right)"
+      },
+      "description": {
+        "en": "Mask off pixels hidden by a bezel or border on original CRTs (right)"
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_palette",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Palette"
+      },
+      "description": {
+        "en": "Set the Palette"
+      },
+      "default": "resnet",
+      "choices": [
+        {
+          "value": "resnet",
+          "label": {
+            "en": "Resistor Network"
+          }
+        },
+        {
+          "value": "raw",
+          "label": {
+            "en": "Raw"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_aspect",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Aspect Ratio"
+      },
+      "description": {
+        "en": "Set the Aspect Ratio"
+      },
+      "default": "1:1",
+      "choices": [
+        {
+          "value": "1:1",
+          "label": {
+            "en": "Perfectly Square Pixels (1:1 PAR)"
+          }
+        },
+        {
+          "value": "45:44",
+          "label": {
+            "en": "Ostensibly Accurate NTSC Aspect Ratio (45:44 PAR)"
+          }
+        },
+        {
+          "value": "4:3",
+          "label": {
+            "en": "Very Traditional NTSC Aspect Ratio (4:3 DAR)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_sprlimit",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Sprites-per-line limit (Hack)"
+      },
+      "description": {
+        "en": "Set the sprites-per-line limit - increasing causes glitches in some games"
+      },
+      "default": "96",
+      "choices": [
+        {
+          "value": "96",
+          "label": {
+            "en": "Hardware Accurate (96)"
+          }
+        },
+        {
+          "value": "192",
+          "label": {
+            "en": "Double (192)"
+          }
+        },
+        {
+          "value": "288",
+          "label": {
+            "en": "Triple (288)"
+          }
+        },
+        {
+          "value": "381",
+          "label": {
+            "en": "MAX 381 MEGA PRO-GEAR SPEC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_oc",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Overclocking (Hack)"
+      },
+      "description": {
+        "en": "Annihilate your accuracy with The 24MHz Shock - expect glitches"
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_disable_adpcm_wrap",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Disable ADPCM Accumulator Wrap (Hack)"
+      },
+      "description": {
+        "en": "ADPCM Accumulator Wrap may be disabled to fix sound effects in buggy games, for example Ganryu and Nightmare in the Dark. This is a hack, and should remain Off for most games."
+      },
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_cd_speed_hack",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "CD Speed Hack"
+      },
+      "description": {
+        "en": "Patch BIOS busy-wait loops to reduce loading times (Does not work for Universe BIOS)"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_cd_dma_len_limit",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "CD DMA Length Limit"
+      },
+      "description": {
+        "en": "Correct the BIOS upload pointers when a CD buffer DMA is larger than one sector, fixing corrupted sound in Art of Fighting's bonus stage. This is a hack, and real hardware behaviour is unconfirmed."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geolith_cd_skip_loading",
+      "group": "hacks",
+      "type": "choice",
+      "title": {
+        "en": "Skip CD Loading"
+      },
+      "description": {
+        "en": "Fast-forward through CD loading screens"
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        }
+      ]
+    }
+  ]
+}

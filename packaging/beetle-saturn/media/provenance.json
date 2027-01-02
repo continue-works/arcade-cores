@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "beetle-saturn",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/beetle-saturn",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "65b075db803e3e247b4e7c17daaf2694f2668a2a82787e4c3eb3006f8765e1dc",
+  "icon_sha256": "cfcec02b39510b6278d6a27a88b1a43cf5c96412d7fbb6a28179e42631d0f6de",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

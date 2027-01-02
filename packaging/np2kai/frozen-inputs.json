@@ -1,0 +1,272 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.np2kai",
+      "version": "0.86.0-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/macos-aarch64/np2kai-0.86.0-prebuilt.1.cart",
+      "sha256": "b2b7fe35d9d3eeba5b59cb5c2dac806189b6f408d2a54974256dbedf66ed68d1",
+      "size_bytes": 1149518,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.np2kai",
+        "version": "0.86.0-snapshot.1f9d90c",
+        "license": "MIT",
+        "platforms": [
+          "platform.pc-98"
+        ],
+        "entrypoint": "cores/np2kai/targets/macos-aarch64/np2kai.dylib",
+        "binary_sha256": "a07308a9956e42c08b1a734f58f6fb15e70941cbd46c4162b2410672030479e6",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/np2kai_libretro.dylib.zip",
+        "archive_sha256": "f25fca1f2f4c7646bb32caddd959e0e2b3d74871d504f930f305ff79360f4a23"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.np2kai",
+      "version": "0.86.0-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/linux-x86_64/np2kai-0.86.0-prebuilt.1.cart",
+      "sha256": "f85b2c324906ef6ec944bae75f4d36ab445e6cc18ce94cc14c29e683db292963",
+      "size_bytes": 1143857,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.np2kai",
+        "version": "0.86.0-snapshot.1f9d90c",
+        "license": "MIT",
+        "platforms": [
+          "platform.pc-98"
+        ],
+        "entrypoint": "cores/np2kai/targets/linux-x86_64/np2kai.so",
+        "binary_sha256": "cf5d1719fa6f6e6a8dc2e67bb488f7073cd47ba67d9a48b2011614560ca3331f",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/np2kai_libretro.so.zip",
+        "archive_sha256": "72f4689b88267b2118d807c4974782c91d686984d2c5d6c7295eee1369abc458"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.np2kai",
+      "version": "0.86.0-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/windows-x86_64/np2kai-0.86.0-prebuilt.1.cart",
+      "sha256": "6c0eedcd3fdee19aa175205ccf7f559922ff681e1ced55ee376cfeaa98f5c9c5",
+      "size_bytes": 1253224,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.np2kai",
+        "version": "0.86.0-snapshot.1f9d90c",
+        "license": "MIT",
+        "platforms": [
+          "platform.pc-98"
+        ],
+        "entrypoint": "cores/np2kai/targets/windows-x86_64/np2kai.dll",
+        "binary_sha256": "ea6505b47599c940f19bdbc06a165c4f9c57c9ee2542c9d36a5fbbf44148f54f",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/np2kai_libretro.dll.zip",
+        "archive_sha256": "09d34cfbe76bf79727333afe22da8bd4583763fbc24fa3abd5ad5d9aa4ec5d38"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.np2kai",
+      "version": "0.86.0-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/android-aarch64/np2kai-0.86.0-prebuilt.1.cart",
+      "sha256": "4ea7a61cbee67fc4b82f15768e778f7426d0ba781c0a70f35c849bbad4fb42e1",
+      "size_bytes": 930175,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.np2kai",
+        "version": "0.86.0-snapshot.1f9d90c",
+        "license": "MIT",
+        "platforms": [
+          "platform.pc-98"
+        ],
+        "entrypoint": "cores/np2kai/targets/android-aarch64/np2kai.so",
+        "binary_sha256": "bb9b1e65c93b563288c8ca821b59473f71e8e3bdc4dc6812396dda26f3d2f373",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/np2kai_libretro_android.so.zip",
+        "archive_sha256": "e1491724f89e6d31173fe12fa5bd0fc03dcd4502333e4694489b791df88c1c14"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.np2kai",
+      "version": "0.86.0-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "continue-source-built-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/ios-aarch64/np2kai-0.86.0-prebuilt.1.cart",
+      "sha256": "fab9666552ebc81846c65796148ae87c5e3f4a7164f9158b35df654ef68da474",
+      "size_bytes": 735444,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "4e2c59df09f0bb7ba4b2a6171428240a207d8b762b4e4e288eebe55c8c72efbd",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.np2kai",
+        "version": "0.86.0-snapshot.1f9d90c",
+        "license": "MIT",
+        "platforms": [
+          "platform.pc-98"
+        ],
+        "entrypoint": "cores/np2kai/targets/ios-aarch64/np2kai.dylib",
+        "binary_sha256": "6833c84a7a34192818ce2a857998277414fb5f33f89c3fb96950552b37a42554",
+        "binary_size_bytes": 1717096,
+        "upstream_url": "https://github.com/libretro/NP2kai",
+        "upstream_project_url": "https://github.com/AZO234/NP2kai",
+        "upstream_commit": "1f9d90c521670ad9dc1df170786f0b854eab8815",
+        "toolchain": "Xcode 27.3 AppleClang 21.0.0 (clang-2100.5.3.3) + iPhoneOS27.3.sdk (-arch arm64 -miphoneos-version-min=18.0 -stdlib=libc++ -dynamiclib -Wl,-install_name,@rpath/np2kai.dylib -Wl,-dead_strip -Wl,-exported_symbols_list,<25 _retro_* symbols>, NP2KAI_VERSION=rev.22 NP2KAI_HASH=1f9d90c SUPPORT_ASYNC_CPU=1), strip -x",
+        "macho_audit": {
+          "format": "Mach-O 64-bit dynamically linked shared library arm64",
+          "lc_build_version": {
+            "platform": 2,
+            "platform_name": "IOS",
+            "minos": "18.0",
+            "sdk": "27.3"
+          },
+          "legacy_lc_version_min_iphoneos": false,
+          "install_name": "@rpath/np2kai.dylib",
+          "rwx_segments": 0,
+          "linked_libraries": [
+            "/usr/lib/libSystem.B.dylib",
+            "/usr/lib/libc++.1.dylib"
+          ],
+          "exported_symbols": 25,
+          "forbidden_undefined_symbols": 0,
+          "option_parity": "46/46"
+        }
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "Mach-O arm64 + LC_BUILD_VERSION platform=2 (IOS) minos=18.0 sdk=27.3 + zero LC_VERSION_MIN_IPHONEOS",
+        "LC_ID_DYLIB=@rpath/np2kai.dylib + zero RWX segments + system libs only (/usr/lib/libSystem.B.dylib, /usr/lib/libc++.1.dylib)",
+        "25 exact _retro_* exports + zero private/JIT/mprotect/dlopen/system/popen/fork/exec/ptrace symbols + 46/46 option parity",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

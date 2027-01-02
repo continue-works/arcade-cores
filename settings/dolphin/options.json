@@ -1,0 +1,875 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "core",
+    "graphics_settings",
+    "graphics_enhancements",
+    "graphics_hacks",
+    "audio",
+    "sysconf_gc",
+    "sysconf",
+    "wiimote",
+    "wiimote_dsu",
+    "interface"
+  ],
+  "options": {
+    "dolphin_language": {
+      "group": "core",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_cpu_core": {
+      "group": "core",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_cpu_clock_rate": {
+      "group": "core",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_emulation_speed": {
+      "group": "core",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dolphin_main_cpu_thread": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_sync_gpu": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_skip_gc_bios": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_disc_based_games_boot_to_wii_menu": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_fast_disc_speed": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_main_load_game_into_memory": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_fastmem": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_fastmem_arena": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_main_mmu": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_main_accurate_cpu_cache": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_cheats_enabled": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_precision_frame_timing": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_rush_presentation": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_early_presentation": {
+      "group": "core",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_scale": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_anti_aliasing": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_aspect_ratio": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_widescreen_hack": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "dolphin_shader_compilation_mode": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_wait_for_shaders": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_renderer": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_texture_cache_accuracy": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dolphin_gpu_texture_decoding": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_pixel_lighting": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_fast_depth_calculation": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_disable_fog": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_crop_overscan": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_mods_enabled": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_vr_mode": {
+      "group": "graphics_settings",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_max_anisotropy": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_force_texture_filtering_mode": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dolphin_force_true_color": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_disable_copy_filter": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_enhance_output_resampling": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_enhance_hdr_output": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_load_custom_textures": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_cache_custom_textures": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_mipmap_detection": {
+      "group": "graphics_enhancements",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_to_texture": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_xfb_to_texture_enable": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_access_enable": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_access_defer_invalidation": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_access_tile_size": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_efb_scaled_copy": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_emulate_format_changes": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_defer_efb_copies": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_efb_to_vram": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_bbox_enabled": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_force_progressive": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_immediate_xfb": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_skip_dupe_frames": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_early_xfb_output": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_vertex_rounding": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_vi_skip": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_override_game_hacks": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_fast_texture_sampling": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_no_mipmapping": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_per_queries_enable": {
+      "group": "graphics_hacks",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_dsp_hle": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "dolphin_dsp_jit": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_call_back_audio_method": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_gc_sp1": {
+      "group": "sysconf_gc",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_enable_gamecube_mic": {
+      "group": "sysconf_gc",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_hotkey_activate_microphone": {
+      "group": "sysconf_gc",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_widescreen": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "dolphin_progressive_scan": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_pal60": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_sensor_bar_position": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dolphin_enable_rumble": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_wiimote_continuous_scanning": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_alt_gc_ports_on_wii": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_bluetooth_passthrough": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_wiispeak_enable": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_wiispeak_muted": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_wii_logi_microphone_enable": {
+      "group": "sysconf",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_wiimote_default_device": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_hotkey_sideways_toggle": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_hotkey_upright_toggle": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_ir_mode": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "dolphin_ir_offset": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_ir_yaw": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_ir_pitch": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_ir_deadzone": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_ir_modifier": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_swing_modifier": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_swing_angle": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_ir_passthrough": {
+      "group": "wiimote",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_dsu_enabled": {
+      "group": "wiimote_dsu",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_dsu_ip_octet1": {
+      "group": "wiimote_dsu",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dolphin_dsu_ip_octet2": {
+      "group": "wiimote_dsu",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "dolphin_dsu_ip_octet3": {
+      "group": "wiimote_dsu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_dsu_ip_octet4": {
+      "group": "wiimote_dsu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_dsu_port": {
+      "group": "wiimote_dsu",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_osd_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_default_mouse_bindings_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_cheats_import": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_libretro_vfs_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_save_load_settings": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_level": {
+      "group": "interface",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "dolphin_log_popups_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_debug_mode_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_boot_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_core_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_video_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_common_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_host_gpu_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_memmap_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_dspinterface_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_dsphle_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_dsplle_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "dolphin_log_dsp_mail_enabled": {
+      "group": "interface",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  }
+}

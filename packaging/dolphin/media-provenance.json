@@ -1,0 +1,13 @@
+{
+  "core": "dolphin",
+  "source_cart_sha256": "237170da1af331b14d4bdc259b3d7e4798eabec493b966d37b0a84f8b43dbedc",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+    "media/icon.png": "54aff83944bd5f2916296d6484bd853ca843dca1f0897f9c027a6ca77c3fd4c2",
+    "media/label.png": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+    "media/provenance.json": "7aa52ec41809f10f5042411467a0ee2c4c6cee0226aa62b3908a278bce7ffdef"
+  }
+}

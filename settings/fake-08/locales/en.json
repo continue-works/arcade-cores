@@ -1,0 +1,62 @@
+{
+  "groups": {
+    "video": {
+      "title": "Video",
+      "description": "Control internal pixel scaling and edge cropping for the 128x128 fantasy console display."
+    }
+  },
+  "options": {
+    "fake08_video_scale": {
+      "title": "Internal Video Scale",
+      "description": "Multiply the 128x128 software framebuffer before handing it to the frontend. Use 2x (256x256) if a shader or display scaling filter expects a higher base resolution; keep 1x for sharpest native pixel output.",
+      "choices": {
+        "1x": "1x (128x128 Native)",
+        "2x": "2x (256x256)"
+      }
+    },
+    "fake08_crop_h_left": {
+      "title": "Left Edge Crop",
+      "description": "Trim pixels from the left edge of the 128x128 frame. Useful for hiding borders on certain carts; keep 0 px for full visibility.",
+      "choices": {
+        "0": "0 px",
+        "4": "4 px",
+        "8": "8 px",
+        "12": "12 px",
+        "16": "16 px"
+      }
+    },
+    "fake08_crop_h_right": {
+      "title": "Right Edge Crop",
+      "description": "Trim pixels from the right edge of the 128x128 frame. Useful for hiding borders on certain carts; keep 0 px for full visibility.",
+      "choices": {
+        "0": "0 px",
+        "4": "4 px",
+        "8": "8 px",
+        "12": "12 px",
+        "16": "16 px"
+      }
+    },
+    "fake08_crop_v_top": {
+      "title": "Top Edge Crop",
+      "description": "Trim pixels from the top edge of the 128x128 frame. Useful for hiding status borders or framing on wide displays; keep 0 px for full visibility.",
+      "choices": {
+        "0": "0 px",
+        "4": "4 px",
+        "8": "8 px",
+        "12": "12 px",
+        "16": "16 px"
+      }
+    },
+    "fake08_crop_v_bottom": {
+      "title": "Bottom Edge Crop",
+      "description": "Trim pixels from the bottom edge of the 128x128 frame. Useful for hiding status borders or framing on wide displays; keep 0 px for full visibility.",
+      "choices": {
+        "0": "0 px",
+        "4": "4 px",
+        "8": "8 px",
+        "12": "12 px",
+        "16": "16 px"
+      }
+    }
+  }
+}

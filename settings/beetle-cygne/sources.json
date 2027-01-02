@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "v0.9.35.1 77d2650",
+  "binarySha256": "1e7200cd3e4338661abf894fd358a00235c468fd9c05cf3d8a02282fd6cee8f3",
+  "referenceCommit": "77d26500ac23f7d30ecfd4014a9ce2bdcbe67963",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/mednafen_wswan_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/beetle-wswan-libretro/blob/77d26500ac23f7d30ecfd4014a9ce2bdcbe67963/libretro_core_options.h",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mednafen_wswan_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对包含全部 16 个相同选项键。分组、控件提示与 en / zh-CN / zh-TW / ja 玩家向说明均由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

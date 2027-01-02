@@ -1,0 +1,55 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "jtothebell/fake-08",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:814991a2571ad3970e386cef48f3b148aa1c27b9",
+    "sha": "814991a2571ad3970e386cef48f3b148aa1c27b9",
+    "version": "0.0.2",
+    "cart_version": "0.0.2-continue.1"
+  },
+  "name": "FAKE-08",
+  "author": "jtothebell",
+  "license": "MIT",
+  "license_marker": "Permission is hereby granted, free of charge",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.pico-8"
+  ],
+  "license_files": [
+    "LICENSE.MD"
+  ],
+  "abi_name": "fake-08",
+  "supply_policy": "source",
+  "allow_prebuilt_snapshots": false,
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#D95B82",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "core_files",
+    "screens": "single",
+    "renderer": "software",
+    "cheats": false,
+    "disc_swap": false
+  },
+  "capability_sources": [
+    "platforms",
+    "https://github.com/jtothebell/fake-08/tree/814991a2571ad3970e386cef48f3b148aa1c27b9",
+    "https://raw.githubusercontent.com/jtothebell/fake-08/814991a2571ad3970e386cef48f3b148aa1c27b9/platform/libretro/libretro.cpp"
+  ]
+}

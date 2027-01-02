@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "dolphin",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/dolphin",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "8e0f8ccd87f520ec112ab9fd1af39bdcbba064f52e38b4dca7845d64d2d451d4",
+  "icon_sha256": "54aff83944bd5f2916296d6484bd853ca843dca1f0897f9c027a6ca77c3fd4c2",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

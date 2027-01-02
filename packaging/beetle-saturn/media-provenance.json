@@ -1,0 +1,13 @@
+{
+  "core": "beetle-saturn",
+  "source_cart_sha256": "49dc62da8646cb0be4de0b78f62ba37e30c481805545c26943003eedf75b909e",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "65b075db803e3e247b4e7c17daaf2694f2668a2a82787e4c3eb3006f8765e1dc",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "65b075db803e3e247b4e7c17daaf2694f2668a2a82787e4c3eb3006f8765e1dc",
+    "media/icon.png": "cfcec02b39510b6278d6a27a88b1a43cf5c96412d7fbb6a28179e42631d0f6de",
+    "media/label.png": "65b075db803e3e247b4e7c17daaf2694f2668a2a82787e4c3eb3006f8765e1dc",
+    "media/provenance.json": "b13e325f649991951b54733b7a10d233c881f87563de262c3f3b038550dcbeb2"
+  }
+}

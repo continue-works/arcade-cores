@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.mame"
+version = "0.289.0-prebuilt.1"
+author = "MAMEdev, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "arcade", "cps1", "cps2", "cps3", "neogeo"]
+targets = { include = ["platform.arcade", "platform.cps1", "platform.cps2", "platform.cps3", "platform.igs-pgm", "platform.neo-geo"] }
+description = "现代 GPLv2+ 许可的 MAME 多机种街机模拟核心，支持海量经典街机基板、CPS1/2/3、IGS PGM、Neo Geo 与竖屏旋转。"
+
+[name]
+en = "MAME"
+"zh-CN" = "MAME"
+"zh-TW" = "MAME"
+ja = "MAME"
+
+[summary]
+en = "Modern GPLv2+ MAME multi-arcade emulator core supporting classic arcade boards, CPS1/2/3, IGS PGM, Neo Geo, TATE rotation, and lightguns."
+"zh-CN" = "现代 GPLv2+ MAME 街机模拟核心，支持经典街机、CPS1/2/3、IGS PGM、Neo Geo、竖屏旋转与光枪。"
+"zh-TW" = "現代 GPLv2+ MAME 街機模擬核心，支援經典街機、CPS1/2/3、IGS PGM、Neo Geo、直屏旋轉與光槍。"
+ja = "GPLv2+ 準拠の最新 MAME アーケードコア。各種基板、CPS1/2/3、IGS PGM、ネオジオ、縦画面回転やライトガンに対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#2D82C9"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://docs.libretro.com/library/mame/"
+source = "https://github.com/libretro/mame"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

@@ -1,0 +1,209 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [],
+  "settings": [
+    {
+      "id": "fake08_video_scale",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Video Scale"
+      },
+      "description": {
+        "en": "Set internal video scale factor."
+      },
+      "default": "1x",
+      "choices": [
+        {
+          "value": "1x",
+          "label": {
+            "en": "1x"
+          }
+        },
+        {
+          "value": "2x",
+          "label": {
+            "en": "2x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fake08_crop_h_left",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Crop Horizontal Left"
+      },
+      "description": {
+        "en": "Removes pixels from left side of the screen."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fake08_crop_h_right",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Crop Horizontal Right "
+      },
+      "description": {
+        "en": "Removes pixels from right side of the screen."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fake08_crop_v_top",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Crop Vertical Top"
+      },
+      "description": {
+        "en": "Removes pixels from the top of the screen."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fake08_crop_v_bottom",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Crop Vertical Bottom"
+      },
+      "description": {
+        "en": "Removes pixels from the bottom of the screen."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        }
+      ]
+    }
+  ]
+}

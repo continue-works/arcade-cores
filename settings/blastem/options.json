@@ -1,0 +1,143 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "video",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "blastem_system_type": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "blastem_model": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "blastem_sms_model": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "blastem_region": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "blastem_force_region": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "blastem_ram_init": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "blastem_m68k_divider": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "blastem_megawifi": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "on",
+        "offValue": "off"
+      }
+    },
+    "blastem_scd_system_bram": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "blastem_scd_cart_bram": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "blastem_scd_cart_size": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "blastem_overscan_top": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "blastem_overscan_bottom": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "blastem_overscan_left": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "blastem_overscan_right": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "blastem_fm_dac": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "blastem_lowpass_cutoff": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "blastem_io_1": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "blastem_io_2": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    }
+  },
+  "excludedOptions": {
+    "blastem_gain": "上游 libblastem.c 将默认值 0.0 前置到已含 0.0 的 GAIN_VALUES_TAIL 列表，导致候选值重复；暂不暴露，不私自篡改候选列表。",
+    "blastem_fm_gain": "上游 libblastem.c 将默认值 0.0 前置到已含 0.0 的 GAIN_VALUES_TAIL 列表，导致候选值重复；暂不暴露，不私自篡改候选列表。",
+    "blastem_psg_gain": "上游 libblastem.c 将默认值 0.0 前置到已含 0.0 的 GAIN_VALUES_TAIL 列表，导致候选值重复；暂不暴露，不私自篡改候选列表。",
+    "blastem_rf5c164_gain": "上游 libblastem.c 将默认值 -6.0 前置到已含 -6.0 的 GAIN_VALUES_TAIL 列表，导致候选值重复；暂不暴露，不私自篡改候选列表。",
+    "blastem_cdda_gain": "上游 libblastem.c 将默认值 -9.5 前置到已含 -9.5 的 GAIN_VALUES_TAIL 列表，导致候选值重复；暂不暴露，不私自篡改候选列表。"
+  }
+}

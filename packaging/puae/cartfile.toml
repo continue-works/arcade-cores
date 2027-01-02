@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.puae"
+version = "5.3.1-prebuilt.1"
+author = "UAE & Libretro PUAE Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "amiga", "amiga-cd32", "commodore"]
+targets = { include = ["platform.amiga", "platform.amiga-cd32"] }
+description = "面向 Commodore Amiga 系列电脑与 Amiga CD32 主机的模拟核心，覆盖 A500/A600/A1200/A4000/CDTV/CD32 机型预设、WHDLoad 自动引导与多软驱支持。"
+
+[name]
+en = "PUAE"
+"zh-CN" = "PUAE"
+"zh-TW" = "PUAE"
+ja = "PUAE"
+
+[summary]
+en = "Feature-complete Commodore Amiga and Amiga CD32 emulator core supporting floppies, WHDLoad, CD images, and configurable hardware options."
+"zh-CN" = "功能完备的 Commodore Amiga 与 Amiga CD32 模拟核心，支持软盘镜像、WHDLoad、光盘镜像与完整硬件配置。"
+"zh-TW" = "功能完備的 Commodore Amiga 與 Amiga CD32 模擬核心，支援軟碟映像檔、WHDLoad、光碟映像檔與完整硬體設定。"
+ja = "フロッピー・WHDLoad・CD イメージや各種ハードウェア設定に対応した Commodore Amiga / Amiga CD32 エミュレーターコア。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#B5524C"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://github.com/libretro/libretro-uae"
+source = "https://github.com/libretro/libretro-uae"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "0.289 (cc989eb6)",
+  "binarySha256": "5287d9c11dcec82247bf035bb4f739fa847ee5f898c3733695e9028f3caa26c4",
+  "referenceCommit": "cc989eb6a2682f4f49ed968cfe24176714c933bf",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/mame_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/mame/blob/cc989eb6a2682f4f49ed968cfe24176714c933bf/src/osd/modules/lib/osdlib_unix.cpp",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mame_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对包含全部 28 个相同选项键。分组、控件提示与 en / zh-CN / zh-TW / ja 玩家向说明均由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "148.0.0-continue.1",
+  "binarySha256": "9964a243438b4b25fc043da13aa8170e91b3891ff182cb78223773fc47deb092",
+  "referenceCommit": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+  "sources": {
+    "upstream": "https://github.com/ares-emulator/ares/tree/6925524f48444ff7bb637d6c4ce92a09e349de05",
+    "adapter": "external/cores/adapters/ares/ares_libretro.cpp",
+    "sameboyBootRoms": "https://github.com/LIJI32/SameBoy/releases/tag/v1.0.5"
+  },
+  "editorialPolicy": "原始选项声明通过 retro_set_environment 从 Continue 源码编译的 macOS arm64 ares_libretro.dylib 直接提取；Android arm64-v8a ares_libretro_android.so 与 macOS 使用同一份 ares_libretro.cpp 源码与相同 3 组 5 项选项定义。分组、控件提示与 en / zh-CN / zh-TW / ja 四语玩家说明均由 Continue 整理并完成核对。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.beetle-vb"
+version = "1.31.0-prebuilt.1"
+author = "Mednafen Team, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "virtual-boy", "handheld", "nintendo"]
+targets = { include = ["platform.virtual-boy"] }
+description = "基于 Mednafen 的 Virtual Boy 模拟核心，支持多套护眼单色配色、红蓝与分屏 3D 立体输出及右摇杆双十字键映射。"
+
+[name]
+en = "Beetle VB"
+"zh-CN" = "Beetle VB"
+"zh-TW" = "Beetle VB"
+ja = "Beetle VB"
+
+[summary]
+en = "Mednafen-based Virtual Boy emulator core with custom monochrome palettes, anaglyph/side-by-side 3D modes, and right-stick D-pad mapping."
+"zh-CN" = "基于 Mednafen 的 Virtual Boy 模拟核心，支持单色配色切换、立体 3D 输出与右摇杆映射。"
+"zh-TW" = "基於 Mednafen 的 Virtual Boy 模擬核心，支援單色配色切換、立體 3D 輸出與右搖桿映射。"
+ja = "Mednafen ベースのバーチャルボーイ向けコア。単色パレット切替・アナグリフ／左右並列 3D・右スティック割当に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#C93842"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://docs.libretro.com/library/beetle_vb/"
+source = "https://github.com/libretro/beetle-vb-libretro"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

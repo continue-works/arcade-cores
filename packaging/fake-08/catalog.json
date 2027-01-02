@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "FAKE-08",
+    "zh-CN": "FAKE-08",
+    "zh-TW": "FAKE-08",
+    "ja": "FAKE-08"
+  },
+  "summary": {
+    "en": "Open-source PICO-8 fantasy console emulator core for .p8 and .p8.png cartridges with scaling and crop options.",
+    "zh-CN": "开源 PICO-8 虚拟主机模拟核心，直接游玩 .p8 与 .p8.png 卡带，支持倍率与边缘裁切设置。",
+    "zh-TW": "開源 PICO-8 虛擬主機模擬核心，直接遊玩 .p8 與 .p8.png 卡匣，支援倍率與邊緣裁切設定。",
+    "ja": "オープンソースの PICO-8 ファンタジーコンソール向けコア。.p8 / .p8.png カートリッジと映像スケール・クロップ設定に対応。"
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "pico-8",
+    "fantasy-console",
+    "homebrew"
+  ],
+  "description": "开源轻量 PICO-8 虚拟主机模拟核心，直接运行 .p8 与 .p8.png 卡带，无需原机固件，并支持内部画面倍率与四边裁切设置。",
+  "publisher": "Continue"
+}

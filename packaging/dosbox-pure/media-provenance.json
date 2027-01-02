@@ -1,0 +1,13 @@
+{
+  "core": "dosbox-pure",
+  "source_cart_sha256": "a2ca95876b7e6fe24cc4939f7607f2335c7fc17be67fed757d1c35128d865ba2",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+    "media/icon.png": "00b694b926688087527259ec9c93f693332a3ecd11c1e539a7d432ec27590d60",
+    "media/label.png": "1954e15fe09cbe7dec5f7ea8075ae3823971f9d205100ece2a26bbc5f010fe69",
+    "media/provenance.json": "b523cd9b31a807a0b9592d9b7e406e29cb64145c38e8b6d565c50993763df0a9"
+  }
+}

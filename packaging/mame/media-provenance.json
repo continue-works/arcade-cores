@@ -1,0 +1,13 @@
+{
+  "core": "mame",
+  "source_cart_sha256": "1720803ed434ab7762b29df5a71facac44f730ede8b576b82df5febecfbd2c3b",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+    "media/icon.png": "8ba499ad0da36427c5ad6e55b422bf6ebf3a168bb3e7cbecdbdd3c01c6a7a56b",
+    "media/label.png": "f4b1ffa5630ecbc56126e4882d8ab70ec0bbe4822e03279ee184e3917453c23a",
+    "media/provenance.json": "684e8bba459135c3985a9fec6b3f976576eece30d3f65f5b7c6372aeace35758"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "ares",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/ares",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "244bff142123631bdf93beaba1d2c3e049af013276391f7f2bebb12b14480b40",
+  "icon_sha256": "38894b9ac9bd6aac31a49a9d895c37ed9c0526f407067915e3fccd965e0dc4fb",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

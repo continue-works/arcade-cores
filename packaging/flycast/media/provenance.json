@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "flycast",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/flycast",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "d00cb9cf5084059d63ae422115bc1d2b1aa02f46b8bbc976e4e7404043f7665f",
+  "icon_sha256": "b0578a949a5c7316c08dc7c0d6c38a76140732c478db42cd7719e4376716a83a",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

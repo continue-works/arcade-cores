@@ -1,0 +1,13 @@
+{
+  "core": "beetle-neopop",
+  "source_cart_sha256": "c1fe1d02605dfc8f92792166c8dcb2b07532e5284842b08b81e2841c6323fd55",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "763458bd0e54f83d92a75980dbd9d63d236199478a22aec3b6f4c39499870936",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "763458bd0e54f83d92a75980dbd9d63d236199478a22aec3b6f4c39499870936",
+    "media/icon.png": "6b917a3f23e7d86ce338c8437743218910fbb7bb26f5841d4cc77653ad8d378a",
+    "media/label.png": "763458bd0e54f83d92a75980dbd9d63d236199478a22aec3b6f4c39499870936",
+    "media/provenance.json": "07de1cad9d433bd002b513eac2834cff4acbeba8452e81471af75d7f687f1abb"
+  }
+}

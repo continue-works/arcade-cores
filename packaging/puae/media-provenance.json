@@ -1,0 +1,13 @@
+{
+  "core": "puae",
+  "source_cart_sha256": "01d21653835a0ff60f2e5121d7f275aaf606af08cf728b7dbcd817f0e5d129cb",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+    "media/icon.png": "8b540b8737d9f484e5bce614f4593bf2f6748386090f5d38d76766d890570e23",
+    "media/label.png": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+    "media/provenance.json": "563df785d7d8192b6a8f7f333575ad3c652bc3befe6bef259c23d5fad88cd13f"
+  }
+}

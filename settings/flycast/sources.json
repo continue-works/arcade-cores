@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "fca27f0",
+  "binarySha256": "1ab79ca15bdd93f5810cc9b0b7d578c78e63d2cd608b3775d54dc59c0d4a2cd5",
+  "referenceCommit": "fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/flycast_libretro.dylib.zip",
+    "reference": "https://github.com/flyinghead/flycast/blob/fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc/shell/libretro/libretro_core_options.h",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/flycast_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对包含全部 89 个相同选项键。分组、控件提示与 en / zh-CN / zh-TW / ja 玩家向说明均由 Continue 整理，并按上游 shell/libretro/libretro.cpp 逻辑显式排除了 2 个仅用于旧式 RetroArch 菜单可见性的开关（reicast_show_lightgun_settings、reicast_show_vmu_screen_settings）。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

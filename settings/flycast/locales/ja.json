@@ -1,0 +1,1169 @@
+{
+  "groups": {
+    "system": {
+      "title": "システム・アーケード",
+      "description": "Dreamcast のリージョン・言語・オーディオ DSP、NAOMI / Atomiswave 筐体設定、ネットワーク機能を設定します。"
+    },
+    "video": {
+      "title": "映像",
+      "description": "内部解像度、出力ケーブル、透過ソート、テクスチャフィルタ、PowerVR2 互換機能を設定します。"
+    },
+    "performance": {
+      "title": "パフォーマンス",
+      "description": "マルチスレッド描画、フレームペーシング、フレームスキップを調整して動作を最適化します。"
+    },
+    "hacks": {
+      "title": "拡張・ハック",
+      "description": "ワイドスクリーン化、GD-ROM 高速読込、SH4 クロック変更、32 MB RAM 改造、カスタムテクスチャを設定します。"
+    },
+    "input": {
+      "title": "入力・光線銃",
+      "description": "スティック／トリガーのデッドゾーン、デジタルトリガー、筐体出力、光線銃クロスヘアを設定します。"
+    },
+    "expansions": {
+      "title": "コントローラー拡張スロット",
+      "description": "各コントローラーポートの 2 つのスロットに装着する周辺機器（VMU・ぷるぷるぱっく等）を選びます。"
+    },
+    "vmu": {
+      "title": "ビジュアルメモリ（VMU）",
+      "description": "ゲーム別の VMU セーブ分離、ビープ音、VMU 1〜4 の画面オーバーレイ表示を設定します。"
+    }
+  },
+  "options": {
+    "reicast_region": {
+      "title": "本体リージョン",
+      "description": "Dreamcast BIOS およびゲームへ伝える本体リージョンです。リージョン制限のあるタイトルで起動できない場合に切り替えてください。",
+      "choices": {
+        "Japan": "日本",
+        "USA": "北米",
+        "Europe": "欧州",
+        "Default": "デフォルト"
+      }
+    },
+    "reicast_language": {
+      "title": "システム言語",
+      "description": "Dreamcast BIOS や多言語対応タイトルで使用される言語を選びます。",
+      "choices": {
+        "Japanese": "日本語",
+        "English": "英語",
+        "German": "ドイツ語",
+        "French": "フランス語",
+        "Spanish": "スペイン語",
+        "Italian": "イタリア語",
+        "Default": "デフォルト"
+      }
+    },
+    "reicast_hle_bios": {
+      "title": "HLE BIOS を強制使用（要再起動）",
+      "description": "dc/dc_boot.bin が存在していても内蔵 HLE BIOS を強制使用します。互換性は実機 BIOS の方が高くなります。再起動が必要です。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_enable_dsp": {
+      "title": "オーディオ DSP エミュレーション",
+      "description": "Dreamcast の AICA オーディオ DSP を再現し、リバーブや効果音を正確に鳴らします。低スペック端末で軽量化したい場合のみオフにしてください。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_allow_service_buttons": {
+      "title": "アーケードサービスボタンを許可",
+      "description": "NAOMI / Atomiswave タイトルで SERVICE / TEST ボタンを有効にし、筐体のテストメニューへ入れるようにします。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_force_freeplay": {
+      "title": "NAOMI ゲームをフリープレイ化",
+      "description": "対応する NAOMI アーケードタイトルのコイン設定を自動的にフリープレイへ変更します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_coin_limit": {
+      "title": "アーケードコイン投入上限",
+      "description": "NAOMI / Atomiswave ゲームで投入できるコイン数の上限を設定します。「無制限」で制限なしになります。",
+      "choices": {
+        "0": "無制限",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20"
+      }
+    },
+    "reicast_emulate_bba": {
+      "title": "ブロードバンドアダプタ模擬（要再起動）",
+      "description": "モデムの代わりに Dreamcast イーサネット BBA をエミュレートします。BBA 対応タイトル向け。再起動が必要です。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_upnp": {
+      "title": "UPnP ポート開放",
+      "description": "Dreamcast オンライン対戦向けにルーターのポート転送を UPnP で自動設定します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_dcnet": {
+      "title": "DCNet クラウドサービスを使用",
+      "description": "Dreamcast の仮想ネットワーク通信をコミュニティ運営の DCNet サービスへ接続します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_internal_resolution": {
+      "title": "内部解像度",
+      "description": "3D レンダリングの内部解像度を設定します。倍率を上げると鮮明になりますが GPU 負荷が増えます。640x480 が実機標準です。",
+      "choices": {
+        "320x240": "320x240（ハーフ）",
+        "640x480": "640x480（ネイティブ）",
+        "800x600": "800x600（x1.25）",
+        "960x720": "960x720（x1.5）",
+        "1024x768": "1024x768（x1.6）",
+        "1280x960": "1280x960（x2）",
+        "1440x1080": "1440x1080（x2.25）",
+        "1600x1200": "1600x1200（x2.5）",
+        "1920x1440": "1920x1440（x3）",
+        "2560x1920": "2560x1920（x4）",
+        "2880x2160": "2880x2160（x4.5）",
+        "3200x2400": "3200x2400（x5）",
+        "3840x2880": "3840x2880（x6）",
+        "4480x3360": "4480x3360（x7）",
+        "5120x3840": "5120x3840（x8）",
+        "5760x4320": "5760x4320（x9）",
+        "6400x4800": "6400x4800（x10）",
+        "7040x5280": "7040x5280（x11）",
+        "7680x5760": "7680x5760（x12）",
+        "8320x6240": "8320x6240（x13）",
+        "8960x6720": "8960x6720（x14）",
+        "9600x7200": "9600x7200（x15）",
+        "10240x7680": "10240x7680（x16）",
+        "10880x8160": "10880x8160（x17）",
+        "11520x8640": "11520x8640（x18）",
+        "12160x9120": "12160x9120（x19）",
+        "12800x9600": "12800x9600（x20）"
+      }
+    },
+    "reicast_cable_type": {
+      "title": "出力ケーブル種別",
+      "description": "ゲームに伝える映像出力ケーブルです。VGA は対応タイトルで 480p 表示が可能ですが、非対応ゲームは「TV（コンポジット）」が最も高互換です。",
+      "choices": {
+        "VGA": "VGA（480p）",
+        "TV (RGB)": "TV（RGB）",
+        "TV (Composite)": "TV（コンポジット）"
+      }
+    },
+    "reicast_broadcast": {
+      "title": "放送方式",
+      "description": "TV 出力時のテレビ方式を選びます。60 Hz タイトルは NTSC、欧州 50 Hz タイトルは PAL が基準です。",
+      "choices": {
+        "NTSC": "NTSC",
+        "PAL": "PAL（欧州・世界）",
+        "PAL_N": "PAL-N（アルゼンチン等）",
+        "PAL_M": "PAL-M（ブラジル）",
+        "Default": "デフォルト"
+      }
+    },
+    "reicast_screen_rotation": {
+      "title": "画面の向き",
+      "description": "縦画面シューティングなど向けに画面を 90 度回転（縦画面表示）します。",
+      "choices": {
+        "horizontal": "横画面",
+        "vertical": "縦画面"
+      }
+    },
+    "reicast_alpha_sorting": {
+      "title": "透過ポリゴンソート",
+      "description": "半透明ポリゴンの描画順を制御します。「ピクセル単位（OIT）」は透過崩れを正確に解消しますが、高い GPU 性能を要します。",
+      "choices": {
+        "per-strip (fast, least accurate)": "ストリップ単位（最速・低精度）",
+        "per-triangle (normal)": "トライアングル単位（標準）",
+        "per-pixel (accurate)": "ピクセル単位 / OIT（高精度・高負荷）"
+      }
+    },
+    "reicast_oit_abuffer_size": {
+      "title": "OIT 累積ピクセルバッファ容量",
+      "description": "ピクセル単位透過（OIT）に確保する VRAM 容量です。高解像度で透過部分が欠ける場合に増やしてください。",
+      "choices": {
+        "512MB": "512MB",
+        "1GB": "1GB",
+        "2GB": "2GB",
+        "4GB": "4GB"
+      }
+    },
+    "reicast_oit_layers": {
+      "title": "OIT 最大透過レイヤー数",
+      "description": "ピクセル単位透過時に 1 ピクセルへ重ねられる最大透過層数です。煙や草木が多い場面で欠ける場合に増やします。",
+      "choices": {
+        "8": "8",
+        "16": "16",
+        "32": "32",
+        "64": "64",
+        "96": "96",
+        "128": "128"
+      }
+    },
+    "reicast_anisotropic_filtering": {
+      "title": "異方性フィルタリング（要再起動）",
+      "description": "斜めから見た地面や壁のテクスチャを鮮明にします。倍率を上げると鮮やかになり、再起動後に反映されます。",
+      "choices": {
+        "off": "オフ",
+        "2": "2x",
+        "4": "4x",
+        "8": "8x",
+        "16": "16x"
+      }
+    },
+    "reicast_texture_filtering": {
+      "title": "テクスチャフィルタリング（要再起動）",
+      "description": "ゲーム指定のテクスチャ補間を上書きします。通常は「デフォルト」推奨で、変更は再起動後に反映されます。",
+      "choices": {
+        "0": "デフォルト",
+        "1": "ニアレスト強制",
+        "2": "リニア強制"
+      }
+    },
+    "reicast_mipmapping": {
+      "title": "ミップマップ",
+      "description": "遠方のテクスチャに縮小版を使用してチラつきを抑え、描画効率を高めます。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_fog": {
+      "title": "フォグ効果",
+      "description": "PowerVR2 のハードウェアフォグを描画します。本来の雰囲気を保つためオンを推奨します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_volume_modifier_enable": {
+      "title": "ボリュームモディファイア（影表現）",
+      "description": "影やスポットライト描画に使われる PowerVR2 機能を再現します。負荷はほぼないため通常はオンを推奨します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_pvr2_filtering": {
+      "title": "PowerVR2 ポストプロセスフィルタ",
+      "description": "PowerVR2 GPU とアナログ出力特有の質感に近づける後処理フィルタを適用します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_fix_upscale_bleeding_edge": {
+      "title": "高解像度化時のテクスチャ滲み補正",
+      "description": "アップスケール時のテクスチャ境界の滲みを抑えます。2D 格闘ゲーム（MVC2・CVS 等）でドットが歪む場合はオフにしてください。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_scale_vertex_position": {
+      "title": "頂点位置スケーリング補正",
+      "description": "一部の AMD / Mali GPU で発生する深度異常やテクスチャ崩れを軽減します。問題がなければオフのままで構いません。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_emulate_framebuffer": {
+      "title": "完全フレームバッファエミュレーション",
+      "description": "VRAM フレームバッファの直接読み書きを完全再現します。オン時は 640x480 固定となり大幅に重くなるため、必要なゲームのみ有効にしてください。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_enable_rttb": {
+      "title": "RTT（レンダーターゲット）VRAM 書き戻し",
+      "description": "GPU のレンダー結果を仮想 VRAM へ書き戻します。動的テクスチャを参照するタイトル向けで、高解像度化は無効になり負荷が増えます。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_delay_frame_swapping": {
+      "title": "フレームスワップ遅延",
+      "description": "描画完了を待ってから画面を更新し、ちらつきやムービーの乱れを防ぎます。処理が重い環境ではオフにしてください。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_detect_vsync_swap_interval": {
+      "title": "内部フレームレート変化の検出",
+      "description": "30 fps / 20 fps 固定タイトルのフレームレート変化をホストへ通知し、滑らかな表示を助けます。可変フレームレート作品や自動スキップ併用時はオフ推奨です。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_threaded_rendering": {
+      "title": "マルチスレッドレンダリング",
+      "description": "CPU 処理と GPU 描画を別スレッドで並列実行します。全プラットフォームでオンを強く推奨します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_vblank_pacing": {
+      "title": "VBlank フレームペーシング",
+      "description": "描画のないロード画面でもホスト 1 フレームにつき正確に 1 VBlank だけ進めます。フレームレート同期環境で音飛びや 30 fps 倍速が起きる場合に有効化します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_auto_skip_frame": {
+      "title": "自動フレームスキップ",
+      "description": "処理落ち時に自動で描画フレームを間引いて速度を維持します。「マルチスレッドレンダリング」有効時のみ動作します。",
+      "choices": {
+        "disabled": "オフ",
+        "some": "標準",
+        "more": "最大"
+      }
+    },
+    "reicast_frame_skipping": {
+      "title": "固定フレームスキップ",
+      "description": "表示フレームごとに指定数の描画を常にスキップします。極端に性能が限られる端末以外ではオフを推奨します。",
+      "choices": {
+        "disabled": "オフ",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      }
+    },
+    "reicast_widescreen_cheats": {
+      "title": "ワイドスクリーンチート（要再起動）",
+      "description": "対応タイトルに内蔵ワイドスクリーンパッチを適用し、自然な 16:9 表示にします。再起動が必要です。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_widescreen_hack": {
+      "title": "ワイドスクリーンハック",
+      "description": "本来の 4:3 範囲外まで 3D ジオメトリを描画します。専用パッチがない作品でも広視野になりますが、端で描画欠けが出る場合があります。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_gdrom_fast_loading": {
+      "title": "GD-ROM 高速読み込み",
+      "description": "ディスク読み込み速度を引き上げてロード時間を短縮します。一部タイトルではタイミング不整合の原因になる場合があります。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_dc_32mb_mod": {
+      "title": "Dreamcast 32 MB RAM 改造",
+      "description": "メインメモリを 16 MB から 32 MB へ拡張します。対応する自作ソフト・改造版専用で、通常の市販ソフトでは不具合の原因になります。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_sh4clock": {
+      "title": "SH4 CPU クロック周波数",
+      "description": "SH4 メイン CPU の動作周波数（標準 200 MHz）を変更します。オーバークロックで処理落ち軽減が見込めますが、互換性に影響する場合があります。",
+      "choices": {
+        "100": "100 MHz",
+        "110": "110 MHz",
+        "120": "120 MHz",
+        "130": "130 MHz",
+        "140": "140 MHz",
+        "150": "150 MHz",
+        "160": "160 MHz",
+        "170": "170 MHz",
+        "180": "180 MHz",
+        "190": "190 MHz",
+        "200": "200 MHz（標準）",
+        "210": "210 MHz",
+        "220": "220 MHz",
+        "230": "230 MHz",
+        "240": "240 MHz",
+        "250": "250 MHz",
+        "260": "260 MHz",
+        "270": "270 MHz",
+        "280": "280 MHz",
+        "290": "290 MHz",
+        "300": "300 MHz",
+        "310": "310 MHz",
+        "320": "320 MHz",
+        "330": "330 MHz",
+        "340": "340 MHz",
+        "350": "350 MHz",
+        "360": "360 MHz",
+        "370": "370 MHz",
+        "380": "380 MHz",
+        "390": "390 MHz",
+        "400": "400 MHz",
+        "410": "410 MHz",
+        "420": "420 MHz",
+        "430": "430 MHz",
+        "440": "440 MHz",
+        "450": "450 MHz",
+        "460": "460 MHz",
+        "470": "470 MHz",
+        "480": "480 MHz",
+        "490": "490 MHz",
+        "500": "500 MHz"
+      }
+    },
+    "reicast_custom_textures": {
+      "title": "カスタムテクスチャを読み込む",
+      "description": "システムディレクトリ内の dc/textures/<game-id>/ に配置した高解像度差し替えテクスチャを読み込みます。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_preload_custom_textures": {
+      "title": "カスタムテクスチャを事前読み込み",
+      "description": "起動時にカスタムテクスチャをメインメモリまたは VRAM へ一括読み込みし、プレイ中の引っかかりを抑えます。メモリ消費が増えます。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "システムメモリ",
+        "video_memory": "ビデオメモリ（VRAM）"
+      }
+    },
+    "reicast_dump_textures": {
+      "title": "テクスチャを書き出す",
+      "description": "ゲーム内で使われたテクスチャを PNG として dc/texdump/<game-id>/ へ保存します。テクスチャパック制作時以外はオフにしてください。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_dump_unique_textures": {
+      "title": "動画・アニメーションテクスチャを書き出さない",
+      "description": "テクスチャ書き出し有効時、YUV 動画フレームや頻繁に更新されるテクスチャを除外します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_dump_replaced_textures": {
+      "title": "差し替え済みテクスチャも書き出す",
+      "description": "カスタムテクスチャと書き出しを併用する際、差し替え済みの元テクスチャも書き出します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_analog_stick_deadzone": {
+      "title": "アナログスティックのデッドゾーン",
+      "description": "Dreamcast コントローラーのスティック中心部の遊びを設定します。ドリフト時は上げ、繊細な操作では下げます。",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "reicast_trigger_deadzone": {
+      "title": "トリガーのデッドゾーン",
+      "description": "L/R アナログトリガーが反応し始める押し込み量を設定します。誤反応がある場合に上げてください。",
+      "choices": {
+        "0%": "0%",
+        "5%": "5%",
+        "10%": "10%",
+        "15%": "15%",
+        "20%": "20%",
+        "25%": "25%",
+        "30%": "30%"
+      }
+    },
+    "reicast_digital_triggers": {
+      "title": "デジタルトリガー",
+      "description": "L/R トリガーをアナログ入力ではなくオン／オフのデジタルボタンとして扱います。格闘・アーケード作品に便利です。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_network_output": {
+      "title": "アーケードデジタル出力を配信",
+      "description": "筐体のランプやフォースフィードバック状態をローカル TCP 8000 番へ配信します（MAME -output network 互換）。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_lightgun_crosshair_size_scaling": {
+      "title": "光線銃クロスヘア拡大率",
+      "description": "1〜4P 共通で画面上の光線銃照準サイズを拡大・縮小します。",
+      "choices": {
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%",
+        "110%": "110%",
+        "120%": "120%",
+        "130%": "130%",
+        "140%": "140%",
+        "150%": "150%",
+        "160%": "160%",
+        "170%": "170%",
+        "180%": "180%",
+        "190%": "190%",
+        "200%": "200%",
+        "210%": "210%",
+        "220%": "220%",
+        "230%": "230%",
+        "240%": "240%",
+        "250%": "250%",
+        "260%": "260%",
+        "270%": "270%",
+        "280%": "280%",
+        "290%": "290%",
+        "300%": "300%"
+      }
+    },
+    "reicast_lightgun1_crosshair": {
+      "title": "光線銃 1 クロスヘア表示",
+      "description": "プレイヤー 1 用光線銃の照準カラーを選ぶか、非表示にします。",
+      "choices": {
+        "disabled": "オフ",
+        "White": "白",
+        "Red": "赤",
+        "Green": "緑",
+        "Blue": "青"
+      }
+    },
+    "reicast_lightgun2_crosshair": {
+      "title": "光線銃 2 クロスヘア表示",
+      "description": "プレイヤー 2 用光線銃の照準カラーを選ぶか、非表示にします。",
+      "choices": {
+        "disabled": "オフ",
+        "White": "白",
+        "Red": "赤",
+        "Green": "緑",
+        "Blue": "青"
+      }
+    },
+    "reicast_lightgun3_crosshair": {
+      "title": "光線銃 3 クロスヘア表示",
+      "description": "プレイヤー 3 用光線銃の照準カラーを選ぶか、非表示にします。",
+      "choices": {
+        "disabled": "オフ",
+        "White": "白",
+        "Red": "赤",
+        "Green": "緑",
+        "Blue": "青"
+      }
+    },
+    "reicast_lightgun4_crosshair": {
+      "title": "光線銃 4 クロスヘア表示",
+      "description": "プレイヤー 4 用光線銃の照準カラーを選ぶか、非表示にします。",
+      "choices": {
+        "disabled": "オフ",
+        "White": "白",
+        "Red": "赤",
+        "Green": "緑",
+        "Blue": "青"
+      }
+    },
+    "reicast_device_port1_slot1": {
+      "title": "ポート A スロット 1 周辺機器",
+      "description": "コントローラーポート A のスロット 1 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "DreamPotato": "DreamPotato",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port1_slot2": {
+      "title": "ポート A スロット 2 周辺機器",
+      "description": "コントローラーポート A のスロット 2 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port2_slot1": {
+      "title": "ポート B スロット 1 周辺機器",
+      "description": "コントローラーポート B のスロット 1 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "DreamPotato": "DreamPotato",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port2_slot2": {
+      "title": "ポート B スロット 2 周辺機器",
+      "description": "コントローラーポート B のスロット 2 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port3_slot1": {
+      "title": "ポート C スロット 1 周辺機器",
+      "description": "コントローラーポート C のスロット 1 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "DreamPotato": "DreamPotato",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port3_slot2": {
+      "title": "ポート C スロット 2 周辺機器",
+      "description": "コントローラーポート C のスロット 2 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port4_slot1": {
+      "title": "ポート D スロット 1 周辺機器",
+      "description": "コントローラーポート D のスロット 1 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "DreamPotato": "DreamPotato",
+        "None": "なし"
+      }
+    },
+    "reicast_device_port4_slot2": {
+      "title": "ポート D スロット 2 周辺機器",
+      "description": "コントローラーポート D のスロット 2 に装着する機器を選びます。標準構成はスロット 1 が VMU、スロット 2 がぷるぷるぱっくです。",
+      "choices": {
+        "VMU": "ビジュアルメモリ（VMU）",
+        "Purupuru": "ぷるぷるぱっく",
+        "None": "なし"
+      }
+    },
+    "reicast_per_content_vmus": {
+      "title": "ゲーム別 VMU セーブファイル",
+      "description": "全タイトルで共通 VMU を使うか、容量不足を防ぐためゲームごとに専用の VMU ファイル（A1 のみ／すべて）を作るかを選びます。",
+      "choices": {
+        "disabled": "共通 VMU",
+        "VMU A1": "ゲーム別（A1）",
+        "All VMUs": "ゲーム別（すべて）"
+      }
+    },
+    "reicast_vmu_sound": {
+      "title": "VMU ビープ音",
+      "description": "ゲーム内の通知などに合わせて VMU 本体のビープ音を再生します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_linked_vmu_storage": {
+      "title": "DreamPotato 連携 VMU ストレージ",
+      "description": "ローカル VMU ファイルの代わりに接続中の DreamPotato エミュレーターへ VMU データを保存します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_vmu1_screen_display": {
+      "title": "VMU 1 液晶画面を表示",
+      "description": "VMU 1 の 48×32 モノクロ液晶画面をゲーム画面上へオーバーレイ表示します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_vmu1_screen_position": {
+      "title": "VMU 1 表示位置",
+      "description": "VMU 1 の液晶オーバーレイを配置する画面の角を選びます。",
+      "choices": {
+        "Upper Left": "左上",
+        "Upper Right": "右上",
+        "Lower Left": "左下",
+        "Lower Right": "右下"
+      }
+    },
+    "reicast_vmu1_screen_size_mult": {
+      "title": "VMU 1 表示サイズ",
+      "description": "VMU 1 液晶オーバーレイの表示倍率を選びます。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu1_pixel_on_color": {
+      "title": "VMU 1 点灯ピクセル色",
+      "description": "VMU 1 液晶の点灯ドットの色を設定します。",
+      "choices": {
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu1_pixel_off_color": {
+      "title": "VMU 1 消灯ピクセル色",
+      "description": "VMU 1 液晶の背景（消灯ドット）の色を設定します。",
+      "choices": {
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu1_screen_opacity": {
+      "title": "VMU 1 不透明度",
+      "description": "VMU 1 液晶オーバーレイの不透明度を調整します。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu2_screen_display": {
+      "title": "VMU 2 液晶画面を表示",
+      "description": "VMU 2 の 48×32 モノクロ液晶画面をゲーム画面上へオーバーレイ表示します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_vmu2_screen_position": {
+      "title": "VMU 2 表示位置",
+      "description": "VMU 2 の液晶オーバーレイを配置する画面の角を選びます。",
+      "choices": {
+        "Upper Left": "左上",
+        "Upper Right": "右上",
+        "Lower Left": "左下",
+        "Lower Right": "右下"
+      }
+    },
+    "reicast_vmu2_screen_size_mult": {
+      "title": "VMU 2 表示サイズ",
+      "description": "VMU 2 液晶オーバーレイの表示倍率を選びます。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu2_pixel_on_color": {
+      "title": "VMU 2 点灯ピクセル色",
+      "description": "VMU 2 液晶の点灯ドットの色を設定します。",
+      "choices": {
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu2_pixel_off_color": {
+      "title": "VMU 2 消灯ピクセル色",
+      "description": "VMU 2 液晶の背景（消灯ドット）の色を設定します。",
+      "choices": {
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu2_screen_opacity": {
+      "title": "VMU 2 不透明度",
+      "description": "VMU 2 液晶オーバーレイの不透明度を調整します。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu3_screen_display": {
+      "title": "VMU 3 液晶画面を表示",
+      "description": "VMU 3 の 48×32 モノクロ液晶画面をゲーム画面上へオーバーレイ表示します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_vmu3_screen_position": {
+      "title": "VMU 3 表示位置",
+      "description": "VMU 3 の液晶オーバーレイを配置する画面の角を選びます。",
+      "choices": {
+        "Upper Left": "左上",
+        "Upper Right": "右上",
+        "Lower Left": "左下",
+        "Lower Right": "右下"
+      }
+    },
+    "reicast_vmu3_screen_size_mult": {
+      "title": "VMU 3 表示サイズ",
+      "description": "VMU 3 液晶オーバーレイの表示倍率を選びます。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu3_pixel_on_color": {
+      "title": "VMU 3 点灯ピクセル色",
+      "description": "VMU 3 液晶の点灯ドットの色を設定します。",
+      "choices": {
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu3_pixel_off_color": {
+      "title": "VMU 3 消灯ピクセル色",
+      "description": "VMU 3 液晶の背景（消灯ドット）の色を設定します。",
+      "choices": {
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu3_screen_opacity": {
+      "title": "VMU 3 不透明度",
+      "description": "VMU 3 液晶オーバーレイの不透明度を調整します。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    },
+    "reicast_vmu4_screen_display": {
+      "title": "VMU 4 液晶画面を表示",
+      "description": "VMU 4 の 48×32 モノクロ液晶画面をゲーム画面上へオーバーレイ表示します。",
+      "choices": {
+        "disabled": "オフ",
+        "enabled": "オン"
+      }
+    },
+    "reicast_vmu4_screen_position": {
+      "title": "VMU 4 表示位置",
+      "description": "VMU 4 の液晶オーバーレイを配置する画面の角を選びます。",
+      "choices": {
+        "Upper Left": "左上",
+        "Upper Right": "右上",
+        "Lower Left": "左下",
+        "Lower Right": "右下"
+      }
+    },
+    "reicast_vmu4_screen_size_mult": {
+      "title": "VMU 4 表示サイズ",
+      "description": "VMU 4 液晶オーバーレイの表示倍率を選びます。",
+      "choices": {
+        "1x": "1x",
+        "2x": "2x",
+        "3x": "3x",
+        "4x": "4x",
+        "5x": "5x"
+      }
+    },
+    "reicast_vmu4_pixel_on_color": {
+      "title": "VMU 4 点灯ピクセル色",
+      "description": "VMU 4 液晶の点灯ドットの色を設定します。",
+      "choices": {
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu4_pixel_off_color": {
+      "title": "VMU 4 消灯ピクセル色",
+      "description": "VMU 4 液晶の背景（消灯ドット）の色を設定します。",
+      "choices": {
+        "DEFAULT_OFF 01": "デフォルト消灯色",
+        "DEFAULT_ON 00": "デフォルト点灯色",
+        "BLACK 02": "黒",
+        "BLUE 03": "青",
+        "LIGHT_BLUE 04": "水色",
+        "GREEN 05": "緑",
+        "CYAN 06": "シアン",
+        "CYAN_BLUE 07": "シアンブルー",
+        "LIGHT_GREEN 08": "ライトグリーン",
+        "CYAN_GREEN 09": "シアングリーン",
+        "LIGHT_CYAN 10": "ライトシアン",
+        "RED 11": "赤",
+        "PURPLE 12": "紫",
+        "LIGHT_PURPLE 13": "ライトパープル",
+        "YELLOW 14": "黄",
+        "GRAY 15": "グレー",
+        "LIGHT_PURPLE_2 16": "ライトパープル（2）",
+        "LIGHT_GREEN_2 17": "ライトグリーン（2）",
+        "LIGHT_GREEN_3 18": "ライトグリーン（3）",
+        "LIGHT_CYAN_2 19": "ライトシアン（2）",
+        "LIGHT_RED_2 20": "ライトレッド（2）",
+        "MAGENTA 21": "マゼンタ",
+        "LIGHT_PURPLE_3 22": "ライトパープル（3）",
+        "LIGHT_ORANGE 23": "ライトオレンジ",
+        "ORANGE 24": "オレンジ",
+        "LIGHT_PURPLE_4 25": "ライトパープル（4）",
+        "LIGHT_YELLOW 26": "ライトイエロー",
+        "LIGHT_YELLOW_2 27": "ライトイエロー（2）",
+        "WHITE 28": "白"
+      }
+    },
+    "reicast_vmu4_screen_opacity": {
+      "title": "VMU 4 不透明度",
+      "description": "VMU 4 液晶オーバーレイの不透明度を調整します。",
+      "choices": {
+        "10%": "10%",
+        "20%": "20%",
+        "30%": "30%",
+        "40%": "40%",
+        "50%": "50%",
+        "60%": "60%",
+        "70%": "70%",
+        "80%": "80%",
+        "90%": "90%",
+        "100%": "100%"
+      }
+    }
+  }
+}

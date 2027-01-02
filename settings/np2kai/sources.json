@@ -1,0 +1,22 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "rev.22 1f9d90c",
+  "binarySha256": "a07308a9956e42c08b1a734f58f6fb15e70941cbd46c4162b2410672030479e6",
+  "referenceCommit": "1f9d90c521670ad9dc1df170786f0b854eab8815",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/np2kai_libretro.dylib.zip",
+    "reference": "https://github.com/libretro/NP2kai/blob/1f9d90c521670ad9dc1df170786f0b854eab8815/sdl/libretro/libretro.c",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/np2kai_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_set_environment 从冻结的 macOS arm64 官方 Libretro 二进制直接提取（46 项）。Linux x86_64、Windows x86_64、iOS arm64 已核对含全部 46 个选项键；Android arm64-v8a 官方预编译包因上游构建未启用 SUPPORT_ASYNC_CPU，含 45/46 个选项键（不含 np2kai_async_cpu），未改动二进制亦未伪造选项。5 个分组、控件提示与 en / zh-CN / zh-TW / ja 文案由 Continue 整理。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

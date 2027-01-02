@@ -1,0 +1,206 @@
+{
+  "groups": {
+    "system": {
+      "title": "系統與硬體",
+      "description": "選擇 Neo Geo AES / MVS / CD 機種、地區版本、記憶卡狀態與街機指撥開關。"
+    },
+    "video": {
+      "title": "畫面與顯示",
+      "description": "設定畫面長寬比、類比色彩輸出精度以及四邊過掃描遮罩。"
+    },
+    "hacks": {
+      "title": "加速與實驗選項",
+      "description": "針對 Neo Geo CD 的讀碟加速，以及突破精靈上限、超頻與特定遊戲修正等非原機選項。"
+    }
+  },
+  "options": {
+    "geolith_system_type": {
+      "title": "主機模式（需重啟）",
+      "description": "切換卡匣遊戲運行的系統類型：AES 家用機、MVS 街機基板或社群 Universe BIOS。需在系統目錄準備對應的 aes.zip 或 neogeo.zip 韌體。",
+      "choices": {
+        "aes": "Neo Geo AES（家用機）",
+        "mvs": "Neo Geo MVS（街機）",
+        "uni": "Universe BIOS"
+      }
+    },
+    "geolith_unibios_hw": {
+      "title": "Universe BIOS 硬體模式（需重啟）",
+      "description": "在啟用 Universe BIOS 時，指定其辨識並啟動為 AES 家用機或 MVS 街機硬體。",
+      "choices": {
+        "aes": "Neo Geo AES（家用機）",
+        "mvs": "Neo Geo MVS（街機）"
+      }
+    },
+    "geolith_cd_system_type": {
+      "title": "CD 機種型號（需重啟）",
+      "description": "執行 .cue 或 .chd 光碟映像時模擬的 Neo Geo CD 型號。CDZ 讀碟速度明顯快於初代前開／上開蓋機型，需準備 neocdz.zip 韌體。",
+      "choices": {
+        "cd_front": "Neo Geo CD（前開蓋版）",
+        "cd_top": "Neo Geo CD（上開蓋版）",
+        "cdz": "Neo Geo CDZ",
+        "cdz_unibios": "Neo Geo CDZ（Universe BIOS）"
+      }
+    },
+    "geolith_region": {
+      "title": "主機地區（需重啟）",
+      "description": "選擇所模擬的主機地區 BIOS，會影響遊戲語言、標題畫面以及各地區的演出差異。",
+      "choices": {
+        "us": "美版（USA）",
+        "jp": "日版（Japan）",
+        "as": "亞版（Asia）",
+        "eu": "歐版（Europe）"
+      }
+    },
+    "geolith_memcard": {
+      "title": "記憶卡",
+      "description": "控制是否插入虛擬 Neo Geo 記憶卡，用於保存高分紀錄、續關點與關卡進度。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    },
+    "geolith_memcard_wp": {
+      "title": "記憶卡防寫保護",
+      "description": "模擬撥動實體記憶卡的防寫開關，開啟後可避免遊戲覆寫既有存檔。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    },
+    "geolith_settingmode": {
+      "title": "街機設定選單模式（需重啟）",
+      "description": "撥動 MVS 基板的 Setting Mode 指撥開關，啟動後直接進入街機維護選單以調整軟指撥或執行硬體檢測。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    },
+    "geolith_4player": {
+      "title": "四人連線模式（需重啟）",
+      "description": "在亞版／日版 MVS 模式下啟用雙機台四人擴充板（NEO-FTC1B），供支援四人同樂的街機作品使用。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    },
+    "geolith_freeplay": {
+      "title": "免費遊玩（街機指撥）",
+      "description": "開啟 MVS 街機免費遊玩指撥，無需虛擬投幣即可直接開始遊戲。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    },
+    "geolith_aspect": {
+      "title": "畫面長寬比",
+      "description": "選擇像素比例。1:1 提供最銳利的正方形像素，45:44 接近 NTSC 原生像素比，4:3 呈現傳統 CRT 電視觀感。",
+      "choices": {
+        "1:1": "正方形像素（1:1 PAR）",
+        "45:44": "NTSC 像素比（45:44 PAR）",
+        "4:3": "傳統 CRT 比例（4:3 DAR）"
+      }
+    },
+    "geolith_palette": {
+      "title": "色彩調色盤",
+      "description": "電阻網路模式模擬 Neo Geo 真實類比 DAC 電阻梯色彩特性；原始 RGB 則直接輸出未經修正的數值。",
+      "choices": {
+        "resnet": "電阻網路（實機還原）",
+        "raw": "原始 RGB"
+      }
+    },
+    "geolith_overscan_t": {
+      "title": "頂部過掃描遮罩",
+      "description": "遮蔽頂部原本被 CRT 邊框蓋住的掃描線；設為 0 px 可顯示完整無遮罩畫面。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_b": {
+      "title": "底部過掃描遮罩",
+      "description": "遮蔽底部原本被 CRT 邊框蓋住的掃描線；設為 0 px 可顯示完整無遮罩畫面。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_l": {
+      "title": "左側過掃描遮罩",
+      "description": "遮蔽左側常出現捲軸雜色的邊緣列像素。預設 8 px 可隱藏多數遊戲的邊緣閃爍。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_overscan_r": {
+      "title": "右側過掃描遮罩",
+      "description": "遮蔽右側常出現捲軸雜色的邊緣列像素。預設 8 px 可隱藏多數遊戲的邊緣閃爍。",
+      "choices": {
+        "16": "16 px",
+        "12": "12 px",
+        "8": "8 px",
+        "4": "4 px",
+        "0": "0 px"
+      }
+    },
+    "geolith_cd_speed_hack": {
+      "title": "CD 讀碟加速修補",
+      "description": "修補標準 Neo Geo CD BIOS 的忙等待迴圈以縮短讀碟時間；使用 CD Universe BIOS 時不生效。",
+      "choices": {
+        "enabled": "啟用",
+        "disabled": "停用"
+      }
+    },
+    "geolith_cd_skip_loading": {
+      "title": "略過 CD 載入畫面",
+      "description": "在 Neo Geo CD 讀碟畫面自動快轉，大幅減少關卡切換等待時間。",
+      "choices": {
+        "enabled": "啟用",
+        "disabled": "停用"
+      }
+    },
+    "geolith_cd_dma_len_limit": {
+      "title": "CD DMA 長度修正",
+      "description": "修正超過單磁區的 CD 緩衝 DMA 指標偏移，可解決《龍虎之拳》獎勵關等個別作品的破音問題；一般遊玩建議關閉。",
+      "choices": {
+        "enabled": "啟用",
+        "disabled": "停用"
+      }
+    },
+    "geolith_sprlimit": {
+      "title": "單行精靈上限（實驗）",
+      "description": "提高每條掃描線 96 個精靈的硬體上限，可減輕同畫面密集時的閃爍；提高後可能導致依賴精靈遮罩的作品顯示異常。",
+      "choices": {
+        "96": "實機精確（96）",
+        "192": "雙倍（192）",
+        "288": "三倍（288）",
+        "381": "最大（381）"
+      }
+    },
+    "geolith_oc": {
+      "title": "CPU 超頻至 24 MHz（實驗）",
+      "description": "將主 68000 CPU 時脈加倍以緩解大場面掉幀；代價是可能破壞掃描線時序或引發畫面錯亂。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    },
+    "geolith_disable_adpcm_wrap": {
+      "title": "停用 ADPCM 累加器回繞（實驗）",
+      "description": "關閉 ADPCM 累加器溢位回繞，用於修復《武藏嚴流記》《暗夜魔影》等個別遊戲的音效異常；絕大多數遊戲請保持關閉。",
+      "choices": {
+        "off": "關閉",
+        "on": "開啟"
+      }
+    }
+  }
+}

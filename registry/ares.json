@@ -1,0 +1,104 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "ARES_UNITY_CORES": "ON",
+    "ARES_ENABLE_CHD": "ON",
+    "ARES_BUILD_LOCAL": "OFF",
+    "ENABLE_IPO": "OFF"
+  },
+  "upstream_repo": "ares-emulator/ares",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:6925524f48444ff7bb637d6c4ce92a09e349de05",
+    "sha": "6925524f48444ff7bb637d6c4ce92a09e349de05",
+    "version": "148.0.0",
+    "cart_version": "148.0.0-continue.1"
+  },
+  "name": "ares",
+  "author": "ares team, Near, Continue",
+  "license": "ISC",
+  "license_marker": "Permission to use, copy, modify, and/or distribute this software",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.nes",
+    "platform.snes",
+    "platform.sega-mega-drive",
+    "platform.sega-cd",
+    "platform.sega-32x",
+    "platform.sega-master-system",
+    "platform.game-gear",
+    "platform.sg-1000",
+    "platform.pc-engine",
+    "platform.supergrafx",
+    "platform.pc-engine-cd",
+    "platform.game-boy",
+    "platform.game-boy-color",
+    "platform.game-boy-advance",
+    "platform.wonderswan",
+    "platform.wonderswan-color",
+    "platform.neo-geo-pocket",
+    "platform.neo-geo-pocket-color",
+    "platform.neo-geo",
+    "platform.atari-2600",
+    "platform.atari-5200",
+    "platform.colecovision",
+    "platform.msx",
+    "platform.msx2"
+  ],
+  "license_files": [
+    "LICENSE"
+  ],
+  "abi_name": "ares",
+  "supply_policy": "source",
+  "allow_prebuilt_snapshots": false,
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#C95248",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "sram",
+    "screens": "single",
+    "renderer": "software",
+    "cheats": false,
+    "disc_swap": false,
+    "bios_optional": [
+      "bios_CD_U.bin",
+      "bios_CD_E.bin",
+      "bios_CD_J.bin",
+      "syscard3.pce",
+      "gba_bios.bin",
+      "neogeo.zip",
+      "5200.rom",
+      "coleco.rom",
+      "MSX.ROM",
+      "MSX2.ROM",
+      "MSX2EXT.ROM",
+      "ngp_bios.bin",
+      "ngpc_bios.bin",
+      "bios_U.sms",
+      "bios.gg",
+      "gb_bios.bin",
+      "gbc_bios.bin",
+      "ipl.rom"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://github.com/ares-emulator/ares/tree/6925524f48444ff7bb637d6c4ce92a09e349de05",
+    "external/cores/adapters/ares/ares_libretro.cpp"
+  ]
+}

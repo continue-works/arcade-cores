@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.beetle-saturn"
+version = "1.32.1-prebuilt.1"
+author = "Mednafen Team, Libretro Contributors"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "saturn", "sega-saturn"]
+targets = { include = ["platform.sega-saturn"] }
+description = "基于 Mednafen 的高精度 Sega Saturn 软件渲染模拟核心，支持多盘切换、外置扩展卡带模拟与核心设置。"
+
+[name]
+en = "Beetle Saturn"
+"zh-CN" = "Beetle Saturn"
+"zh-TW" = "Beetle Saturn"
+ja = "Beetle Saturn"
+
+[summary]
+en = "High-accuracy software-rendered Sega Saturn emulator core with disc swapping, expansion cartridge support, and configurable options."
+"zh-CN" = "高精度软件渲染 Sega Saturn 模拟核心，支持多盘切换、扩展卡带模拟与核心设置。"
+"zh-TW" = "高精度軟體渲染 Sega Saturn 模擬核心，支援多碟切換、擴充卡匣模擬與核心設定。"
+ja = "高精度なソフトウェア描画のセガサターン向けエミュレーターコア。ディスク交換・拡張カートリッジ・コア設定に対応。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#3F5D99"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://docs.libretro.com/library/beetle_saturn/"
+source = "https://github.com/libretro/beetle-saturn-libretro"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

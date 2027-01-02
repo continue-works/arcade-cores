@@ -1,0 +1,25 @@
+{
+  "name": {
+    "en": "BlastEm",
+    "zh-CN": "BlastEm",
+    "zh-TW": "BlastEm",
+    "ja": "BlastEm"
+  },
+  "summary": {
+    "en": "Accurate, fast Sega Mega Drive / Genesis, Master System, Game Gear, Sega CD, and 32X emulator core with configurable options.",
+    "zh-CN": "高精度且高效的 Sega Mega Drive / Genesis、Master System、Game Gear、Sega CD 与 32X 模拟核心，支持核心设置。",
+    "zh-TW": "高精度且高效的 Sega Mega Drive / Genesis、Master System、Game Gear、Sega CD 與 32X 模擬核心，支援核心設定。",
+    "ja": "高精度かつ高速なメガドライブ / Genesis・マスターシステム・ゲームギア・メガCD・スーパー32X 向けエミュレーターコア。コア設定に対応。"
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "md",
+    "sms",
+    "gg",
+    "segacd",
+    "32x"
+  ],
+  "description": "高精度与低延迟兼备的 Sega 8/16 位模拟核心，支持 Mega Drive / Genesis、Master System、Game Gear、Sega CD 与 32X，并提供核心设置。",
+  "publisher": "Continue"
+}

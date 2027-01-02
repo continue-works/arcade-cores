@@ -1,0 +1,13 @@
+{
+  "core": "beetle-vb",
+  "source_cart_sha256": "5397aa278f1b6b03da1b0bddad4c26416a6d35166b472e63ad6483195cf708d0",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "4dfccfbb9020251d1eb0d190b3005e877c695a6838ccdf68dc59e0df6e650f46",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "4dfccfbb9020251d1eb0d190b3005e877c695a6838ccdf68dc59e0df6e650f46",
+    "media/icon.png": "76a675cf94fe6bc8306900a58d06659b1859b686328f93ff3314d371cca76971",
+    "media/label.png": "4dfccfbb9020251d1eb0d190b3005e877c695a6838ccdf68dc59e0df6e650f46",
+    "media/provenance.json": "323e09d1e8a5995be6a126c78b9c38d7887dec12a389537baef41198da315d70"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "core": "beetle-cygne",
+  "source_cart_sha256": "6c99456341bc560f34b8b636cf72db5b0ca89048910a60d2923d34d8e00107d6",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "65176133b036358dbcc46b29127336484ed11d2442b674dca446bd009b514989",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "65176133b036358dbcc46b29127336484ed11d2442b674dca446bd009b514989",
+    "media/icon.png": "76d3d6dc3f4d6acda2e9c3eb5891cdd17a5d93e9084fad70074d9f3840a61621",
+    "media/label.png": "65176133b036358dbcc46b29127336484ed11d2442b674dca446bd009b514989",
+    "media/provenance.json": "c764f7f9e0991cef87ab494de9625748005007484f994d16256ee9d4377a962b"
+  }
+}

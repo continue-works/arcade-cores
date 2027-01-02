@@ -1,0 +1,252 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.puae",
+      "version": "5.3.1-prebuilt.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/macos-aarch64/puae-5.3.1-prebuilt.1.cart",
+      "sha256": "5f65e5d01bb553984d6d8c3ae21889a1b6dd25d95b8407c157a83f64c864aa82",
+      "size_bytes": 5990148,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.puae",
+        "version": "5.3.1-snapshot",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.amiga",
+          "platform.amiga-cd32"
+        ],
+        "entrypoint": "cores/puae/targets/macos-aarch64/puae.dylib",
+        "binary_sha256": "abba2697890eca638d66cc44f2ae7bbf4bf02f61de8cd232969ddb3f174a0a51",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/puae_libretro.dylib.zip",
+        "archive_sha256": "25f2e7f8eedb1c7f4d3650eecf05043f80e4934fb69b6dd86464cb5eac00753c"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.puae",
+      "version": "5.3.1-prebuilt.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/linux-x86_64/puae-5.3.1-prebuilt.1.cart",
+      "sha256": "926877ae9ce4286d108a65be95340b57ed30b676d93f7b695563009128fb6a3f",
+      "size_bytes": 7608674,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.puae",
+        "version": "5.3.1-snapshot",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.amiga",
+          "platform.amiga-cd32"
+        ],
+        "entrypoint": "cores/puae/targets/linux-x86_64/puae.so",
+        "binary_sha256": "54fd01207ac4b4ddc7c8d5e431f42b20d686d064d9d8013c98e8a430b5eef494",
+        "archive_url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/puae_libretro.so.zip",
+        "archive_sha256": "69da6bae571c8402cb1556e92ecaae842c4291f897dac4f9811b94c2f7f2c2b1"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.puae",
+      "version": "5.3.1-prebuilt.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/windows-x86_64/puae-5.3.1-prebuilt.1.cart",
+      "sha256": "56df9b63843b964cb5d801320124b9084049a607ffcbb579e10a025892135f58",
+      "size_bytes": 6950626,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.puae",
+        "version": "5.3.1-snapshot",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.amiga",
+          "platform.amiga-cd32"
+        ],
+        "entrypoint": "cores/puae/targets/windows-x86_64/puae.dll",
+        "binary_sha256": "34a078a3be5780869f90a7471ce9a9c5c08e14504e4e52c24c4a82279ea4aec5",
+        "archive_url": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/puae_libretro.dll.zip",
+        "archive_sha256": "818a88365c8b6c1cd52019e4664854c61b6e97fa8d9afdc03bdfbba8291699f6"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.puae",
+      "version": "5.3.1-prebuilt.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/android-aarch64/puae-5.3.1-prebuilt.1.cart",
+      "sha256": "a01fd997012f1ef02f8ff07639139c42ac0e3bc84c96d29e4a3e16125838489c",
+      "size_bytes": 5865868,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.puae",
+        "version": "5.3.1-snapshot",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.amiga",
+          "platform.amiga-cd32"
+        ],
+        "entrypoint": "cores/puae/targets/android-aarch64/puae.so",
+        "binary_sha256": "bde9271b5758e0d0f343365fcef214e38e59bc6770485929c3f732dfa6fca758",
+        "archive_url": "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/puae_libretro_android.so.zip",
+        "archive_sha256": "2bd6bf4d22e99ece91f1db4b2ffe9a3710d21eec848a2d14fe7f4d890d63e39c"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.puae",
+      "version": "5.3.1-prebuilt.1",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "official-libretro-prebuilt-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/ios-aarch64/puae-5.3.1-prebuilt.1.cart",
+      "sha256": "527508c91dca2cd952bdafada1b2e487edbcd482eb50ee219397ea1b03bbe9ba",
+      "size_bytes": 5825726,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "cc9613b709c9bed30528e3cbf9ead2a36a4a9da98e653da9ac7ce9267bcb509a",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.puae",
+        "version": "5.3.1-snapshot",
+        "license": "GPL-2.0-only",
+        "platforms": [
+          "platform.amiga",
+          "platform.amiga-cd32"
+        ],
+        "entrypoint": "cores/puae/targets/ios-aarch64/puae.dylib",
+        "binary_sha256": "a02e02c0799e69ea858bbc1645bce8c5dead5f751733ec5407a226f66c40e92b",
+        "archive_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/puae_libretro_ios.dylib.zip",
+        "archive_sha256": "346f7f46e0471b001147d248ab06d6077dbb248bb0e96828e7be53b40b8813a8"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "Game/runtime acceptance on non-macOS targets is pending target-native testing"
+      ]
+    }
+  ]
+}

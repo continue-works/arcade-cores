@@ -1,0 +1,71 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/blastem",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:efdf9c9018ad8cba7700cd19b9b706da12aa9f0a",
+    "sha": "efdf9c9018ad8cba7700cd19b9b706da12aa9f0a",
+    "version": "1.0.1",
+    "cart_version": "1.0.1-prebuilt.1"
+  },
+  "name": "BlastEm",
+  "author": "Michael Pavone",
+  "license": "GPL-3.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.sega-mega-drive",
+    "platform.sega-master-system",
+    "platform.game-gear",
+    "platform.sega-cd",
+    "platform.sega-32x"
+  ],
+  "license_files": [
+    "COPYING"
+  ],
+  "abi_name": "BlastEm",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "blastem",
+  "prebuilt_source_url": "https://github.com/libretro/blastem",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#8D91A3",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "probe",
+    "screens": "single",
+    "renderer": "software",
+    "cheats": false,
+    "disc_swap": true,
+    "bios_optional": [
+      "bios_MD.bin",
+      "tmss.md",
+      "bios_CD_U.bin",
+      "bios_CD_E.bin",
+      "bios_CD_J.bin",
+      "32X_M_BIOS.bin",
+      "32X_S_BIOS.bin",
+      "32X_G_BIOS.bin"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/blastem_libretro.info",
+    "https://raw.githubusercontent.com/libretro/blastem/efdf9c9018ad8cba7700cd19b9b706da12aa9f0a/libblastem.c"
+  ]
+}

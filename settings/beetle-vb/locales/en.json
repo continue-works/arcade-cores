@@ -1,0 +1,190 @@
+{
+  "groups": {
+    "display_3d": {
+      "title": "Display & 3D",
+      "description": "Configure Virtual Boy monochrome color palette, anaglyph or side-by-side 3D output, and stereo VR presentation."
+    },
+    "input": {
+      "title": "Controls",
+      "description": "Map the right analog stick to the Virtual Boy's secondary right D-pad and control simultaneous opposite-direction handling."
+    },
+    "system": {
+      "title": "System",
+      "description": "Balance Virtual Boy V810 CPU emulation accuracy against performance."
+    }
+  },
+  "options": {
+    "vb_3dmode": {
+      "title": "3D Display Mode",
+      "description": "Choose how left and right eye views are combined on 2D or 3D screens (Anaglyph for color glasses, Side-by-Side, CyberScope, or interlaced). Requires restart.",
+      "choices": {
+        "anaglyph": "Anaglyph (Color Glasses)",
+        "cyberscope": "CyberScope",
+        "side-by-side": "Side-by-Side",
+        "vli": "Vertical Interlaced (VLI)",
+        "hli": "Horizontal Interlaced (HLI)"
+      }
+    },
+    "vb_anaglyph_preset": {
+      "title": "Anaglyph Glasses Preset",
+      "description": "Enable dual-color stereo rendering matched to your 3D glasses; leave Disabled to play cleanly in 2D using the single-color palette.",
+      "choices": {
+        "disabled": "Disabled",
+        "red & blue": "Red & Blue",
+        "red & cyan": "Red & Cyan",
+        "red & electric cyan": "Red & Electric Cyan",
+        "green & magenta": "Green & Magenta",
+        "yellow & blue": "Yellow & Blue"
+      }
+    },
+    "vb_color_mode": {
+      "title": "Display Palette",
+      "description": "Change the monochrome LED color when not using anaglyph 3D. Black & Red matches real hardware; Black & White reduces eye strain.",
+      "choices": {
+        "black & red": "Black & Red (Original)",
+        "black & white": "Black & White",
+        "black & blue": "Black & Blue",
+        "black & cyan": "Black & Cyan",
+        "black & electric cyan": "Black & Electric Cyan",
+        "black & green": "Black & Green",
+        "black & magenta": "Black & Magenta",
+        "black & yellow": "Black & Yellow"
+      }
+    },
+    "vb_sidebyside_separation": {
+      "title": "Side-by-Side Separation (px)",
+      "description": "Horizontal pixel gap inserted between left and right eye frames in Side-by-Side 3D mode.",
+      "choices": {
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128",
+        "132": "132",
+        "136": "136",
+        "140": "140",
+        "144": "144",
+        "148": "148",
+        "152": "152",
+        "156": "156",
+        "160": "160",
+        "164": "164",
+        "168": "168",
+        "172": "172",
+        "176": "176",
+        "180": "180",
+        "184": "184",
+        "188": "188",
+        "192": "192",
+        "196": "196",
+        "200": "200",
+        "204": "204",
+        "208": "208",
+        "212": "212",
+        "216": "216",
+        "220": "220",
+        "224": "224",
+        "228": "228",
+        "232": "232",
+        "236": "236",
+        "240": "240",
+        "244": "244",
+        "248": "248",
+        "252": "252",
+        "256": "256"
+      }
+    },
+    "vb_vr": {
+      "title": "VR Stereo Output",
+      "description": "Output independent stereo eyes to VR frontends. Disabled falls back to the 2D/3D display mode; Head-Locked fixes the virtual screen to your gaze (requires restart).",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled",
+        "head-locked": "Head-Locked"
+      }
+    },
+    "vb_vr_screen_distance": {
+      "title": "VR Screen Distance (m)",
+      "description": "Apparent distance of the virtual screen in Head-Locked VR mode; smaller values bring the stereo image closer.",
+      "choices": {
+        "0.5": "0.5",
+        "0.75": "0.75",
+        "1.0": "1.0",
+        "1.25": "1.25",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "2.5": "2.5",
+        "3.0": "3.0"
+      }
+    },
+    "vb_vr_screen_width": {
+      "title": "VR Screen Width (m)",
+      "description": "Virtual screen width in metres for Head-Locked VR mode; larger values fill more of the headset's field of view.",
+      "choices": {
+        "0.5": "0.5",
+        "0.75": "0.75",
+        "1.0": "1.0",
+        "1.1": "1.1",
+        "1.5": "1.5",
+        "2.0": "2.0",
+        "2.5": "2.5",
+        "3.0": "3.0"
+      }
+    },
+    "vb_right_analog_to_digital": {
+      "title": "Right Stick as Right D-Pad",
+      "description": "Map the controller's right analog stick to the Virtual Boy's right D-pad, optionally inverting axes for twin-stick shooters.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled",
+        "invert x": "Invert X Axis",
+        "invert y": "Invert Y Axis",
+        "invert both": "Invert Both Axes"
+      }
+    },
+    "vb_opposite_directions": {
+      "title": "Allow Opposite Directions",
+      "description": "Permit pressing Left+Right or Up+Down simultaneously. Keep disabled unless a specific game needs it, as it can cause glitches.",
+      "choices": {
+        "disabled": "Disabled",
+        "enabled": "Enabled"
+      }
+    },
+    "vb_cpu_emulation": {
+      "title": "CPU Emulation Mode",
+      "description": "Choose Fast for better performance or Accurate for stricter V810 timing in sensitive titles. Requires restarting the core.",
+      "choices": {
+        "accurate": "Accurate",
+        "fast": "Fast"
+      }
+    }
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "system",
+    "media",
+    "video",
+    "osd",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "puae_model": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_model_fd": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_model_hd": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_model_cd": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_cpu_compatibility": {
+      "group": "system",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_cpu_model": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_fpu_model": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_cpu_throttle": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_cpu_multiplier": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_chipmem_size": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_bogomem_size": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_fastmem_size": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_z3mem_size": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_immediate_blits": {
+      "group": "system",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_collision_level": {
+      "group": "system",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_floppy_speed": {
+      "group": "media",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_floppy_multidrive": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_floppy_write_protection": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_floppy_write_redirect": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_cd_speed": {
+      "group": "media",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "puae_cd_startup_delayed_insert": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_shared_nvram": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_autoloadfastforward": {
+      "group": "media",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_use_whdload": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "puae_use_whdload_theme": {
+      "group": "media",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_use_whdload_prefs": {
+      "group": "media",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_use_whdload_buttonwait": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_use_whdload_nowritecache": {
+      "group": "media",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_use_boot_hd": {
+      "group": "media",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_video_standard": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "puae_video_allow_hz_change": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_video_aspect": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_video_resolution": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_video_vresolution": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_crop": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_crop_mode": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_crop_delay": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_vertical_pos": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_horizontal_pos": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_gfx_flickerfixer": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_gfx_framerate": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_gfx_gamma": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_gfx_colors": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_vkbd_mode": {
+      "group": "osd",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_vkbd_theme": {
+      "group": "osd",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_vkbd_transparency": {
+      "group": "osd",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_vkbd_dimming": {
+      "group": "osd",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_statusbar": {
+      "group": "osd",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_statusbar_startup": {
+      "group": "osd",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_statusbar_messages": {
+      "group": "osd",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_joyport_pointer_color": {
+      "group": "osd",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_sound_stereo_separation": {
+      "group": "audio",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_sound_interpol": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_sound_filter": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "puae_sound_filter_type": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_sound_volume_cd": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_floppy_sound": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_floppy_sound_empty_mute": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_floppy_sound_type": {
+      "group": "audio",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_retropad_options": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_cd32pad_options": {
+      "group": "input",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "puae_joyport_order": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_analogmouse": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_analogmouse_deadzone": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_analogmouse_speed": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_analogmouse_speed_right": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_dpadmouse_speed": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_mouse_speed": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_physicalmouse": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "puae_turbo_fire": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_turbo_fire_button": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_turbo_pulse": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "puae_physical_keyboard_pass_through": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "puae_keyrah_keypad_mappings": {
+      "group": "input",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  },
+  "excludedOptions": {
+    "puae_model_options_display": "仅控制上游菜单的自动机型选项可见性；Continue 已在系统分组直接展示，不作为运行选项。",
+    "puae_video_options_display": "仅控制上游菜单的视频选项可见性；Continue 已按分组直接展示视频参数，不作为运行选项。",
+    "puae_audio_options_display": "仅控制上游菜单的音频选项可见性；Continue 已按分组直接展示音频参数，不作为运行选项。",
+    "puae_mapping_options_display": "仅控制上游菜单的按键映射选项可见性；Continue 不使用上游分级隐藏开关。",
+    "puae_joyport": "上游默认值 Joystick（首字母大写）不在候选值 [joystick, mouse] 中；暂不暴露，不猜测或篡改默认值。",
+    "puae_mapper_l": "上游默认值空字符串不在候选值列表中，且属于 RetroArch 专用 RETROK 按键表；暂不暴露。",
+    "puae_mapper_r": "上游默认值空字符串不在候选值列表中，且属于 RetroArch 专用 RETROK 按键表；暂不暴露。",
+    "puae_mapper_vkbd": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_statusbar": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_mouse_toggle": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_turbo_fire_toggle": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_save_disk_toggle": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_aspect_ratio_toggle": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_crop_toggle": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_reset": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_up": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_down": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_left": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_right": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_b": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_a": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_y": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_x": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_select": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_start": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_l2": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_r2": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_l3": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_r3": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_lu": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_ld": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_ll": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_lr": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_ru": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_rd": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_rl": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。",
+    "puae_mapper_rr": "RetroArch 专用 107–122 项 RETROK 键码下拉映射表；按键映射由宿主输入层统一管理，且全量多语展开会超出单份 settings.json 1 MiB 上限。"
+  }
+}

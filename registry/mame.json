@@ -1,0 +1,65 @@
+{
+  "release_repo": "continue-works/arcade-cores",
+  "targets": [
+    "macos-aarch64",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "mobile_targets": [
+    "android-aarch64",
+    "ios-aarch64"
+  ],
+  "recipe_revision": 1,
+  "cmake_options": {},
+  "upstream_repo": "libretro/mame",
+  "source_kind": "pinned-reference",
+  "bootstrap": {
+    "tag": "commit:cc989eb6a2682f4f49ed968cfe24176714c933bf",
+    "sha": "cc989eb6a2682f4f49ed968cfe24176714c933bf",
+    "version": "0.289.0",
+    "cart_version": "0.289.0-prebuilt.1"
+  },
+  "name": "MAME",
+  "author": "MAMEdev, Libretro Contributors",
+  "license": "GPL-2.0-or-later",
+  "license_marker": "GNU GENERAL PUBLIC LICENSE",
+  "tag_pattern": "^v?[0-9]+(\\.[0-9]+){0,2}$",
+  "platforms": [
+    "platform.arcade",
+    "platform.cps1",
+    "platform.cps2",
+    "platform.cps3",
+    "platform.igs-pgm",
+    "platform.neo-geo"
+  ],
+  "license_files": [
+    "COPYING",
+    "docs/legal/GPL-2.0"
+  ],
+  "abi_name": "MAME",
+  "supply_policy": "prebuilt",
+  "allow_prebuilt_snapshots": true,
+  "prebuilt_binary_name": "mame",
+  "prebuilt_source_url": "https://github.com/libretro/mame",
+  "presentation": {
+    "shell_resource": "org.continue.content.cart-shells",
+    "shell_model": "CONTINUE-CART-006",
+    "shell": "#2D82C9",
+    "inscription": "love-by-author"
+  },
+  "capabilities": {
+    "save_states": "probe",
+    "game_save": "core_files",
+    "screens": "single",
+    "renderer": "software",
+    "bios_optional": [
+      "mame/bios/neogeo.zip",
+      "mame/bios/pgm.zip"
+    ]
+  },
+  "capability_sources": [
+    "platforms",
+    "https://raw.githubusercontent.com/libretro/libretro-core-info/master/mame_libretro.info",
+    "https://github.com/libretro/mame/tree/cc989eb6a2682f4f49ed968cfe24176714c933bf"
+  ]
+}

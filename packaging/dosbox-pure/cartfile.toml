@@ -1,0 +1,54 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.dosbox-pure"
+version = "1.0.0-prebuilt.1"
+author = "DOSBox Team & Bernhard Schelling"
+publisher = "Continue"
+default_locale = "en"
+tags = ["core", "dos", "ms-dos", "pc"]
+targets = { include = ["platform.dos"] }
+description = "面向经典 PC 游戏的 MS-DOS 模拟核心，支持直接从 ZIP 归档或镜像启动游戏、自动手柄按键映射、内置虚拟键盘与 3dfx Voodoo / Sound Blaster 硬件配置。"
+
+[name]
+en = "DOSBox-Pure"
+"zh-CN" = "DOSBox-Pure"
+"zh-TW" = "DOSBox-Pure"
+ja = "DOSBox-Pure"
+
+[summary]
+en = "Streamlined MS-DOS PC emulator core supporting ZIP archives, disc images, automatic gamepad mapping, and configurable hardware options."
+"zh-CN" = "开箱即用的 MS-DOS 经典电脑模拟核心，支持直接加载 ZIP 归档、光盘镜像、自动手柄映射与完整硬件配置。"
+"zh-TW" = "開箱即用的 MS-DOS 經典電腦模擬核心，支援直接載入 ZIP 歸檔、光碟映像檔、自動手把映射與完整硬體設定。"
+ja = "ZIP アーカイブ直起動やディスクイメージ、自動ゲームパッド割り当て、各種ハードウェア設定に対応した MS-DOS エミュレーターコア。"
+
+[presentation]
+icon = "media/icon.png"
+cover = "media/cover.png"
+label = "media/label.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#5E7A52"
+inscription = "love-by-author"
+
+[links]
+homepage = "https://codeberg.org/schelling/dosbox-pure"
+source = "https://github.com/schellingb/dosbox-pure"
+
+[artifact]
+format = "cart.zip.v1"
+
+[artifact.target]
+os = "macos"
+arch = "aarch64"
+
+[include]
+paths = [
+  "cores/",
+  "media/",
+  "README.md",
+  "RELEASE_NOTES.md",
+  "CREDITS.md",
+  "LICENSE.txt",
+  "LICENSE",
+  "SOURCE.md",
+  "build-report.json",
+]

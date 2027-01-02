@@ -1,0 +1,13 @@
+{
+  "core": "blastem",
+  "source_cart_sha256": "0319727119843305eb0abfe647b1aa19a8459241475f1dd3c1a3c25e326ae613",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "987704beea55578041c00c97d4ec8e69d1e858b9ef846dd0e76d48cf07ab7461",
+  "origin": "Continue original geometric cover, icon, and label (public_distribution=authorized).",
+  "media_sha256": {
+    "media/cover.png": "987704beea55578041c00c97d4ec8e69d1e858b9ef846dd0e76d48cf07ab7461",
+    "media/icon.png": "4810747695a926613fa94c3fb9115ab71d9f604dc66731b43727986477c039aa",
+    "media/label.png": "987704beea55578041c00c97d4ec8e69d1e858b9ef846dd0e76d48cf07ab7461",
+    "media/provenance.json": "c53ac7825671f5858c25a14e3b586879e6f88aad4e06d35d4ac0ee54bf8f50c8"
+  }
+}

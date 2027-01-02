@@ -1,0 +1,14 @@
+{
+  "schema": "continue.core-media.v1",
+  "core": "geolith",
+  "author": "Continue",
+  "upstream_url": "https://github.com/continue-works/arcade-cores/tree/main/media/geolith",
+  "license_status": "Continue 原创几何排版与图形，随 Continue Core Cart 分发；未使用第三方 Logo、插画或照片。",
+  "public_distribution": "authorized",
+  "cover_sha256": "fde0b65d9631b533dfb9c96d396ea6504556766297208a4dfd487dd786ac3b7f",
+  "icon_sha256": "947c5b02ab8acc10561f4bbeecc8e0ff1f71088087e83302c826f677db316a6c",
+  "width": 1280,
+  "height": 800,
+  "icon_width": 512,
+  "icon_height": 512
+}

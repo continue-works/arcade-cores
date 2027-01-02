@@ -1,0 +1,23 @@
+{
+  "schema": "continue.core-settings-sources.v1",
+  "binaryVersion": "1.0-preview8",
+  "binarySha256": "8bbbbd18c6d13dcbff13e82816c6b0eac23058137f5ff7985a09c6af7afacc8a",
+  "referenceCommit": "99ddb85158f96c7b769b54ef4230beb2e59a4d67",
+  "sources": {
+    "binary": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/dosbox_pure_libretro.dylib.zip",
+    "reference": "https://github.com/schellingb/dosbox-pure/tree/99ddb85158f96c7b769b54ef4230beb2e59a4d67",
+    "activeUpstream": "https://codeberg.org/schelling/dosbox-pure/src/tag/1.0-preview8",
+    "coreInfo": "https://raw.githubusercontent.com/libretro/libretro-core-info/master/dosbox_pure_libretro.info"
+  },
+  "editorialPolicy": "原始声明通过 retro_init 从冻结的 macOS arm64 官方 Libretro 二进制直接提取（该核心在 retro_init 阶段注册全部 54 项选项）；其余四个目标（Linux x86_64、Windows x86_64、Android arm64-v8a、iOS arm64）已核对含相同 54 个选项键（其中 Linux/Windows/Android 预编译包在运行时额外编译了动态重编译核心支持，macOS/iOS 为纯解释器构建）。分组、控件提示与 en / zh-CN / zh-TW / ja 四语玩家向文案均由 Continue 整理，不改动核心实际键值与默认值。",
+  "localizationReview": {
+    "locales": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja"
+    ],
+    "pendingFields": [],
+    "status": "complete"
+  }
+}

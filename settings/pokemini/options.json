@@ -1,0 +1,98 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "video",
+    "audio",
+    "input"
+  ],
+  "options": {
+    "pokemini_video_scale": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pokemini_lcdfilter": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented",
+        "featured": true
+      }
+    },
+    "pokemini_palette": {
+      "group": "video",
+      "presentation": {
+        "control": "select",
+        "featured": true
+      }
+    },
+    "pokemini_60hz_mode": {
+      "group": "video",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled",
+        "featured": true
+      }
+    },
+    "pokemini_lcdmode": {
+      "group": "video",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "pokemini_lcdcontrast": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "pokemini_lcdbright": {
+      "group": "video",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "pokemini_piezofilter": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pokemini_lowpass_filter": {
+      "group": "audio",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "pokemini_lowpass_range": {
+      "group": "audio",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "pokemini_screen_shake_lv": {
+      "group": "input",
+      "presentation": {
+        "control": "segmented"
+      }
+    },
+    "pokemini_rumble_lv": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    },
+    "pokemini_turbo_period": {
+      "group": "input",
+      "presentation": {
+        "control": "select"
+      }
+    }
+  }
+}

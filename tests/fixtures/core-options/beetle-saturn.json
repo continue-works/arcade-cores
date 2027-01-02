@@ -1,0 +1,2757 @@
+{
+  "schema": "continue.settings.v1",
+  "defaultLocale": "en",
+  "groups": [
+    {
+      "id": "system",
+      "title": {
+        "en": "System"
+      },
+      "description": {
+        "en": "Configure system options."
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video"
+      },
+      "description": {
+        "en": "Configure aspect ratio / display cropping / video filter / frame skipping parameters."
+      }
+    },
+    {
+      "id": "input",
+      "title": {
+        "en": "Input"
+      },
+      "description": {
+        "en": "Configure lightgun / mouse / NegCon input."
+      }
+    },
+    {
+      "id": "memcards",
+      "title": {
+        "en": "Cartridge / Memory Card"
+      },
+      "description": {
+        "en": "This lets you modify settings related to the Saturn cartridge and the virtual Memory Card(s) used by the system."
+      }
+    },
+    {
+      "id": "hacks",
+      "title": {
+        "en": "Emulation hacks"
+      },
+      "description": {
+        "en": "Configure processor overclocking and emulation accuracy parameters affecting low-level performance and compatibility."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "beetle_saturn_region",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "System Region"
+      },
+      "description": {
+        "en": "Choose which region the system is from."
+      },
+      "default": "Auto Detect",
+      "choices": [
+        {
+          "value": "Auto Detect",
+          "label": {
+            "en": "Auto Detect"
+          }
+        },
+        {
+          "value": "Japan",
+          "label": {
+            "en": "Japan"
+          }
+        },
+        {
+          "value": "North America",
+          "label": {
+            "en": "North America"
+          }
+        },
+        {
+          "value": "Europe",
+          "label": {
+            "en": "Europe"
+          }
+        },
+        {
+          "value": "South Korea",
+          "label": {
+            "en": "South Korea"
+          }
+        },
+        {
+          "value": "Asia (NTSC)",
+          "label": {
+            "en": "Asia (NTSC)"
+          }
+        },
+        {
+          "value": "Asia (PAL)",
+          "label": {
+            "en": "Asia (PAL)"
+          }
+        },
+        {
+          "value": "Brazil",
+          "label": {
+            "en": "Brazil"
+          }
+        },
+        {
+          "value": "Latin America",
+          "label": {
+            "en": "Latin America"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_autortc_lang",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "BIOS Language"
+      },
+      "description": {
+        "en": "Also affects language used in some games (e.g. the European release of 'Panzer Dragoon')."
+      },
+      "default": "english",
+      "choices": [
+        {
+          "value": "english",
+          "label": {
+            "en": "English"
+          }
+        },
+        {
+          "value": "german",
+          "label": {
+            "en": "German"
+          }
+        },
+        {
+          "value": "french",
+          "label": {
+            "en": "French"
+          }
+        },
+        {
+          "value": "spanish",
+          "label": {
+            "en": "Spanish"
+          }
+        },
+        {
+          "value": "italian",
+          "label": {
+            "en": "Italian"
+          }
+        },
+        {
+          "value": "japanese",
+          "label": {
+            "en": "Japanese"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_mpeg_card",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "Video CD Card (MPEG Card)"
+      },
+      "description": {
+        "en": "Emulate the Saturn Video CD Card, a Japan/Europe-only expansion adding hardware MPEG-1 decoding. Requires the card firmware (mpeg_card.bin) in the system directory. Restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_autortc",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "RTC Automatic Set"
+      },
+      "description": {
+        "en": "Automatically set the SMPC's emulated Real-Time Clock to the host system's current time and date upon game load."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_cdimagecache",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CD Image Cache"
+      },
+      "description": {
+        "en": "Load the complete image in memory at startup. Restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_jit_scu",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "SCU DSP JIT Binary Translator (Restart)"
+      },
+      "description": {
+        "en": "Use the native JIT binary translator for the SCU DSP. Available on x86, x86-64 and Linux/Android aarch64 builds; elsewhere the interpreter is always used. Restart required."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_cpucache_emumode",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "CPU Cache Emulation (Restart)"
+      },
+      "description": {
+        "en": "Which SH-2 cache emulation mode to use. 'Auto' takes it from the per-game database: 'Data only' for most titles, 'Full' (instruction cache emulated, slower) for the games known to need it and for all ST-V games. Override only to test; 'Data only' on a game that needs 'Full' can glitch or hang. Restart required."
+      },
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Auto (per-game database)"
+          }
+        },
+        {
+          "value": "data",
+          "label": {
+            "en": "Data only"
+          }
+        },
+        {
+          "value": "full",
+          "label": {
+            "en": "Full"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_sh2_interleave",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "SH-2 CPU Sync Mode (Restart)"
+      },
+      "description": {
+        "en": "How closely the two SH-2 CPUs are kept in step. 'Exact' alternates them every instruction and reproduces the previous behaviour byte for byte. The 'Fast' modes let the master run a few cycles ahead of the slave before the slave catches up, which avoids alternating the two CPUs' working sets every instruction, and schedule idle DMA controllers by event instead of polling. Each CPU still executes its full instruction count (within 1-2%), so games run at true speed; measured gain about 15% on Daytona USA and Virtua Fighter 2. Larger windows were removed: they starve the slave and only appear faster. Use Exact if a game hangs, desyncs, has audio problems or renders incorrectly in a Fast mode. Restart required."
+      },
+      "default": "exact",
+      "choices": [
+        {
+          "value": "exact",
+          "label": {
+            "en": "Exact (Accurate)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "Fast (4 cycles)"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "Fast (8 cycles, recommended)"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "Fast (16 cycles)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_sh2_jit",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "SH-2 Instruction JIT (Experimental, Restart)"
+      },
+      "description": {
+        "en": "Run the master SH-2's ordinary instructions through natively compiled per-instruction handlers, keeping the interpreter's exact timing. Only with CPU cache emulation off ('Data only'), x86/x86-64 only. Restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_jit_scsp",
+      "group": "system",
+      "type": "choice",
+      "title": {
+        "en": "SCSP DSP JIT Binary Translator (Restart)"
+      },
+      "description": {
+        "en": "Use the native JIT binary translator for the SCSP DSP (MPROG). Available on x86, x86-64 and Linux/Android aarch64 builds; elsewhere the interpreter is always used. Restart required."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_initial_scanline",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Initial Scanline"
+      },
+      "description": {
+        "en": "Adjust the first displayed scanline in NTSC mode."
+      },
+      "default": "8",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8 (Default)"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_last_scanline",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Last Scanline"
+      },
+      "description": {
+        "en": "Adjust the last displayed scanline in NTSC mode."
+      },
+      "default": "231",
+      "choices": [
+        {
+          "value": "210",
+          "label": {
+            "en": "210"
+          }
+        },
+        {
+          "value": "211",
+          "label": {
+            "en": "211"
+          }
+        },
+        {
+          "value": "212",
+          "label": {
+            "en": "212"
+          }
+        },
+        {
+          "value": "213",
+          "label": {
+            "en": "213"
+          }
+        },
+        {
+          "value": "214",
+          "label": {
+            "en": "214"
+          }
+        },
+        {
+          "value": "215",
+          "label": {
+            "en": "215"
+          }
+        },
+        {
+          "value": "216",
+          "label": {
+            "en": "216"
+          }
+        },
+        {
+          "value": "217",
+          "label": {
+            "en": "217"
+          }
+        },
+        {
+          "value": "218",
+          "label": {
+            "en": "218"
+          }
+        },
+        {
+          "value": "219",
+          "label": {
+            "en": "219"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "en": "220"
+          }
+        },
+        {
+          "value": "221",
+          "label": {
+            "en": "221"
+          }
+        },
+        {
+          "value": "222",
+          "label": {
+            "en": "222"
+          }
+        },
+        {
+          "value": "223",
+          "label": {
+            "en": "223"
+          }
+        },
+        {
+          "value": "224",
+          "label": {
+            "en": "224"
+          }
+        },
+        {
+          "value": "225",
+          "label": {
+            "en": "225"
+          }
+        },
+        {
+          "value": "226",
+          "label": {
+            "en": "226"
+          }
+        },
+        {
+          "value": "227",
+          "label": {
+            "en": "227"
+          }
+        },
+        {
+          "value": "228",
+          "label": {
+            "en": "228"
+          }
+        },
+        {
+          "value": "229",
+          "label": {
+            "en": "229"
+          }
+        },
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "231",
+          "label": {
+            "en": "231 (Default)"
+          }
+        },
+        {
+          "value": "232",
+          "label": {
+            "en": "232"
+          }
+        },
+        {
+          "value": "233",
+          "label": {
+            "en": "233"
+          }
+        },
+        {
+          "value": "234",
+          "label": {
+            "en": "234"
+          }
+        },
+        {
+          "value": "235",
+          "label": {
+            "en": "235"
+          }
+        },
+        {
+          "value": "236",
+          "label": {
+            "en": "236"
+          }
+        },
+        {
+          "value": "237",
+          "label": {
+            "en": "237"
+          }
+        },
+        {
+          "value": "238",
+          "label": {
+            "en": "238"
+          }
+        },
+        {
+          "value": "239",
+          "label": {
+            "en": "239"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_initial_scanline_pal",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Initial Scanline (PAL)"
+      },
+      "description": {
+        "en": "Adjust the first displayed scanline in PAL mode."
+      },
+      "default": "16",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "0"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "7"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "en": "9"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "11"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "13"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16 (Default)"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "17"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "19"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "en": "21"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "23"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "27",
+          "label": {
+            "en": "27"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "29",
+          "label": {
+            "en": "29"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "en": "31"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "33",
+          "label": {
+            "en": "33"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "35"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "37",
+          "label": {
+            "en": "37"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "39",
+          "label": {
+            "en": "39"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "en": "41"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "43",
+          "label": {
+            "en": "43"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "en": "45"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "en": "47"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "49",
+          "label": {
+            "en": "49"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "51"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "53",
+          "label": {
+            "en": "53"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "55",
+          "label": {
+            "en": "55"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "57",
+          "label": {
+            "en": "57"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "59",
+          "label": {
+            "en": "59"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_last_scanline_pal",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Last Scanline (PAL)"
+      },
+      "description": {
+        "en": "Adjust the last displayed scanline in PAL mode."
+      },
+      "default": "271",
+      "choices": [
+        {
+          "value": "230",
+          "label": {
+            "en": "230"
+          }
+        },
+        {
+          "value": "231",
+          "label": {
+            "en": "231"
+          }
+        },
+        {
+          "value": "232",
+          "label": {
+            "en": "232"
+          }
+        },
+        {
+          "value": "233",
+          "label": {
+            "en": "233"
+          }
+        },
+        {
+          "value": "234",
+          "label": {
+            "en": "234"
+          }
+        },
+        {
+          "value": "235",
+          "label": {
+            "en": "235"
+          }
+        },
+        {
+          "value": "236",
+          "label": {
+            "en": "236"
+          }
+        },
+        {
+          "value": "237",
+          "label": {
+            "en": "237"
+          }
+        },
+        {
+          "value": "238",
+          "label": {
+            "en": "238"
+          }
+        },
+        {
+          "value": "239",
+          "label": {
+            "en": "239"
+          }
+        },
+        {
+          "value": "240",
+          "label": {
+            "en": "240"
+          }
+        },
+        {
+          "value": "241",
+          "label": {
+            "en": "241"
+          }
+        },
+        {
+          "value": "242",
+          "label": {
+            "en": "242"
+          }
+        },
+        {
+          "value": "243",
+          "label": {
+            "en": "243"
+          }
+        },
+        {
+          "value": "244",
+          "label": {
+            "en": "244"
+          }
+        },
+        {
+          "value": "245",
+          "label": {
+            "en": "245"
+          }
+        },
+        {
+          "value": "246",
+          "label": {
+            "en": "246"
+          }
+        },
+        {
+          "value": "247",
+          "label": {
+            "en": "247"
+          }
+        },
+        {
+          "value": "248",
+          "label": {
+            "en": "248"
+          }
+        },
+        {
+          "value": "249",
+          "label": {
+            "en": "249"
+          }
+        },
+        {
+          "value": "250",
+          "label": {
+            "en": "250"
+          }
+        },
+        {
+          "value": "251",
+          "label": {
+            "en": "251"
+          }
+        },
+        {
+          "value": "252",
+          "label": {
+            "en": "252"
+          }
+        },
+        {
+          "value": "253",
+          "label": {
+            "en": "253"
+          }
+        },
+        {
+          "value": "254",
+          "label": {
+            "en": "254"
+          }
+        },
+        {
+          "value": "255",
+          "label": {
+            "en": "255"
+          }
+        },
+        {
+          "value": "256",
+          "label": {
+            "en": "256"
+          }
+        },
+        {
+          "value": "257",
+          "label": {
+            "en": "257"
+          }
+        },
+        {
+          "value": "258",
+          "label": {
+            "en": "258"
+          }
+        },
+        {
+          "value": "259",
+          "label": {
+            "en": "259"
+          }
+        },
+        {
+          "value": "260",
+          "label": {
+            "en": "260"
+          }
+        },
+        {
+          "value": "261",
+          "label": {
+            "en": "261"
+          }
+        },
+        {
+          "value": "262",
+          "label": {
+            "en": "262"
+          }
+        },
+        {
+          "value": "263",
+          "label": {
+            "en": "263"
+          }
+        },
+        {
+          "value": "264",
+          "label": {
+            "en": "264"
+          }
+        },
+        {
+          "value": "265",
+          "label": {
+            "en": "265"
+          }
+        },
+        {
+          "value": "266",
+          "label": {
+            "en": "266"
+          }
+        },
+        {
+          "value": "267",
+          "label": {
+            "en": "267"
+          }
+        },
+        {
+          "value": "268",
+          "label": {
+            "en": "268"
+          }
+        },
+        {
+          "value": "269",
+          "label": {
+            "en": "269"
+          }
+        },
+        {
+          "value": "270",
+          "label": {
+            "en": "270"
+          }
+        },
+        {
+          "value": "271",
+          "label": {
+            "en": "271 (Default)"
+          }
+        },
+        {
+          "value": "272",
+          "label": {
+            "en": "272"
+          }
+        },
+        {
+          "value": "273",
+          "label": {
+            "en": "273"
+          }
+        },
+        {
+          "value": "274",
+          "label": {
+            "en": "274"
+          }
+        },
+        {
+          "value": "275",
+          "label": {
+            "en": "275"
+          }
+        },
+        {
+          "value": "276",
+          "label": {
+            "en": "276"
+          }
+        },
+        {
+          "value": "277",
+          "label": {
+            "en": "277"
+          }
+        },
+        {
+          "value": "278",
+          "label": {
+            "en": "278"
+          }
+        },
+        {
+          "value": "279",
+          "label": {
+            "en": "279"
+          }
+        },
+        {
+          "value": "280",
+          "label": {
+            "en": "280"
+          }
+        },
+        {
+          "value": "281",
+          "label": {
+            "en": "281"
+          }
+        },
+        {
+          "value": "282",
+          "label": {
+            "en": "282"
+          }
+        },
+        {
+          "value": "283",
+          "label": {
+            "en": "283"
+          }
+        },
+        {
+          "value": "284",
+          "label": {
+            "en": "284"
+          }
+        },
+        {
+          "value": "285",
+          "label": {
+            "en": "285"
+          }
+        },
+        {
+          "value": "286",
+          "label": {
+            "en": "286"
+          }
+        },
+        {
+          "value": "287",
+          "label": {
+            "en": "287"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_horizontal_overscan",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Horizontal Overscan Mask"
+      },
+      "description": {
+        "en": "Reduce horizontal width."
+      },
+      "default": "0",
+      "choices": [
+        {
+          "value": "0",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "6"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "8"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "12"
+          }
+        },
+        {
+          "value": "14",
+          "label": {
+            "en": "14"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "16"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "18"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "20"
+          }
+        },
+        {
+          "value": "22",
+          "label": {
+            "en": "22"
+          }
+        },
+        {
+          "value": "24",
+          "label": {
+            "en": "24"
+          }
+        },
+        {
+          "value": "26",
+          "label": {
+            "en": "26"
+          }
+        },
+        {
+          "value": "28",
+          "label": {
+            "en": "28"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "32"
+          }
+        },
+        {
+          "value": "34",
+          "label": {
+            "en": "34"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "en": "36"
+          }
+        },
+        {
+          "value": "38",
+          "label": {
+            "en": "38"
+          }
+        },
+        {
+          "value": "40",
+          "label": {
+            "en": "40"
+          }
+        },
+        {
+          "value": "42",
+          "label": {
+            "en": "42"
+          }
+        },
+        {
+          "value": "44",
+          "label": {
+            "en": "44"
+          }
+        },
+        {
+          "value": "46",
+          "label": {
+            "en": "46"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50"
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "en": "52"
+          }
+        },
+        {
+          "value": "54",
+          "label": {
+            "en": "54"
+          }
+        },
+        {
+          "value": "56",
+          "label": {
+            "en": "56"
+          }
+        },
+        {
+          "value": "58",
+          "label": {
+            "en": "58"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_horizontal_blend",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Horizontal Blend"
+      },
+      "description": {
+        "en": "Enable horizontal blend filter. Has a more noticeable effect with higher horizontal resolution modes (640/704)."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_deinterlacer",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Deinterlace Method"
+      },
+      "description": {
+        "en": "How to combine the two fields of an interlaced signal. 'Weave' shows both the current and previous field together on every frame for full vertical resolution, with combing visible on moving content. 'Bob' shows only the current field, halved in height -- no comb, but half the vertical resolution. 'Bob (Offset)' shows only the current field doubled into full surface height with a one-line offset between fields; preserves the libretro output resolution while giving Bob-style smooth motion. 'FastMAD (Motion Adaptive)' does per-pixel motion detection between the current frame and two frames ago, weaving where the picture is still and interpolating where motion was detected; much higher CPU cost than the other modes but eliminates combing on motion while preserving full resolution where the picture is still. 'Progressive' renders both interlaced fields during the same emulated frame, writing field 0 to even rows and field 1 to odd rows for full-height output. 'Off' has the VDP2 renderer fill both rows of every (even,odd) pair every emulated frame with current-frame content; full resolution, no comb on motion, but doubles the per-frame surface write work compared to the other modes."
+      },
+      "default": "weave",
+      "choices": [
+        {
+          "value": "weave",
+          "label": {
+            "en": "Weave"
+          }
+        },
+        {
+          "value": "bob",
+          "label": {
+            "en": "Bob"
+          }
+        },
+        {
+          "value": "bob_offset",
+          "label": {
+            "en": "Bob (Offset)"
+          }
+        },
+        {
+          "value": "fastmad",
+          "label": {
+            "en": "FastMAD (Motion Adaptive)"
+          }
+        },
+        {
+          "value": "progressive",
+          "label": {
+            "en": "Progressive"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "en": "Off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_mesh_transparency",
+      "group": "video",
+      "type": "choice",
+      "title": {
+        "en": "Improved Mesh Transparencies"
+      },
+      "description": {
+        "en": "Replace VDP1's hardware-accurate (x ^ y) & 1 stipple, used by mesh-bit primitives, with a 50% blend against the final composited surface. The stipple looks like a visible checker on a flat panel (it relied on CRT phosphor blur). Improves the look of smoke, shadows, water, and fade effects in many games. CPU port of Kronos's GL-side improved mesh: mesh-bit pixels are routed to a parallel side-buffer instead of the main framebuffer, then VDP2 composites the side-buffer over the final surface in a late blend pass. 16-bit framebuffer only -- 8-bit paletted mode keeps the stipple regardless. Known limitation: a few games (e.g. Grandia) can show mesh residue for a frame or two during scene transitions where the game suppresses the VDP1 sprite layer through a path the side-buffer doesn't observe; toggle the option off if this is bothersome."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_multitap_port1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "6Player Adaptor on Port 1"
+      },
+      "description": {
+        "en": "Enable multitap on Saturn port 1."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_multitap_port2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "6Player Adaptor on Port 2"
+      },
+      "description": {
+        "en": "Enable multitap on Saturn port 2."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_opposite_directions",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Allow Opposite Directions"
+      },
+      "description": {
+        "en": "Allow pressing up and down or left and right directions at the same time. This may cause glitches."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_midsync",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mid-frame Input Synchronization"
+      },
+      "description": {
+        "en": "Mid-frame synchronization can reduce input latency, but it will increase CPU requirements. Disable this when using netplay, run-ahead, or movie recording, where it is incompatible with frame-exact replay."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_analog_stick_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Analog Stick Deadzone"
+      },
+      "description": {
+        "en": "Inner deadzone applied to the '3D Control Pad' device type's analog stick, in addition to any front-end deadzone already configured in RetroArch's input settings.  Leave at 0% if you want the front-end deadzone to be authoritative; raise this if you want a stricter centre dead-region than RetroArch alone provides.  The two deadzones compound: setting 15% here on top of 15% in RetroArch results in roughly 28% combined dead-region."
+      },
+      "default": "0%",
+      "choices": [
+        {
+          "value": "0%",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_trigger_deadzone",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Trigger Deadzone"
+      },
+      "description": {
+        "en": "Inner deadzone applied to the '3D Control Pad' device type's analog triggers, in addition to any front-end deadzone already configured in RetroArch's input settings.  Leave at 0% if you want the front-end deadzone to be authoritative; raise this if you want a stricter pull threshold before triggers begin to register.  The two deadzones compound."
+      },
+      "default": "0%",
+      "choices": [
+        {
+          "value": "0%",
+          "label": {
+            "en": "0%"
+          }
+        },
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_mouse_sensitivity",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Mouse Sensitivity"
+      },
+      "description": {
+        "en": "Configure the sensitivity of the 'Mouse' device type."
+      },
+      "default": "100%",
+      "choices": [
+        {
+          "value": "5%",
+          "label": {
+            "en": "5%"
+          }
+        },
+        {
+          "value": "10%",
+          "label": {
+            "en": "10%"
+          }
+        },
+        {
+          "value": "15%",
+          "label": {
+            "en": "15%"
+          }
+        },
+        {
+          "value": "20%",
+          "label": {
+            "en": "20%"
+          }
+        },
+        {
+          "value": "25%",
+          "label": {
+            "en": "25%"
+          }
+        },
+        {
+          "value": "30%",
+          "label": {
+            "en": "30%"
+          }
+        },
+        {
+          "value": "35%",
+          "label": {
+            "en": "35%"
+          }
+        },
+        {
+          "value": "40%",
+          "label": {
+            "en": "40%"
+          }
+        },
+        {
+          "value": "45%",
+          "label": {
+            "en": "45%"
+          }
+        },
+        {
+          "value": "50%",
+          "label": {
+            "en": "50%"
+          }
+        },
+        {
+          "value": "55%",
+          "label": {
+            "en": "55%"
+          }
+        },
+        {
+          "value": "60%",
+          "label": {
+            "en": "60%"
+          }
+        },
+        {
+          "value": "65%",
+          "label": {
+            "en": "65%"
+          }
+        },
+        {
+          "value": "70%",
+          "label": {
+            "en": "70%"
+          }
+        },
+        {
+          "value": "75%",
+          "label": {
+            "en": "75%"
+          }
+        },
+        {
+          "value": "80%",
+          "label": {
+            "en": "80%"
+          }
+        },
+        {
+          "value": "85%",
+          "label": {
+            "en": "85%"
+          }
+        },
+        {
+          "value": "90%",
+          "label": {
+            "en": "90%"
+          }
+        },
+        {
+          "value": "95%",
+          "label": {
+            "en": "95%"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "100%"
+          }
+        },
+        {
+          "value": "105%",
+          "label": {
+            "en": "105%"
+          }
+        },
+        {
+          "value": "110%",
+          "label": {
+            "en": "110%"
+          }
+        },
+        {
+          "value": "115%",
+          "label": {
+            "en": "115%"
+          }
+        },
+        {
+          "value": "120%",
+          "label": {
+            "en": "120%"
+          }
+        },
+        {
+          "value": "125%",
+          "label": {
+            "en": "125%"
+          }
+        },
+        {
+          "value": "130%",
+          "label": {
+            "en": "130%"
+          }
+        },
+        {
+          "value": "135%",
+          "label": {
+            "en": "135%"
+          }
+        },
+        {
+          "value": "140%",
+          "label": {
+            "en": "140%"
+          }
+        },
+        {
+          "value": "145%",
+          "label": {
+            "en": "145%"
+          }
+        },
+        {
+          "value": "150%",
+          "label": {
+            "en": "150%"
+          }
+        },
+        {
+          "value": "155%",
+          "label": {
+            "en": "155%"
+          }
+        },
+        {
+          "value": "160%",
+          "label": {
+            "en": "160%"
+          }
+        },
+        {
+          "value": "165%",
+          "label": {
+            "en": "165%"
+          }
+        },
+        {
+          "value": "170%",
+          "label": {
+            "en": "170%"
+          }
+        },
+        {
+          "value": "175%",
+          "label": {
+            "en": "175%"
+          }
+        },
+        {
+          "value": "180%",
+          "label": {
+            "en": "180%"
+          }
+        },
+        {
+          "value": "185%",
+          "label": {
+            "en": "185%"
+          }
+        },
+        {
+          "value": "190%",
+          "label": {
+            "en": "190%"
+          }
+        },
+        {
+          "value": "195%",
+          "label": {
+            "en": "195%"
+          }
+        },
+        {
+          "value": "200%",
+          "label": {
+            "en": "200%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_virtuagun_input",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Input Mode"
+      },
+      "description": {
+        "en": "Choose the lightgun input mode."
+      },
+      "default": "Lightgun",
+      "choices": [
+        {
+          "value": "Lightgun",
+          "label": {
+            "en": "Lightgun"
+          }
+        },
+        {
+          "value": "Touchscreen",
+          "label": {
+            "en": "Touchscreen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_virtuagun_crosshair",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair"
+      },
+      "description": {
+        "en": "Choose the crosshair for the 'Stunner' and 'Virtua Gun' device types."
+      },
+      "default": "Cross",
+      "choices": [
+        {
+          "value": "Off",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "Cross",
+          "label": {
+            "en": "Cross"
+          }
+        },
+        {
+          "value": "Dot",
+          "label": {
+            "en": "Dot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_crosshair_color_p1",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair Color: Port 1"
+      },
+      "description": {
+        "en": "Choose the light gun crosshair color for port 1."
+      },
+      "default": "red",
+      "choices": [
+        {
+          "value": "red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "en": "Green"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "cyan",
+          "label": {
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "pink",
+          "label": {
+            "en": "Pink"
+          }
+        },
+        {
+          "value": "purple",
+          "label": {
+            "en": "Purple"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_crosshair_color_p2",
+      "group": "input",
+      "type": "choice",
+      "title": {
+        "en": "Gun Crosshair Color: Port 2"
+      },
+      "description": {
+        "en": "Choose the light gun crosshair color for port 2."
+      },
+      "default": "blue",
+      "choices": [
+        {
+          "value": "blue",
+          "label": {
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "red",
+          "label": {
+            "en": "Red"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "en": "Green"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "cyan",
+          "label": {
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "pink",
+          "label": {
+            "en": "Pink"
+          }
+        },
+        {
+          "value": "purple",
+          "label": {
+            "en": "Purple"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "en": "Black"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_cart",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Cartridge"
+      },
+      "description": {
+        "en": "Certain games require an external cartridge to run (ROM Cart, 1M RAM Cart, 4M RAM Cart)."
+      },
+      "default": "Auto Detect",
+      "choices": [
+        {
+          "value": "Auto Detect",
+          "label": {
+            "en": "Auto Detect"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "Backup Memory",
+          "label": {
+            "en": "Backup Memory"
+          }
+        },
+        {
+          "value": "Extended RAM (1MB)",
+          "label": {
+            "en": "Extended RAM (1MB)"
+          }
+        },
+        {
+          "value": "Extended RAM (4MB)",
+          "label": {
+            "en": "Extended RAM (4MB)"
+          }
+        },
+        {
+          "value": "The King of Fighters '95",
+          "label": {
+            "en": "The King of Fighters '95"
+          }
+        },
+        {
+          "value": "Ultraman: Hikari no Kyojin Densetsu",
+          "label": {
+            "en": "Ultraman: Hikari no Kyojin Densetsu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_backup_memory_size",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Backup Memory Size"
+      },
+      "description": {
+        "en": "Capacity of the external Backup Memory cartridge, used when Cartridge is Backup Memory or Auto Detect picks it. The 4 MB cart saves to its own .4mb.bcr file, and save states do not carry cart contents between the two sizes. Restart required."
+      },
+      "default": "Default",
+      "choices": [
+        {
+          "value": "Default",
+          "label": {
+            "en": "512 KB (4 Mbit)"
+          }
+        },
+        {
+          "value": "4MB",
+          "label": {
+            "en": "4 MB (32 Mbit)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_shared_int",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Shared Internal Memory"
+      },
+      "description": {
+        "en": "Enable shared internal memory. Restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_shared_ext",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Shared Backup Memory"
+      },
+      "description": {
+        "en": "Enable shared backup memory. Restart required."
+      },
+      "default": "disabled",
+      "choices": [
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        },
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_link_cable",
+      "group": null,
+      "type": "choice",
+      "title": {
+        "en": "Link Cable"
+      },
+      "description": {
+        "en": "Emulate the SH-2 serial ports behind the Communication Connector, so that two consoles a frontend runs together on a link bus are joined by a Link Cable. Has no effect without such a frontend."
+      },
+      "default": "enabled",
+      "choices": [
+        {
+          "value": "enabled",
+          "label": {
+            "en": "enabled"
+          }
+        },
+        {
+          "value": "disabled",
+          "label": {
+            "en": "disabled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beetle_saturn_save_method",
+      "group": "memcards",
+      "type": "choice",
+      "title": {
+        "en": "Save Method"
+      },
+      "description": {
+        "en": "Format used to persist internal Backup RAM. 'Libretro' (.srm, default) hands save management to the frontend, enabling cloud sync, save-protect and similar. 'Mednafen' (.bkr) is the core's own format and matches saves written by previous versions - select it to use an existing .bkr file, or rename <game>.bkr to <game>.srm once to migrate that save to the Libretro format. The two formats are mutually exclusive. Restart required."
+      },
+      "default": "libretro",
+      "choices": [
+        {
+          "value": "libretro",
+          "label": {
+            "en": "Libretro"
+          }
+        },
+        {
+          "value": "mednafen",
+          "label": {
+            "en": "Mednafen"
+          }
+        }
+      ]
+    }
+  ]
+}

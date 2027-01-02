@@ -1,0 +1,750 @@
+{
+  "groups": {
+    "system": {
+      "title": "System & Storage",
+      "description": "Configure PC-98 hardware model, CPU clock and architecture, RAM size, and floppy/HDD/CD-ROM drive behavior."
+    },
+    "video": {
+      "title": "Video & Display",
+      "description": "Adjust graphics display controller (GDC), scanline handling, palette fidelity, monochrome LCD mode, and software video filter."
+    },
+    "audio": {
+      "title": "Sound & Mixing",
+      "description": "Choose the PC-98 sound board, FM synthesizer engine, and per-channel mixer levels including floppy seek noise and beep."
+    },
+    "expansion": {
+      "title": "Window Accelerator & PCI",
+      "description": "Enable PC-9821 high-color Window Accelerator Boards (WAB), PEGC plane mode, and PCI bridge emulation for late-era titles."
+    },
+    "input": {
+      "title": "Keyboard, Mouse & Gamepad",
+      "description": "Configure PC-98 keyboard layout, key repeat timing, mouse input, and gamepad-to-mouse/keyboard shortcuts."
+    }
+  },
+  "options": {
+    "np2kai_model": {
+      "title": "PC Model (Restart Required)",
+      "description": "Choose the emulated PC-98 hardware family. PC-9801VX works for most classic titles; switch to PC-9801VM or PC-286 for older timing-sensitive software.",
+      "choices": {
+        "PC-9801VX": "PC-9801VX",
+        "PC-286": "PC-286",
+        "PC-9801VM": "PC-9801VM"
+      }
+    },
+    "np2kai_cpu_feature": {
+      "title": "CPU Architecture (Restart Required)",
+      "description": "Select the emulated x86 CPU generation. Keep Intel 80386 for broad compatibility, or pick i486DX / Pentium for demanding late PC-9821 games.",
+      "choices": {
+        "Intel 80386": "Intel 80386",
+        "(custom)": "Custom",
+        "Intel i486SX": "Intel i486SX",
+        "Intel i486DX": "Intel i486DX",
+        "Intel Pentium": "Intel Pentium",
+        "Intel MMX Pentium": "Intel MMX Pentium",
+        "Intel Pentium Pro": "Intel Pentium Pro",
+        "Intel Pentium II": "Intel Pentium II",
+        "Intel Pentium III": "Intel Pentium III",
+        "Intel Pentium M": "Intel Pentium M",
+        "Intel Pentium 4": "Intel Pentium 4",
+        "AMD K6-2": "AMD K6-2",
+        "AMD K6-III": "AMD K6-III",
+        "AMD K7 Athlon": "AMD K7 Athlon",
+        "AMD K7 Athlon XP": "AMD K7 Athlon XP",
+        "Neko Processor II": "Neko Processor II"
+      }
+    },
+    "np2kai_clk_base": {
+      "title": "CPU Base Clock (Restart Required)",
+      "description": "Base oscillator frequency multiplied by the CPU multiplier. 2.4576 MHz is standard for 10/20/40 MHz class machines; 1.9968 MHz matches 8/16 MHz systems.",
+      "choices": {
+        "2.4576 MHz": "2.4576 MHz",
+        "1.9968 MHz": "1.9968 MHz"
+      }
+    },
+    "np2kai_clk_mult": {
+      "title": "CPU Clock Multiplier (Restart Required)",
+      "description": "Multiplier applied to the CPU base clock. Increase if a heavy game runs slowly; lower if an older game runs too fast.",
+      "choices": {
+        "4": "4x",
+        "2": "2x",
+        "5": "5x",
+        "6": "6x",
+        "8": "8x",
+        "10": "10x",
+        "12": "12x",
+        "16": "16x",
+        "20": "20x",
+        "24": "24x",
+        "30": "30x",
+        "36": "36x",
+        "40": "40x",
+        "42": "42x",
+        "52": "52x",
+        "64": "64x",
+        "76": "76x",
+        "88": "88x",
+        "100": "100x"
+      }
+    },
+    "np2kai_async_cpu": {
+      "title": "Async CPU (Experimental, Restart Required)",
+      "description": "Dynamically scales CPU speed to hold steady frame pacing on heavy workloads. Experimental and may cause timing glitches (unavailable on Android prebuilt).",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_ExMemory": {
+      "title": "Extended RAM Size (Restart Required)",
+      "description": "Amount of extended memory in MiB beyond base 640 KiB RAM. Raise to 7–16 MiB for late DOS/Windows 95 titles; some older games break with excessive RAM.",
+      "choices": {
+        "3": "3 MiB",
+        "1": "1 MiB",
+        "7": "7 MiB",
+        "11": "11 MiB",
+        "13": "13 MiB",
+        "16": "16 MiB",
+        "32": "32 MiB",
+        "64": "64 MiB",
+        "120": "120 MiB",
+        "230": "230 MiB",
+        "512": "512 MiB",
+        "1024": "1024 MiB"
+      }
+    },
+    "np2kai_FastMC": {
+      "title": "Fast Memory Check",
+      "description": "Skip the lengthy BIOS power-on RAM count sequence to boot PC-98 software faster.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_drive": {
+      "title": "Disk Swap Target Drive",
+      "description": "Choose whether the frontend's disc-swap control changes floppy disks in FDD2 (typical data disk drive) or FDD1 (boot drive).",
+      "choices": {
+        "FDD2": "FDD2 (Data Drive)",
+        "FDD1": "FDD1 (Boot Drive)"
+      }
+    },
+    "np2kai_uselasthddmount": {
+      "title": "Remember Last HDD Mount",
+      "description": "Automatically re-mount the previously attached hard disk image when starting another floppy or disc image.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_usecdecc": {
+      "title": "CD-ROM EDC/ECC Emulation",
+      "description": "Emulate CD-ROM error detection and correction sectors for better compatibility with PC-98 CD games.",
+      "choices": {
+        "ON": "On",
+        "OFF": "Off"
+      }
+    },
+    "np2kai_gdc": {
+      "title": "Graphics Display Controller (GDC)",
+      "description": "Select the NEC graphics controller revision. uPD7220 is the classic chip; uPD72020 adds enhanced PC-9801VX/VM drawing commands.",
+      "choices": {
+        "uPD7220": "uPD7220",
+        "uPD72020": "uPD72020"
+      }
+    },
+    "np2kai_skipline": {
+      "title": "Skipline Revisions",
+      "description": "Control how 200-line low-res PC-98 screens fill 400-line output. Full 255 lines removes dark gaps cleanly; ON renders classic scanline darkening.",
+      "choices": {
+        "Full 255 lines": "Full 255 Lines (No Gaps)",
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_realpal": {
+      "title": "Real Palettes (Raster Effects)",
+      "description": "Emulate mid-frame palette changes for games using raster color splits. Leave off unless a title shows missing gradients or color bands.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_lcd": {
+      "title": "Monochrome LCD Mode",
+      "description": "Display output in vintage monochrome PC-98Note laptop LCD shades instead of full color.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_vf1": {
+      "title": "Internal Video Filter",
+      "description": "Apply NP2kai's built-in software image filter profile. Keep OFF if you prefer clean pixels or external shaders.",
+      "choices": {
+        "OFF": "Off",
+        "Profile 0": "Profile 0",
+        "Profile 1": "Profile 1",
+        "Profile 2": "Profile 2"
+      }
+    },
+    "np2kai_SNDboard": {
+      "title": "Sound Board (Restart Required)",
+      "description": "Select the emulated PC-98 sound hardware. PC9801-86 (OPNA) covers most 1990s games; switch to PC9801-26K (OPN) for 1980s titles that expect an older card.",
+      "choices": {
+        "PC9801-86": "PC9801-86",
+        "PC9801-14": "PC9801-14",
+        "PC9801-86 + 118(B460)": "PC9801-86 + 118(B460)",
+        "PC9801-86 + Mate-X PCM(B460)": "PC9801-86 + Mate-X PCM(B460)",
+        "PC9801-86 + Chibi-oto": "PC9801-86 + Chibi-oto",
+        "PC9801-86 + Speak Board": "PC9801-86 + Speak Board",
+        "PC9801-26K": "PC9801-26K",
+        "PC9801-26K + 86": "PC9801-26K + 86",
+        "PC9801-118": "PC9801-118",
+        "Mate-X PCM": "Mate-X PCM",
+        "Chibi-oto": "Chibi-oto",
+        "Speak Board": "Speak Board",
+        "Spark Board": "Spark Board",
+        "Sound Orchestra": "Sound Orchestra",
+        "Sound Orchestra-V": "Sound Orchestra-V",
+        "Little Orchestra L": "Little Orchestra L",
+        "Multimedia Orchestra": "Multimedia Orchestra",
+        "Sound Blaster 16": "Sound Blaster 16",
+        "PC9801-86 + Sound Blaster 16": "PC9801-86 + Sound Blaster 16",
+        "Mate-X PCM + Sound Blaster 16": "Mate-X PCM + Sound Blaster 16",
+        "PC9801-118 + Sound Blaster 16": "PC9801-118 + Sound Blaster 16",
+        "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16": "PC9801-86 + Mate-X PCM(B460) + Sound Blaster 16",
+        "PC9801-86 + 118(B460) + Sound Blaster 16": "PC9801-86 + 118(B460) + Sound Blaster 16",
+        "AMD-98": "AMD-98",
+        "WaveStar": "WaveStar",
+        "Otomi-chanx2": "Otomi-chanx2",
+        "Otomi-chanx2 + 86": "Otomi-chanx2 + 86",
+        "None": "None"
+      }
+    },
+    "np2kai_usefmgen": {
+      "title": "FM Sound Generator",
+      "description": "Choose the OPN/OPNA FM synthesis engine. fmgen delivers accurate YM2608 tone quality; Default uses the lighter built-in synthesizer.",
+      "choices": {
+        "fmgen": "fmgen (Accurate)",
+        "Default": "Built-in Default"
+      }
+    },
+    "np2kai_118ROM": {
+      "title": "Enable PC-9801-118 ROM",
+      "description": "Expose the PC-9801-118 sound board ROM when a 118-series sound configuration is selected.",
+      "choices": {
+        "ON": "On",
+        "OFF": "Off"
+      }
+    },
+    "np2kai_jast_snd": {
+      "title": "JastSound Parallel DAC",
+      "description": "Emulate the JastSound printer-port PCM audio adapter used by a small set of classic PC-98 games.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_volume_M": {
+      "title": "Master Volume",
+      "description": "Overall output gain percentage for all emulated PC-98 audio channels.",
+      "choices": {
+        "100": "100%",
+        "0": "0%",
+        "5": "5%",
+        "10": "10%",
+        "15": "15%",
+        "20": "20%",
+        "25": "25%",
+        "30": "30%",
+        "35": "35%",
+        "40": "40%",
+        "45": "45%",
+        "50": "50%",
+        "55": "55%",
+        "60": "60%",
+        "65": "65%",
+        "70": "70%",
+        "75": "75%",
+        "80": "80%",
+        "85": "85%",
+        "90": "90%",
+        "95": "95%"
+      }
+    },
+    "np2kai_volume_F": {
+      "title": "FM Volume",
+      "description": "Relative mixer level for FM synthesis music channels (YM2203 / YM2608).",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_S": {
+      "title": "SSG Volume",
+      "description": "Relative mixer level for PSG/SSG square-wave and noise channels.",
+      "choices": {
+        "28": "28",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_A": {
+      "title": "ADPCM Volume",
+      "description": "Relative mixer level for YM2608 ADPCM sampled voice and effects.",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_P": {
+      "title": "PCM Volume",
+      "description": "Relative mixer level for 86-board / CS4231 digital PCM audio.",
+      "choices": {
+        "92": "92",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_R": {
+      "title": "Rhythm Volume",
+      "description": "Relative mixer level for YM2608 percussion rhythm samples (requires 2608_*.WAV files in system/np2kai).",
+      "choices": {
+        "64": "64",
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_volume_C": {
+      "title": "CD-DA Volume",
+      "description": "Relative mixer level for Red Book CD audio tracks in PC-98 CD-ROM titles.",
+      "choices": {
+        "128": "128",
+        "0": "0",
+        "8": "8",
+        "16": "16",
+        "24": "24",
+        "32": "32",
+        "40": "40",
+        "48": "48",
+        "56": "56",
+        "64": "64",
+        "72": "72",
+        "80": "80",
+        "88": "88",
+        "96": "96",
+        "104": "104",
+        "112": "112",
+        "120": "120",
+        "136": "136",
+        "144": "144",
+        "154": "154",
+        "160": "160",
+        "168": "168",
+        "196": "196",
+        "184": "184",
+        "192": "192",
+        "200": "200",
+        "208": "208",
+        "216": "216",
+        "224": "224",
+        "232": "232",
+        "240": "240",
+        "248": "248",
+        "255": "255"
+      }
+    },
+    "np2kai_BEEP_vol": {
+      "title": "System Beep Volume",
+      "description": "Loudness of the built-in PC-98 speaker beep (0 mutes the beep, 3 is loudest).",
+      "choices": {
+        "3": "3 (High)",
+        "0": "0 (Mute)",
+        "1": "1 (Low)",
+        "2": "2 (Medium)"
+      }
+    },
+    "np2kai_Seek_Snd": {
+      "title": "Floppy Seek Sound",
+      "description": "Play simulated mechanical floppy drive head-seek sounds during disk reads.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_Seek_Vol": {
+      "title": "Floppy Seek Volume",
+      "description": "Volume level for simulated floppy drive seek sounds when Floppy Seek Sound is enabled.",
+      "choices": {
+        "0": "0",
+        "4": "4",
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "20": "20",
+        "24": "24",
+        "28": "28",
+        "32": "32",
+        "36": "36",
+        "40": "40",
+        "44": "44",
+        "48": "48",
+        "52": "52",
+        "56": "56",
+        "60": "60",
+        "64": "64",
+        "68": "68",
+        "72": "72",
+        "76": "76",
+        "80": "80",
+        "84": "84",
+        "88": "88",
+        "92": "92",
+        "96": "96",
+        "100": "100",
+        "104": "104",
+        "108": "108",
+        "112": "112",
+        "116": "116",
+        "120": "120",
+        "124": "124",
+        "128": "128"
+      }
+    },
+    "np2kai_CLGD_en": {
+      "title": "Enable Window Accelerator (Restart App)",
+      "description": "Enable Cirrus Logic GD54xx Window Accelerator Board (WAB) emulation needed for Windows 3.1/95 and select high-color PC-9821 software.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_CLGD_type": {
+      "title": "Window Accelerator Model",
+      "description": "Choose the Cirrus Logic WAB board variant or PCI auto-selection profile used when Window Accelerator is enabled.",
+      "choices": {
+        "PC-9821Xe10,Xa7e,Xb10 built-in": "PC-9821Xe10,Xa7e,Xb10 built-in",
+        "PC-9821Bp,Bs,Be,Bf built-in": "PC-9821Bp,Bs,Be,Bf built-in",
+        "PC-9821Xe built-in": "PC-9821Xe built-in",
+        "PC-9821Cb built-in": "PC-9821Cb built-in",
+        "PC-9821Cf built-in": "PC-9821Cf built-in",
+        "PC-9821Cb2 built-in": "PC-9821Cb2 built-in",
+        "PC-9821Cx2 built-in": "PC-9821Cx2 built-in",
+        "PC-9821 PCI CL-GD5446 built-in": "PC-9821 PCI CL-GD5446 built-in",
+        "MELCO WAB-S": "MELCO WAB-S",
+        "MELCO WSN-A2F": "MELCO WSN-A2F",
+        "MELCO WSN-A4F": "MELCO WSN-A4F",
+        "I-O DATA GA-98NBI/C": "I-O DATA GA-98NBI/C",
+        "I-O DATA GA-98NBII": "I-O DATA GA-98NBII",
+        "I-O DATA GA-98NBIV": "I-O DATA GA-98NBIV",
+        "PC-9801-96(PC-9801B3-E02)": "PC-9801-96(PC-9801B3-E02)",
+        "Auto Select(Xe10, GA-98NBI/C), PCI": "Auto Select(Xe10, GA-98NBI/C), PCI",
+        "Auto Select(Xe10, GA-98NBII), PCI": "Auto Select(Xe10, GA-98NBII), PCI",
+        "Auto Select(Xe10, GA-98NBIV), PCI": "Auto Select(Xe10, GA-98NBIV), PCI",
+        "Auto Select(Xe10, WAB-S), PCI": "Auto Select(Xe10, WAB-S), PCI",
+        "Auto Select(Xe10, WSN-A2F), PCI": "Auto Select(Xe10, WSN-A2F), PCI",
+        "Auto Select(Xe10, WSN-A4F), PCI": "Auto Select(Xe10, WSN-A4F), PCI",
+        "Auto Select(Xe10, WAB-S)": "Auto Select(Xe10, WAB-S)",
+        "Auto Select(Xe10, WSN-A2F)": "Auto Select(Xe10, WSN-A2F)",
+        "Auto Select(Xe10, WSN-A4F)": "Auto Select(Xe10, WSN-A4F)"
+      }
+    },
+    "np2kai_CLGD_fc": {
+      "title": "Use Fake Hardware Cursor",
+      "description": "Enable software fallback for the WAB hardware mouse cursor if the pointer vanishes or glitches in Windows.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_PEGC": {
+      "title": "Enable PEGC Plane Mode",
+      "description": "Support PC-9821 256-color PEGC planar graphics mode required by many 9821-era games.",
+      "choices": {
+        "ON": "On",
+        "OFF": "Off"
+      }
+    },
+    "np2kai_PCI_en": {
+      "title": "Enable PCI Bus (Restart App)",
+      "description": "Enable PCI chipset emulation for late PC-9821 Windows environments; leave off for classic DOS games.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_PCI_type": {
+      "title": "PCI Chipset (PCMC) Type",
+      "description": "Select the emulated PCI host bridge chipset when PCI Bus is enabled.",
+      "choices": {
+        "Intel 82434LX": "Intel 82434LX",
+        "Intel 82441FX": "Intel 82441FX",
+        "VLSI Wildcat": "VLSI Wildcat"
+      }
+    },
+    "np2kai_PCI_bios32": {
+      "title": "Use PCI BIOS32 (Not Recommended)",
+      "description": "Expose experimental 32-bit PCI BIOS services. Keep off unless testing software that explicitly requires BIOS32.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_keyboard": {
+      "title": "Keyboard Layout (Restart Required)",
+      "description": "Match your physical keyboard layout (Japanese JIS or US ANSI) so punctuation and PC-98 special keys map accurately.",
+      "choices": {
+        "Ja": "Japanese (JIS)",
+        "Us": "English (US)"
+      }
+    },
+    "np2kai_xroll": {
+      "title": "Swap PageUp / PageDown (ROLL UP / DOWN)",
+      "description": "Swap host PageUp and PageDown to match PC-98's inverted ROLL UP / ROLL DOWN convention.",
+      "choices": {
+        "ON": "On",
+        "OFF": "Off"
+      }
+    },
+    "np2kai_keyrepeat": {
+      "title": "Hardware Key Repeat",
+      "description": "Enable PC-98 hardware auto-repeat when holding down keys.",
+      "choices": {
+        "OFF": "Off",
+        "ON": "On"
+      }
+    },
+    "np2kai_keyrepeat_delay": {
+      "title": "Key Repeat Delay",
+      "description": "Wait time before a held key begins repeating when Hardware Key Repeat is enabled.",
+      "choices": {
+        "500ms": "500ms",
+        "250ms": "250ms",
+        "1000ms": "1000ms"
+      }
+    },
+    "np2kai_keyrepeat_interval": {
+      "title": "Key Repeat Interval",
+      "description": "Time between repeated keystrokes while a key is held down.",
+      "choices": {
+        "50ms": "50ms",
+        "25ms": "25ms",
+        "100ms": "100ms"
+      }
+    },
+    "np2kai_inputmouse": {
+      "title": "Mouse / Touch Pointer Input",
+      "description": "Forward host mouse or touch pointer movement and clicks to the emulated PC-98 bus mouse.",
+      "choices": {
+        "ON": "On",
+        "OFF": "Off"
+      }
+    },
+    "np2kai_joymode": {
+      "title": "Gamepad D-Pad Mapping",
+      "description": "Map the gamepad D-pad and face buttons to PC-98 mouse, arrow keys, numpad, or Atari-style joystick for controller play without a keyboard.",
+      "choices": {
+        "OFF": "Off",
+        "Mouse": "Mouse",
+        "Arrows": "Arrow Keys",
+        "Arrows 3button": "Arrow Keys (3-Button)",
+        "Keypad": "Numpad",
+        "Keypad 3button": "Numpad (3-Button)",
+        "Manual Keyboard": "Manual Keyboard",
+        "Atari Joypad": "Atari-Style Joypad",
+        "Keypad Fighting": "Numpad (Fighting Layout)"
+      }
+    },
+    "np2kai_stick2mouse": {
+      "title": "Analog Stick to Mouse",
+      "description": "Use the left or right gamepad analog stick to move the PC-98 mouse cursor.",
+      "choices": {
+        "R-stick": "Right Stick",
+        "OFF": "Off",
+        "L-stick": "Left Stick"
+      }
+    },
+    "np2kai_stick2mouse_shift": {
+      "title": "Stick-to-Mouse Click Shift Button",
+      "description": "Hold this shoulder button to turn gamepad face buttons into left/right mouse clicks while using Stick-to-Mouse.",
+      "choices": {
+        "R1": "R1",
+        "OFF": "Off",
+        "L1": "L1",
+        "L2": "L2",
+        "R2": "R2"
+      }
+    },
+    "np2kai_joynp2menu": {
+      "title": "NP2 Internal Menu Button",
+      "description": "Choose which gamepad button toggles NP2kai's built-in overlay menu for disk swapping and reset.",
+      "choices": {
+        "L2": "L2",
+        "OFF": "Off",
+        "L1": "L1",
+        "L3": "L3",
+        "R1": "R1",
+        "R2": "R2",
+        "R3": "R3",
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y",
+        "Start": "Start",
+        "Select": "Select"
+      }
+    }
+  }
+}
