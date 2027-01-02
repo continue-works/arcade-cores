@@ -1,0 +1,12 @@
+{
+  "core": "pcsx-rearmed",
+  "source_cart_sha256": "2aa1abe1f395d5d035eebd6d2f6fe3a8c2aa2a780dd56d3b9459c591391a5186",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "7e3683d5c23fac9c9bf564a8267ba2e921c30f0996cae2f43e9a8b4c4383efa2",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "7e3683d5c23fac9c9bf564a8267ba2e921c30f0996cae2f43e9a8b4c4383efa2",
+    "media/icon.png": "919d643f2576ff608762591f745813763c1c803d9b73ded533ce2ba45922d610",
+    "media/label.png": "46bad59b625302f7f35545d6f0545d13b9a22f1495707642f32abc096f21f52e"
+  }
+}

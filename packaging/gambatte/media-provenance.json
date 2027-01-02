@@ -1,0 +1,12 @@
+{
+  "core": "gambatte",
+  "source_cart_sha256": "a2d2a621a23466c1d8d370ac0ad1e9641013f2803fe54639a78d13471947bbdd",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "b98ffa0c5aae8d375889ab8431d6d4ca44bbacbde7e5996e8a0e10aa850f0a12",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "b98ffa0c5aae8d375889ab8431d6d4ca44bbacbde7e5996e8a0e10aa850f0a12",
+    "media/icon.png": "cf5081c1166135d6cd49d9ff77f0251275f5cb335067f1fa3d7cd0c000fcece0",
+    "media/label.png": "a68575c997ba95d58b65e601273e7c8399f7d514b5d2839d1246bde1c6760721"
+  }
+}

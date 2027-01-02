@@ -1,0 +1,2 @@
+在 Core 仓库根目录执行 `mise exec -- python3 pocket/gba-ds/package.py <上游发行 ZIP> <v1.9.2 checkout> <新目录>`，再用 continue-cart inspect、pack、verify 和 `mise exec -- python3 pocket/gba-ds/check.py <cart>` 核对。ZIP 取自 https://github.com/kyannon/gba-ds/releases/download/v1.9.2/gba_ds_libretro-v1.9.2-android-arm64.zip 。
+options.tsv 是在 ARM64 Android 模拟器通过 options.c 读取该库 retro_set_environment 的 V2 声明。更新时用 Android NDK clang 编译该探针，包含上游 third_party/libretro，链接 -ldl，传入解包后的 so 绝对路径，重新核对摘要和资料。此本地配方不参与三桌面平台发布。

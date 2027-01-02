@@ -1,0 +1,192 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.webp",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.melonds-ds",
+      "version": "1.4.1-cover16x10.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/melonds-ds-1.4.1-cover16x10.1-android-aarch64.cart",
+      "sha256": "f9a7fbcdab5e2b19c0ff1d4e7a538828e86bcc0c8bd7597665fbcd37a3544d78",
+      "size_bytes": 2085857,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "78fa6362b94eff6ae377a71d9e5d19f3e2878448a7fdfc0a37dd1fcb204c02d1",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.melonds-ds",
+        "version": "1.4.0",
+        "license": "GPL-3.0-or-later",
+        "platforms": [
+          "platform.nintendo-ds"
+        ],
+        "entrypoint": "cores/melonds-ds/targets/android-aarch64/melonds-ds.so",
+        "binary_sha256": "22dd4d6b033ffa17fe782c8fe28ecda4f3d0e06580d777712ed2076b9051d740"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.melonds-ds",
+      "version": "1.4.1-cover16x10.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/melonds-ds-1.4.1-cover16x10.1-linux-x86_64.cart",
+      "sha256": "3915a7ed2e2f6831f657850fe6e0fba8229e44fae73e8d64c6a8de2ea3c0e4d5",
+      "size_bytes": 2071629,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "78fa6362b94eff6ae377a71d9e5d19f3e2878448a7fdfc0a37dd1fcb204c02d1",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.melonds-ds",
+        "version": "1.4.0-snapshot",
+        "license": "GPLv3+",
+        "platforms": [
+          "nds"
+        ],
+        "entrypoint": "cores/melonds-ds/targets/linux-x86_64/melonds-ds.so",
+        "binary_sha256": "3a2533677b458e1f2199748a001465a95c7a2e5f8b725ba054e1db93ebe39b77"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.melonds-ds",
+      "version": "1.4.1-cover16x10.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/melonds-ds-1.4.1-cover16x10.1-macos-aarch64.cart",
+      "sha256": "bc29f8d95a9e1015aa5635b8677c38d95015eaaeff30f6cc611b690611b95135",
+      "size_bytes": 1846341,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "78fa6362b94eff6ae377a71d9e5d19f3e2878448a7fdfc0a37dd1fcb204c02d1",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.melonds-ds",
+        "version": "1.4.0-snapshot",
+        "license": "GPLv3+",
+        "platforms": [
+          "nds"
+        ],
+        "entrypoint": "cores/melonds-ds/targets/macos-aarch64/melonds-ds.dylib",
+        "binary_sha256": "81ac8a8d0dd97dcea99839c0587b18a2cf42a593e4cb1a59f2b0b7ae7af71852"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.melonds-ds",
+      "version": "1.4.1-cover16x10.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/melonds-ds-1.4.1-cover16x10.1-windows-x86_64.cart",
+      "sha256": "4bd8b3b6c6a32531b36b627e964fb97fad07f16cc7c8e28c17420c42e67ae9cb",
+      "size_bytes": 2256521,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "78fa6362b94eff6ae377a71d9e5d19f3e2878448a7fdfc0a37dd1fcb204c02d1",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.melonds-ds",
+        "version": "1.4.0-snapshot",
+        "license": "GPLv3+",
+        "platforms": [
+          "nds"
+        ],
+        "entrypoint": "cores/melonds-ds/targets/windows-x86_64/melonds-ds.dll",
+        "binary_sha256": "6132fc273ccb10e5350c9ab98887236686163afaea7799f3a3a77b2376fc3f16"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    }
+  ]
+}

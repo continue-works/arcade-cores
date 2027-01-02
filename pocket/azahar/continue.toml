@@ -1,0 +1,35 @@
+schema = "continue.resource.v1"
+type = "core"
+id = "org.continue.resource.core.azahar"
+name = "Azahar"
+version = "2127.1.1"
+author = "Azahar contributors"
+license = "GPL-3.0"
+description = "支持 Nintendo 3DS 的上下屏画面和触控输入。"
+[entrypoints]
+android_aarch64 = "targets/android-aarch64/azahar.so"
+[[targets]]
+os = "android"
+arch = "aarch64"
+[core]
+platforms = ["platform.nintendo-3ds"]
+settings = "settings.json"
+settings_binary_sha256 = "ead9294be3b6e59d07c4aaf1403f2bc62435c719b6d129dc58c79e42ac5f8784"
+
+[core.capabilities]
+save_states = "persistent"
+game_save = "core_files"
+screens = "centered3ds"
+bottom_touch = true
+renderer = "vulkan"
+rewind = false
+fast_forward = true
+cheats = false
+disc_swap = false
+achievements = false
+netplay = false
+microphone = true
+gyroscope = true
+camera = false
+bios_required = []
+bios_optional = []

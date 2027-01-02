@@ -1,0 +1,12 @@
+{
+  "core": "mupen64plus-next",
+  "source_cart_sha256": "13553a6bd6aef247725efe1442af191a1acdeea75d9d6a06b8d44855de91b5f5",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "e78659d7a04702b706562dff52201aa4cd0c4687055de8b7a258877906a78200",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "e78659d7a04702b706562dff52201aa4cd0c4687055de8b7a258877906a78200",
+    "media/icon.png": "471123f9903eb0e96725598127225523f9dfd47663034184ca7fd17ee8ae4adb",
+    "media/label.png": "f61040d47941577916a561d5f57a9f5c1f368983a93af08a64ec76b432c363d8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": {
+    "en": "FCEUmm",
+    "zh-CN": "FCEUmm 模拟核心"
+  },
+  "summary": {
+    "zh-CN": "用于游玩 NES / Famicom 游戏，支持高清材质包。",
+    "en": "Play NES and Famicom games with HD pack support."
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "nes"
+  ],
+  "description": "用于游玩 NES / Famicom 游戏，支持高清材质包。",
+  "publisher": "Continue"
+}

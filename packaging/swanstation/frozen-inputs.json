@@ -1,0 +1,147 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.webp",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.swanstation",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/swanstation-0.3.2-cover16x10.1-linux-x86_64.cart",
+      "sha256": "3f7e59fe7f8452d73bbc5c1dab9d844c7207e25fa8e349cb20822a2b6fdb1320",
+      "size_bytes": 1676138,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "61b181f5aedb44feba62b7590e92c8076004993d076156ee72f0f5e2b22aedb5",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.swanstation",
+        "version": "1.0.0-snapshot",
+        "license": "GPLv3",
+        "platforms": [
+          "psx"
+        ],
+        "entrypoint": "cores/swanstation/targets/linux-x86_64/swanstation.so",
+        "binary_sha256": "fc65bb2d662c3ad762b611a62ac578f78efd260431d3b8c090f0eb40887a77ea"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.swanstation",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/swanstation-0.3.2-cover16x10.1-macos-aarch64.cart",
+      "sha256": "4cf4aff562e89740c7d80ba3dabd3564e88bce96ee9a34934cfca205ba6949c9",
+      "size_bytes": 1589612,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "61b181f5aedb44feba62b7590e92c8076004993d076156ee72f0f5e2b22aedb5",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.swanstation",
+        "version": "1.0.0-snapshot",
+        "license": "GPLv3",
+        "platforms": [
+          "psx"
+        ],
+        "entrypoint": "cores/swanstation/targets/macos-aarch64/swanstation.dylib",
+        "binary_sha256": "58837025b369456cde0946dac531bd3ac06817debeaab578c46a36fe7b263610"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.swanstation",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/swanstation-0.3.2-cover16x10.1-windows-x86_64.cart",
+      "sha256": "a778963c53ae3d29bbd95ff7c5c529560a446f0a274de1650d44d50a13618e90",
+      "size_bytes": 3407863,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "61b181f5aedb44feba62b7590e92c8076004993d076156ee72f0f5e2b22aedb5",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.swanstation",
+        "version": "1.0.0-snapshot",
+        "license": "GPLv3",
+        "platforms": [
+          "psx"
+        ],
+        "entrypoint": "cores/swanstation/targets/windows-x86_64/swanstation.dll",
+        "binary_sha256": "9aef728d35c31ecd126a3e311d09f6cf8f3fcfbe3fd8f7ccd34b66232b989981"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    }
+  ]
+}

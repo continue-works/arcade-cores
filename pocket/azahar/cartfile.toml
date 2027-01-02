@@ -1,0 +1,33 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.azahar"
+version = "2127.1.1-pocket.4"
+author = "Azahar contributors"
+publisher = "Continue"
+default_locale = "zh-CN"
+tags = ["core", "3ds", "dual-screen", "vulkan"]
+targets = { include = ["platform.nintendo-3ds"] }
+description = "在支持 Vulkan 的 Android 掌机上运行 Nintendo 3DS 游戏，支持双屏显示和下屏触控。"
+[name]
+en = "Azahar"
+"zh-CN" = "Azahar 模拟核心"
+[summary]
+en = "Play Nintendo 3DS games with dual displays and touch input on Vulkan-capable Android handhelds."
+"zh-CN" = "在支持 Vulkan 的 Android 掌机上运行 Nintendo 3DS 游戏，支持双屏显示和下屏触控。"
+[links]
+source = "https://github.com/azahar-emu/azahar/tree/2127.1.1"
+homepage = "https://azahar-emu.org/"
+[artifact]
+format = "cart.zip.v1"
+[artifact.target]
+os = "android"
+arch = "aarch64"
+[include]
+paths = ["cores/", "media/", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "RELEASE_NOTES.md"]
+[presentation]
+cover = "media/cover.png"
+icon = "media/icon.png"
+label = "media/cover.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#8D91A3"
+inscription = "love-by-author"

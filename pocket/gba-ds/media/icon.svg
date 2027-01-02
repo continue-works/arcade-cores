@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><title>Continue Arcade — GBA DS</title><rect width="512" height="512" rx="82" fill="#201b32"/><path d="M0 385L512 195V432Q512 512 432 512H80Q0 512 0 432Z" fill="#332a4b"/><g transform="translate(124 57) scale(.8)"><rect width="330" height="497" rx="29" fill="#cbbfe0"/>
+<rect x="21" y="22" width="288" height="210" rx="16" fill="#322742"/>
+<rect x="35" y="36" width="260" height="182" rx="7" fill="#9de3c7"/>
+<path d="M35 175l52-48 44 17 60-61 44 19 60-50v159q0 7-7 7H42q-7 0-7-7z" fill="#4d8d7d"/>
+<path d="M35 198l56-34 50 16 59-54 44 16 51-49v118q0 7-7 7H42q-7 0-7-7z" fill="#29635b"/>
+<path d="M69 199l48-9 44-24 50-12 40-34" fill="none" stroke="#f5eed0" stroke-width="5" stroke-linecap="round"/><circle cx="251" cy="120" r="7" fill="#f5eed0"/>
+<path d="M37 249h256" stroke="#947eac" stroke-width="5" stroke-linecap="round"/>
+<rect x="51" y="270" width="228" height="175" rx="14" fill="#352949"/>
+<rect x="63" y="283" width="204" height="149" rx="7" fill="#28223b"/>
+<path d="M77 320h176m-176 38h176m-176 38h176M123 297v119m44-119v119m48-119v119" stroke="#4b405c" stroke-width="2"/>
+<path d="M87 382l37-38 44 1 20-27 32 14 26-30" fill="none" stroke="#a8edd4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="188" cy="318" r="8" fill="#f5eed0"/>
+<path d="M121 471h21m10 0h21m10 0h21" stroke="#635276" stroke-width="5" stroke-linecap="round"/></g></svg>

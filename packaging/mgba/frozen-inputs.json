@@ -1,0 +1,272 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.webp",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.mgba",
+      "version": "0.3.4",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/android-aarch64/mgba-0.3.4.cart",
+      "sha256": "732153aaf4248764c86cade6c766db72f17b9df7914a5252821a243ce5695875",
+      "size_bytes": 492811,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mgba",
+        "version": "0.11.0-snapshot.0756cfb.543a197",
+        "license": "MPL-2.0",
+        "platforms": [
+          "gba",
+          "gbc",
+          "gb"
+        ],
+        "entrypoint": "cores/mgba/targets/android-aarch64/mgba.so",
+        "binary_sha256": "a900291688f31f696f47f572e356501da48ac61981842fc4d674a35f3401350a",
+        "binary_size_bytes": 2472112,
+        "upstream_url": "https://github.com/libretro/mgba",
+        "upstream_commit": "0756cfb071bf1031b60777cfa02efa360a015c32",
+        "backported_fix_commit": "543a197582c30364584d773a974d7f991892fa43"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mgba",
+      "version": "0.3.4",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/linux-x86_64/mgba-0.3.4.cart",
+      "sha256": "213eb27b20dec4543510eb30357c6462bdebd9fcb3c4be0933013df2d923319b",
+      "size_bytes": 514498,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mgba",
+        "version": "0.11.0-snapshot.0756cfb.543a197",
+        "license": "MPL-2.0",
+        "platforms": [
+          "gba",
+          "gbc",
+          "gb"
+        ],
+        "entrypoint": "cores/mgba/targets/linux-x86_64/mgba.so",
+        "binary_sha256": "67346268ec9e1f4aa0c2cb58d5b3d82c96fb0375339d542e928961617fc0fbb2",
+        "binary_size_bytes": 3176192,
+        "upstream_url": "https://github.com/libretro/mgba",
+        "upstream_commit": "0756cfb071bf1031b60777cfa02efa360a015c32",
+        "backported_fix_commit": "543a197582c30364584d773a974d7f991892fa43"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mgba",
+      "version": "0.3.4",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/macos-aarch64/mgba-0.3.4.cart",
+      "sha256": "3bfa21d964b69f80bd5ce5f18ad25792b5b074e2e9b2d0ca1680dc6d41707f88",
+      "size_bytes": 483465,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mgba",
+        "version": "0.11.0-snapshot.0756cfb.543a197",
+        "license": "MPL-2.0",
+        "platforms": [
+          "gba",
+          "gbc",
+          "gb"
+        ],
+        "entrypoint": "cores/mgba/targets/macos-aarch64/mgba.dylib",
+        "binary_sha256": "60b9dda90b86dd4bce828335c78fa98aff8d6bb3ba2474af8b613c62cdfe9a19",
+        "binary_size_bytes": 2730288,
+        "upstream_url": "https://github.com/libretro/mgba",
+        "upstream_commit": "0756cfb071bf1031b60777cfa02efa360a015c32",
+        "backported_fix_commit": "543a197582c30364584d773a974d7f991892fa43"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mgba",
+      "version": "0.3.4",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/windows-x86_64/mgba-0.3.4.cart",
+      "sha256": "478164cfc518055531bcb311d1361803dcfd360693727d127d65b308b5e3c426",
+      "size_bytes": 654980,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mgba",
+        "version": "0.11.0-snapshot.0756cfb.543a197",
+        "license": "MPL-2.0",
+        "platforms": [
+          "gba",
+          "gbc",
+          "gb"
+        ],
+        "entrypoint": "cores/mgba/targets/windows-x86_64/mgba.dll",
+        "binary_sha256": "115ca0fc7c0d98598b6df2253f602a663758fe3fa5f15aa0d13bcccf704aaedb",
+        "binary_size_bytes": 3074560,
+        "upstream_url": "https://github.com/libretro/mgba",
+        "upstream_commit": "0756cfb071bf1031b60777cfa02efa360a015c32",
+        "backported_fix_commit": "543a197582c30364584d773a974d7f991892fa43"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.mgba",
+      "version": "0.3.4",
+      "target": {
+        "os": "ios",
+        "arch": "aarch64"
+      },
+      "category": "ios-appstore-source-fallback-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Users/karma/krtek-v2/carts/bundled/bundled-runtime-carts/ios-aarch64/mgba-0.3.4.cart",
+      "sha256": "ce08f2f100f46fac13a61c602072d0b542e36342b821e6c751535424679bda97",
+      "size_bytes": 479140,
+      "cover": {
+        "path": "media/cover.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.mgba",
+        "version": "0.11.0-snapshot.0756cfb.543a197",
+        "license": "MPL-2.0",
+        "platforms": [
+          "platform.game-boy-advance",
+          "platform.game-boy-color",
+          "platform.game-boy"
+        ],
+        "entrypoint": "cores/mgba/targets/ios-aarch64/mgba.dylib",
+        "binary_sha256": "1abed1c70fc20134d8a272a9dccb5578ecefe58cf9179f6fd7599cbfa3abccb5",
+        "binary_size_bytes": 2717688,
+        "upstream_url": "https://github.com/libretro/mgba",
+        "upstream_commit": "0756cfb071bf1031b60777cfa02efa360a015c32",
+        "evaluated_buildbot_url": "https://buildbot.libretro.com/nightly/apple/ios-arm64/latest/mgba_libretro.dylib.zip",
+        "evaluated_buildbot_archive_sha256": "acc4df6c166040e505f55c3884fb3aec356b1c939c354ed72754eb5fab1297dc",
+        "backported_fix_commit": "543a197582c30364584d773a974d7f991892fa43"
+      },
+      "checks": [
+        "continue-cart inspect",
+        "continue-cart pack",
+        "continue-cart verify",
+        "continue-cart verify-core",
+        "continue-cart unpack clean-tree",
+        "Mach-O arm64 + LC_BUILD_VERSION platform=2 (IOS) minos=18.0 sdk=27.3 + @rpath/mgba.dylib",
+        "Links only Foundation + CoreFoundation + libSystem.B.dylib + 25 clean _retro_* exports",
+        "Zero RWX segments, zero mprotect/JIT/dlopen/private APIs (mmap verified PROT_READ|PROT_WRITE only)",
+        "embedded cover exact 16:10 + icon exact 1:1"
+      ],
+      "pending": [
+        "Not signed/published; shared root registries untouched for parent atomic integration",
+        "On-device iOS runtime & code-signed embedding verification pending iOS device/App Store review"
+      ]
+    }
+  ]
+}

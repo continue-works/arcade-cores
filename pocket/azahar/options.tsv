@@ -1,0 +1,33 @@
+citra_use_cpu_jit	Enable CPU JIT	Enable Just-In-Time compilation for ARM CPU emulation. Significantly improves performance but may reduce accuracy. Restart required.	enabled	enabled	disabled
+citra_use_fastinterp	Use Fast Interpreter	When the CPU JIT is disabled or unavailable, use the fast interpreter instead of the legacy interpreter. Restart required.	enabled	enabled	disabled
+citra_cpu_clock_percentage	CPU Clock Speed	Adjust the emulated 3DS CPU clock speed as a percentage of normal speed. Higher values may improve performance in some games but can cause issues. Lower values can help with games that run too fast.	100	25	50	75	100	125	150	175	200	225	250	275	300	325	350	375	400
+citra_is_new_3ds	3DS System Model	Select whether to emulate the original 3DS or New 3DS. New 3DS has additional CPU power and memory, required for some games. Restart required.	New 3DS	New 3DS	Old 3DS
+citra_region_value	3DS System Region	Set the 3DS system region. Auto-select will choose based on the game. Some games are region-locked and require matching regions.	Auto	Auto	Japan	USA	Europe	Australia	China	Korea	Taiwan
+citra_language_value	3DS System Language	Set the system language for the emulated 3DS. This affects in-game text language when supported.	english	English	Japanese	French	Spanish	German	Italian	Dutch	Portuguese	Russian	Korean	Traditional Chinese	Simplified Chinese
+citra_audio_emulation	Audio Emulation	Select audio emulation method. HLE is faster, LLE is more accurate.	hle	hle	lle	lle_multithread
+citra_input_type	Microphone Input Type	Select how microphone input is handled for games that support it.	auto	auto	none	static_noise	frontend
+citra_graphics_api	Graphics API	Select the graphics rendering API. Auto will choose the best available option. Restart required.	auto	Auto	Vulkan	OpenGL	Software
+citra_use_hw_shader	Enable Hardware Shaders	Use GPU hardware to accelerate shader processing. Significantly improves performance but may reduce accuracy.	enabled	enabled	disabled
+citra_use_shader_jit	Enable Shader JIT	Use Just-In-Time compilation for shaders. Improves performance but may cause graphical issues in some games.	enabled	enabled	disabled
+citra_shaders_accurate_mul	Accurate Shader Multiplication	Use accurate multiplication in shaders. More accurate but can reduce performance. Only works with hardware shaders.	enabled	enabled	disabled
+citra_use_disk_shader_cache	Hardware Shader Cache	Save compiled shaders to disk to reduce loading times on subsequent runs.	enabled	enabled	disabled
+citra_resolution_factor	Internal Resolution	Render the 3DS screens at a higher resolution. Higher values improve visual quality but significantly impact performance.	1	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18
+citra_texture_filter	Texture Filter	Apply texture filtering to enhance visual quality. Some filters may significantly impact performance.	none	none	Anime4K	Bicubic	ScaleForce	xBRZ	MMPX
+citra_texture_sampling	Texture Sampling	Control how textures are sampled and filtered.	GameControlled	GameControlled	NearestNeighbor	Linear
+citra_custom_textures	Custom Textures	Enable loading of custom texture packs to replace original game textures.	disabled	enabled	disabled
+citra_dump_textures	Dump Game Textures	Save original game textures to disk for creating custom texture packs. May impact performance.	disabled	enabled	disabled
+citra_layout_option	Screen Layout	Choose how the 3DS screens are arranged in the display.	default	default	single_screen	large_screen	side_by_side
+citra_swap_screen	Prominent 3DS Screen	Choose which screen is displayed prominently in single screen or large screen layouts.	Top	Top	Bottom
+citra_swap_screen_mode	Screen Swap Mode	How screen swapping behaves when using the screen swap hotkey.	Toggle	Toggle	Hold
+citra_large_screen_proportion	Large Screen Proportion	How many times larger the main screen is compared to the small screen in the Large Screen layout.	4.00	1.00	1.25	1.50	1.75	2.00	2.25	2.50	2.75	3.00	3.25	3.50	3.75	4.00	4.25	4.50	4.75	5.00	5.25	5.50	5.75	6.00
+citra_render_3d	Stereoscopic 3D Mode	Stereoscopic 3D output, used when a game is rendering in 3D. 'Off' shows a single 2D image. 'Side by Side' places the left and right eye images beside each other in one frame, each at half width. 'Side by Side (Full)' does the same but keeps each eye at full width. 'Anaglyph' merges both eyes into a single red/cyan image for use with red/cyan glasses. 'Interlaced' alternates the eyes on odd and even scanlines for interlaced 3D displays, and 'Reverse Interlaced' swaps which eye is on which line. 'Cardboard VR' outputs side by side with lens-distortion correction for Cardboard-style viewers.	off	off	side-by-side	side-by-side-full	anaglyph	interlaced	reverse-interlaced	cardboard
+citra_factor_3d	Stereoscopic 3D Depth	Depth intensity of the stereoscopic 3D effect, as a percentage. Only used when a 3D mode is active.	0	0	10	20	30	40	50	60	70	80	90	100
+citra_use_virtual_sd	Enable Virtual SD Card	Enable virtual SD card support for homebrew and some commercial games.	enabled	enabled	disabled
+citra_use_libretro_save_path	Save Data Location	Choose where save data and system files are stored.	LibRetro Default	LibRetro Default	Azahar Default
+citra_analog_function	Right Analog Function	Configure what the right analog stick controls.	c_stick_and_touchscreen	c_stick_and_touchscreen	touchscreen_pointer	c_stick
+citra_analog_deadzone	Analog Deadzone	Set the deadzone percentage for analog input to reduce drift.	15	0	5	10	15	20	25	30	35
+citra_enable_mouse_touchscreen	Mouse Touchscreen Support	Enable mouse input for touchscreen interactions.	enabled	enabled	disabled
+citra_enable_touch_touchscreen	Touch Device Support	Enable touch device input for touchscreen interactions.	enabled	enabled	disabled
+citra_enable_touch_pointer_timeout	Touch Pointer Timeout	Whether or not the touchscreen pointer should disappear during inactivity.	enabled	enabled	disabled
+citra_enable_motion	Gyroscope/Accelerometer Support	Enable gyroscope and accelerometer input for games that support motion controls.	enabled	enabled	disabled
+citra_motion_sensitivity	Motion Sensitivity	Adjust sensitivity of motion controls (gyroscope/accelerometer).	1.0	0.1	0.25	0.5	0.75	1.0	1.25	1.5	2.0

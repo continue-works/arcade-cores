@@ -1,0 +1,19 @@
+{
+  "source": "Continue Arcade original graphics and typography; no external artwork or logo",
+  "public_distribution": "authorized",
+  "note": "First-party art provenance only; not approval to publish the candidate.",
+  "cover_sha256": "ccbaf2ed502968d343acdd866d0c42c8a7e00b6bb55d663e797d08fcdc9af509",
+  "icon_sha256": "2e9f3b269059499f7baf2a8dec06c952cd6f88baa7746b6f35b1a0b1fba0e498",
+  "label_sha256": "a14eed63bcbe188c81c399a0eb22a7d006d9964c0bf94fbb680fd627c4577521",
+  "svg_sources": [
+    "cover.svg",
+    "icon.svg",
+    "label.svg"
+  ],
+  "schema": "continue.core-media.v1",
+  "core": "azahar",
+  "author": "Continue",
+  "width": 1280,
+  "height": 800,
+  "license_status": "New first-party geometric artwork for Continue, no third-party logo or image."
+}

@@ -1,0 +1,12 @@
+{
+  "core": "ppsspp",
+  "source_cart_sha256": "7ea1f967ce3bad7fcb077f198711245ea4acb0beb9c97009b6bee49d761f6d57",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "28c07b3ccf59f19a3efea39b049f80b71a2b68b991b0fc4aff6dc993d38cea8b",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "28c07b3ccf59f19a3efea39b049f80b71a2b68b991b0fc4aff6dc993d38cea8b",
+    "media/icon.png": "16b2c3d0ceb9229ff1622bd5ca95ae0e6cdc4a4537fc267aac154f40a48bb0d1",
+    "media/label.png": "8f7d62257ac4b6fb1879c55bd949ad858531be6744787796743ab548d9e1e1dd"
+  }
+}

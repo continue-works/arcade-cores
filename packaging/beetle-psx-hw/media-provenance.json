@@ -1,0 +1,12 @@
+{
+  "core": "beetle-psx-hw",
+  "source_cart_sha256": "16fdf7f3d82af2b091581fa28dfb768379d983aae62362fb43e1872155400408",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "9933bfa9765f174d33700f2dea227b2b13572e4ed53e4b518383a2b85dfe0078",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "9933bfa9765f174d33700f2dea227b2b13572e4ed53e4b518383a2b85dfe0078",
+    "media/icon.png": "919d643f2576ff608762591f745813763c1c803d9b73ded533ce2ba45922d610",
+    "media/label.png": "1ed606f73da94a2593709539c97a1d07179c6a7c2be6cae317c6b4e3d52da472"
+  }
+}

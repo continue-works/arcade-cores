@@ -1,0 +1,7 @@
+gbads_second_screen	Second Screen	The game's map, HUD or logo on the second screen. Off: nothing there, the game plays like an ordinary GBA game.	enabled	enabled	disabled
+gbads_map_refresh	Map Refresh (frames)	How often the map is captured again (60 frames: every second). Shorter can make the sound crackle on a slow device.	60	30	60	90	180
+gbads_screens	Screens	Which screen the game is on; the second screen is the other one.	game_top	game_top	game_bottom
+gbads_views	Separate Screens	Each screen in a view of its own where RetroArch can show two. Off: the two screens in one frame, one above the other.	enabled	enabled	disabled
+gbads_bios	Use BIOS File	The system folder's gba_bios.bin instead of mGBA's built-in BIOS (for states made with one). Takes effect when the next game starts.	disabled	disabled	enabled
+gbads_solar_level	Solar Sensor Level	The sunlight a cartridge's sun sensor reads (Boktai): 0 dark, 10 full sun.	6	0	1	2	3	4	5	6	7	8	9	10
+gbads_background_captures	Background Captures	Map captures and logo extraction on threads of their own. Off: inside the frame, which then takes longer. Takes effect when the next game starts.	enabled	enabled	disabled

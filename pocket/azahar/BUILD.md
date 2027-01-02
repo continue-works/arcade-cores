@@ -1,0 +1,2 @@
+下载 https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-libretro-android-arm64-v8a-2127.1.1.zip 后执行 mise exec -- python3 package.py ZIP路径 新目录。用 continue-cart 的 inspect、pack、verify 校验，并运行 mise exec -- python3 check.py 卡带路径。未包含在三桌面目标发布流程。
+options.tsv 用 Android NDK clang 编译 options.c 并链接 -ldl，在 ARM64 模拟器传入官方 so 绝对路径，从 retro_set_environment 读取。citra_graphics_api、citra_language_value 的默认值大小写与候选不一致，Dash 忽略这两项，使用 Android 核心的 Vulkan 默认行为。屏幕布局固定，候选设置另按当前宿主支持范围选用。

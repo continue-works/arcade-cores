@@ -1,0 +1,79 @@
+{
+  "options": {
+    "gbads_second_screen": {
+      "title": "副屏内容",
+      "description": "显示游戏地图、状态栏或标志。关闭后副屏留空。",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    },
+    "gbads_map_refresh": {
+      "title": "地图刷新间隔",
+      "description": "每隔指定帧数更新地图。声音卡顿时可调大间隔。",
+      "choices": {
+        "30": "30",
+        "60": "60",
+        "90": "90",
+        "180": "180"
+      }
+    },
+    "gbads_screens": {
+      "title": "游戏画面位置",
+      "description": "选择主游戏画面显示在哪块屏幕，另一块屏幕显示辅助信息。",
+      "choices": {
+        "game_top": "上屏",
+        "game_bottom": "下屏"
+      }
+    },
+    "gbads_views": {
+      "title": "分屏输出",
+      "description": "双屏设备分别显示两个画面。关闭时两个画面上下排列在同一块屏幕上。",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    },
+    "gbads_bios": {
+      "title": "使用外部 BIOS",
+      "description": "使用系统目录中的 gba_bios.bin。需要恢复使用该 BIOS 创建的存档时再开启。",
+      "choices": {
+        "disabled": "关闭",
+        "enabled": "开启"
+      }
+    },
+    "gbads_solar_level": {
+      "title": "光照强度",
+      "description": "为支持太阳传感器的卡带设置光照，0 最暗，10 最亮。",
+      "choices": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10"
+      }
+    },
+    "gbads_background_captures": {
+      "title": "后台抓取",
+      "description": "在后台生成地图和标志。关闭后会延长部分帧的处理时间。",
+      "choices": {
+        "enabled": "开启",
+        "disabled": "关闭"
+      }
+    }
+  },
+  "groups": {
+    "display": {
+      "title": "双屏显示"
+    },
+    "system": {
+      "title": "系统"
+    }
+  }
+}

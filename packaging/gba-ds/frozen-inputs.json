@@ -1,0 +1,192 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.png",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.gba-ds",
+      "version": "1.9.2-pocket.5",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "new-four-platform-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/BuildTargets/tasks/gba-ds-4-targets-20261217/carts-original-cover/gba-ds-1.9.2-pocket.5-android-aarch64.cart",
+      "sha256": "419447c930f9772603dbbf9e9502b0f8648c2987d08f157cba1a0c65e950f30b",
+      "size_bytes": 1294336,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.gba-ds",
+        "version": "1.9.2",
+        "license": "GPL-3.0",
+        "platforms": [
+          "platform.game-boy-advance"
+        ],
+        "entrypoint": "cores/gba-ds/targets/android-aarch64/gba-ds.so",
+        "binary_sha256": "0c94069962205e9d2213e541f1d813423b352ada19cc2eb40756f650bb068fbe"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Windows/Linux physical runtime pending; Android not rerun this task"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.gba-ds",
+      "version": "1.9.2-pocket.5",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "new-four-platform-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/BuildTargets/tasks/gba-ds-4-targets-20261217/carts-original-cover/gba-ds-1.9.2-pocket.5-linux-x86_64.cart",
+      "sha256": "8179ffc7ce67974118bc94ba82056ba17a739c6aa11ca236d38eba90030f75c7",
+      "size_bytes": 1179173,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.gba-ds",
+        "version": "1.9.2",
+        "license": "GPL-3.0",
+        "platforms": [
+          "platform.game-boy-advance"
+        ],
+        "entrypoint": "cores/gba-ds/targets/linux-x86_64/gba-ds.so",
+        "binary_sha256": "f9abef1b90910024274bcc12c2a976202433815fff975f788a3a1810c20a534d"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Windows/Linux physical runtime pending; Android not rerun this task"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.gba-ds",
+      "version": "1.9.2-pocket.5",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "new-four-platform-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/BuildTargets/tasks/gba-ds-4-targets-20261217/carts-original-cover/gba-ds-1.9.2-pocket.5-macos-aarch64.cart",
+      "sha256": "25f21458b38956ac1b0d96f3f446eb6a4c3017155a1dfed788804418af58dbd6",
+      "size_bytes": 1096057,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.gba-ds",
+        "version": "1.9.2",
+        "license": "GPL-3.0",
+        "platforms": [
+          "platform.game-boy-advance"
+        ],
+        "entrypoint": "cores/gba-ds/targets/macos-aarch64/gba-ds.dylib",
+        "binary_sha256": "96117ba085e35f588ea850ccbfd561938b7c610a29dada7c29715963db1d6eed"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Windows/Linux physical runtime pending; Android not rerun this task"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.gba-ds",
+      "version": "1.9.2-pocket.5",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "new-four-platform-core",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/BuildTargets/tasks/gba-ds-4-targets-20261217/carts-original-cover/gba-ds-1.9.2-pocket.5-windows-x86_64.cart",
+      "sha256": "bb4183230c8f925f3790c9977dd00591e99619778bf06feff48e1acfcc360378",
+      "size_bytes": 2386823,
+      "cover": {
+        "path": "media/cover.png",
+        "width": 1280,
+        "height": 800,
+        "sha256": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.gba-ds",
+        "version": "1.9.2",
+        "license": "GPL-3.0",
+        "platforms": [
+          "platform.game-boy-advance"
+        ],
+        "entrypoint": "cores/gba-ds/targets/windows-x86_64/gba-ds.dll",
+        "binary_sha256": "b349199763379e22b2379e6224da830923d4b2e8d44d09981d8f516eb0600656"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Windows/Linux physical runtime pending; Android not rerun this task"
+      ]
+    }
+  ]
+}

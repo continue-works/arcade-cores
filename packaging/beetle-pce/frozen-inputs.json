@@ -1,0 +1,150 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.webp",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.beetle-pce",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/beetle-pce-0.3.2-cover16x10.1-linux-x86_64.cart",
+      "sha256": "a8df6fa2328201b07adc23f036e4f99f0abc7bad3330ce7402b3d1313564f79d",
+      "size_bytes": 800169,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "b18654c5efb1b3331e4ca67c4db1d8d75bdaeadfba69458fe966f7f0fe615c47",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.beetle-pce",
+        "version": "1.29.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "pce",
+          "pcecd"
+        ],
+        "entrypoint": "cores/beetle-pce/targets/linux-x86_64/beetle-pce.so",
+        "binary_sha256": "b679d2a46241556cf160ac027134a85a162cb62dcf893781d5ccea138f6cc84c"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.beetle-pce",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/beetle-pce-0.3.2-cover16x10.1-macos-aarch64.cart",
+      "sha256": "c5e00555b7488aed3a484ea719593339a1025526467821c54a45da043ad78633",
+      "size_bytes": 591083,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "b18654c5efb1b3331e4ca67c4db1d8d75bdaeadfba69458fe966f7f0fe615c47",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.beetle-pce",
+        "version": "1.29.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "pce",
+          "pcecd"
+        ],
+        "entrypoint": "cores/beetle-pce/targets/macos-aarch64/beetle-pce.dylib",
+        "binary_sha256": "a9c41b604150194ea490ecf40272531c1862d16da273002808d10405276e1a41"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.beetle-pce",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/beetle-pce-0.3.2-cover16x10.1-windows-x86_64.cart",
+      "sha256": "2bc0c47207eed49788c71e9fff1392572b6f3bb0f803f755d20e12e5a23dc461",
+      "size_bytes": 830186,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "b18654c5efb1b3331e4ca67c4db1d8d75bdaeadfba69458fe966f7f0fe615c47",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.beetle-pce",
+        "version": "1.29.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "pce",
+          "pcecd"
+        ],
+        "entrypoint": "cores/beetle-pce/targets/windows-x86_64/beetle-pce.dll",
+        "binary_sha256": "4c2dd8c9318dd38a8046c5c3dcfb7da4aeeed1cf85ae8fefcc58fa6e40dacad9"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    }
+  ]
+}

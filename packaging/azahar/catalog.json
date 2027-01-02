@@ -1,0 +1,18 @@
+{
+  "name": {
+    "en": "Azahar",
+    "zh-CN": "Azahar 模拟核心"
+  },
+  "summary": {
+    "zh-CN": "Nintendo 3DS 模拟核心，支持已解密且合法取得的卡带镜像和自制软件。",
+    "en": "Play Nintendo 3DS games from decrypted game images or homebrew you legally obtained."
+  },
+  "default_locale": "zh-CN",
+  "tags": [
+    "core",
+    "3ds",
+    "dual-screen"
+  ],
+  "description": "Nintendo 3DS 模拟核心，支持已解密且合法取得的卡带镜像和自制软件。",
+  "publisher": "Continue"
+}

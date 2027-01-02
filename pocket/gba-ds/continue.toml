@@ -1,0 +1,37 @@
+schema = "continue.resource.v1"
+type = "core"
+id = "org.continue.resource.core.gba-ds"
+name = "GBA DS"
+version = "1.9.2"
+author = "kyannon and GBA DS contributors"
+license = "GPL-3.0"
+description = "在双屏掌机上游玩 GBA 游戏，副屏可显示已适配游戏的地图或状态。"
+[entrypoints]
+android_aarch64 = "targets/android-aarch64/gba-ds.so"
+[[targets]]
+os = "android"
+arch = "aarch64"
+[core]
+platforms = ["platform.game-boy-advance"]
+settings = "settings.json"
+settings_binary_sha256 = "@sha256@"
+
+rom_crc32 = "rom-crc32.txt"
+
+[core.capabilities]
+save_states = "persistent"
+game_save = "sram"
+screens = "video_views"
+bottom_touch = false
+renderer = "software"
+rewind = true
+fast_forward = true
+cheats = true
+disc_swap = false
+achievements = false
+netplay = false
+microphone = false
+gyroscope = false
+camera = false
+bios_required = []
+bios_optional = ["gba_bios.bin"]

@@ -1,0 +1,12 @@
+{
+  "core": "gba-ds",
+  "source_cart_sha256": "25f21458b38956ac1b0d96f3f446eb6a4c3017155a1dfed788804418af58dbd6",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.png": "7eae01e305a280d40e07cf1d05428efebedfc9a174edab077a8fd5901428c40b",
+    "media/icon.png": "4f7e4e117e12057c062d21a055b21806d7b73da0c26f170dd02ffc594f18f0b7",
+    "media/label.png": "cd0ad3034da45bded1b2480fbd4d38b3f0628a63a315e7f6905610bca04ba161"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "mGBA",
+    "zh-CN": "mGBA 模拟核心"
+  },
+  "summary": {
+    "zh-CN": "用于游玩 GBA / GBC / GB 游戏，可调整核心设置。",
+    "en": "Play GBA, GBC and GB games with adjustable core settings."
+  },
+  "default_locale": "en",
+  "tags": [
+    "core",
+    "gba",
+    "gbc",
+    "gb"
+  ],
+  "description": "用于游玩 GBA / GBC / GB 游戏，可调整核心设置。",
+  "publisher": "Continue"
+}

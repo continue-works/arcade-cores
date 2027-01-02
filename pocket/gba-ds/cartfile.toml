@@ -1,0 +1,33 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.gba-ds"
+version = "1.9.2-pocket.6"
+author = "kyannon and GBA DS contributors"
+publisher = "Continue"
+default_locale = "zh-CN"
+tags = ["core", "gba", "dual-screen"]
+targets = { include = ["platform.game-boy-advance"] }
+description = "在双屏掌机上游玩 GBA 游戏，在副屏查看已适配游戏的地图、圈速或状态。"
+[name]
+en = "GBA DS"
+"zh-CN" = "GBA DS 双屏增强"
+[summary]
+en = "Play supported GBA games with maps and status information on a second screen."
+"zh-CN" = "在双屏掌机上游玩 GBA 游戏，在副屏查看已适配游戏的地图、圈速或状态。"
+[links]
+source = "https://github.com/kyannon/gba-ds/tree/v1.9.2"
+homepage = "https://github.com/kyannon/gba-ds"
+[artifact]
+format = "cart.zip.v1"
+[artifact.target]
+os = "android"
+arch = "aarch64"
+[include]
+paths = ["cores/", "media/", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "UPSTREAM-LICENSES.md", "RELEASE_NOTES.md"]
+[presentation]
+cover = "media/cover.png"
+icon = "media/icon.png"
+label = "media/cover.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#75658C"
+inscription = "love-by-author"

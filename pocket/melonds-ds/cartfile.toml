@@ -1,0 +1,33 @@
+schema = "continue.cartfile.v2"
+id = "org.continue.core.melonds-ds"
+version = "1.4.0-pocket.4"
+author = "Jesse Talavera and the melonDS team"
+publisher = "Continue"
+default_locale = "zh-CN"
+tags = ["core", "nds", "dual-screen"]
+targets = { include = ["platform.nintendo-ds"] }
+description = "在 Android 掌机上游玩 Nintendo DS 游戏，支持上下屏分开显示和下屏触控。"
+[name]
+en = "melonDS DS"
+"zh-CN" = "melonDS DS"
+[summary]
+en = "Play Nintendo DS games with separate screens and touchscreen controls on Android handhelds."
+"zh-CN" = "在 Android 掌机上游玩 Nintendo DS 游戏，支持上下屏分开显示和下屏触控。"
+[links]
+source = "https://github.com/JesseTG/melonds-ds/tree/v1.4.0"
+homepage = "https://github.com/JesseTG/melonds-ds"
+[artifact]
+format = "cart.zip.v1"
+[artifact.target]
+os = "android"
+arch = "aarch64"
+[include]
+paths = ["cores/", "media/", "build-report.json", "README.md", "CREDITS.md", "LICENSE.txt", "RELEASE_NOTES.md"]
+[presentation]
+cover = "media/cover.png"
+icon = "media/icon.png"
+label = "media/cover.png"
+shell_resource = "org.continue.content.cart-shells"
+shell_model = "CONTINUE-CART-006"
+shell = "#8D91A3"
+inscription = "love-by-author"

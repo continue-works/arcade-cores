@@ -1,0 +1,192 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.webp",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.fceumm",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "android",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/fceumm-0.3.2-cover16x10.1-android-aarch64.cart",
+      "sha256": "b2eadacc09ccaa8a295bd4da1366714b3bba632b035055f161e496d8de436e26",
+      "size_bytes": 677421,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.fceumm",
+        "version": "0.0.0+fb919fb6",
+        "license": "GPL-2.0",
+        "platforms": [
+          "platform.nes"
+        ],
+        "entrypoint": "cores/fceumm/targets/android-aarch64/libfceumm_libretro.so",
+        "binary_sha256": "68178c83250a3c03475de12ef768c99313487830bd98e7423bbed5170d1a0fff"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.fceumm",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/fceumm-0.3.2-cover16x10.1-linux-x86_64.cart",
+      "sha256": "b933b84c5d3da25facf6a0e868f931caa6a74ffcf8ff2d667ec9b2f021987c6b",
+      "size_bytes": 776246,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.fceumm",
+        "version": "0.0.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "nes"
+        ],
+        "entrypoint": "cores/fceumm/targets/linux-x86_64/fceumm.so",
+        "binary_sha256": "e70c02642f77ad62063da90dbe5767027ee0948a0d9a59e6348c6ec46cc51168"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.fceumm",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/fceumm-0.3.2-cover16x10.1-macos-aarch64.cart",
+      "sha256": "a6f7f29ad2175eccba5c8c176674b6d66d794a391ea6d634e70d61b633d6b05a",
+      "size_bytes": 739777,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.fceumm",
+        "version": "0.0.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "nes"
+        ],
+        "entrypoint": "cores/fceumm/targets/macos-aarch64/fceumm.dylib",
+        "binary_sha256": "f6a5441013fe5a807e8ad97273e3d980660f44aa632bd6af2079dfd392521fe8"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.fceumm",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/fceumm-0.3.2-cover16x10.1-windows-x86_64.cart",
+      "sha256": "6ec499f3835f346e7cbd67516fee61fcabb027387052cdc5d53ddb71862b6e93",
+      "size_bytes": 731700,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.fceumm",
+        "version": "0.0.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "nes"
+        ],
+        "entrypoint": "cores/fceumm/targets/windows-x86_64/fceumm.dll",
+        "binary_sha256": "a13b122918e059e55463b47f5c55180525dcb57e876b1e947716237bf9dae47f"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "continue.core-frozen-inputs.v1",
+  "channel": "local-review-only",
+  "publish_enabled": false,
+  "media": {
+    "cover": "media/cover.webp",
+    "icon": "media/icon.png",
+    "label": "media/label.png"
+  },
+  "targets": [
+    {
+      "cart_id": "org.continue.core.parallel-n64",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/parallel-n64-0.3.2-cover16x10.1-linux-x86_64.cart",
+      "sha256": "c934a91ab73d0867450dba6291f80e330157a3cde68bbf8ad83da20662a926b8",
+      "size_bytes": 3634173,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "dc3b50a8c55d09e8bc0bf22a33f91e2c9826222587ce37d0245813ed63e8b126",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.parallel-n64",
+        "version": "1.0.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "n64"
+        ],
+        "entrypoint": "cores/parallel-n64/targets/linux-x86_64/parallel-n64.so",
+        "binary_sha256": "a487e031bddce6f060b7b64f4916663811a42134fe41a5d3b87877bcee1ecdba"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.parallel-n64",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/parallel-n64-0.3.2-cover16x10.1-macos-aarch64.cart",
+      "sha256": "48a8f584bbd044810cee1bf13505b60ce62484242834183609d74f000f7a9064",
+      "size_bytes": 2235600,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "dc3b50a8c55d09e8bc0bf22a33f91e2c9826222587ce37d0245813ed63e8b126",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.parallel-n64",
+        "version": "1.0.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "n64"
+        ],
+        "entrypoint": "cores/parallel-n64/targets/macos-aarch64/parallel-n64.dylib",
+        "binary_sha256": "f3abc1e56ac53bc7305ed4f18dc3d018de4f39944adbbb00f780076002879bc8"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    },
+    {
+      "cart_id": "org.continue.core.parallel-n64",
+      "version": "0.3.2-cover16x10.1",
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "category": "existing-core-cover-migration",
+      "channel": "local-review-only",
+      "status": "verified-package-not-released",
+      "published": false,
+      "install_enabled": false,
+      "path": "/Volumes/GM9000/Continue/work/2026-12-17/core-release-four-platform/inventory/local-cover-candidates/parallel-n64-0.3.2-cover16x10.1-windows-x86_64.cart",
+      "sha256": "98a72ba2c8138d060b58eab3a207ecf08726e4f67f65b8a6b7502e354cc3f73d",
+      "size_bytes": 3839824,
+      "cover": {
+        "path": "media/cover-16x10.webp",
+        "width": 1280,
+        "height": 800,
+        "sha256": "dc3b50a8c55d09e8bc0bf22a33f91e2c9826222587ce37d0245813ed63e8b126",
+        "external_cover_dependency": false
+      },
+      "core": {
+        "resource_id": "org.continue.resource.core.parallel-n64",
+        "version": "1.0.0-snapshot",
+        "license": "GPLv2",
+        "platforms": [
+          "n64"
+        ],
+        "entrypoint": "cores/parallel-n64/targets/windows-x86_64/parallel-n64.dll",
+        "binary_sha256": "41a7e21418db49209fdadb962ce95d16f4b9f864adc2c69af22b73588be0c6f9"
+      },
+      "checks": [
+        "continue-cart verify",
+        "zip CRC",
+        "manifest identity/target",
+        "entrypoint present + SHA",
+        "embedded cover exact 16:10"
+      ],
+      "pending": [
+        "Not signed/published; no stable pins changed",
+        "Game/runtime acceptance is target-specific, not implied by package verification",
+        "Binary unchanged from retained candidate/pin; this run only repackaged media, not a new game compatibility test"
+      ]
+    }
+  ]
+}

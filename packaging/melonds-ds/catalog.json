@@ -1,0 +1,18 @@
+{
+  "name": {
+    "en": "melonDS DS",
+    "zh-CN": "melonDS DS"
+  },
+  "summary": {
+    "zh-CN": "用于游玩 Nintendo DS 游戏，支持双屏显示和下屏触控。",
+    "en": "Play Nintendo DS games with separate screen views and touch controls for the lower screen."
+  },
+  "default_locale": "zh-CN",
+  "tags": [
+    "core",
+    "nds",
+    "dual-screen"
+  ],
+  "description": "用于游玩 Nintendo DS 游戏，支持双屏显示和下屏触控。",
+  "publisher": "Continue"
+}

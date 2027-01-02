@@ -1,0 +1,12 @@
+{
+  "core": "melonds-ds",
+  "source_cart_sha256": "bc29f8d95a9e1015aa5635b8677c38d95015eaaeff30f6cc611b690611b95135",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "78fa6362b94eff6ae377a71d9e5d19f3e2878448a7fdfc0a37dd1fcb204c02d1",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "78fa6362b94eff6ae377a71d9e5d19f3e2878448a7fdfc0a37dd1fcb204c02d1",
+    "media/icon.png": "e25c7f56675cf4a1d14b0e348e317dd024eb28e2aaa5b354312b7faeaf0d8e49",
+    "media/label.png": "f0d7443c6fc090deedb64465cee7d4ee0ae005a35d4c5a2f28c07c57b47269f5"
+  }
+}

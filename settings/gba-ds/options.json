@@ -1,0 +1,50 @@
+{
+  "schema": "continue.core-settings-profile.v1",
+  "groups": [
+    "display",
+    "system"
+  ],
+  "options": {
+    "gbads_second_screen": {
+      "group": "display",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "gbads_map_refresh": {
+      "group": "display"
+    },
+    "gbads_screens": {
+      "group": "display"
+    },
+    "gbads_views": {
+      "group": "display",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "gbads_bios": {
+      "group": "system",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    },
+    "gbads_solar_level": {
+      "group": "system"
+    },
+    "gbads_background_captures": {
+      "group": "display",
+      "presentation": {
+        "control": "switch",
+        "onValue": "enabled",
+        "offValue": "disabled"
+      }
+    }
+  }
+}

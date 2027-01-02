@@ -1,0 +1,12 @@
+{
+  "core": "parallel-n64",
+  "source_cart_sha256": "48a8f584bbd044810cee1bf13505b60ce62484242834183609d74f000f7a9064",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "dc3b50a8c55d09e8bc0bf22a33f91e2c9826222587ce37d0245813ed63e8b126",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "dc3b50a8c55d09e8bc0bf22a33f91e2c9826222587ce37d0245813ed63e8b126",
+    "media/icon.png": "471123f9903eb0e96725598127225523f9dfd47663034184ca7fd17ee8ae4adb",
+    "media/label.png": "dfb70ccae7579dbccf4afc01023d5fc86b9f44a49feeaab6c04b9f5498955952"
+  }
+}

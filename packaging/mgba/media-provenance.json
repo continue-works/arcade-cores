@@ -1,0 +1,12 @@
+{
+  "core": "mgba",
+  "source_cart_sha256": "b6a462b388b5718261f009d06afd3eaebb731c4bd25083904f045ddfa2da4029",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "20edc32cb6b665e8961fed727620b6296aac212e6d567f093e23288465f08c0c",
+    "media/icon.png": "0f86e9f0a0414dd5f99b391a2f3c03c005aab6ddc464d329aba294dccfad07f2",
+    "media/label.png": "0024eb83679918fa01cba46df55d18d1f67b101b8a7cbe9aefe46a6b03fa1de4"
+  }
+}

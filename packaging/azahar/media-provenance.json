@@ -1,0 +1,12 @@
+{
+  "core": "azahar",
+  "source_cart_sha256": "26c925bb0abb5573cc94b9b43f2be752344c4bac3f7646e22c1459b9576e3781",
+  "source_cover_path": "media/cover.webp",
+  "source_cover_sha256": "036fbc8ef57519aa3656ecfcc0ba73c579cc7aa476caf60b988419cbf05dde7b",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "036fbc8ef57519aa3656ecfcc0ba73c579cc7aa476caf60b988419cbf05dde7b",
+    "media/icon.webp": "02645ce446a426b448877ca2753425a5f1b568deaa2001ca343f27981b4c4a1e",
+    "media/label.webp": "ca3a29c5b26bad232c7411aa23c6517e6a17b5329a0ad112fe55a3e502fdc50d"
+  }
+}

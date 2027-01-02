@@ -1,0 +1,35 @@
+schema = "continue.resource.v1"
+type = "core"
+id = "org.continue.resource.core.melonds-ds"
+name = "melonDS DS"
+version = "1.4.0"
+author = "Jesse Talavera and the melonDS team"
+license = "GPL-3.0-or-later"
+description = "Nintendo DS 模拟核心，支持双屏显示和下屏触摸。"
+[entrypoints]
+android_aarch64 = "targets/android-aarch64/melonds-ds.so"
+[[targets]]
+os = "android"
+arch = "aarch64"
+[core]
+platforms = ["platform.nintendo-ds"]
+settings = "settings.json"
+settings_binary_sha256 = "22dd4d6b033ffa17fe782c8fe28ecda4f3d0e06580d777712ed2076b9051d740"
+
+[core.capabilities]
+save_states = "persistent"
+game_save = "sram"
+screens = "stacked"
+bottom_touch = true
+renderer = "software"
+rewind = true
+fast_forward = true
+cheats = true
+disc_swap = false
+achievements = true
+netplay = true
+microphone = true
+gyroscope = true
+camera = false
+bios_required = []
+bios_optional = ["bios7.bin", "bios9.bin", "firmware.bin"]

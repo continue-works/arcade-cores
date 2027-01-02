@@ -1,0 +1,12 @@
+{
+  "core": "clownmdemu",
+  "source_cart_sha256": "1e31ca75f44f5f68a533e7e09760beed85f16ce9295c19499235630e5e3a0688",
+  "source_cover_path": "media/cover.png",
+  "source_cover_sha256": "c10e54a420557b1a19df63c70e1c81664e1230054d3a4408eb7c10c6d900af54",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.png": "c10e54a420557b1a19df63c70e1c81664e1230054d3a4408eb7c10c6d900af54",
+    "media/icon.png": "669d0c9b657a01c589d9b9a8bb58b2cf6ea4815c1a4b1079ff4575a9c9583bbe",
+    "media/label.png": "c10e54a420557b1a19df63c70e1c81664e1230054d3a4408eb7c10c6d900af54"
+  }
+}

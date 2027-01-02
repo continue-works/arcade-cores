@@ -1,0 +1,12 @@
+{
+  "core": "fceumm",
+  "source_cart_sha256": "a6f7f29ad2175eccba5c8c176674b6d66d794a391ea6d634e70d61b633d6b05a",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "fbd767a04187605298df69b496cee9e8537a01c24f8405d98ff65facfa448055",
+    "media/icon.png": "e4dce0d297e409a7ef17ee1660fe073770fad766502f005aab474ed665e966d5",
+    "media/label.png": "411711635da940982cb4a07ad7f607598974336c218db1e9287200eea741a81a"
+  }
+}

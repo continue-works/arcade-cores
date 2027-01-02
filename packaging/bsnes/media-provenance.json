@@ -1,0 +1,12 @@
+{
+  "core": "bsnes",
+  "source_cart_sha256": "b5c3986a672b5a837c7e8cb40f0623f04b04c8e8e37483dfff51760b571a6438",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "ca4a985e80e9745d0d070266ee8de563747c9ba2fb14b0e02a81938378454a3a",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "ca4a985e80e9745d0d070266ee8de563747c9ba2fb14b0e02a81938378454a3a",
+    "media/icon.png": "5292c8b9452c80905db4cfc0b1c037f8b337f39979016b85a61fc7d46d00c84e",
+    "media/label.png": "bae8fd2a8837f3510f717162b3774eabae158ab82ee015a64dd7075aafcda896"
+  }
+}

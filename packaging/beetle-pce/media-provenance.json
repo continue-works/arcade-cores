@@ -1,0 +1,12 @@
+{
+  "core": "beetle-pce",
+  "source_cart_sha256": "c5e00555b7488aed3a484ea719593339a1025526467821c54a45da043ad78633",
+  "source_cover_path": "media/cover-16x10.webp",
+  "source_cover_sha256": "b18654c5efb1b3331e4ca67c4db1d8d75bdaeadfba69458fe966f7f0fe615c47",
+  "inherited_media_provenance": "Prior verified local candidate; original upstream/rights evidence remains in frozen source cart.",
+  "media_sha256": {
+    "media/cover.webp": "b18654c5efb1b3331e4ca67c4db1d8d75bdaeadfba69458fe966f7f0fe615c47",
+    "media/icon.png": "623ef31d244b64e84f0eddde03d1d53230fff0efe3a08f004764b01fda7620fd",
+    "media/label.png": "74898c7ad0cd2d387072dd05c3c35890d5868857f20b9e99402775712916a316"
+  }
+}
